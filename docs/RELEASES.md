@@ -59,6 +59,22 @@ the registry.
 
 ---
 
+## 0.10.1 – 31 December 2026
+
+A fix to the Scanner’s AI settings.
+
+**Scanner**
+
+- A saved AI key now stays with the service you entered it for.
+
+**Workbench**
+
+- No changes in this version.
+
+**Report Kit**
+
+- No changes in this version.
+
 ## 0.10.0 – 31 December 2026
 
 Scan different page states, keep several audits in one browser and

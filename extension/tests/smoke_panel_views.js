@@ -3051,7 +3051,8 @@ function checkDisclosureDepth(state, root) {
 				const addressField = document.getElementById('ai-base-url');
 				const modelStatusLine = document.getElementById('ai-models-status');
 				const saved = addressField.value;
-				const typeIn = field => field.dispatchEvent(new window.Event('input', { bubbles: true }));
+				document.getElementById('ai-key').value = 'sk-not-a-real-key-0000';
+				const typeIn =field => field.dispatchEvent(new window.Event('input', { bubbles: true }));
 				const commit = field => field.dispatchEvent(new window.Event('change', { bubbles: true }));
 				const abandoned = [];
 				const authorised = [];
@@ -3096,12 +3097,13 @@ function checkDisclosureDepth(state, root) {
 				modelRequests.length = 0;
 				addressField.value = 'https://typed.example.test/v1';
 				typeIn(addressField);
-				check(modelRequests.length === 0, 'typing alone asks nothing until it stops');
 				await settle(750);
+				check(modelRequests.length === 0, 'typing an address asks nothing, however long the pause');
+				commit(addressField);
 				check(modelRequests.length === 1 && modelRequests[0] === 'https://typed.example.test/v1/models'
 					&& authorised[authorised.length - 1] === 'Bearer sk-not-a-real-key-0000'
 					&& storageData.aiConfig.baseUrl === saved,
-					`once typing stops the address and the key in the form are asked for the list, with nothing saved (${modelRequests.join(', ')})`);
+					`leaving the field asks for the list with the address and the key in the form, and saves nothing (${modelRequests.join(', ')})`);
 				await settle();
 				check(modelFilter.hidden === false && modelStatusLine.textContent === copyText('ai.panel.models.loadedOne'),
 					`the field then offers that list and the status line says how many models came (${modelStatusLine.textContent})`);
@@ -3165,7 +3167,7 @@ function checkDisclosureDepth(state, root) {
 				`the model list status line is a polite status region, saying how many models the service gave (${modelStatus.textContent})`);
 			click(document.getElementById('settings-close-btn'));
 			window.fetch = () => Promise.reject(new TypeError('Failed to fetch'));
-			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://unreachable.example.test/v1' });
+			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://unreachable.example.test/v1', keyOrigin: 'https://unreachable.example.test' });
 			storageListeners.forEach(fn => fn({ aiConfig: { newValue: storageData.aiConfig } }, 'local'));
 			await tick();
 			click(document.getElementById('settings-btn'));
@@ -3179,7 +3181,7 @@ function checkDisclosureDepth(state, root) {
 			click(document.getElementById('settings-close-btn'));
 			window.fetch = () => Promise.resolve({ ok: false, status: 403, headers: { get: () => null }, body: null,
 				text: () => Promise.resolve(JSON.stringify({ error: { message: 'Key not allowed here' } })) });
-			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://refusing.example.test/v1' });
+			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://refusing.example.test/v1', keyOrigin: 'https://refusing.example.test' });
 			storageListeners.forEach(fn => fn({ aiConfig: { newValue: storageData.aiConfig } }, 'local'));
 			await tick();
 			click(document.getElementById('settings-btn'));
@@ -3192,7 +3194,7 @@ function checkDisclosureDepth(state, root) {
 				modelRequests.push(String(url));
 				return answer({ data: [{ id: 'example/large-model' }] });
 			};
-			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://ai.example.test/api/v2' });
+			storageData.aiConfig = Object.assign({}, storageData.aiConfig, { baseUrl: 'https://ai.example.test/api/v2', keyOrigin: 'https://ai.example.test' });
 			storageListeners.forEach(fn => fn({ aiConfig: { newValue: storageData.aiConfig } }, 'local'));
 			await tick();
 			click(document.getElementById('settings-btn'));

@@ -18,7 +18,7 @@
 	// version. Exports stamp it as their producer and the Tools menu shows it;
 	// make_share_package.py reads this literal and refuses to build when
 	// distribution/versions.json disagrees with it.
-	const WORKBENCH_VERSION = '0.10.0';
+	const WORKBENCH_VERSION = '0.10.1';
 
 	// The one deep copy on the Workbench side. Recursive rather than a JSON
 	// round-trip so a key holding `undefined` survives and the same record

@@ -7,7 +7,7 @@ listing copy and the checklist for submitting it. It is a drafting surface, not 
 behaviour, and the manifest remains the authority on what the extension
 actually asks for.
 
-Every claim below was checked against the code for the 0.10.0 update.
+Every claim below was checked against the code for the 0.10.1 update.
 If a permission, a network call or a storage key changes, correct this
 file in the same piece of work – a store listing that no longer matches
 the extension is a takedown risk, not a documentation lapse.

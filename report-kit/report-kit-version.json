@@ -1,4 +1,4 @@
 {
 	"comment": "The Report Kit's declared version, the counterpart of the Scanner's manifest version and the Workbench's WORKBENCH_VERSION. The Node command lines report it with --version, report-kit/generate_report.py reads it as REPORT_KIT_VERSION, and make_share_package.py refuses to build when distribution/versions.json disagrees with it.",
-	"version": "0.10.0"
+	"version": "0.10.1"
 }

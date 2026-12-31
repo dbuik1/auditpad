@@ -3479,22 +3479,10 @@
 		return FettleAi.serviceOrigin(aiConfig?.keyOrigin);
 	}
 
-	// Whether the key in use goes with the address in the form wherever it
-	// points. Only an address the auditor typed carries the key along: one
-	// the organisation's settings name, or one an imported file put in the
-	// form and not yet saved, gets the key only on the key's own origin.
-	function aiKeyFollowsAddress() {
-		return !aiOrganisationDocument() && !aiImportPending && !aiServiceChoiceChanged && !$('#ai-base-url').readOnly;
-	}
-
-	// The key in use, for a request to `baseUrl`: empty where the address
-	// came from the organisation's settings or an imported file and sits on
-	// an origin the key was not entered for, so the key never follows an
-	// address someone else chose.
+	// The key in use, for a request to `baseUrl`: empty on any origin but the
+	// one the key was entered for, however the address got into the form.
 	function aiKeyFor(baseUrl) {
-		const key = aiKeyInUse();
-		const origin = aiKeyOrigin();
-		return origin && (aiKeyFollowsAddress() || FettleAi.keyServes(origin, baseUrl)) ? key : '';
+		return FettleAi.keyServes(aiKeyOrigin(), baseUrl) ? aiKeyInUse() : '';
 	}
 
 	function aiKeyRemembered() {
@@ -3862,13 +3850,21 @@
 		row.hidden = typeof ScannerAiScanner === 'undefined' || !ScannerAiScanner.isOpenRouterService(address);
 	}
 
-	// The list follows the address and the key as they are typed: a request
-	// the change has overtaken ends at once, and the new pair is asked once
-	// typing has stopped.
-	function followAiModelService() {
+	// The list follows the key as it is typed and the service as it is chosen:
+	// a request the change has overtaken ends at once, and the new pair is
+	// asked once typing has stopped. An address being typed is asked only when
+	// the field is left, so no key goes to a half-typed one.
+	function endStaleAiModelList() {
 		if (!aiModelCatalogue) return;
+		// Replaces a request still waiting for typing to stop.
+		aiModelCatalogue.schedule(() => {});
 		const { baseUrl, apiKey } = aiFormService();
 		if (aiModelCatalogue.cancelStale(baseUrl, apiKey)) refreshAiModelControls();
+	}
+
+	function followAiModelService() {
+		if (!aiModelCatalogue) return;
+		endStaleAiModelList();
 		aiModelCatalogue.schedule(() => {
 			refreshAiModelControls();
 			requestAiModelList();
@@ -4562,7 +4558,6 @@
 		mistral: { name: 'Mistral', address: 'https://api.mistral.ai/v1' },
 		openrouter: { name: 'OpenRouter', address: 'https://openrouter.ai/api/v1' },
 	});
-	let aiServiceChoiceChanged = false;
 	let aiOtherAddress = '';
 
 	function aiNamedService(address) {
@@ -4604,14 +4599,12 @@
 		else choice.removeAttribute('aria-describedby');
 		$('#ai-base-url').placeholder = contentText('ai.panel.baseUrlHint');
 		aiOtherAddress = choice.value === 'other' ? address : '';
-		aiServiceChoiceChanged = false;
 		showAiServiceAddress(address);
 	}
 
 	function changeAiService(choice) {
 		const address = $('#ai-base-url').value;
 		const next = AI_SERVICES[choice.value]?.address || (choice.value === 'other' ? aiOtherAddress : '');
-		aiServiceChoiceChanged = true;
 		clearFieldError(choice);
 		if (!FettleAi.keyServes(address, next)) $('#ai-key').value = '';
 		showAiServiceAddress(next);
@@ -4784,13 +4777,11 @@
 		// The organisation's address and models count as entered.
 		const inForce = aiResolvedConfig(next, next.apiKey);
 		// A key typed now belongs to the service in force. A key kept from
-		// before follows an address the auditor typed, and keeps the origin it
-		// was entered for while the organisation's settings or an imported
-		// file set the address; a kept key for another origin is not one this
-		// service can use.
+		// before keeps the origin it was entered for, and is not one a service
+		// on another origin can use.
 		const typedKey = Boolean((document.getElementById('ai-key')?.value || '').trim());
 		const heldOrigin = aiKeyOrigin();
-		const keyOrigin = typedKey || (heldOrigin && aiKeyFollowsAddress()) ? FettleAi.serviceOrigin(inForce.baseUrl) : heldOrigin;
+		const keyOrigin = typedKey ? FettleAi.serviceOrigin(inForce.baseUrl) : heldOrigin;
 		const service = aiFormService(inForce);
 		const entered = { baseUrl: inForce.baseUrl, model: inForce.model, apiKey: aiServiceHasAuth(service) };
 		if (service.keyWithheld && entered.baseUrl && entered.model) {
@@ -4822,6 +4813,8 @@
 		aiConfig = stored;
 		aiImportedModels = null;
 		aiImportPending = false;
+		// A key left in its field would count as typed for the next address.
+		$('#ai-key').value = '';
 		const held = await ScannerAiSession.writeKey(apiKey);
 		await chrome.storage.local.set({ aiConfig: stored });
 		// The list the worker reads is the one for the address just saved.
@@ -22263,7 +22256,8 @@
 				if ($('#ai-service-choice').value === 'other') aiOtherAddress = target.value;
 				syncAiZeroRetentionRow();
 			}
-			if (target && (target.id === 'ai-base-url' || target.id === 'ai-key')) followAiModelService();
+			if (target?.id === 'ai-base-url') endStaleAiModelList();
+			if (target?.id === 'ai-key') followAiModelService();
 			syncAiVisionAuto();
 		});
 		// A disclosure's toggle does not bubble, so it is heard on the way down.

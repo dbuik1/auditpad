@@ -26,7 +26,7 @@ double-click the file. The Workbench opens and the whole audit works.
 the web server built into Python:
 
 ```powershell
-cd "C:\Users\YourName\Downloads\auditpad-suite-0.10.0"
+cd "C:\Users\YourName\Downloads\auditpad-suite-0.10.1"
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
@@ -107,7 +107,7 @@ file in this same folder.
 In PowerShell, move into this package folder and run the generator. For example:
 
 ```powershell
-cd "C:\Users\YourName\Downloads\auditpad-suite-0.10.0"
+cd "C:\Users\YourName\Downloads\auditpad-suite-0.10.1"
 node tools\generate-report.js "your-export.json"
 ```
 

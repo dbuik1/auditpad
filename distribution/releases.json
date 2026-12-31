@@ -2,6 +2,31 @@
 	"releases": [
 		{
 			"date": "2026-12-31",
+			"suite": "0.10.1",
+			"summary": "A fix to the Scanner’s AI settings.",
+			"products": {
+				"scanner": {
+					"version": "0.10.1",
+					"changes": [
+						"A saved AI key now stays with the service you entered it for."
+					]
+				},
+				"workbench": {
+					"version": "0.10.1",
+					"changes": [
+						"No changes in this version."
+					]
+				},
+				"reportKit": {
+					"version": "0.10.1",
+					"changes": [
+						"No changes in this version."
+					]
+				}
+			}
+		},
+		{
+			"date": "2026-12-31",
 			"suite": "0.10.0",
 			"summary": "Scan different page states, keep several audits in one browser and compare retest findings in Word. Saved audits and files from before 0.10.0 are unsupported.",
 			"products": {

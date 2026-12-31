@@ -1,7 +1,7 @@
 {
 	"manifest_version": 3,
 	"name": "Auditpad Scanner",
-	"version": "0.10.0",
+	"version": "0.10.1",
 	"minimum_chrome_version": "116",
 	"description": "Scan pages against WCAG 2.2 AA and collect criterion-grouped findings, screenshots and page elements ready for your report.",
 	"permissions": ["scripting", "storage", "tabs", "sidePanel", "unlimitedStorage"],

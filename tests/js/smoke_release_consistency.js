@@ -91,7 +91,7 @@ check(`${prompts.features.length} prompts each have a version and an id of their
 	foundPromptProblems.join('\n    '));
 
 const [first, ...rest] = prompts.features;
-const withFirst = change => promptProblems({ ...prompts, features: [{ ...first, ...change }, ...rest] });
+const withFirst = change => promptProblems({ ...prompts, features: [{ ...first, ...change }, ...rest], suite: FIRST_PUBLIC_RELEASE });
 check('a prompt with no version is caught', withFirst({ promptVersion: undefined }).some(line => line.includes('no whole-number')));
 check('two prompts with one id are caught', withFirst({ id: rest[0].id }).some(line => line.includes('share this id')));
 check('a retired id used again is caught', withFirst({ id: 'pack-assist' }).some(line => line.includes('retired')));

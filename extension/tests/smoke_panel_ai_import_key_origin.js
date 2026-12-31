@@ -1,13 +1,14 @@
-// why-test: security – an imported AI settings file must never send or bind the held key to the address the file names
-// Focused smoke for Settings, AI assistance, Import AI settings. A key is
-// entered for one service. A settings file naming a service on another
-// origin fills the form, but neither Test connection nor Save AI settings
-// sends that key there or stores it for that address: the status line names
-// the new host and asks for its key, and focus moves to the key field. A key
-// typed for the new host is then saved for it, and a file naming the key's
-// own origin keeps the key in use. Drives the real sidepanel.html and
-// sidepanel.js in jsdom behind a chrome.* stub, with no organisation
-// settings in force.
+// why-test: security – the held key must never be sent or bound to an address it was not entered for, whether a file names it or it is typed
+// Focused smoke for Settings, AI assistance: Import AI settings, and an
+// address typed into the form. A key is entered for one service. A settings
+// file naming a service on another origin fills the form, but neither Test
+// connection nor Save AI settings sends that key there or stores it for that
+// address: the status line names the new host and asks for its key, and focus
+// moves to the key field. A key typed for the new host is then saved for it,
+// and a file naming the key's own origin keeps the key in use. The same holds
+// for a typed address, and no key goes to one that is still being typed.
+// Drives the real sidepanel.html and sidepanel.js in jsdom behind a chrome.*
+// stub, with no organisation settings in force.
 //
 // Run: node extension/tests/smoke_panel_ai_import_key_origin.js   (requires jsdom at the repo root)
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
@@ -205,6 +206,92 @@ function boot(config = OWN_CONFIG) {
 		await panel.save();
 		check(!panel.keySentTo('own.example.test', KEY) && !panel.storage.aiConfig.keyOrigin,
 			'Test and Save withhold a key whose origin was never recorded');
+	}
+
+	// ---- An address still being typed is asked for nothing --------------
+	// The list of models is asked once typing has stopped, so each case waits
+	// past that pause.
+	const pastPause = () => new Promise(resolve => setTimeout(resolve, 900));
+	const typeInto = (panel, id, value) => {
+		const field = panel.doc.getElementById(id);
+		field.focus();
+		field.value = value;
+		field.dispatchEvent(new panel.window.Event('input', { bubbles: true }));
+	};
+	const leave = (panel, id) => panel.doc.getElementById(id).dispatchEvent(new panel.window.Event('change', { bubbles: true }));
+	{
+		const panel = boot();
+		await tick(); await tick();
+		await panel.openSettings();
+		await pastPause();
+		const before = panel.requests.length;
+		typeInto(panel, 'ai-base-url', 'https://api.exam');
+		await pastPause();
+		check(panel.requests.length === before, 'a pause in typing an address sends nothing', JSON.stringify(panel.requests.slice(before)));
+
+		typeInto(panel, 'ai-key', NEW_KEY);
+		typeInto(panel, 'ai-base-url', 'https://api.examp');
+		await pastPause();
+		check(panel.requests.length === before, 'nor does a key typed a moment before', JSON.stringify(panel.requests.slice(before)));
+	}
+
+	// ---- A typed address on another host does not get the held key ------
+	{
+		const panel = boot();
+		await tick(); await tick();
+		await panel.openSettings();
+		typeInto(panel, 'ai-base-url', OTHER_FILE.baseUrl);
+		leave(panel, 'ai-base-url');
+		await pastPause();
+		panel.click(panel.doc.getElementById('ai-test-btn'));
+		await tick(); await tick(); await tick();
+		panel.click(panel.doc.getElementById('ai-check-model-btn'));
+		await tick(); await tick(); await tick();
+		await panel.save();
+		check(!panel.keySentTo(OTHER_HOST, KEY), 'leaving the field, Test, Check this model and Save send the held key to no other host', JSON.stringify(panel.requests));
+		check(JSON.stringify(panel.storage.aiConfig) === JSON.stringify(OWN_CONFIG) && !JSON.stringify(panel.sessionStore).includes(OTHER_HOST),
+			'Save stores nothing for the typed host while its key is missing', JSON.stringify(panel.storage.aiConfig));
+		check(panel.status().includes(panel.text('ai.panel.organisation.keyNeededHint', { host: OTHER_HOST })),
+			'and asks for the key for that host', panel.status());
+
+		typeInto(panel, 'ai-key', NEW_KEY);
+		await panel.save();
+		const saved = panel.storage.aiConfig;
+		check(saved.baseUrl === OTHER_FILE.baseUrl && saved.keyOrigin === 'https://other.example.test' && saved.apiKey === NEW_KEY,
+			'a key typed for that host is saved for it', JSON.stringify(saved));
+		check(!panel.keySentTo(OTHER_HOST, KEY), 'and the old key never reaches it');
+	}
+
+	// ---- A key saved in this same sitting is held, not still being typed
+	{
+		const panel = boot();
+		await tick(); await tick();
+		await panel.openSettings();
+		typeInto(panel, 'ai-key', NEW_KEY);
+		await panel.save();
+		check(panel.storage.aiConfig.apiKey === NEW_KEY && panel.doc.getElementById('ai-key').value === '', 'saving a key empties its field');
+		const saved = JSON.stringify(panel.storage.aiConfig);
+		typeInto(panel, 'ai-base-url', OTHER_FILE.baseUrl);
+		leave(panel, 'ai-base-url');
+		await pastPause();
+		panel.click(panel.doc.getElementById('ai-test-btn'));
+		await tick(); await tick(); await tick();
+		await panel.save();
+		check(!panel.keySentTo(OTHER_HOST, NEW_KEY) && JSON.stringify(panel.storage.aiConfig) === saved,
+			'and a new address typed straight after neither gets that key nor takes it over', JSON.stringify(panel.requests));
+	}
+
+	// ---- Another path on the key's own host keeps the key ---------------
+	{
+		const panel = boot();
+		await tick(); await tick();
+		await panel.openSettings();
+		typeInto(panel, 'ai-base-url', 'https://own.example.test/v2');
+		leave(panel, 'ai-base-url');
+		await panel.save();
+		const saved = panel.storage.aiConfig;
+		check(saved.baseUrl === 'https://own.example.test/v2' && saved.keyOrigin === 'https://own.example.test' && saved.apiKey === KEY,
+			'a typed path on the same host keeps the held key', JSON.stringify(saved));
 	}
 
 	if (failures) {

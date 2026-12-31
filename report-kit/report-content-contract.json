@@ -1,0 +1,417 @@
+{
+	"schema": "fettle-report-content",
+	"schemaVersion": 2,
+	"manual": {
+		"areas": [
+			{
+				"id": "area-1-images",
+				"label": "1. Images and non-text content",
+				"anchor": {
+					"kind": "area",
+					"area": 1
+				},
+				"questionIds": [
+					"q-p1-alttext-exists",
+					"q-p1-alttext-infographic",
+					"q-p1-images-of-text"
+				]
+			},
+			{
+				"id": "area-2-colour-contrast",
+				"label": "2. Colour and contrast",
+				"anchor": {
+					"kind": "area",
+					"area": 2
+				},
+				"questionIds": [
+					"q-p1-color-only",
+					"q-p1-text-contrast",
+					"q-p1-non-text-contrast",
+					"q-p2-error-contrast"
+				]
+			},
+			{
+				"id": "area-3-text-resize-reflow",
+				"label": "3. Text, resize, reflow and spacing",
+				"anchor": {
+					"kind": "area",
+					"area": 3
+				},
+				"questionIds": [
+					"q-p3-resize-200",
+					"q-p3-text-spacing",
+					"q-p3-magnification-level",
+					"q-p3-max-zoom-level",
+					"q-p3-reflow",
+					"q-p3-os-magnifier",
+					"q-p3-max-os-magnifier",
+					"q-p3-ios-zoom",
+					"q-p3-android-zoom",
+					"q-p3-orientation-ios",
+					"q-p3-orientation-android",
+					"q-p1-fontsize",
+					"q-p1-font-type",
+					"q-p1-italics",
+					"q-p1-capitals",
+					"q-p1-underline",
+					"q-p3-desktop-custom",
+					"q-p3-win-magnifier",
+					"q-p3-max-win-magnifier",
+					"q-p3-zoomtext-magnify",
+					"q-p3-zoomtext-colour",
+					"q-p3-ios-text",
+					"q-p3-ios-contrast",
+					"q-p3-android-text",
+					"q-p3-android-theme"
+				]
+			},
+			{
+				"id": "area-4-structure",
+				"label": "4. Structure and relationships",
+				"anchor": {
+					"kind": "area",
+					"area": 4
+				},
+				"questionIds": [
+					"q-p4-heading-markup",
+					"q-p4-list-markup",
+					"q-p4-table-headers",
+					"q-p4-landmarks",
+					"q-p1-sensory-instructions"
+				]
+			},
+			{
+				"id": "area-5-keyboard-focus",
+				"label": "5. Keyboard access and focus",
+				"anchor": {
+					"kind": "area",
+					"area": 5
+				},
+				"questionIds": [
+					"q-p2-keyboard-access",
+					"q-p2-keyboard-trap",
+					"q-p2-focus-order",
+					"q-p2-focus-visible",
+					"q-p2-focus-not-obscured",
+					"q-p2-context-on-focus",
+					"q-p2-char-key-shortcuts",
+					"q-p2-tooltips"
+				]
+			},
+			{
+				"id": "area-6-links-navigation",
+				"label": "6. Links, buttons and navigation",
+				"anchor": {
+					"kind": "area",
+					"area": 6
+				},
+				"questionIds": [
+					"q-p1-links-meaningful",
+					"q-p1-links-underlined",
+					"q-p1-links-new-tab",
+					"q-p1-page-title",
+					"q-p2-skip-link",
+					"q-p4-descriptive-headings-labels",
+					"q-p5-multiple-ways",
+					"q-p5-consistent-navigation",
+					"q-p5-consistent-identification",
+					"q-p5-help-section"
+				]
+			},
+			{
+				"id": "area-7-forms-errors",
+				"label": "7. Forms, labels and errors",
+				"anchor": {
+					"kind": "area",
+					"area": 7
+				},
+				"questionIds": [
+					"q-p2-visible-labels",
+					"q-p2-error-identification",
+					"q-p2-error-location",
+					"q-p2-error-suggestions",
+					"q-p2-error-presentation",
+					"q-p2-status-messages",
+					"q-p2-context-on-input",
+					"q-p2-error-prevention",
+					"q-p2-redundant-entry",
+					"q-p2-input-purpose",
+					"q-p2-auth",
+					"q-p2-spellcheck"
+				]
+			},
+			{
+				"id": "area-8-screen-reader",
+				"label": "8. Assistive technology and semantics",
+				"anchor": {
+					"kind": "area",
+					"area": 8
+				},
+				"questionIds": [
+					"q-p4-jaws-read-all",
+					"q-p4-jaws-logical-order",
+					"q-p4-jaws-recognise-elements",
+					"q-p4-jaws-tooltips",
+					"q-p4-jaws-headings",
+					"q-p4-jaws-links",
+					"q-p4-label-in-name",
+					"q-p4-name-role-value",
+					"q-p3-tts-ios",
+					"q-p3-tts-android",
+					"q-p4-dragon-navigation",
+					"q-p4-dragon-activate-links",
+					"q-p4-dragon-dictation",
+					"q-p4-texthelp-read-aloud",
+					"q-p4-texthelp-hover",
+					"q-p4-texthelp-spellcheck",
+					"q-p4-texthelp-mask"
+				]
+			},
+			{
+				"id": "area-9-pointer-motion",
+				"label": "9. Pointer, touch and motion",
+				"anchor": {
+					"kind": "area",
+					"area": 9
+				},
+				"questionIds": [
+					"q-p2-pointer-gestures",
+					"q-p2-pointer-cancellation",
+					"q-p2-target-size",
+					"q-p2-drag",
+					"q-p3-motion-actuation"
+				]
+			},
+			{
+				"id": "area-10-time-movement",
+				"label": "10. Time, movement and flashing",
+				"anchor": {
+					"kind": "area",
+					"area": 10
+				},
+				"questionIds": [
+					"q-p2-time-limits",
+					"q-p2-moving-content",
+					"q-p2-flashing",
+					"q-p5-audio-control"
+				]
+			},
+			{
+				"id": "area-11-media-documents",
+				"label": "11. Media and documents",
+				"anchor": {
+					"kind": "area",
+					"area": 11
+				},
+				"questionIds": [
+					"q-p5-captions",
+					"q-p5-captions-live",
+					"q-p5-audio-description",
+					"q-p5-transcript",
+					"q-p5-pdf-accessible",
+					"q-p5-doc-title",
+					"q-p5-doc-language",
+					"q-p5-doc-structure",
+					"q-p5-doc-tables",
+					"q-p5-doc-form-fields"
+				]
+			},
+			{
+				"id": "area-12-language",
+				"label": "12. Language",
+				"anchor": {
+					"kind": "area",
+					"area": 12
+				},
+				"questionIds": [
+					"q-p5-page-language",
+					"q-p5-language-parts"
+				]
+			},
+			{
+				"id": "section-accessibility-statement-inputs",
+				"label": "Accessibility statement inputs",
+				"anchor": {
+					"kind": "section",
+					"section": "accessibility-statement-inputs"
+				},
+				"questionIds": [
+					"q-p5-accessibility-statement",
+					"q-p5-statement-up-to-date"
+				]
+			}
+		],
+		"fieldOrder": {
+			"na": [
+				"reason",
+				"caveat",
+				"details",
+				"browserNote"
+			],
+			"pass": [
+				"scope",
+				"result",
+				"caveat",
+				"details",
+				"browserNote"
+			],
+			"fail": [
+				"pages",
+				"component",
+				"impact",
+				"observed",
+				"details",
+				"browserImpact",
+				"browserNote"
+			]
+		},
+		"prose": {
+			"scopeChecked": "Scope checked: {scope}",
+			"testingCovered": "Testing covered {scope}",
+			"pageReference": "Page reference: {pages}.",
+			"affectedComponent": "Affected component: {component}",
+			"userImpact": "User impact: {impact}",
+			"observedBehaviour": "Observed behaviour: {observed}",
+			"foundOn": "This was found on {pages}",
+			"componentWas": "The affected component was {component}"
+		}
+	},
+	"browser": {
+		"aliases": [
+			{
+				"key": "chrome",
+				"aliases": [
+					"chrome",
+					"google chrome"
+				],
+				"shortLabel": "Chrome",
+				"reportLabel": "Google Chrome"
+			},
+			{
+				"key": "firefox",
+				"aliases": [
+					"firefox",
+					"mozilla firefox"
+				],
+				"shortLabel": "Firefox",
+				"reportLabel": "Firefox"
+			},
+			{
+				"key": "edge",
+				"aliases": [
+					"edge",
+					"microsoft edge"
+				],
+				"shortLabel": "Edge",
+				"reportLabel": "Microsoft Edge"
+			}
+		],
+		"customisationOrder": [
+			"chrome",
+			"firefox",
+			"edge"
+		],
+		"prose": {
+			"allObserved": "This happened in all the browsers tested.",
+			"selectedObserved": "This was observed in {browsers}.",
+			"breadth": "Each finding records whether it happened in every browser tested or only in some.",
+			"tested": "Testing was carried out in {browsers}. {breadth}",
+			"provenanceDiffered": "Detected in {observed} but not in {missing}."
+		}
+	},
+	"automated": {
+		"findingFieldOrder": [
+			"scope",
+			"description",
+			"criteria"
+		],
+		"screenshotContextOrder": [
+			"scope",
+			"tool",
+			"criteria"
+		],
+		"scopeOrder": [
+			"site-wide",
+			"page"
+		],
+		"tools": [
+			{
+				"key": "WAVE",
+				"label": "WAVE WebAIM Evaluation Tool",
+				"url": "https://wave.webaim.org/"
+			},
+			{
+				"key": "axe",
+				"label": "axe DevTools",
+				"url": "https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd"
+			}
+		],
+		"wcag": {
+			"baseUrl": "https://www.w3.org/TR/WCAG22/",
+			"anchorStripCharacters": [
+				"(",
+				")",
+				",",
+				".",
+				"–",
+				"—"
+			]
+		},
+		"prose": {
+			"completionMarker": "[to be completed]",
+			"missingDescription": "(no description)",
+			"siteWideLabel": "Site-wide",
+			"pageNotRecordedLabel": "Page not recorded",
+			"intro": "Automated testing of the {target} used {tools}.",
+			"limitations": "Automated tools detect only some kinds of accessibility barrier, so the manual testing that follows gives the fuller picture.",
+			"findingsSingular": "Automated testing with {tool} reported the following finding:",
+			"findingsPlural": "Automated testing with {tool} reported the following findings:",
+			"noErrors": "Automated testing with {tool} found no errors on the pages tested.",
+			"screenshot": "Screenshot: {context}",
+			"screenshotNumbered": "Screenshot {number}: {context}",
+			"screenshotAlt": "Automated screenshot evidence: {context}"
+		}
+	},
+	"severity": {
+		"kits": [
+			"twelve-area"
+		],
+		"levels": [
+			{
+				"id": "critical",
+				"label": "Critical"
+			},
+			{
+				"id": "serious",
+				"label": "Serious"
+			},
+			{
+				"id": "moderate",
+				"label": "Moderate"
+			},
+			{
+				"id": "minor",
+				"label": "Minor"
+			}
+		],
+		"findingFieldOrder": [
+			"scope",
+			"description",
+			"criteria",
+			"severity"
+		],
+		"prose": {
+			"findingSeverity": "Severity: {severity}"
+		}
+	},
+	"assistiveTechnologies": [
+		"JAWS",
+		"NVDA",
+		"Narrator",
+		"VoiceOver",
+		"TalkBack",
+		"ZoomText",
+		"Dragon",
+		"Read&Write"
+	]
+}

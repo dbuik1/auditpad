@@ -1,0 +1,16 @@
+# axe-core, vendored for the Scanner. Pinned to one npm release.
+#
+# The two files beside this one come out of the npm tarball named here,
+# byte for byte. tools/fetch-axe.js fetches that tarball with `npm pack`,
+# refuses it unless its sha512 is the integrity below, and then checks (or,
+# with --refresh, rewrites) the two file digests. tests/js/smoke_dependency_manifest.js
+# holds the committed files, this manifest and docs/DEPENDENCIES.md to
+# each other.
+#
+# To move the pin: change axe-version and integrity to the release's own
+# values from the registry, run `node tools/fetch-axe.js --refresh`, update
+# the inventory row, then run the Scanner smokes.
+axe-version 4.14.1
+integrity   sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==
+file        axe.min.js            sha256:29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c
+file        AXE-CORE-LICENSE.txt  sha256:af175b9d96ee93c21a036152e1b905b0b95304d4ae8c2c921c7609100ba8df7e

@@ -1,0 +1,725 @@
+{
+	"projectDetails": {
+		"project-title": "Sample Accessibility Test Portal",
+		"project-type": "website",
+		"auditTarget": "website",
+		"audit-target": "website",
+		"project-url": "https://example.test/accessibility-test-portal",
+		"project-summary": "A fictional public service portal created to exercise the accessibility audit tool interface. It includes information pages, search results, forms, account-style interactions, documents, media and custom controls.",
+		"tester-name": "Sample Auditor",
+		"tester-department": "Digital Accessibility Team",
+		"secondTesterName": "Second Reviewer",
+		"secondTesterDepartment": "Digital Accessibility Team",
+		"secondTesterSameDepartment": true,
+		"browsers": ["Chrome", "Edge", "Firefox"],
+		"browserVersions": {
+			"Chrome": "137.0",
+			"Edge": "137.0",
+			"Firefox": "128.0 ESR"
+		},
+		"automatedTools": ["axe", "WAVE", "Other"],
+		"automatedToolOther": "Lighthouse",
+		"automatedToolNoErrors": {
+			"Lighthouse": true
+		},
+		"automatedAllPagesTested": true,
+		"evaluationCommissioner": "Example Organisation digital services team",
+		"technologiesReliedUpon": "HTML\nCSS\nJavaScript\nWAI-ARIA\nPDF",
+		"ios-device": "iPhone 15, Safari",
+		"android-device": "Google Pixel 8, Chrome",
+		"contacts": [
+			{
+				"name": "Service Owner",
+				"email": "service.owner@example.test",
+				"phone": "+44 (0)1632 960003",
+				"other": "",
+				"methods": ["email", "phone"]
+			},
+			{
+				"name": "Accessibility Contact",
+				"email": "accessibility@example.test",
+				"phone": "",
+				"other": "Accessibility mailbox, Example Organisation",
+				"methods": ["email", "post"]
+			}
+		]
+	},
+	"samplePages": [
+		{
+			"id": "home",
+			"name": "Home page",
+			"url": "https://example.test/accessibility-test-portal",
+			"selectionReason": "Home page and the entry point to every service"
+		},
+		{
+			"id": "search",
+			"name": "Search results",
+			"url": "https://example.test/accessibility-test-portal/search",
+			"selectionReason": "Search results, a common page type with dynamic content"
+		},
+		{
+			"id": "form",
+			"name": "Request support form",
+			"url": "https://example.test/accessibility-test-portal/request",
+			"selectionReason": "Start of the Request support process"
+		},
+		{
+			"id": "account",
+			"name": "Account settings",
+			"url": "https://example.test/accessibility-test-portal/account",
+			"selectionReason": "Account settings, holding custom controls"
+		},
+		{
+			"id": "media",
+			"name": "Training media page",
+			"url": "https://example.test/accessibility-test-portal/training",
+			"selectionReason": "Training media page, the only page with video"
+		},
+		{
+			"id": "documents",
+			"name": "Documents and policies",
+			"url": "https://example.test/accessibility-test-portal/documents",
+			"selectionReason": "Document downloads and policies, the only page linking PDF files"
+		}
+	],
+	"processes": [
+		{
+			"id": "process-request-support",
+			"name": "Request support",
+			"steps": [
+				{ "pageId": "home", "action": "Select Request support" },
+				{ "pageId": "form", "action": "Complete and submit the support form" }
+			]
+		}
+	],
+	"conformanceRequirements": {
+		"fullPages": { "outcome": "met", "note": "" },
+		"accessibilitySupported": { "outcome": "met", "note": "Tested with the browsers and assistive technology listed" },
+		"nonInterference": { "outcome": "met", "note": "" },
+		"alternateVersion": ""
+	},
+	"preferences": {
+		"guidedReportDetail": true,
+		"reportTextStyle": "structured",
+		"guidedAutomatedPageId": "form",
+		"guidedPageScanStep": 2,
+		"guidedPageScanCompletedPages": {
+			"home": {
+				"pageId": "home",
+				"automatedTools": ["axe", "WAVE", "Lighthouse"],
+				"elementsConsidered": true,
+				"visualChecksConsidered": true,
+				"completedAt": "2026-06-16T09:00:00.000Z"
+			},
+			"search": {
+				"pageId": "search",
+				"automatedTools": ["axe", "WAVE", "Lighthouse"],
+				"elementsConsidered": true,
+				"visualChecksConsidered": true,
+				"completedAt": "2026-06-16T09:20:00.000Z"
+			},
+			"form": {
+				"pageId": "form",
+				"automatedTools": ["axe", "WAVE", "Lighthouse"],
+				"elementsConsidered": true,
+				"visualChecksConsidered": true,
+				"completedAt": "2026-06-16T09:45:00.000Z"
+			}
+		},
+		"guidedAutoNoErrorTools": [],
+		"guidedAutoAllPagesTested": false
+	},
+	"checklist": {
+		"s-summary-text": {
+			"details": "This fictional sample audit is designed to exercise the interface. It contains passing, failing and not-applicable answers, page scoping, screenshot placeholders, browser impact notes, automated findings, follow-up actions, element inventory hints and deliberate final-review warnings."
+		},
+		"q-p1-alttext-exists": {
+			"answer": "no",
+			"pages": ["search"],
+			"component": "Search result image link",
+			"observed": "One linked thumbnail image in the search results had no alternative text.",
+			"impact": "Screen reader users may hear only that a link exists without knowing its destination or purpose.",
+			"expected": "Informative linked images should have alternative text that describes the link purpose.",
+			"recommendation": "Add meaningful alternative text to linked images, or hide decorative images from assistive technology.",
+			"screenshotCaption": "Search result thumbnail with missing alternative text.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"browserIssues": ["Chrome", "Edge", "Firefox"]
+		},
+		"q-p1-alttext-infographic": {
+			"answer": "na",
+			"naReason": "No complex charts, infographics or diagrams were present on the sampled pages.",
+			"naScope": "Home, search, form, media and documents pages were checked."
+		},
+		"q-p1-color-only": {
+			"answer": "yes",
+			"pages": ["search"],
+			"component": "Active search filters",
+			"observed": "The active filter was identified by a colour change only.",
+			"impact": "Users who cannot reliably distinguish colour may not know which filter is active.",
+			"expected": "Active states should be communicated through text, iconography, shape, selected state or another non-colour cue.",
+			"recommendation": "Add a visible selected label and expose the selected state programmatically.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+		},
+		"q-p1-fontsize": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "Body text, cards, captions and footer links on the sampled content pages.",
+			"passResult": "Text was at least 16px or equivalent, with no body copy below the expected minimum."
+		},
+		"q-p1-links-meaningful": {
+			"answer": "no",
+			"pages": ["documents"],
+			"component": "Related documents list",
+			"observed": "Several document cards used repeated 'Read more' link text.",
+			"impact": "Screen reader users using a links list cannot tell which destination each repeated link opens.",
+			"expected": "Each link should make sense out of context.",
+			"recommendation": "Replace generic link text with destination-specific text."
+		},
+		"q-p1-links-underlined": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "Inline links in page copy and document descriptions.",
+			"passResult": "Inline links were underlined by default and did not rely on colour alone."
+		},
+		"q-p1-links-new-tab": {
+			"answer": "yes",
+			"pages": ["documents"],
+			"component": "PDF download links",
+			"observed": "Several PDF links opened in a new tab without warning.",
+			"impact": "Users may be disoriented when focus or context changes unexpectedly.",
+			"expected": "Links that open in a new tab should warn users in the visible or accessible link text.",
+			"recommendation": "Add '(opens in a new tab)' to links that open a new browsing context."
+		},
+		"q-p2-keyboard-access": {
+			"answer": "no",
+			"pages": ["search", "account"],
+			"component": "Custom filter chips and account preference toggles",
+			"observed": "The custom controls received focus but did not activate with Space in Firefox.",
+			"impact": "Keyboard users may be unable to filter results or change account preferences.",
+			"expected": "All controls should be operable with standard keyboard commands.",
+			"recommendation": "Use native button controls or implement equivalent keyboard handling and pressed state.",
+			"browserIssues": ["Firefox"],
+			"browserNote": "Chrome and Edge accepted Enter, but Firefox did not activate the controls with Space."
+		},
+		"q-p2-keyboard-trap": {
+			"answer": "yes",
+			"pages": ["home", "search", "form", "account"],
+			"passScope": "Header navigation, search filters, account settings, modal help panel and form fields.",
+			"passResult": "No keyboard traps were found. Focus could move into and out of each component."
+		},
+		"q-p2-focus-order": {
+			"answer": "no",
+			"pages": ["account"],
+			"component": "Account settings panel",
+			"observed": "Focus moved from the first settings group to the footer before returning to the remaining controls.",
+			"impact": "Keyboard and screen reader users may miss controls or lose their place.",
+			"expected": "Focus order should follow the visible reading and interaction order.",
+			"recommendation": "Reorder the DOM so settings controls follow the visual layout."
+		},
+		"q-p2-focus-visible": {
+			"answer": "yes",
+			"pages": ["home", "search", "form", "account"],
+			"passScope": "Navigation links, buttons, form controls, custom filter chips and modal controls.",
+			"passResult": "A visible focus indicator was present and had sufficient contrast against adjacent colours.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"optionalFields": {
+				"passScreenshot": true
+			}
+		},
+		"q-p2-skip-link": {
+			"answer": "yes",
+			"pages": ["home", "search", "form"],
+			"passScope": "The first focusable element on each sampled page.",
+			"passResult": "The skip link became visible on focus and moved focus to the main content region."
+		},
+		"q-p2-tooltips": {
+			"answer": "no",
+			"pages": ["form"],
+			"component": "Help tooltip beside the date field",
+			"observed": "The tooltip appeared on mouse hover but not on keyboard focus.",
+			"impact": "Keyboard and screen reader users may miss explanatory guidance.",
+			"expected": "Tooltip content should be available on keyboard focus and should be dismissible.",
+			"recommendation": "Show the help content on focus, keep it available while hovered or focused, and allow Escape to dismiss it."
+		},
+		"q-p2-moving-content": {
+			"answer": "no",
+			"pages": ["home"],
+			"component": "Auto-rotating announcement carousel",
+			"observed": "The carousel advanced automatically and did not provide a pause control.",
+			"impact": "Users who need more time to read or who are distracted by motion cannot stop the movement.",
+			"expected": "Moving content lasting more than five seconds should provide a pause, stop or hide mechanism.",
+			"recommendation": "Add a clearly labelled pause control and persist the paused state."
+		},
+		"q-p2-spellcheck": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Free-text fields in the request support form.",
+			"passResult": "Browser spellcheck was available in multiline and single-line free-text fields.",
+			"optionalFields": {
+				"passScope": true,
+				"browserNote": true
+			},
+			"browserNote": "Checked in Chrome, Edge and Firefox."
+		},
+		"q-p2-error-identification": {
+			"answer": "no",
+			"pages": ["form"],
+			"component": "Request support form error summary",
+			"observed": "Submitting the empty form showed a general error but did not name every invalid field.",
+			"impact": "Users may not know which fields need correction.",
+			"expected": "The error summary should identify each invalid field.",
+			"recommendation": "List each invalid field in the error summary and link each item to the relevant field.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+		},
+		"q-p2-error-location": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Required text fields, email field and date field.",
+			"passResult": "Inline error messages were visually close to the affected fields."
+		},
+		"q-p2-error-suggestions": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Email, telephone and date validation messages.",
+			"passResult": "Format-specific errors included examples of the expected input."
+		},
+		"q-p2-error-presentation": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Form validation workflow.",
+			"passResult": "Errors were presented inline on the page rather than in interrupting pop-ups."
+		},
+		"q-p2-error-contrast": {
+			"answer": "no",
+			"pages": ["form"],
+			"component": "Inline error text",
+			"observed": "The pale red error text did not meet contrast requirements against the white background.",
+			"impact": "Low-vision users may not be able to read validation messages.",
+			"expected": "Error text should meet at least 4.5:1 contrast against the background.",
+			"recommendation": "Use a darker error colour or a higher contrast design token."
+		},
+		"q-p2-redundant-entry": {
+			"answer": "no",
+			"pages": ["account"],
+			"component": "Account confirmation step",
+			"observed": "Users had to re-enter their email address after signing in even though it was already known.",
+			"impact": "Users with cognitive or motor impairments must repeat information unnecessarily.",
+			"expected": "Previously entered or known information should be reused where appropriate.",
+			"recommendation": "Pre-populate the email field or provide an accessible confirmation mechanism."
+		},
+		"q-p2-auth": {
+			"answer": "yes",
+			"pages": ["account"],
+			"passScope": "Account sign-in and password reset.",
+			"passResult": "Users could authenticate with a password manager and could reset their password by email."
+		},
+		"q-p2-time-limits": {
+			"answer": "na",
+			"naReason": "The sampled workflows did not include a session timeout or timed task.",
+			"naScope": "Search, request submission and account settings were checked."
+		},
+		"q-p2-drag": {
+			"answer": "na",
+			"naReason": "No drag-and-drop, map panning or slider interactions were present in the sampled workflows.",
+			"naScope": "Search, form and account settings were checked."
+		},
+		"q-p3-desktop-custom": {
+			"answer": "yes",
+			"pages": ["home", "form", "documents"],
+			"passScope": "Firefox font and colour customisation across information pages and the request form.",
+			"passResult": "Text, labels and controls remained usable when browser fonts and colours were overridden.",
+			"browserResults": [
+				{
+					"browser": "Chrome",
+					"text": "Chrome zoom and contrast extensions did not obscure content.",
+					"image": ""
+				},
+				{
+					"browser": "Edge",
+					"text": "Edge theme changes preserved visible text and controls.",
+					"image": ""
+				},
+				{
+					"browser": "Firefox",
+					"text": "Firefox custom fonts and colours were respected on the sampled pages.",
+					"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+				}
+			],
+			"customisationBeforeImage": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+		},
+		"q-p3-magnification-level": {
+			"answer": "no",
+			"pages": ["search"],
+			"conditionalValue": "300",
+			"component": "Search filter drawer",
+			"observed": "At 300% browser zoom the filter drawer covered the apply button.",
+			"impact": "Low-vision users may not be able to apply filters at high zoom.",
+			"expected": "Content should remain available and usable up to 400% browser zoom.",
+			"recommendation": "Reflow the drawer content into the page flow at narrow widths."
+		},
+		"q-p3-reflow": {
+			"answer": "no",
+			"pages": ["documents"],
+			"component": "Policy comparison table",
+			"observed": "At 320 CSS px the table required horizontal scrolling.",
+			"impact": "Users at high zoom must pan in two directions to read the content.",
+			"expected": "Content should reflow without two-dimensional scrolling unless the layout is genuinely two-dimensional.",
+			"recommendation": "Provide a responsive stacked-card layout for the comparison table."
+		},
+		"q-p3-win-magnifier": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "Navigation, content cards and form controls at 500% Windows Magnifier.",
+			"passResult": "Content remained readable and key controls were reachable."
+		},
+		"q-p3-ios-text": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "iOS Larger Text and Bold Text settings.",
+			"passResult": "Text enlarged without clipping labels or controls."
+		},
+		"q-p3-ios-contrast": {
+			"answer": "yes",
+			"pages": ["home", "search"],
+			"passScope": "Increased Contrast and Smart Invert on iOS.",
+			"passResult": "Primary content and controls remained visible."
+		},
+		"q-p3-ios-zoom": {
+			"answer": "yes",
+			"pages": ["home", "media"],
+			"passScope": "Pinch zoom and iOS Zoom on the media and home pages.",
+			"passResult": "Zoom was not disabled and content could be magnified."
+		},
+		"q-p3-android-text": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "Android Font Size, Bold Text and High Contrast Text.",
+			"passResult": "Labels and body text responded to Android display settings."
+		},
+		"q-p3-android-theme": {
+			"answer": "yes",
+			"pages": ["home", "search"],
+			"passScope": "Android Dark Theme and Colour Inversion.",
+			"passResult": "Core interface text and controls remained legible."
+		},
+		"q-p3-android-zoom": {
+			"answer": "yes",
+			"pages": ["home", "account"],
+			"passScope": "Android Magnification on navigation and account settings.",
+			"passResult": "Controls remained reachable while magnified."
+		},
+		"q-p3-zoomtext-magnify": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "ZoomText magnification up to 500%.",
+			"passResult": "Text and form controls remained usable under magnification."
+		},
+		"q-p3-zoomtext-colour": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "ZoomText colour schemes on information pages.",
+			"passResult": "Text, links and controls remained distinguishable."
+		},
+		"q-p3-tts-ios": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "VoiceOver reading order and control labels on iOS.",
+			"passResult": "VoiceOver announced content in a logical order and named controls clearly."
+		},
+		"q-p3-tts-android": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "TalkBack reading order and control labels on Android.",
+			"passResult": "TalkBack announced the sampled content and controls clearly."
+		},
+		"q-p3-orientation-ios": {
+			"answer": "yes",
+			"pages": ["home", "media"],
+			"passScope": "Portrait and landscape orientation on iOS.",
+			"passResult": "The sampled pages worked in both orientations."
+		},
+		"q-p3-orientation-android": {
+			"answer": "yes",
+			"pages": ["home", "media"],
+			"passScope": "Portrait and landscape orientation on Android.",
+			"passResult": "The sampled pages worked in both orientations."
+		},
+		"q-p4-jaws-read-all": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "JAWS Say All on information and document pages.",
+			"passResult": "JAWS read visible content in a complete sequence."
+		},
+		"q-p4-jaws-logical-order": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "JAWS reading order on the home page and request form.",
+			"passResult": "JAWS followed the expected content order."
+		},
+		"q-p4-jaws-recognise-elements": {
+			"answer": "no",
+			"pages": ["search"],
+			"component": "Search filter chips",
+			"observed": "JAWS announced several interactive filter chips as plain text.",
+			"impact": "Screen reader users may not know that the filters can be activated.",
+			"expected": "Interactive controls should expose a role, name and state.",
+			"recommendation": "Use semantic button elements or add the required ARIA role, label and pressed state."
+		},
+		"q-p4-jaws-tooltips": {
+			"answer": "no",
+			"pages": ["form"],
+			"component": "Date help tooltip",
+			"observed": "JAWS did not announce the tooltip text when the date help icon received focus.",
+			"impact": "Screen reader users may miss instructions needed to complete the date field.",
+			"expected": "Tooltip or help content should be programmatically associated with the control.",
+			"recommendation": "Associate the help text with the date field using visible text or aria-describedby."
+		},
+		"q-p4-jaws-headings": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "JAWS headings list on content pages.",
+			"passResult": "The headings list showed a clear hierarchy with a single level-one heading on each page."
+		},
+		"q-p4-jaws-links": {
+			"answer": "no",
+			"pages": ["documents"],
+			"component": "JAWS links list",
+			"observed": "The links list included repeated 'Read more' entries.",
+			"impact": "Screen reader users cannot identify destinations from the links list.",
+			"expected": "Links should have meaningful names when read out of context.",
+			"recommendation": "Use destination-specific link text."
+		},
+		"q-p4-dragon-navigation": {
+			"answer": "yes",
+			"pages": ["home", "form"],
+			"passScope": "Primary navigation and request form controls.",
+			"passResult": "Dragon voice commands could navigate and activate visible controls."
+		},
+		"q-p4-dragon-activate-links": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "Primary navigation, breadcrumbs and document links.",
+			"passResult": "Dragon could activate visible links by name."
+		},
+		"q-p4-dragon-dictation": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Multiline request description field and short text inputs.",
+			"passResult": "Dragon dictation worked in the sampled free-text fields."
+		},
+		"q-p4-texthelp-read-aloud": {
+			"answer": "yes",
+			"pages": ["documents"],
+			"passScope": "Highlighted paragraphs on the documents page.",
+			"passResult": "Read&Write read selected text aloud."
+		},
+		"q-p4-texthelp-hover": {
+			"answer": "na",
+			"naReason": "The sampled pages did not contain hover-only content that Read&Write needed to read aloud.",
+			"naScope": "Home, form and document pages were checked."
+		},
+		"q-p4-texthelp-spellcheck": {
+			"answer": "yes",
+			"pages": ["form"],
+			"passScope": "Request description field.",
+			"passResult": "Read&Write spellchecker worked in the free-text field."
+		},
+		"q-p4-texthelp-mask": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "Screen mask overlay on content pages.",
+			"passResult": "The screen mask applied without obscuring controls unexpectedly."
+		},
+		"q-p5-captions": {
+			"answer": "yes",
+			"pages": ["media"],
+			"passScope": "Prerecorded training video.",
+			"passResult": "The video included accurate synchronised captions."
+		},
+		"q-p5-audio-description": {
+			"answer": "no",
+			"pages": ["media"],
+			"component": "Training video",
+			"observed": "The video demonstrated interface steps visually without audio description.",
+			"impact": "Blind users may miss visual-only information.",
+			"expected": "Important visual information should be available through audio description or an equivalent text alternative.",
+			"recommendation": "Provide audio description or a full equivalent text alternative for visual-only content."
+		},
+		"q-p5-transcript": {
+			"answer": "yes",
+			"pages": ["media"],
+			"passScope": "Training video and audio clip.",
+			"passResult": "A text transcript was available adjacent to each media item."
+		},
+		"q-p5-pdf-accessible": {
+			"answer": "no",
+			"pages": ["documents"],
+			"component": "Sample policy PDF",
+			"observed": "The PDF was not tagged and headings were not exposed to assistive technology.",
+			"impact": "Screen reader users may not be able to navigate the document structure.",
+			"expected": "PDF documents should be tagged and expose a logical reading order.",
+			"recommendation": "Remediate the PDF or provide an accessible HTML equivalent."
+		},
+		"q-p5-help-section": {
+			"answer": "yes",
+			"pages": ["home", "form", "account"],
+			"passScope": "Footer help links and contact routes across sampled pages.",
+			"passResult": "Help contact information was consistently available in the footer."
+		},
+		"q-p5-accessibility-statement": {
+			"answer": "yes",
+			"pages": ["home", "documents"],
+			"passScope": "Footer link to accessibility statement.",
+			"passResult": "An accessibility statement was linked consistently from the sampled pages."
+		},
+		"q-p5-statement-up-to-date": {
+			"answer": "no",
+			"pages": ["home"],
+			"component": "Accessibility statement review date",
+			"observed": "The statement review date was older than 12 months.",
+			"impact": "Users cannot tell whether the statement reflects the current service.",
+			"expected": "The accessibility statement should be reviewed regularly and updated after material changes.",
+			"recommendation": "Review and update the statement after this audit."
+		}
+	},
+	"findings": [
+		{
+			"id": 202606160901,
+			"section": "p1-automated",
+			"tool": "WAVE",
+			"wcag": "1.1.1",
+			"wcagText": "1.1.1 Non-text Content",
+			"wcagCriteria": [
+				{
+					"wcag": "1.1.1",
+					"wcagText": "1.1.1 Non-text Content"
+				}
+			],
+			"description": "A linked image in the search results had no alternative text.",
+			"page": "search",
+			"pages": ["search"],
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"images": [
+				"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+			]
+		},
+		{
+			"id": 202606160902,
+			"section": "p1-automated",
+			"tool": "axe",
+			"wcag": "4.1.2",
+			"wcagText": "4.1.2 Name, Role, Value",
+			"wcagCriteria": [
+				{
+					"wcag": "4.1.2",
+					"wcagText": "4.1.2 Name, Role, Value"
+				},
+				{
+					"wcag": "3.3.2",
+					"wcagText": "3.3.2 Labels or Instructions"
+				}
+			],
+			"description": "Custom search filter chips did not expose a role or selected state.",
+			"page": "search",
+			"pages": ["search", "account"],
+			"image": "",
+			"images": []
+		},
+		{
+			"id": 202606160903,
+			"section": "p1-visual",
+			"tool": "",
+			"wcag": "1.4.1",
+			"wcagText": "1.4.1 Use of Color",
+			"description": "The active search filter was identified by colour alone.",
+			"page": "search",
+			"pages": ["search"],
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+		},
+		{
+			"id": 202606160904,
+			"section": "p3-magnification",
+			"tool": "",
+			"wcag": "1.4.10",
+			"wcagText": "1.4.10 Reflow",
+			"description": "The policy comparison table required horizontal scrolling at 320 CSS px.",
+			"page": "documents",
+			"pages": ["documents"],
+			"image": ""
+		}
+	],
+	"elementInventory": {
+		"images": ["home", "search", "documents"],
+		"complex-images": ["documents"],
+		"icons": ["search", "account"],
+		"video": ["media"],
+		"audio": ["media"],
+		"forms": ["form", "account"],
+		"search": ["search"],
+		"tables": ["documents"],
+		"tooltips": ["form"],
+		"carousels": ["home"],
+		"animation": ["home"],
+		"custom": ["search", "account"],
+		"documents": ["documents"]
+	},
+	"elementLog": [
+		{
+			"type": "Form",
+			"name": "Request support form",
+			"page": "form",
+			"notes": "Used for validation, spellcheck and Dragon dictation checks."
+		},
+		{
+			"type": "Custom control",
+			"name": "Search filter chips",
+			"page": "search",
+			"notes": "Used for keyboard, JAWS and automated finding checks."
+		},
+		{
+			"type": "Video",
+			"name": "Training video",
+			"page": "media",
+			"notes": "Used for captions, transcript and audio description checks."
+		}
+	],
+	"summaryCoverage": {
+		"q-p1-alttext-exists": true,
+		"q-p2-keyboard-access": true,
+		"q-p3-reflow": false,
+		"q-p5-audio-description": true
+	},
+	"followUpItems": [
+		{
+			"text": "Add meaningful alternative text to linked images in search results.",
+			"pages": ["search"],
+			"sourceRecommendations": ["q-p1-alttext-exists"]
+		},
+		{
+			"text": "Make custom filters keyboard-operable and expose role, name and selected state.",
+			"pages": ["search", "account"],
+			"sourceRecommendations": ["q-p2-keyboard-access", "q-p4-jaws-recognise-elements"]
+		},
+		{
+			"text": "Add a pause control to the auto-rotating announcement carousel.",
+			"pages": ["home"],
+			"sourceRecommendations": ["q-p2-moving-content"]
+		},
+		{
+			"text": "Provide a responsive layout for the policy comparison table at 320 CSS px.",
+			"pages": ["documents"],
+			"sourceRecommendations": ["q-p3-reflow"]
+		},
+		{
+			"text": "Provide audio description or an equivalent text alternative for visual-only training video steps.",
+			"pages": ["media"],
+			"sourceRecommendations": ["q-p5-audio-description"]
+		},
+		{
+			"text": "Review and update the accessibility statement after this audit.",
+			"pages": [],
+			"sourceRecommendations": ["q-p5-statement-up-to-date"]
+		}
+	],
+	"exportedAt": "2026-06-16T10:00:00.000Z"
+}

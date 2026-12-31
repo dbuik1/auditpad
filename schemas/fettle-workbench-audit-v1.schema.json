@@ -1,0 +1,535 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "urn:fettle:schema:workbench-audit:1",
+	"title": "Auditpad Workbench audit",
+	"type": "object",
+	"required": [
+		"schema",
+		"schemaVersion",
+		"projectDetails",
+		"checklist"
+	],
+	"properties": {
+		"schema": {
+			"const": "fettle-workbench-audit"
+		},
+		"schemaVersion": {
+			"description": "1 for plain audits; 2 when the document carries the accessibility-statement inputs or the review-feedback list; 3 when it carries the retest's provenance layer; 4 when a checklist record carries the \"Could not test\" answer (answer \"untested\" with untestedReason) or an untestedCombinations list; 5 when it carries the WCAG-EM method record (a random-sample page, a page's selection reason, a process, a recorded conformance requirement or a method detail in projectDetails).",
+			"enum": [1, 2, 3, 4, 5]
+		},
+		"auditId": {
+			"description": "The audit's own id, a version 4 UUID made when the audit is created and never changed. Export and import keep it; a retest takes a new one and names this one in retest.baseAuditId. Absent from files exported before audits carried an id; such a file is given one when it is loaded.",
+			"type": "string"
+		},
+		"revision": {
+			"description": "How many times the audit has been saved, from 1 for a new audit. Of two copies with the same auditId, the one with the higher revision holds the later save. Export and import keep it.",
+			"type": "integer",
+			"minimum": 1
+		},
+		"updatedAt": {
+			"description": "When the audit was last saved, as an ISO 8601 UTC time. Shown and exported only: clocks differ between machines, so audits are never ordered or compared by it.",
+			"type": "string"
+		},
+		"projectDetails": {
+			"type": "object"
+		},
+		"samplePages": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"selection": {
+						"description": "\"random\" for a page in the WCAG-EM random sample; absent for the structured sample.",
+						"enum": ["random"]
+					},
+					"selectionReason": {
+						"description": "Why the page is in the sample (version 5).",
+						"type": "string"
+					},
+					"states": {
+						"description": "Labels of the page states scanned on this page, such as \"Cookie settings dialog open\"."
+					},
+					"stateScans": {
+						"description": "One record for each page state the Scanner scanned here: id, label, kind, origin, trigger, openWith, scannedAt, violationCount, needsReviewCount, sharedInstanceCount, alsoOnPage and runKeys. Absent where no state was scanned or the audit predates the field."
+					}
+				}
+			}
+		},
+		"processes": {
+			"description": "Complete processes (version 5): each names a process and lists its sample pages in order, with the action between steps.",
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"steps": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"pageId": {
+									"type": "string"
+								},
+								"action": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"conformanceRequirements": {
+			"description": "WCAG conformance requirements recorded by the auditor (version 5). Conformance level and complete processes are derived from the answers and are not stored.",
+			"type": "object",
+			"properties": {
+				"fullPages": {
+					"$ref": "#/$defs/recordedRequirement"
+				},
+				"accessibilitySupported": {
+					"$ref": "#/$defs/recordedRequirement"
+				},
+				"nonInterference": {
+					"$ref": "#/$defs/recordedRequirement"
+				},
+				"alternateVersion": {
+					"type": "string"
+				}
+			}
+		},
+		"checklist": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object"
+			}
+		},
+		"criterionResults": {
+			"type": "object",
+			"propertyNames": { "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+			"additionalProperties": {
+				"type": "object",
+				"required": ["result", "reason", "setAt", "basis"],
+				"properties": {
+					"result": { "enum": ["pass", "fail", "na"] },
+					"reason": { "type": "string", "pattern": "\\S" },
+					"setAt": { "type": "string", "format": "date-time" },
+					"basis": { "type": "string", "pattern": "\\S" }
+				}
+			}
+		},
+		"findings": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"description": { "type": "string" },
+					"recommendation": { "type": "string" },
+					"wcag": { "type": "string" },
+					"wcagText": { "type": "string" },
+					"wcagCriteria": {
+						"type": "array",
+						"items": {
+							"type": "object",
+							"properties": {
+								"wcag": { "type": "string" },
+								"wcagText": { "type": "string" },
+								"text": { "type": "string" }
+							},
+							"anyOf": [
+								{ "required": ["wcag"], "properties": { "wcag": { "pattern": "\\S" } } },
+								{ "required": ["wcagText"], "properties": { "wcagText": { "pattern": "\\S" } } },
+								{ "required": ["text"], "properties": { "text": { "pattern": "\\S" } } }
+							]
+						}
+					}
+				}
+			}
+		},
+		"elementLog": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		},
+		"elementInventory": {
+			"type": "object"
+		},
+		"summaryCoverage": {
+			"type": "object"
+		},
+		"aiSummaryDrafts": {
+			"type": "object",
+			"additionalProperties": {
+				"type": "object"
+			}
+		},
+		"followUpItems": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		},
+		"scannerPointers": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		},
+		"scannerReviewItems": {
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		},
+		"reportReadinessOptions": {
+			"type": "object"
+		},
+		"statement": {
+			"description": "Accessibility-statement inputs (version 2). Statement contacts are deliberately separate from the report's alternative-format contacts.",
+			"type": "object"
+		},
+		"reviewFeedback": {
+			"description": "Reviewers' comments imported from a returned Word draft (version 2), each mapped to the report section it anchors to.",
+			"type": "array",
+			"items": {
+				"type": "object"
+			}
+		},
+		"retest": {
+			"description": "Retest provenance (version 3): the earlier export this audit was started from, and its failing-criteria snapshot for the comparison with the baseline audit.",
+			"type": "object",
+			"properties": {
+				"baseFileName": {
+					"type": "string"
+				},
+				"baseAuditId": {
+					"description": "The auditId of the audit this retest was started from. Absent when that audit had no id.",
+					"type": "string"
+				},
+				"baseExportedAt": {
+					"type": "string"
+				},
+				"baseAuditDate": {
+					"type": "string"
+				},
+				"startedAt": {
+					"type": "string"
+				},
+				"baseSamplePageIds": {
+					"description": "The ids of last year's sample pages, to count how many the retest's sample carries over.",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"baseNotTested": {
+					"description": "Checks the baseline audit could not test. Their answers are not carried into the retest; each is listed for the auditor to test again or to record with the earlier reason.",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"questionId"
+						],
+						"properties": {
+							"questionId": {
+								"type": "string"
+							},
+							"reason": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"copiedAnswers": {
+					"description": "Question IDs copied from the baseline audit. Answers still held for these checks await confirmation until their IDs appear in recheckedIssues.checks.",
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				},
+				"baseCombinationGaps": {
+					"description": "Browser and assistive-technology combinations the baseline audit could not test. They are not carried into the retest; each is listed for the auditor to test again or to record with the earlier reason.",
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"questionId",
+							"browser"
+						],
+						"properties": {
+							"questionId": {
+								"type": "string"
+							},
+							"browser": {
+								"type": "string"
+							},
+							"assistiveTech": {
+								"type": "string"
+							},
+							"reason": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"baseIssues": {
+					"description": "Last year's failing issues, for the report's issue-by-issue comparison: each failing check with the title last year's report printed over it, and each logged finding by its numeric id. Absent from retests started before it was recorded; their reports print no comparison.",
+					"type": "object",
+					"properties": {
+						"checks": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"required": [
+									"questionId"
+								],
+								"properties": {
+									"questionId": {
+										"type": "string"
+									},
+									"title": {
+										"type": "string"
+									},
+									"pageIds": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						},
+						"findings": {
+							"type": "array",
+							"items": {
+								"type": "object",
+								"required": [
+									"findingId"
+								],
+								"properties": {
+									"findingId": {
+										"type": [
+											"number",
+											"string"
+										]
+									},
+									"title": {
+										"type": "string"
+									},
+									"pageIds": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									},
+									"criteria": {
+										"type": "array",
+										"items": {
+											"type": "string"
+										}
+									}
+								}
+							}
+						}
+					}
+				},
+				"baseFailingCriteria": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"criterion"
+						],
+						"properties": {
+							"criterion": {
+								"type": "string"
+							},
+							"name": {
+								"type": "string"
+							}
+						}
+					}
+				}
+			}
+		},
+		"reportReadiness": {
+			"type": "object"
+		},
+		"preferences": {
+			"type": "object"
+		},
+		"criteriaSnapshot": {
+			"type": "object"
+		},
+		"exportedAt": {
+			"type": "string"
+		},
+		"statementData": {
+			"description": "Export-time derivation of the statement's evidence: failing criteria with their sources, unmapped failing checks, and criteria with no checklist question. Regenerated at every export; not stored audit state.",
+			"type": "object"
+		},
+		"retestIssueComparison": {
+			"description": "Export-time comparison of retest.baseIssues with this audit's failing issues: fixed, stillFailing, newIssues and notRetested lists of { kind, id, title, pageIds, criteria?, state?, reason? }, with their counts. Present only for a retest that recorded baseIssues. Both report generators print \"Changes since the last audit\" from it. Regenerated at every export; not stored audit state.",
+			"type": "object",
+			"properties": {
+				"fixed": {
+					"$ref": "#/$defs/retestIssueList"
+				},
+				"stillFailing": {
+					"$ref": "#/$defs/retestIssueList"
+				},
+				"newIssues": {
+					"$ref": "#/$defs/retestIssueList"
+				},
+				"notRetested": {
+					"$ref": "#/$defs/retestIssueList"
+				},
+				"counts": {
+					"type": "object"
+				}
+			}
+		},
+		"teamBundle": {
+			"description": "Export-time provenance of the signed organisation pack in use: its publisher's web domain, revision, the SHA-256 digest of the pack file's bytes, the id of the key that signed it, how it arrived, when it was loaded and, when the key came from a key file the person chose rather than the one the publisher's domain serves, keyRoute chosen: such a pack was not checked against the domain's published key file. Regenerated at every export and removed on import; not stored audit state.",
+			"type": "object",
+			"required": [
+				"publisher",
+				"revision",
+				"sha256",
+				"keyId",
+				"source",
+				"importedAt"
+			],
+			"properties": {
+				"publisher": {
+					"type": "string"
+				},
+				"revision": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"sha256": {
+					"type": "string",
+					"pattern": "^[0-9a-f]{64}$"
+				},
+				"keyId": {
+					"type": "string",
+					"pattern": "^[0-9a-f]+$"
+				},
+				"source": {
+					"enum": ["file"]
+				},
+				"importedAt": {
+					"type": "string"
+				},
+				"keyRoute": {
+					"enum": ["chosen"]
+				}
+			},
+			"additionalProperties": false
+		},
+		"contentProfile": {
+			"description": "Export-time record of the effective content profile: its id, the layer documents that composed it, and which layer set each value. Regenerated at every export; not stored audit state.",
+			"type": "object",
+			"required": [
+				"id",
+				"layers",
+				"provenance"
+			],
+			"properties": {
+				"id": {
+					"type": "string"
+				},
+				"layers": {
+					"type": "array",
+					"items": {
+						"type": "object",
+						"required": [
+							"layer",
+							"id"
+						],
+						"properties": {
+							"layer": {
+								"type": "string"
+							},
+							"id": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"provenance": {
+					"type": "object",
+					"additionalProperties": {
+						"type": "object",
+						"required": [
+							"layer",
+							"id"
+						],
+						"properties": {
+							"layer": {
+								"type": "string"
+							},
+							"id": {
+								"type": "string"
+							}
+						}
+					}
+				},
+				"reportPresentation": {
+					"description": "The report presentation choices in force when this audit was exported.",
+					"type": "object"
+				},
+				"reportDates": {
+					"description": "The organisation's reportDates profile value, present only where a layer sets one. It can set the format of the testing date, report issue date and planned fix dates in the accessibility statement.",
+					"type": "object"
+				}
+			}
+		}
+	},
+	"$defs": {
+		"recordedRequirement": {
+			"type": "object",
+			"properties": {
+				"outcome": {
+					"enum": ["", "met", "not-met"]
+				},
+				"note": {
+					"type": "string"
+				}
+			}
+		},
+		"retestIssueList": {
+			"type": "array",
+			"items": {
+				"type": "object",
+				"properties": {
+					"kind": {
+						"enum": ["check", "finding"]
+					},
+					"title": {
+						"type": "string"
+					},
+					"pageIds": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"state": {
+						"enum": ["untested", "unanswered", "unknown"]
+					},
+					"reason": {
+						"type": "string"
+					}
+				}
+			}
+		}
+	},
+	"additionalProperties": true
+}

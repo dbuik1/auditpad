@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Home – Fennick Libraries</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to main content</a>
+	<header>
+		<div class="practice-banner">
+			<p>Practice site for the Auditpad tutorial – it has accessibility errors on purpose. <a href="../index.html">Back to Auditpad</a></p>
+		</div>
+		<div class="masthead">
+			<a class="site-name" href="index.html">
+				<svg class="site-mark" viewBox="0 0 34 36" width="34" height="36" aria-hidden="true" focusable="false">
+					<rect class="mark-a" x="1" y="4" width="8" height="32"/>
+					<rect class="mark-b" x="11" y="0" width="8" height="36"/>
+					<rect class="mark-c" x="21" y="6" width="8" height="30" transform="rotate(-9 29 36)"/>
+				</svg>
+				Fennick Libraries
+			</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="index.html" aria-current="page">Home</a></li>
+					<li><a href="events.html">Events</a></li>
+					<li><a href="search.html">Search the catalogue</a></li>
+					<li><a href="join.html">Join the library</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="content">
+		<div class="hero">
+			<div class="wrap hero-inner">
+				<div>
+					<h1>Three libraries, free to everyone in Fennick</h1>
+					<p class="lede">Borrow up to 15 books, audiobooks or DVDs for three weeks. Bring them back to any branch.</p>
+				</div>
+				<form class="search-form" action="search.html" method="get" role="search">
+					<label for="q">Search by title, author or subject</label>
+					<input type="search" id="q" name="q">
+					<button class="button" type="submit">Search</button>
+				</form>
+			</div>
+			<img class="hero-picture" src="reading-room.svg" width="1600" height="480">
+		</div>
+
+		<section class="wrap" aria-labelledby="popular-heading">
+			<h2 id="popular-heading">Popular this month</h2>
+			<ul class="shelf">
+				<li>
+					<span class="shelf-cover"><img src="cover-garden-year.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=the+small+garden+year">The small garden year</a>
+				</li>
+				<li>
+					<span class="shelf-cover"><img src="cover-pots.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=growing+food+in+pots">Growing food in pots</a>
+				</li>
+				<li>
+					<span class="shelf-cover"><img src="cover-wildlife.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=gardening+for+wildlife">Gardening for wildlife</a>
+				</li>
+				<li>
+					<span class="shelf-cover"><img src="cover-allotments.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=a+year+at+fennick+allotments">A year at Fennick allotments</a>
+				</li>
+				<li>
+					<span class="shelf-cover"><img src="cover-bread.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=bread+on+a+tuesday">Bread on a Tuesday</a>
+				</li>
+				<li>
+					<span class="shelf-cover"><img src="cover-birds.svg" width="200" height="300" alt=""></span>
+					<a href="search.html?q=birds+of+the+wet+fields">Birds of the wet fields</a>
+				</li>
+			</ul>
+		</section>
+
+		<section class="wrap" aria-labelledby="branches-heading">
+			<h2 id="branches-heading">Our branches</h2>
+			<ul class="branches">
+				<li>
+					<h3>Central Library</h3>
+					<p>12 Mill Lane</p>
+					<p>Monday to Saturday, from 9:00. <a href="events.html#opening-times">Central Library opening times</a></p>
+					<p>Computers, printing and a local history room</p>
+				</li>
+				<li>
+					<h3>Riverside</h3>
+					<p>The Old Boathouse, Staithe Road</p>
+					<p>Tuesday to Saturday, 10:00 to 17:00</p>
+					<p>Reading garden and children’s corner</p>
+				</li>
+				<li>
+					<h3>Hill Street</h3>
+					<p>3 Hill Street, first floor, with a lift</p>
+					<p>Wednesday to Saturday, 10:00 to 16:00</p>
+					<p>Study desks, and sewing machines to borrow</p>
+				</li>
+			</ul>
+		</section>
+
+		<div class="card-band">
+			<div class="wrap split">
+				<section aria-labelledby="join-heading">
+					<h2 id="join-heading">Get a library card</h2>
+					<p>Anyone who lives, works or studies in Fennick can join. It takes about two minutes.</p>
+					<p><a class="button" href="join.html">Join the library</a></p>
+				</section>
+				<section aria-labelledby="news-heading">
+					<h2 id="news-heading">News</h2>
+					<ul class="ruled">
+						<li><a href="events.html">Code club moves to Thursdays at Central Library</a></li>
+						<li>Riverside is open again, with new carpets.</li>
+						<li>The summer reading challenge starts in July.</li>
+					</ul>
+				</section>
+			</div>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>Fennick Libraries, Central Library, 12 Mill Lane, Fennick</p>
+			<p>Email <a href="mailto:hello@fennick-libraries.example">hello@fennick-libraries.example</a> or call 01632 960 214.</p>
+		</div>
+	</footer>
+	<script src="site.js"></script>
+</body>
+</html>

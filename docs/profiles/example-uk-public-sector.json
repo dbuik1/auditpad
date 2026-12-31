@@ -1,0 +1,12 @@
+{
+	"schema": "fettle-profile",
+	"schemaVersion": 1,
+	"layer": "jurisdiction",
+	"id": "uk-public-sector",
+	"values": {
+		"assistiveTechnologies": ["JAWS", "NVDA", "VoiceOver", "TalkBack", "Dragon", "ZoomText"],
+		"platforms": ["Windows", "macOS", "iOS", "Android"],
+		"accessibilityStatementRequired": true,
+		"accessibilityStatementReviewMonths": 12
+	}
+}

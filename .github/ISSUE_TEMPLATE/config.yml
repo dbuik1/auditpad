@@ -1,0 +1,10 @@
+# Never paste client data or anything from an audited website into an
+# issue.
+#
+# The security link opens private vulnerability reporting on the public
+# repository, dbuik1/auditpad.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security or conduct problem
+    url: https://github.com/dbuik1/auditpad/security/advisories/new
+    about: Report it privately, never in a public issue. Do not include client data or material from audited websites.

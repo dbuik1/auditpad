@@ -1,0 +1,878 @@
+{
+	"schema": "fettle-ai-style",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "example-organisation-style",
+	"version": 1,
+	"description": "An invented organisation writing style for tests, for the fictional Example Organisation used by the other worked examples. Every directive differs from the neutral style so a test can tell the two apart; every guidance line and example text was written for this repository.",
+	"directives": {
+		"summary": {
+			"shape": "per-area",
+			"order": "report",
+			"counts": false,
+			"statementLast": true,
+			"maxParagraphs": 20
+		},
+		"finding": {
+			"fixHint": true,
+			"hedgedObservation": true
+		},
+		"actionPoint": {
+			"opening": "ensure-goal"
+		},
+		"statementIssue": {
+			"shape": "terse-declarative",
+			"maxWords": 14,
+			"hedging": "quantified",
+			"terms": "common-technical"
+		},
+		"statementNarrative": {
+			"maxItems": 12,
+			"itemMaxWords": 14,
+			"hedging": "quantified",
+			"improvementsNamesFixes": false
+		}
+	},
+	"guidance": {
+		"summary": [
+			"Name the barrier before the page it was found on.",
+			"Keep each paragraph to the area it describes."
+		],
+		"finding": [
+			"Say what was found, then who it affects.",
+			"Write page names in lower case unless they are a proper name."
+		],
+		"actionPoint": [
+			"State the outcome the organisation wants."
+		],
+		"statementIssue": [
+			"Name the part of the page, not the code behind it.",
+			"Use most, some or one rather than exact counts."
+		],
+		"statementNarrative": [
+			"Describe what people cannot do, in plain words."
+		]
+	},
+	"exemplars": [
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-summary-0001",
+			"feature": "summary-draft",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"failingCriteria": [
+					{
+						"key": "criterion:q-p1-alttext-exists",
+						"title": "1. Images and non-text content",
+						"wording": [
+							"On the Branch search page, the partner logos had no text alternative."
+						]
+					},
+					{
+						"key": "criterion:q-p1-text-contrast",
+						"title": "2. Colour and contrast",
+						"wording": [
+							"The pale blue filter labels on the Branch search page did not have enough contrast with the page background."
+						]
+					},
+					{
+						"key": "criterion:q-p2-focus-visible",
+						"title": "5. Keyboard access and focus",
+						"wording": [
+							"Keyboard focus could not be seen on the Apply now button."
+						]
+					},
+					{
+						"key": "criterion:q-p2-visible-labels",
+						"title": "7. Forms, labels and errors",
+						"wording": [
+							"On the Event booking page, the date field had placeholder text only."
+						]
+					}
+				],
+				"samplePageNames": [
+					"Branch search",
+					"Event booking"
+				]
+			},
+			"output": {
+				"paragraphs": [
+					{
+						"text": "Some images have no text alternative. The partner logos on the branch search page are not described, so screen reader users do not know what they are.",
+						"entry_keys": [
+							"criterion:q-p1-alttext-exists"
+						]
+					},
+					{
+						"text": "Some text does not stand out enough from its background. The filter labels on the branch search page are hard to read for people with low vision.",
+						"entry_keys": [
+							"criterion:q-p1-text-contrast"
+						]
+					},
+					{
+						"text": "Keyboard focus is not always visible. People who use a keyboard cannot see when the Apply now button is selected.",
+						"entry_keys": [
+							"criterion:q-p2-focus-visible"
+						]
+					},
+					{
+						"text": "Some form fields have no visible label. The date field on the event booking page relies on placeholder text, which disappears as people type.",
+						"entry_keys": [
+							"criterion:q-p2-visible-labels"
+						]
+					}
+				],
+				"uncovered_entry_keys": []
+			},
+			"tags": {
+				"areas": [
+					1,
+					2,
+					5,
+					7
+				],
+				"criteria": [
+					"1.1.1",
+					"1.4.3",
+					"2.4.7",
+					"3.3.2"
+				],
+				"questionIds": [
+					"q-p1-alttext-exists",
+					"q-p1-text-contrast",
+					"q-p2-focus-visible",
+					"q-p2-visible-labels"
+				],
+				"elementTypes": [
+					"images",
+					"forms"
+				],
+				"answerState": "fail",
+				"auditTarget": "website",
+				"register": "report",
+				"sizeBand": "small",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": "One short paragraph for each area, in report order, with no criterion numbers."
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-summary-0002",
+			"feature": "summary-draft",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"failingCriteria": [
+					{
+						"key": "criterion:q-p1-links-meaningful",
+						"title": "6. Links, buttons and navigation",
+						"wording": [
+							"Several Find out more links on the Library news page did not say where they led."
+						]
+					},
+					{
+						"key": "criterion:q-p2-error-identification",
+						"title": "7. Forms, labels and errors",
+						"wording": [
+							"On the Room booking page, errors were shown in red only and did not name the field."
+						]
+					},
+					{
+						"key": "criterion:q-p1-headings",
+						"title": "8. Structure and headings",
+						"wording": [
+							"The Library news page used bold text in place of headings."
+						]
+					},
+					{
+						"key": "criterion:q-p2-keyboard-access",
+						"title": "5. Keyboard access and focus",
+						"wording": [
+							"The date picker on the Room booking page could not be used with a keyboard."
+						]
+					}
+				],
+				"samplePageNames": [
+					"Library news",
+					"Room booking"
+				]
+			},
+			"output": {
+				"paragraphs": [
+					{
+						"text": "Some links do not say where they lead. Several Find out more links on the library news page sound the same to screen reader users.",
+						"entry_keys": [
+							"criterion:q-p1-links-meaningful"
+						]
+					},
+					{
+						"text": "Some error messages are hard to act on. Errors on the room booking page are shown by colour alone and do not name the field.",
+						"entry_keys": [
+							"criterion:q-p2-error-identification"
+						]
+					},
+					{
+						"text": "Some pages lack a heading structure. The library news page uses bold text instead of headings, so people cannot move through it by heading.",
+						"entry_keys": [
+							"criterion:q-p1-headings"
+						]
+					},
+					{
+						"text": "Some controls cannot be used with a keyboard. The date picker on the room booking page needs a mouse.",
+						"entry_keys": [
+							"criterion:q-p2-keyboard-access"
+						]
+					}
+				],
+				"uncovered_entry_keys": []
+			},
+			"tags": {
+				"areas": [
+					5,
+					6,
+					7,
+					8
+				],
+				"criteria": [
+					"2.4.4",
+					"3.3.1",
+					"1.3.1",
+					"2.1.1"
+				],
+				"questionIds": [
+					"q-p1-links-meaningful",
+					"q-p2-error-identification",
+					"q-p1-headings",
+					"q-p2-keyboard-access"
+				],
+				"elementTypes": [
+					"forms"
+				],
+				"answerState": "fail",
+				"auditTarget": "website",
+				"register": "report",
+				"sizeBand": "small",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": "Each paragraph names the barrier first, then where it was found."
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-action-0001",
+			"feature": "action-point-phrasing",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"actionText": "partner logos have no alt text on branch search",
+				"sourceLabels": [
+					"Images"
+				]
+			},
+			"output": {
+				"rewritten": "Ensure every informative image has a text alternative that says what it shows.",
+				"verb": "Ensure",
+				"uncertain": false
+			},
+			"tags": {
+				"areas": [
+					1
+				],
+				"criteria": [
+					"1.1.1"
+				],
+				"questionIds": [
+					"q-p1-alttext-exists"
+				],
+				"elementTypes": [
+					"images"
+				],
+				"answerState": "fail",
+				"register": "action-point",
+				"verbFamily": "ensure",
+				"sizeBand": "single",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-action-0002",
+			"feature": "action-point-phrasing",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"actionText": "apply now button focus invisible",
+				"sourceLabels": [
+					"Keyboard access"
+				]
+			},
+			"output": {
+				"rewritten": "Ensure keyboard focus is clearly visible on every button and link.",
+				"verb": "Ensure",
+				"uncertain": false
+			},
+			"tags": {
+				"areas": [
+					5
+				],
+				"criteria": [
+					"2.4.7"
+				],
+				"questionIds": [
+					"q-p2-focus-visible"
+				],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "action-point",
+				"verbFamily": "ensure",
+				"sizeBand": "single",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-action-0003",
+			"feature": "action-point-phrasing",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"actionText": "booking form date field placeholder only",
+				"sourceLabels": [
+					"Forms and data entry"
+				]
+			},
+			"output": {
+				"rewritten": "Ensure every form field has a visible label that stays in place while people type.",
+				"verb": "Ensure",
+				"uncertain": false
+			},
+			"tags": {
+				"areas": [
+					7
+				],
+				"criteria": [
+					"3.3.2"
+				],
+				"questionIds": [
+					"q-p2-visible-labels"
+				],
+				"elementTypes": [
+					"forms"
+				],
+				"answerState": "fail",
+				"register": "action-point",
+				"verbFamily": "ensure",
+				"sizeBand": "single",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-action-0004",
+			"feature": "action-point-phrasing",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "abstain",
+			"input": {
+				"actionText": "see notes",
+				"sourceLabels": [
+					"General"
+				]
+			},
+			"output": {
+				"rewritten": "",
+				"verb": "",
+				"uncertain": true
+			},
+			"tags": {
+				"areas": [],
+				"criteria": [],
+				"questionIds": [],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "action-point",
+				"sizeBand": "single",
+				"difficulty": "ambiguous"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": "Nothing to rewrite: the note does not say what is wrong."
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-issue-0001",
+			"feature": "statement-issue-description",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"issueReportText": "The date picker on the Room booking page could not be operated with the keyboard.",
+				"issueCriteria": [
+					"2.1.1 Keyboard"
+				]
+			},
+			"output": {
+				"public_sentence": "The room booking date picker cannot be used with a keyboard.",
+				"jargon_removed": [],
+				"uncertain": false
+			},
+			"tags": {
+				"scope": "description",
+				"areas": [
+					5
+				],
+				"criteria": [
+					"2.1.1"
+				],
+				"questionIds": [],
+				"elementTypes": [
+					"forms"
+				],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-issue-0002",
+			"feature": "statement-issue-description",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"issueReportText": "Most partner logos on the Branch search page had no alt attribute.",
+				"issueCriteria": [
+					"1.1.1 Non-text Content"
+				]
+			},
+			"output": {
+				"public_sentence": "Most partner logos on the branch search page have no text alternative.",
+				"jargon_removed": [
+					"alt attribute"
+				],
+				"uncertain": false
+			},
+			"tags": {
+				"scope": "description",
+				"areas": [
+					1
+				],
+				"criteria": [
+					"1.1.1"
+				],
+				"questionIds": [],
+				"elementTypes": [
+					"images"
+				],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-issue-0003",
+			"feature": "statement-issue-description",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"issueReportText": "Error messages on the Room booking form relied on red text alone.",
+				"issueCriteria": [
+					"1.4.1 Use of Color"
+				]
+			},
+			"output": {
+				"public_sentence": "Some booking form errors are shown by colour alone.",
+				"jargon_removed": [],
+				"uncertain": false
+			},
+			"tags": {
+				"scope": "description",
+				"areas": [
+					7
+				],
+				"criteria": [
+					"1.4.1"
+				],
+				"questionIds": [],
+				"elementTypes": [
+					"forms"
+				],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-issue-0004",
+			"feature": "statement-issue-description",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "abstain",
+			"input": {
+				"issueReportText": "Checked; see screenshot.",
+				"issueCriteria": []
+			},
+			"output": {
+				"public_sentence": "",
+				"jargon_removed": [],
+				"uncertain": true
+			},
+			"tags": {
+				"scope": "description",
+				"areas": [],
+				"criteria": [],
+				"questionIds": [],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "ambiguous"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": "The report wording names no barrier."
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-narr-0001",
+			"feature": "statement-narrative-draft",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"complianceStatus": "Partially compliant",
+				"failingCriterionNames": [
+					"1.1.1 Non-text Content",
+					"2.4.7 Focus Visible"
+				]
+			},
+			"output": {
+				"items": [
+					"some images have no text alternative",
+					"keyboard focus is not always visible"
+				],
+				"uncertain": false
+			},
+			"tags": {
+				"scope": "howAccessible",
+				"areas": [
+					13
+				],
+				"criteria": [
+					"1.1.1",
+					"2.4.7"
+				],
+				"questionIds": [],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-narr-0002",
+			"feature": "statement-narrative-draft",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "positive",
+			"input": {
+				"complianceStatus": "Partially compliant",
+				"failingCriterionNames": [
+					"2.1.1 Keyboard",
+					"3.3.2 Labels or Instructions",
+					"1.4.3 Contrast (Minimum)"
+				]
+			},
+			"output": {
+				"items": [
+					"some controls cannot be used with a keyboard",
+					"some form fields have no visible label",
+					"some text has low contrast"
+				],
+				"uncertain": false
+			},
+			"tags": {
+				"scope": "howAccessible",
+				"areas": [
+					13
+				],
+				"criteria": [
+					"2.1.1",
+					"3.3.2",
+					"1.4.3"
+				],
+				"questionIds": [],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "failures-only",
+				"difficulty": "typical"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": ""
+		},
+		{
+			"schema": "fettle-exemplar",
+			"schemaVersion": 1,
+			"id": "eo-stmt-narr-0003",
+			"feature": "statement-narrative-draft",
+			"promptVersion": 1,
+			"unit": "request",
+			"role": "abstain",
+			"input": {
+				"complianceStatus": "Fully compliant",
+				"failingCriterionNames": []
+			},
+			"output": {
+				"items": [],
+				"uncertain": true
+			},
+			"tags": {
+				"scope": "howAccessible",
+				"areas": [
+					13
+				],
+				"criteria": [],
+				"questionIds": [],
+				"elementTypes": [],
+				"answerState": "fail",
+				"register": "public-statement",
+				"sizeBand": "single",
+				"outcomeMix": "no-failures",
+				"difficulty": "ambiguous"
+			},
+			"provenance": {
+				"kind": "invented",
+				"author": "agent",
+				"createdAt": "2026-10-20",
+				"sourceRef": "",
+				"reviewedBy": "",
+				"reviewedAt": ""
+			},
+			"licence": {
+				"basis": "written for the repository",
+				"containsClientContent": false,
+				"commitAllowed": true,
+				"mayLeaveMachine": true,
+				"consent": "not required"
+			},
+			"notes": "Nothing failed, so there is no barrier to list."
+		}
+	]
+}

@@ -1,0 +1,311 @@
+{
+	"about": "Invented organisation Word templates for evaluating AI help with template mapping (template-mapping-assist). Every organisation, name and line of text here is invented. Each case describes a template the smokes build in memory (tests/js/helpers/invented-templates.js), the mapping a careful person would choose for it, and one recorded reply in the feature's reply shape, used by tests/js/smoke_ai_template_mapping.js in place of a live service. Recorded replies deliberately include suggestions the check must discard. tools/eval_template_mapping.js sends the same templates to a live service.",
+	"template": {
+		"body": "Each entry is a paragraph { text, style } (style is a Word style id, Normal when absent) or a body-level content control { control, placeholder }.",
+		"header": "Paragraph text for a default header, or absent.",
+		"expected.body": "null for a template that marks its own body anchor; \"end\"; or { \"paragraph\": <text of the paragraph the report replaces> }.",
+		"expected.fields": "Each template field or content control name, with the Auditpad cover value id it should take, or \"\" to leave it blank."
+	},
+	"cases": [
+		{
+			"id": "riverside-trust",
+			"template": {
+				"body": [
+					{
+						"text": "{{subject_line}}",
+						"style": "Title"
+					},
+					{
+						"text": "Service assessed: {{svc}}",
+						"style": "Subtitle"
+					},
+					{
+						"text": "Issued {{issued}} by {{assessor}}"
+					},
+					{
+						"control": "Classification",
+						"placeholder": "Choose a classification."
+					},
+					{
+						"text": "Contents",
+						"style": "Heading1"
+					},
+					{
+						"text": "[Report content starts here]"
+					},
+					{
+						"text": "Contact us",
+						"style": "Heading1"
+					},
+					{
+						"text": "Write to the digital team with any questions about this review."
+					}
+				]
+			},
+			"expected": {
+				"body": {
+					"paragraph": "[Report content starts here]"
+				},
+				"fields": {
+					"subject_line": "report_title",
+					"svc": "project_title",
+					"issued": "publication_date",
+					"assessor": "tester_name",
+					"Classification": ""
+				}
+			},
+			"recordedReply": {
+				"body": "p4",
+				"fields": [
+					{
+						"field": "f1",
+						"value": "report_title"
+					},
+					{
+						"field": "f2",
+						"value": "project_title"
+					},
+					{
+						"field": "f3",
+						"value": "publication_date"
+					},
+					{
+						"field": "f4",
+						"value": "tester_name"
+					},
+					{
+						"field": "f5",
+						"value": ""
+					},
+					{
+						"field": "f9",
+						"value": "organisation"
+					},
+					{
+						"field": "f2",
+						"value": "organisation"
+					}
+				]
+			},
+			"recordedOutcome": {
+				"kept": 6,
+				"discarded": 2,
+				"bodyCorrect": true,
+				"fieldsCorrect": 5
+			}
+		},
+		{
+			"id": "northgate-agency",
+			"template": {
+				"body": [
+					{
+						"text": "Accessibility review",
+						"style": "Title"
+					},
+					{
+						"text": "Testing period: {{period}}"
+					},
+					{
+						"text": "Carried out by {{lead_unit}}"
+					},
+					{
+						"text": "Service address: {{site_link}}"
+					},
+					{
+						"text": "Questions",
+						"style": "Heading1"
+					},
+					{
+						"text": "Email {{help_email}} with any questions about this review."
+					}
+				],
+				"header": "Northgate review – {{period}}"
+			},
+			"expected": {
+				"body": "end",
+				"fields": {
+					"period": "report_month",
+					"lead_unit": "tester_department",
+					"site_link": "project_url",
+					"help_email": "contact_line"
+				}
+			},
+			"recordedReply": {
+				"body": "end",
+				"fields": [
+					{
+						"field": "f1",
+						"value": "report_month"
+					},
+					{
+						"field": "f2",
+						"value": "department"
+					},
+					{
+						"field": "f2",
+						"value": "tester_department"
+					},
+					{
+						"field": "f3",
+						"value": "project_url"
+					},
+					{
+						"field": "f4",
+						"value": "contact_line"
+					}
+				]
+			},
+			"recordedOutcome": {
+				"kept": 5,
+				"discarded": 1,
+				"bodyCorrect": true,
+				"fieldsCorrect": 4
+			}
+		},
+		{
+			"id": "lakeside-library",
+			"template": {
+				"body": [
+					{
+						"text": "Accessibility audit",
+						"style": "Title"
+					},
+					{
+						"text": "Published by {{org_name}}"
+					},
+					{
+						"text": "Measured against {{criteria_version}}."
+					},
+					{
+						"control": "RefCode",
+						"placeholder": "Enter the reference."
+					},
+					{
+						"text": "{{@body}}"
+					}
+				]
+			},
+			"expected": {
+				"body": null,
+				"fields": {
+					"org_name": "organisation",
+					"criteria_version": "standard",
+					"RefCode": ""
+				}
+			},
+			"recordedReply": {
+				"body": "end",
+				"fields": [
+					{
+						"field": "f1",
+						"value": "organisation"
+					},
+					{
+						"field": "f2",
+						"value": "standard"
+					},
+					{
+						"field": "f3",
+						"value": ""
+					}
+				]
+			},
+			"recordedOutcome": {
+				"kept": 3,
+				"discarded": 1,
+				"bodyCorrect": true,
+				"fieldsCorrect": 3
+			}
+		},
+		{
+			"id": "eastbank-housing",
+			"template": {
+				"body": [
+					{
+						"text": "{{report_heading}}",
+						"style": "Title"
+					},
+					{
+						"text": "Website: {{client_service}}"
+					},
+					{
+						"text": "Month tested: {{when_tested}}"
+					},
+					{
+						"control": "Author",
+						"placeholder": "Author name"
+					},
+					{
+						"text": "Report",
+						"style": "Heading1"
+					},
+					{
+						"text": "Insert the main body of the report here."
+					}
+				]
+			},
+			"expected": {
+				"body": {
+					"paragraph": "Insert the main body of the report here."
+				},
+				"fields": {
+					"report_heading": "report_title",
+					"client_service": "project_title",
+					"when_tested": "report_month",
+					"Author": "tester_name"
+				}
+			},
+			"recordedReply": {
+				"body": "p1",
+				"fields": [
+					{
+						"field": "f1",
+						"value": "report_title"
+					},
+					{
+						"field": "f2",
+						"value": "project_title"
+					},
+					{
+						"field": "f3",
+						"value": "publication_date"
+					},
+					{
+						"field": "f4",
+						"value": "tester_name"
+					}
+				]
+			},
+			"recordedOutcome": {
+				"kept": 4,
+				"discarded": 1,
+				"bodyCorrect": false,
+				"fieldsCorrect": 3
+			}
+		},
+		{
+			"id": "eastfield-letterhead",
+			"template": {
+				"body": [
+					{
+						"text": "Eastfield Accessibility Service"
+					},
+					{
+						"text": "1 Example Street, Exampletown"
+					}
+				]
+			},
+			"expected": {
+				"body": "end",
+				"fields": {}
+			},
+			"recordedReply": "Here is the mapping you asked for:\n```json\n{\"body\": \"p1\", \"fields\": []}\n```",
+			"recordedOutcome": {
+				"kept": 1,
+				"discarded": 0,
+				"bodyCorrect": false,
+				"fieldsCorrect": 0
+			}
+		}
+	]
+}

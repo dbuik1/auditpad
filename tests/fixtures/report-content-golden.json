@@ -1,0 +1,990 @@
+{
+	"schema": "fettle-report-content-golden",
+	"schemaVersion": 1,
+	"audit": {
+		"preferences": {
+			"reportTextStyle": "structured"
+		},
+		"projectDetails": {
+			"project-title": "Report content golden fixture",
+			"project-url": "https://example.test",
+			"project-summary": "Synthetic report content fixture.",
+			"tester-name": "Accessibility tester",
+			"tester-department": "Accessibility team",
+			"browsers": [
+				"Chrome",
+				"Firefox"
+			],
+			"browserVersions": {
+				"Chrome": "1",
+				"Firefox": "1"
+			},
+			"automatedTools": [
+				"WAVE",
+				"axe"
+			],
+			"automatedToolNoErrors": {
+				"axe": true
+			},
+			"contacts": []
+		},
+		"samplePages": [
+			{
+				"id": "home",
+				"name": "Home",
+				"url": "https://example.test"
+			},
+			{
+				"id": "form",
+				"name": "Request form",
+				"url": "https://example.test/request"
+			}
+		],
+		"checklist": {
+			"s-summary-text": {
+				"details": "Synthetic summary."
+			},
+			"q-p2-keyboard-access": {
+				"answer": "no",
+				"pages": [
+					"form"
+				],
+				"component": "Search filters",
+				"impact": "Keyboard users could not apply a filter.",
+				"observed": "The filter did not respond to Enter or Space.",
+				"details": "The pointer interaction continued to work.",
+				"browserIssues": [
+					"Chrome",
+					"Firefox"
+				],
+				"browserNote": "The same result was recorded in both tested browsers."
+			}
+		},
+		"criteriaSnapshot": {
+			"q-p2-keyboard-access": {
+				"text": "Can all interactive elements be reached and activated using only the keyboard?",
+				"failOn": "no"
+			}
+		},
+		"findings": [
+			{
+				"id": 1,
+				"section": "p1-automated",
+				"tool": "WAVE",
+				"page": "home",
+				"pages": [
+					"home",
+					"form"
+				],
+				"description": "A linked image was missing alternative text.",
+				"severity": "serious",
+				"wcag": "1.1.1",
+				"wcagText": "1.1.1 Non-text Content",
+				"wcagCriteria": [
+					{
+						"wcag": "1.1.1",
+						"wcagText": "1.1.1 Non-text Content"
+					}
+				],
+				"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+			},
+			{
+				"id": 2,
+				"section": "p1-automated",
+				"tool": "WAVE",
+				"page": "form",
+				"pages": [
+					"form"
+				],
+				"stateLabel": "Expanded",
+				"description": "The input did not have a programmatic label.",
+				"wcag": "1.3.1",
+				"wcagText": "1.3.1 Info and Relationships",
+				"wcagCriteria": [
+					{
+						"wcag": "3.3.2",
+						"wcagText": "3.3.2 Labels or Instructions"
+					},
+					{
+						"wcag": "1.3.1",
+						"wcagText": "1.3.1 Info and Relationships"
+					}
+				]
+			}
+		],
+		"followUpItems": [],
+		"criterionCoverage": {
+			"criteria": [
+				{
+					"criterion": "1.1.1",
+					"name": "1.1.1 Non-text Content",
+					"questionIds": [
+						"q-p1-alttext-exists",
+						"q-p1-alttext-infographic"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 1,
+					"status": "failing"
+				},
+				{
+					"criterion": "1.2.1",
+					"name": "1.2.1 Audio-only and Video-only (Prerecorded)",
+					"questionIds": [
+						"q-p5-transcript"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.2.2",
+					"name": "1.2.2 Captions (Prerecorded)",
+					"questionIds": [
+						"q-p5-captions"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.2.3",
+					"name": "1.2.3 Audio Description or Media Alternative (Prerecorded)",
+					"questionIds": [
+						"q-p5-audio-description"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.2.4",
+					"name": "1.2.4 Captions (Live)",
+					"questionIds": [
+						"q-p5-captions-live",
+						"q-p5-captions"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.2.5",
+					"name": "1.2.5 Audio Description (Prerecorded)",
+					"questionIds": [
+						"q-p5-audio-description"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.3.1",
+					"name": "1.3.1 Info and Relationships",
+					"questionIds": [
+						"q-p4-heading-markup",
+						"q-p4-list-markup",
+						"q-p4-table-headers",
+						"q-p4-landmarks",
+						"q-p4-name-role-value",
+						"q-p4-jaws-recognise-elements",
+						"q-p4-jaws-headings",
+						"q-p5-pdf-accessible",
+						"q-p5-doc-structure",
+						"q-p5-doc-tables",
+						"q-p5-doc-form-fields"
+					],
+					"questionCount": 11,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 1,
+					"status": "failing"
+				},
+				{
+					"criterion": "1.3.2",
+					"name": "1.3.2 Meaningful Sequence",
+					"questionIds": [
+						"q-p2-focus-order",
+						"q-p4-jaws-logical-order"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.3.3",
+					"name": "1.3.3 Sensory Characteristics",
+					"questionIds": [
+						"q-p1-sensory-instructions"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.3.4",
+					"name": "1.3.4 Orientation",
+					"questionIds": [
+						"q-p3-orientation-ios",
+						"q-p3-orientation-android"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.3.5",
+					"name": "1.3.5 Identify Input Purpose",
+					"questionIds": [
+						"q-p2-input-purpose"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.1",
+					"name": "1.4.1 Use of Color",
+					"questionIds": [
+						"q-p1-color-only"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.2",
+					"name": "1.4.2 Audio Control",
+					"questionIds": [
+						"q-p5-audio-control"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.3",
+					"name": "1.4.3 Contrast (Minimum)",
+					"questionIds": [
+						"q-p1-text-contrast",
+						"q-p2-error-contrast"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.4",
+					"name": "1.4.4 Resize Text",
+					"questionIds": [
+						"q-p3-resize-200",
+						"q-p3-magnification-level"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.5",
+					"name": "1.4.5 Images of Text",
+					"questionIds": [
+						"q-p1-images-of-text"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.10",
+					"name": "1.4.10 Reflow",
+					"questionIds": [
+						"q-p3-reflow"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.11",
+					"name": "1.4.11 Non-text Contrast",
+					"questionIds": [
+						"q-p1-non-text-contrast",
+						"q-p2-focus-visible",
+						"q-p2-error-contrast"
+					],
+					"questionCount": 3,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.12",
+					"name": "1.4.12 Text Spacing",
+					"questionIds": [
+						"q-p3-text-spacing"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "1.4.13",
+					"name": "1.4.13 Content on Hover or Focus",
+					"questionIds": [
+						"q-p2-tooltips",
+						"q-p4-jaws-tooltips"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.1.1",
+					"name": "2.1.1 Keyboard",
+					"questionIds": [
+						"q-p2-keyboard-access"
+					],
+					"questionCount": 1,
+					"answered": 1,
+					"failingChecks": 1,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "failing"
+				},
+				{
+					"criterion": "2.1.2",
+					"name": "2.1.2 No Keyboard Trap",
+					"questionIds": [
+						"q-p2-keyboard-trap"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.1.4",
+					"name": "2.1.4 Character Key Shortcuts",
+					"questionIds": [
+						"q-p2-char-key-shortcuts",
+						"q-p2-keyboard-access"
+					],
+					"questionCount": 2,
+					"answered": 1,
+					"failingChecks": 1,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "failing"
+				},
+				{
+					"criterion": "2.2.1",
+					"name": "2.2.1 Timing Adjustable",
+					"questionIds": [
+						"q-p2-time-limits"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.2.2",
+					"name": "2.2.2 Pause, Stop, Hide",
+					"questionIds": [
+						"q-p2-moving-content"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.3.1",
+					"name": "2.3.1 Three Flashes or Below Threshold",
+					"questionIds": [
+						"q-p2-flashing",
+						"q-p2-moving-content"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.1",
+					"name": "2.4.1 Bypass Blocks",
+					"questionIds": [
+						"q-p2-skip-link"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.2",
+					"name": "2.4.2 Page Titled",
+					"questionIds": [
+						"q-p1-page-title",
+						"q-p5-doc-title"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.3",
+					"name": "2.4.3 Focus Order",
+					"questionIds": [
+						"q-p2-focus-order"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.4",
+					"name": "2.4.4 Link Purpose (In Context)",
+					"questionIds": [
+						"q-p1-links-meaningful",
+						"q-p4-jaws-links"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.5",
+					"name": "2.4.5 Multiple Ways",
+					"questionIds": [
+						"q-p5-multiple-ways"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.6",
+					"name": "2.4.6 Headings and Labels",
+					"questionIds": [
+						"q-p4-descriptive-headings-labels",
+						"q-p4-jaws-headings"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.7",
+					"name": "2.4.7 Focus Visible",
+					"questionIds": [
+						"q-p2-focus-visible"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.11",
+					"name": "2.4.11 Focus Not Obscured (Minimum)",
+					"questionIds": [
+						"q-p2-focus-not-obscured",
+						"q-p2-focus-visible"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.4.13",
+					"name": "2.4.13 Focus Appearance",
+					"questionIds": [
+						"q-p2-focus-visible"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.5.1",
+					"name": "2.5.1 Pointer Gestures",
+					"questionIds": [
+						"q-p2-pointer-gestures",
+						"q-p2-drag"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.5.2",
+					"name": "2.5.2 Pointer Cancellation",
+					"questionIds": [
+						"q-p2-pointer-cancellation",
+						"q-p2-keyboard-access"
+					],
+					"questionCount": 2,
+					"answered": 1,
+					"failingChecks": 1,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "failing"
+				},
+				{
+					"criterion": "2.5.3",
+					"name": "2.5.3 Label in Name",
+					"questionIds": [
+						"q-p4-label-in-name",
+						"q-p4-jaws-recognise-elements",
+						"q-p4-dragon-activate-links"
+					],
+					"questionCount": 3,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.5.4",
+					"name": "2.5.4 Motion Actuation",
+					"questionIds": [
+						"q-p3-motion-actuation"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.5.7",
+					"name": "2.5.7 Dragging Movements",
+					"questionIds": [
+						"q-p2-drag"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "2.5.8",
+					"name": "2.5.8 Target Size (Minimum)",
+					"questionIds": [
+						"q-p2-target-size",
+						"q-p2-keyboard-access"
+					],
+					"questionCount": 2,
+					"answered": 1,
+					"failingChecks": 1,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "failing"
+				},
+				{
+					"criterion": "3.1.1",
+					"name": "3.1.1 Language of Page",
+					"questionIds": [
+						"q-p5-page-language",
+						"q-p5-doc-language"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.1.2",
+					"name": "3.1.2 Language of Parts",
+					"questionIds": [
+						"q-p5-language-parts"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.2.1",
+					"name": "3.2.1 On Focus",
+					"questionIds": [
+						"q-p2-context-on-focus",
+						"q-p2-focus-order"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.2.2",
+					"name": "3.2.2 On Input",
+					"questionIds": [
+						"q-p2-context-on-input",
+						"q-p2-keyboard-access"
+					],
+					"questionCount": 2,
+					"answered": 1,
+					"failingChecks": 1,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "failing"
+				},
+				{
+					"criterion": "3.2.3",
+					"name": "3.2.3 Consistent Navigation",
+					"questionIds": [
+						"q-p5-consistent-navigation"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.2.4",
+					"name": "3.2.4 Consistent Identification",
+					"questionIds": [
+						"q-p5-consistent-identification"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.2.6",
+					"name": "3.2.6 Consistent Help",
+					"questionIds": [
+						"q-p5-help-section"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.3.1",
+					"name": "3.3.1 Error Identification",
+					"questionIds": [
+						"q-p2-error-identification",
+						"q-p2-error-location",
+						"q-p2-error-presentation"
+					],
+					"questionCount": 3,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.3.2",
+					"name": "3.3.2 Labels or Instructions",
+					"questionIds": [
+						"q-p2-visible-labels",
+						"q-p4-jaws-recognise-elements"
+					],
+					"questionCount": 2,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 1,
+					"status": "failing"
+				},
+				{
+					"criterion": "3.3.3",
+					"name": "3.3.3 Error Suggestion",
+					"questionIds": [
+						"q-p2-error-suggestions"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.3.4",
+					"name": "3.3.4 Error Prevention (Legal, Financial, Data)",
+					"questionIds": [
+						"q-p2-error-prevention",
+						"q-p2-error-identification",
+						"q-p2-error-suggestions"
+					],
+					"questionCount": 3,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.3.7",
+					"name": "3.3.7 Redundant Entry",
+					"questionIds": [
+						"q-p2-redundant-entry"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "3.3.8",
+					"name": "3.3.8 Accessible Authentication (Minimum)",
+					"questionIds": [
+						"q-p2-auth"
+					],
+					"questionCount": 1,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "4.1.2",
+					"name": "4.1.2 Name, Role, Value",
+					"questionIds": [
+						"q-p4-name-role-value",
+						"q-p4-jaws-recognise-elements",
+						"q-p4-dragon-navigation",
+						"q-p5-doc-form-fields"
+					],
+					"questionCount": 4,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				},
+				{
+					"criterion": "4.1.3",
+					"name": "4.1.3 Status Messages",
+					"questionIds": [
+						"q-p2-status-messages",
+						"q-p2-error-presentation",
+						"q-p2-error-identification"
+					],
+					"questionCount": 3,
+					"answered": 0,
+					"failingChecks": 0,
+					"naChecks": 0,
+					"findingCount": 0,
+					"status": "unanswered"
+				}
+			],
+			"practiceChecks": {
+				"total": 10,
+				"answered": 0,
+				"failing": 0,
+				"failingChecks": []
+			},
+			"counts": {
+				"failing": 8,
+				"passing": 0,
+				"na": 0,
+				"partial": 0,
+				"unanswered": 48,
+				"not-assessed": 0
+			}
+		}
+	},
+	"expectedAutomatedSequence": [
+		{
+			"kind": "prose",
+			"text": "Automated testing of the site used WAVE WebAIM Evaluation Tool and axe DevTools."
+		},
+		{
+			"kind": "prose",
+			"text": "Automated tools detect only some kinds of accessibility barrier, so the manual testing that follows gives the fuller picture."
+		},
+		{
+			"kind": "tool",
+			"text": "Automated testing with WAVE WebAIM Evaluation Tool reported the following findings:"
+		},
+		{
+			"kind": "scope",
+			"text": "Site-wide"
+		},
+		{
+			"kind": "description",
+			"text": "A linked image was missing alternative text."
+		},
+		{
+			"kind": "criterion",
+			"text": "1.1.1 Non-text Content"
+		},
+		{
+			"kind": "severity",
+			"text": "Severity: Serious"
+		},
+		{
+			"kind": "scope",
+			"text": "Request form – Expanded"
+		},
+		{
+			"kind": "description",
+			"text": "The input did not have a programmatic label."
+		},
+		{
+			"kind": "criterion",
+			"text": "1.3.1 Info and Relationships"
+		},
+		{
+			"kind": "criterion",
+			"text": "3.3.2 Labels or Instructions"
+		},
+		{
+			"kind": "no-errors",
+			"text": "Automated testing with axe DevTools found no errors on the pages tested."
+		},
+		{
+			"kind": "screenshot",
+			"text": "A linked image was missing alternative text. – Site-wide – WAVE WebAIM Evaluation Tool – 1.1.1 Non-text Content"
+		}
+	],
+	"expectedManualSequence": [
+		{
+			"kind": "pages",
+			"text": "Page reference: Request form."
+		},
+		{
+			"kind": "component",
+			"text": "Affected component: Search filters"
+		},
+		{
+			"kind": "impact",
+			"text": "User impact: Keyboard users could not apply a filter."
+		},
+		{
+			"kind": "observed",
+			"text": "Observed behaviour: The filter did not respond to Enter or Space."
+		},
+		{
+			"kind": "details",
+			"text": "The pointer interaction continued to work."
+		},
+		{
+			"kind": "browserImpact",
+			"text": "This happened in all the browsers tested."
+		},
+		{
+			"kind": "browserNote",
+			"text": "The same result was recorded in both tested browsers."
+		}
+	]
+}

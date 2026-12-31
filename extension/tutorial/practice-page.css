@@ -1,0 +1,255 @@
+/* Auditpad Scanner — practice-page styling for the interactive tutorial.
+
+   The contrast values here are deliberate teaching material, not an
+   oversight: .body-note measures about 2.85:1 against the page background
+   and .figure-caption sits over a gradient so the ratio cannot be computed
+   from styles alone. Everything else on the page meets AA. If the
+   deliberate values are ever adjusted, the tutorial's contrast steps must
+   still find them. */
+
+:root {
+	color-scheme: light;
+	--page-bg: #ffffff;
+	--page-text: #1f2933;
+	--page-link: #1a4fa0;
+	--page-line: #c9d2dc;
+	--page-band: #eef2f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	padding: 0;
+	background: var(--page-bg);
+	color: var(--page-text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	font-size: 17px;
+	line-height: 1.55;
+}
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	background: var(--page-bg);
+	color: var(--page-link);
+	padding: 8px 12px;
+	z-index: 10;
+}
+
+.skip-link:focus {
+	left: 8px;
+	top: 8px;
+}
+
+.wrap {
+	max-width: 760px;
+	margin: 0 auto;
+	padding: 0 20px 48px;
+}
+
+.site-header {
+	background: var(--page-band);
+	border-bottom: 1px solid var(--page-line);
+	padding: 16px 0;
+}
+
+.site-title {
+	font-size: 26px;
+	font-weight: 700;
+	margin: 0 0 4px;
+}
+
+.site-strap {
+	margin: 0;
+	color: var(--page-text);
+}
+
+.site-nav ul {
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+	margin: 12px 0 0;
+	padding: 0;
+}
+
+.site-nav a,
+main a {
+	color: var(--page-link);
+}
+
+.search-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: flex-end;
+	margin: 16px 0 0;
+}
+
+.search-row label {
+	display: block;
+	font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"] {
+	font: inherit;
+	padding: 8px 10px;
+	border: 1px solid #5b6875;
+	border-radius: 4px;
+	min-height: 40px;
+}
+
+button {
+	font: inherit;
+	min-height: 40px;
+	padding: 8px 14px;
+	border: 1px solid #1a4fa0;
+	border-radius: 4px;
+	background: #1a4fa0;
+	color: #ffffff;
+	cursor: pointer;
+}
+
+h1 { font-size: 30px; margin: 28px 0 12px; }
+h3 { font-size: 21px; margin: 24px 0 8px; }
+
+/* Defect 3: about 2.85:1 against the page background. */
+.body-note { color: #999999; }
+
+/* Defect 7: a paragraph styled to read as a heading. */
+.pseudo-heading {
+	font-weight: 700;
+	font-size: 22px;
+	margin: 24px 0 8px;
+}
+
+.hero-figure {
+	margin: 20px 0;
+}
+
+.hero-figure img,
+.chart-figure svg {
+	max-width: 100%;
+	border: 1px solid var(--page-line);
+	border-radius: 4px;
+}
+
+/* Defect 4: caption text over a gradient — a ratio no static reading of the
+   styles can settle, so it arrives as a needs-review item. */
+.figure-caption {
+	background: linear-gradient(90deg, #6f7f8f 0%, #d5dde4 100%);
+	color: #f2f4f6;
+	padding: 8px 10px;
+	margin: 0;
+	border-radius: 0 0 4px 4px;
+}
+
+.hours-table {
+	border-collapse: collapse;
+	table-layout: fixed;
+	width: 100%;
+	margin: 12px 0 0;
+}
+
+.hours-table caption {
+	text-align: left;
+	font-weight: 600;
+	padding-bottom: 6px;
+}
+
+.hours-table td {
+	border: 1px solid var(--page-line);
+	padding: 8px 10px;
+	text-align: left;
+	overflow-wrap: break-word;
+}
+
+@media (max-width: 480px) {
+	.hours-table td {
+		padding: 6px;
+		font-size: 15px;
+	}
+}
+
+.join-form {
+	margin: 12px 0 0;
+	display: grid;
+	gap: 12px;
+	max-width: 420px;
+}
+
+.join-form label {
+	display: block;
+	font-weight: 600;
+}
+
+.join-form input {
+	width: 100%;
+}
+
+.site-footer {
+	border-top: 1px solid var(--page-line);
+	margin-top: 36px;
+	padding: 16px 0;
+	background: var(--page-band);
+}
+
+.footer-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	flex-wrap: wrap;
+}
+
+/* Defect 8: two 20 x 20 px controls, under the 24 x 24 minimum of WCAG 2.5.8
+   and two pixels apart, so the criterion's spacing exception does not save
+   them. The Scanner's own pseudo-rule catches these; axe does not run it. */
+.tiny-actions {
+	display: inline-flex;
+	gap: 2px;
+}
+
+.tiny-icon-btn {
+	width: 20px;
+	height: 20px;
+	min-height: 20px;
+	padding: 0;
+	line-height: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.icon-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+}
+
+:focus-visible {
+	outline: 3px solid #1a4fa0;
+	outline-offset: 2px;
+}
+
+.notice-dialog {
+	background: var(--page-bg);
+	color: var(--page-text);
+	border: 2px solid #5b6875;
+	border-radius: 6px;
+	max-width: 440px;
+	padding: 20px 24px;
+}
+
+.notice-dialog::backdrop {
+	background: rgba(31, 41, 51, 0.55);
+}
+
+.notice-dialog h3 {
+	margin-top: 0;
+}

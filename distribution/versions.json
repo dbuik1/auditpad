@@ -1,0 +1,9 @@
+{
+	"comment": "Product versions (D9). Scanner, Workbench and Report Kit version independently; the suite version names a combination verified to work together. The packager refuses to build when the scanner value here disagrees with extension/manifest.json, the workbench value with workbench-utils.js, or the report-kit value with report-kit/report-kit-version.json.",
+	"products": {
+		"scanner": "0.10.0",
+		"workbench": "0.10.0",
+		"report-kit": "0.10.0"
+	},
+	"suite": "0.10.0"
+}

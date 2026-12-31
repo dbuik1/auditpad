@@ -1,0 +1,550 @@
+{
+	"projectDetails": {
+		"project-title": "Synthetic Converted Report",
+		"project-type": "website",
+		"auditTarget": "website",
+		"audit-target": "website",
+		"project-url": "https://example.test",
+		"project-summary": "A synthetic audit used to exercise the converted-report import path.",
+		"tester-name": "Accessibility Team",
+		"tester-department": "Digital Accessibility",
+		"browsers": [
+			"Chrome",
+			"Firefox"
+		],
+		"browserVersions": {
+			"Chrome": "125",
+			"Firefox": "126"
+		},
+		"automatedTools": [
+			"axe"
+		],
+		"automatedToolNoErrors": {},
+		"ios-device": "iPhone",
+		"android-device": "Pixel",
+		"contacts": [
+			{
+				"name": "Accessibility Team",
+				"email": "accessibility@example.test",
+				"phone": "",
+				"other": "",
+				"methods": [
+					"email"
+				]
+			}
+		],
+		"automatedAllPagesTested": true
+	},
+	"samplePages": [
+		{
+			"id": "home",
+			"name": "Home",
+			"url": "https://example.test/"
+		},
+		{
+			"id": "search",
+			"name": "Search results",
+			"url": "https://example.test/search"
+		},
+		{
+			"id": "contact",
+			"name": "Contact",
+			"url": "https://example.test/contact"
+		},
+		{
+			"id": "forms",
+			"name": "Application form",
+			"url": "https://example.test/apply"
+		},
+		{
+			"id": "media",
+			"name": "Media library",
+			"url": "https://example.test/media"
+		},
+		{
+			"id": "docs",
+			"name": "Documents",
+			"url": "https://example.test/documents"
+		}
+	],
+	"preferences": {
+		"reportTextStyle": "structured",
+		"guidedReportDetail": false
+	},
+	"checklist": {
+		"q-p3-magnification-level": {
+			"answer": "no",
+			"pages": [
+				"home"
+			],
+			"conditionalValue": "200",
+			"component": "Main navigation",
+			"observed": "The navigation overlaps the page heading at 200% magnification.",
+			"impact": "Magnification users cannot read the heading.",
+			"recommendation": "Allow the navigation to reflow at high magnification.",
+			"image": "",
+			"sourceImage": "media/image16.png"
+		},
+		"q-p1-alttext-exists": {
+			"answer": "yes",
+			"pages": [],
+			"details": "Images carry meaningful alternative text."
+		},
+		"q-p2-keyboard-access": {
+			"answer": "no",
+			"pages": [
+				"forms"
+			],
+			"observed": "The date picker cannot be reached by keyboard."
+		}
+	},
+	"findings": [
+		{
+			"id": 1,
+			"section": "p1-automated",
+			"tool": "axe",
+			"description": "Form elements have no associated label.",
+			"wcag": "4.1.2",
+			"wcagText": "Name, Role, Value",
+			"criteria": [
+				"4.1.2"
+			],
+			"page": "forms",
+			"pages": [
+				"forms"
+			],
+			"image": ""
+		}
+	],
+	"elementInventory": {
+		"images": [
+			"home",
+			"media"
+		],
+		"forms": [
+			"forms"
+		],
+		"tables": [
+			"docs"
+		]
+	},
+	"followUpItems": [
+		{
+			"id": 1,
+			"text": "Agree a remediation plan for the keyboard defects.",
+			"pages": [
+				"forms"
+			]
+		}
+	],
+	"sourceReport": {
+		"fileName": "synthetic-converted-report.docx",
+		"exampleName": "Synthetic Converted Report",
+		"reportMonth": "March 2026",
+		"paragraphs": [
+			{
+				"index": 0,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 1. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 1,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 2. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 2,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 3. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 3,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 4. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 4,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 5. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 5,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 6. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 6,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 7. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 7,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 8. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 8,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 9. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 9,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 10. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 10,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 11. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 11,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 12. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 12,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 13. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 13,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 14. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 14,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 15. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 15,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 16. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 16,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 17. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 17,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 18. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 18,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 19. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 19,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 20. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 20,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 21. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 21,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 22. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 22,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 23. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 23,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 24. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 24,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 25. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 25,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 26. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 26,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 27. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 27,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 28. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 28,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 29. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 29,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 30. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 30,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 31. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 31,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 32. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 32,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 33. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 33,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 34. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 34,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 35. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 35,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 36. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 36,
+				"style": "Heading 1",
+				"text": "Synthetic converted paragraph 37. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 37,
+				"style": "Heading 2",
+				"text": "Synthetic converted paragraph 38. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 38,
+				"style": "Normal",
+				"text": "Synthetic converted paragraph 39. Placeholder body text for the converter fixture.",
+				"images": []
+			},
+			{
+				"index": 39,
+				"style": "List Paragraph",
+				"text": "Synthetic converted paragraph 40. Placeholder body text for the converter fixture.",
+				"images": []
+			}
+		],
+		"images": [
+			{
+				"name": "media/image1.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-01",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 0
+			},
+			{
+				"name": "media/image2.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-02",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 2
+			},
+			{
+				"name": "media/image3.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-03",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 4
+			},
+			{
+				"name": "media/image4.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-04",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 6
+			},
+			{
+				"name": "media/image5.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-05",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 8
+			},
+			{
+				"name": "media/image6.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-06",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 10
+			},
+			{
+				"name": "media/image7.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-07",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 12
+			},
+			{
+				"name": "media/image8.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-08",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 14
+			},
+			{
+				"name": "media/image9.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-09",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 16
+			},
+			{
+				"name": "media/image10.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-10",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 18
+			},
+			{
+				"name": "media/image11.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-11",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 20
+			},
+			{
+				"name": "media/image12.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-12",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 22
+			},
+			{
+				"name": "media/image13.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-13",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 24
+			},
+			{
+				"name": "media/image14.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-14",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 26
+			},
+			{
+				"name": "media/image15.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-15",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 28
+			},
+			{
+				"name": "media/image16.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-16",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 30
+			},
+			{
+				"name": "media/image17.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-17",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 32
+			},
+			{
+				"name": "media/image18.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-18",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 34
+			},
+			{
+				"name": "media/image19.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-19",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 36
+			},
+			{
+				"name": "media/image20.png",
+				"mimeType": "image/png",
+				"sha256": "synthetic-digest-20",
+				"sizeBytes": 68,
+				"data": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+				"paragraphIndex": 38
+			}
+		],
+		"notes": "Synthetic fixture. No real audit data."
+	}
+}

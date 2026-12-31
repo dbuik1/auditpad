@@ -1,0 +1,15 @@
+{
+	"schema": "fettle-report-kits",
+	"schemaVersion": 1,
+	"defaultKit": "twelve-area",
+	"kits": [
+		{
+			"id": "twelve-area",
+			"label": "Twelve test areas",
+			"contractSchemaVersion": 2,
+			"files": [
+				"report_template_tagged.docx"
+			]
+		}
+	]
+}

@@ -1,0 +1,644 @@
+{
+	"projectDetails": {
+		"project-title": "Example Council Sample Casework Application",
+		"project-type": "application",
+		"project-url": "",
+		"project-summary": "A fictional Example Council casework application used to exercise the audit tool interface. It includes a dashboard, case search, a new case form, guidance content and embedded training media. Page names are recorded for context, but URLs are left blank to show that application page URLs are optional.",
+		"tester-name": "Digital Accessibility Team",
+		"tester-department": "Information Services",
+		"browsers": [
+			"Chrome",
+			"Edge",
+			"Firefox"
+		],
+		"browserVersions": {
+			"Chrome": "125.0",
+			"Edge": "125.0",
+			"Firefox": "126.0"
+		},
+		"automatedTools": [
+			"axe",
+			"WAVE",
+			"Other"
+		],
+		"automatedToolOther": "Lighthouse",
+		"automatedToolNoErrors": {
+			"Lighthouse": true
+		},
+		"ios-device": "iPhone 15, Safari",
+		"android-device": "Google Pixel 8, Chrome via BrowserStack",
+		"contacts": [
+			{
+				"name": "Digital Accessibility Team",
+				"email": "digital.accessibility@example.test",
+				"phone": "01632 960003",
+				"other": "Example House, 1 Example Street, Exampleton, EX1 1EX",
+				"methods": [
+					"email",
+					"phone",
+					"post"
+				]
+			},
+			{
+				"name": "Service owner",
+				"email": "service.owner@example.test",
+				"phone": "+44 (0)1632 960002",
+				"other": "",
+				"methods": [
+					"email",
+					"phone"
+				]
+			}
+		],
+		"auditTarget": "application",
+		"audit-target": "application",
+		"automatedAllPagesTested": true
+	},
+	"samplePages": [
+		{
+			"id": "home",
+			"name": "Dashboard page",
+			"url": ""
+		},
+		{
+			"id": "search",
+			"name": "Case search page",
+			"url": ""
+		},
+		{
+			"id": "request",
+			"name": "New case form page",
+			"url": ""
+		},
+		{
+			"id": "policy",
+			"name": "Guidance page",
+			"url": ""
+		},
+		{
+			"id": "media",
+			"name": "Training video page",
+			"url": ""
+		}
+	],
+	"preferences": {
+		"guidedReportDetail": true,
+		"reportTextStyle": "structured",
+		"guidedAutomatedPageId": "search"
+	},
+	"checklist": {
+		"q-p1-alttext-exists": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy"
+			],
+			"passScope": "Images, icons and the organisation logo on the dashboard page and guidance page.",
+			"passResult": "Informative images had useful alternative text and decorative images were hidden from assistive technology.",
+			"browserNote": "Confirmed with browser inspection and JAWS."
+		},
+		"q-p1-alttext-infographic": {
+			"answer": "na",
+			"naReason": "No complex images, charts or infographics were present in the sampled pages.",
+			"naScope": "The dashboard page, policy page and new case form were checked for complex image content."
+		},
+		"q-p1-color-only": {
+			"answer": "yes",
+			"pages": [
+				"search"
+			],
+			"component": "Search result status chips",
+			"impact": "Users who cannot reliably distinguish colour may not know which filter is active.",
+			"observed": "The active search filter was shown using colour alone.",
+			"expected": "The active filter should also be identified with text, an icon, or a selected state exposed to assistive technology.",
+			"recommendation": "Ensure selected filters include a non-colour indicator and an accessible selected state.",
+			"screenshotCaption": "Search filter chips showing the selected state by colour only.",
+			"details": "This is included to exercise the failing criterion editor and screenshot evidence controls.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"browserIssues": [
+				"Chrome",
+				"Edge",
+				"Firefox"
+			]
+		},
+		"q-p1-links-meaningful": {
+			"answer": "no",
+			"pages": [
+				"policy"
+			],
+			"component": "Related guidance link list",
+			"impact": "Screen reader users navigating by links list cannot tell where repeated 'Read more' links go.",
+			"observed": "Several related content cards used 'Read more' as the visible link text.",
+			"expected": "Each link should make sense out of context.",
+			"recommendation": "Ensure each link has meaningful hypertext that describes its destination."
+		},
+		"q-p1-links-underlined": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy"
+			],
+			"passScope": "Inline links in body copy and related content lists.",
+			"passResult": "Links in body content were underlined by default and did not rely on colour alone."
+		},
+		"q-p2-keyboard-access": {
+			"answer": "no",
+			"pages": [
+				"search"
+			],
+			"component": "Search category filter chips",
+			"impact": "Keyboard and screen reader users cannot apply filters independently.",
+			"observed": "Focus moved to the filter chips, but Enter and Space did not activate the selected filter.",
+			"expected": "Every interactive filter should be reachable and operable with the keyboard alone.",
+			"recommendation": "Implement the filters as native buttons or add equivalent keyboard handling, pressed state and accessible names.",
+			"browserIssues": [
+				"Chrome",
+				"Edge",
+				"Firefox"
+			]
+		},
+		"q-p2-keyboard-trap": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"search",
+				"request"
+			],
+			"passScope": "Header navigation, search filters, modal help panel and new case form fields.",
+			"passResult": "No keyboard traps were found. Focus could move into and out of each interactive component."
+		},
+		"q-p2-focus-visible": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"search",
+				"request"
+			],
+			"passScope": "Navigation links, buttons, form controls and search filters.",
+			"passResult": "Visible focus indicators were present and met the expected contrast against adjacent colours."
+		},
+		"q-p2-error-identification": {
+			"answer": "no",
+			"pages": [
+				"request"
+			],
+			"component": "New case form error summary",
+			"impact": "Users may not know which fields need correction after submitting the form.",
+			"observed": "The form reported that submission failed, but the summary did not list every invalid field.",
+			"expected": "The summary should identify each field with an error and link to that field.",
+			"recommendation": "Update the error summary so every message names and links to the affected field.",
+			"browserIssues": [
+				"Chrome",
+				"Edge"
+			]
+		},
+		"q-p2-error-suggestions": {
+			"answer": "yes",
+			"pages": [
+				"request"
+			],
+			"passScope": "Email, telephone and mandatory-text validation messages on the new case form.",
+			"passResult": "Error messages included correction examples where a format was expected."
+		},
+		"q-p2-time-limits": {
+			"answer": "na",
+			"naReason": "The sampled workflows did not include a session timeout or timed task.",
+			"naScope": "Search, policy reading and request submission were checked."
+		},
+		"q-p3-desktop-custom": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy",
+				"request"
+			],
+			"passScope": "Desktop browser font and colour customisation in Firefox across the dashboard page, guidance page and new case form.",
+			"passResult": "The pages remained usable when browser default fonts and colours were applied.",
+			"browserNote": "Checked in Firefox using custom font and colour settings."
+		},
+		"q-p3-magnification-level": {
+			"answer": "no",
+			"pages": [
+				"search"
+			],
+			"conditionalValue": "300",
+			"component": "Case search page filter panel",
+			"impact": "Low-vision users may lose access to search refinement controls before reaching 400% zoom.",
+			"observed": "At 300% browser zoom the filter panel overlapped the results list and obscured the apply button.",
+			"expected": "At 400% browser zoom, content should remain available without loss of functionality.",
+			"recommendation": "Ensure the search filter panel reflows above the results list at narrow viewport widths.",
+			"screenshotCaption": "Search filter panel overlapping results at 300% browser zoom.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"browserIssues": [
+				"Chrome",
+				"Edge"
+			]
+		},
+		"q-p3-reflow": {
+			"answer": "no",
+			"pages": [
+				"policy"
+			],
+			"component": "Policy article comparison table",
+			"impact": "Low-vision users at high zoom must scroll horizontally to read each row.",
+			"observed": "At 400% zoom, the comparison table overflowed horizontally and content became difficult to follow.",
+			"expected": "Content should reflow without requiring two-dimensional scrolling except where essential.",
+			"recommendation": "Rework the comparison table into stacked rows or another responsive layout at narrow widths."
+		},
+		"q-p3-ios-text": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"request"
+			],
+			"passScope": "The dashboard page, navigation and new case form on iOS with Larger Text and Bold Text enabled.",
+			"passResult": "Text enlarged without clipping, and form labels remained associated with their controls."
+		},
+		"q-p3-android-theme": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"search"
+			],
+			"passScope": "Android Dark Theme and Colour Inversion on the dashboard page and case search page.",
+			"passResult": "Core text, links and controls remained visible and usable under the tested Android display settings."
+		},
+		"q-p3-orientation-ios": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"request",
+				"media"
+			],
+			"passScope": "Portrait and landscape orientation on the sampled iOS pages.",
+			"passResult": "The sampled pages could be used in both orientations and did not force a single orientation."
+		},
+		"q-p4-jaws-read-all": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy",
+				"request"
+			],
+			"passScope": "JAWS Say All reading across the dashboard page, guidance page and new case form.",
+			"passResult": "JAWS read the main content, headings, links and form labels in a complete sequence."
+		},
+		"q-p4-jaws-headings": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy"
+			],
+			"passScope": "JAWS headings list on the dashboard page and guidance page.",
+			"passResult": "Headings were exposed in a logical hierarchy with no skipped primary sections."
+		},
+		"q-p4-jaws-links": {
+			"answer": "no",
+			"pages": [
+				"policy"
+			],
+			"component": "JAWS links list",
+			"impact": "Screen reader users cannot distinguish repeated links in the links list.",
+			"observed": "The JAWS links list included repeated 'Read more' entries.",
+			"expected": "The links list should expose meaningful link names.",
+			"recommendation": "Replace repeated generic link text with destination-specific link text."
+		},
+		"q-p4-dragon-navigation": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"request"
+			],
+			"passScope": "Primary navigation, breadcrumb links, form fields and submit controls.",
+			"passResult": "Dragon voice commands could move through the sampled pages and activate visible controls."
+		},
+		"q-p4-texthelp-hover": {
+			"answer": "na",
+			"naReason": "The sampled workflows did not include hover-only explanatory content that Read&Write needed to read aloud.",
+			"naScope": "The dashboard page, guidance page, new case form and training video page were checked for hover-only content."
+		},
+		"q-p5-captions": {
+			"answer": "yes",
+			"pages": [
+				"media"
+			],
+			"passScope": "The training video embedded on the training video page.",
+			"passResult": "The prerecorded video included accurate synchronised captions."
+		},
+		"q-p5-audio-description": {
+			"answer": "no",
+			"pages": [
+				"media"
+			],
+			"component": "Training video player",
+			"impact": "Blind users may miss information shown visually during the demonstration.",
+			"observed": "The video demonstrated on-screen steps without an audio-described alternative.",
+			"expected": "Important visual information should be available through audio description or an equivalent text alternative.",
+			"recommendation": "Provide audio description or an equivalent text alternative for visual-only steps in the training video."
+		},
+		"q-p5-accessibility-statement": {
+			"answer": "yes",
+			"pages": [
+				"home",
+				"policy"
+			],
+			"passScope": "Footer links across the sampled pages.",
+			"passResult": "The accessibility statement was linked consistently from the page footer."
+		},
+		"q-p5-statement-up-to-date": {
+			"answer": "no",
+			"pages": [
+				"home"
+			],
+			"component": "Accessibility statement review date",
+			"impact": "Users cannot tell whether the accessibility statement reflects the current service.",
+			"observed": "The statement review date was older than 12 months.",
+			"expected": "The statement should be based on recent manual testing and reviewed at least annually.",
+			"recommendation": "Review and update the accessibility statement after the current audit."
+		},
+		"s-summary-text": {
+			"details": "This sample audit contains a deliberate mix of passing, failing and not-applicable criteria. It is intended for interface testing rather than as evidence about a real Example Council service."
+		}
+	},
+	"findings": [
+		{
+			"id": 1718000000001,
+			"section": "p1-automated",
+			"wcag": "1.1.1",
+			"wcagText": "1.1.1 Non-text Content",
+			"wcagCriteria": [
+				{
+					"wcag": "1.1.1",
+					"wcagText": "1.1.1 Non-text Content"
+				}
+			],
+			"description": "An image link on the case search page was missing alternative text.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"page": "search",
+			"pages": [
+				"search"
+			],
+			"tool": "WAVE"
+		},
+		{
+			"id": 1718000000002,
+			"section": "p1-automated",
+			"wcag": "4.1.2",
+			"wcagText": "4.1.2 Name, Role, Value",
+			"wcagCriteria": [
+				{
+					"wcag": "4.1.2",
+					"wcagText": "4.1.2 Name, Role, Value"
+				},
+				{
+					"wcag": "3.3.2",
+					"wcagText": "3.3.2 Labels or Instructions"
+				}
+			],
+			"description": "The custom filter chip did not expose a role or selected state.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"page": "search",
+			"pages": [
+				"search",
+				"request"
+			],
+			"tool": "axe",
+			"images": [
+				"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+			]
+		},
+		{
+			"id": 1718000000003,
+			"section": "p1-visual",
+			"wcag": "1.4.1",
+			"wcagText": "1.4.1 Use of Color",
+			"description": "The active filter state was visually indicated by colour only.",
+			"image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+			"page": "search",
+			"tool": ""
+		}
+	],
+	"elementInventory": {
+		"images": [
+			"home",
+			"policy",
+			"search"
+		],
+		"forms": [
+			"search",
+			"request"
+		],
+		"search": [
+			"search"
+		],
+		"tables": [
+			"policy"
+		],
+		"video": [
+			"media"
+		],
+		"custom-controls": [
+			"search"
+		],
+		"tooltips": [
+			"request"
+		]
+	},
+	"followUpItems": [
+		{
+			"text": "Ensure each search filter can be operated with the keyboard and exposes name, role and selected state.",
+			"pages": [
+				"search"
+			]
+		},
+		{
+			"text": "Ensure form error summaries name and link to each invalid field.",
+			"pages": [
+				"request"
+			]
+		},
+		{
+			"text": "Ensure the search filter panel remains available and usable at 400% browser zoom.",
+			"pages": [
+				"search"
+			]
+		},
+		{
+			"text": "Provide audio description or an equivalent text alternative for visual-only video information.",
+			"pages": [
+				"media"
+			]
+		},
+		{
+			"text": "Review the accessibility statement after fixes are complete.",
+			"pages": [
+				"home"
+			]
+		}
+	],
+	"criteriaSnapshot": {
+		"q-p1-alttext-exists": {
+			"text": "Does every image have a text alternative that serves the same purpose as the image itself?",
+			"section": "p1-visual",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p1-alttext-infographic": {
+			"text": "Are charts, diagrams and infographics accompanied by a full text equivalent of the information they present?",
+			"section": "p1-visual",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p1-color-only": {
+			"text": "Is any meaning carried by colour alone, with no second cue such as text, shape or an underline?",
+			"section": "p1-visual",
+			"failOn": "yes",
+			"type": "checklist"
+		},
+		"q-p1-links-meaningful": {
+			"text": "Does every link describe its destination in its own words (e.g. \"View opening hours\" rather than \"Click here\")?",
+			"section": "p1-visual",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p1-links-underlined": {
+			"text": "Are links underlined without needing hover or focus to reveal them?",
+			"section": "p1-visual",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-keyboard-access": {
+			"text": "Can every control on the page be reached and operated with the keyboard by itself?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-keyboard-trap": {
+			"text": "Can focus always be moved away from every component using the keyboard, with nothing trapping it?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-focus-visible": {
+			"text": "Can you always see which element has keyboard focus as you move through the page?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-error-identification": {
+			"text": "Are input errors named and described in text, so the user is told what went wrong and where?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-error-suggestions": {
+			"text": "Does the site suggest how to fix an error when a correction is known?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p2-time-limits": {
+			"text": "If any part of the site is timed, can the user switch the limit off, lengthen it, or extend it as it is about to expire?",
+			"section": "p2-keyboard",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-desktop-custom": {
+			"text": "Does the site stay usable when the browser is told to override its fonts and colours?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-magnification-level": {
+			"text": "Can the page be used at 400% browser zoom with nothing lost and nothing broken?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-reflow": {
+			"text": "Does the content re-arrange into a single column at narrow widths, with no scrolling in two directions?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-ios-text": {
+			"text": "Does the site honour the iOS Bold Text and Larger Text settings?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-android-theme": {
+			"text": "Does the site remain readable with the Android Dark Theme and Colour Inversion applied?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p3-orientation-ios": {
+			"text": "Does the site work in both portrait and landscape on an iOS device?",
+			"section": "p3-magnification",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p4-jaws-read-all": {
+			"text": "Can JAWS speak the whole page, with nothing missing?",
+			"section": "p4-at",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p4-jaws-headings": {
+			"text": "Does the JAWS headings list (Insert+F6) show a complete outline of the page, with levels that nest properly?",
+			"section": "p4-at",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p4-jaws-links": {
+			"text": "Does the JAWS links list (Insert+F7) present every link under a name that stands on its own?",
+			"section": "p4-at",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p4-dragon-navigation": {
+			"text": "Can the site be navigated end to end by voice with Dragon?",
+			"section": "p4-at",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p4-texthelp-hover": {
+			"text": "Does the Read&Write hover feature highlight and read the content under the pointer?",
+			"section": "p4-at",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p5-captions": {
+			"text": "Does every pre-recorded video carry captions that are accurate and in time with the speech?",
+			"section": "p5-media",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p5-audio-description": {
+			"text": "Is audio description available wherever a video shows something its soundtrack never says?",
+			"section": "p5-media",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p5-accessibility-statement": {
+			"text": "Is an accessibility statement linked from every page?",
+			"section": "p5-compliance",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"q-p5-statement-up-to-date": {
+			"text": "Does the statement rest on real testing and show a review date inside the last 12 months?",
+			"section": "p5-compliance",
+			"failOn": "no",
+			"type": "checklist"
+		},
+		"s-summary-text": {
+			"text": "Write the overall summary paragraphs for your report.",
+			"section": "summary",
+			"failOn": "",
+			"type": "textarea"
+		}
+	},
+	"exportedAt": "2026-06-09T12:00:00.000Z"
+}

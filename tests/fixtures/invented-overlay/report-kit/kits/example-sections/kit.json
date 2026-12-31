@@ -1,0 +1,17 @@
+{
+	"schema": "fettle-report-kit",
+	"schemaVersion": 1,
+	"id": "example-sections",
+	"label": "Example sections",
+	"contractSchemaVersion": 2,
+	"module": "example_sections_kit.py",
+	"contract": "report-content-contract.json",
+	"layout": "layout.json",
+	"template": "report_template_tagged.docx",
+	"files": [
+		"example_sections_kit.py",
+		"report-content-contract.json",
+		"layout.json",
+		"report_template_tagged.docx"
+	]
+}

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Auditpad Scanner</title>
+	<link rel="stylesheet" href="sidepanel.css">
+	<link rel="stylesheet" href="../shared/palettes.css">
+	<link rel="stylesheet" href="../shared/segment-motion.css">
+	<link rel="stylesheet" href="../shared/info-note.css">
+</head>
+<body>
+	<a class="skip-link" href="#panel-main">Skip to main content</a>
+	<header class="panel-header">
+		<div class="panel-header-row">
+			<div class="panel-brand">
+				<svg class="panel-mark" aria-hidden="true" focusable="false" viewBox="0 0 64 64"><rect class="panel-mark-tile" width="64" height="64" rx="14"/><path class="panel-mark-shape" fill-rule="evenodd" transform="translate(6 6) scale(.8125)" d="M6 6H46Q58 6 58 18V58H18Q6 58 6 46V42H15V46Q15 49 19 49H49V18Q49 15 45 15H15V22H6Z M2 28H19V19L33 32L19 45V36H2Z M37 20H44V44H37Z"/></svg>
+				<h1 class="panel-title">Auditpad Scanner</h1>
+			</div>
+			<div class="panel-header-icons">
+				<button type="button" id="find-btn" class="find-btn btn-icon-only header-icon-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="find-overlay" hidden><svg data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span class="visually-hidden icon-tip"><span id="find-btn-label"></span><kbd class="find-btn-key" id="find-btn-key" aria-hidden="true" hidden></kbd></span></button>
+				<button type="button" id="settings-btn" class="btn btn-ghost btn-icon btn-icon-only header-icon-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-modal-overlay"><svg data-icon="settings" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span class="visually-hidden icon-tip">Settings</span><span class="header-mark" id="settings-mark" aria-hidden="true" hidden></span></button>
+				<button type="button" id="header-more-btn" class="btn btn-ghost btn-icon btn-icon-only header-icon-btn header-more-btn" aria-expanded="false" aria-controls="panel-header-actions"><svg data-icon="more" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span class="visually-hidden icon-tip" id="header-more-label"></span></button>
+			</div>
+		</div>
+		<div class="panel-header-actions panel-header-row" id="panel-header-actions" hidden>
+			<button type="button" id="page-view-btn" class="btn btn-ghost btn-icon header-view-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="page-view-menu" hidden><span id="page-view-btn-label"></span><svg data-icon="chevronDown" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg></button>
+			<button type="button" id="theme-toggle" class="btn btn-ghost btn-icon header-theme-btn"><svg data-icon="themeSystem" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span id="theme-toggle-label"><span class="header-theme-prefix">Theme: </span><span class="header-theme-state">System</span></span></button>
+			<button type="button" id="open-window-btn" class="btn btn-ghost btn-icon" hidden><svg data-icon="external" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span id="open-window-label"></span></button>
+			<button type="button" id="clear-overlay-btn" class="btn btn-ghost btn-icon" hidden><svg data-icon="clearOverlay" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span>Clear page overlay</span></button>
+			<button type="button" id="tools-btn" class="btn btn-secondary more-scans-btn" aria-expanded="false" aria-controls="tools-launcher" hidden></button>
+		</div>
+		<p id="overlay-status" class="visually-hidden" role="status" aria-live="polite"></p>
+		<p id="state-offer-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+		<div id="page-view-menu" class="view-menu" role="menu" aria-labelledby="page-view-btn" hidden></div>
+		<div id="page-view-bar" class="view-bar-region">
+			<div class="view-bar" hidden>
+				<span id="page-view-bar-text"></span>
+				<button type="button" id="page-view-off-btn" class="btn btn-secondary btn-sm"></button>
+			</div>
+			<p id="page-view-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+		</div>
+		<div class="first-opening" id="first-opening" hidden>
+			<div class="tutorial-invite" id="tutorial-invite" hidden>
+				<strong id="tutorial-invite-text"></strong>
+				<div class="scan-actions">
+					<button type="button" id="tutorial-invite-start" class="btn btn-primary"></button>
+					<button type="button" id="tutorial-invite-dismiss" class="btn btn-secondary"></button>
+				</div>
+			</div>
+			<div class="tutorial-invite" id="window-invite" hidden>
+				<strong id="window-invite-text"></strong>
+				<div class="scan-actions">
+					<button type="button" id="window-invite-open" class="btn btn-secondary"></button>
+					<button type="button" id="window-invite-dismiss" class="btn btn-secondary"></button>
+				</div>
+			</div>
+			<p id="window-invite-status" role="status" class="scan-status"></p>
+		</div>
+		<div class="panel-header-row panel-header-views">
+			<div class="view-switcher" role="tablist" aria-label="Panel view">
+				<button type="button" role="tab" id="view-tab-scanning" class="view-tab is-active" aria-selected="true" aria-controls="view-scanning">Scanning</button>
+				<button type="button" role="tab" id="view-tab-guided" class="view-tab" aria-selected="false" aria-controls="view-guided" tabindex="-1">Guided audit</button>
+			</div>
+		</div>
+	</header>
+
+	<main id="panel-main" tabindex="-1">
+		<div class="coverage-callout is-fail save-failed" id="save-failed" role="alert" hidden>
+			<svg class="banner-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" data-icon="warning"></svg>
+			<span id="save-failed-text"></span>
+			<button type="button" id="save-failed-retry" class="btn btn-secondary btn-sm"></button>
+			<button type="button" id="save-failed-dismiss" class="btn btn-ghost btn-sm">Dismiss</button>
+		</div>
+		<!-- Recording banner: only present while a recording runs. It borrows
+		     the one #record-toggle-btn from the Sample pages row, so the panel
+		     never shows two recording toggles. -->
+		<div id="record-banner" class="record-banner" hidden>
+			<div class="record-banner-lines">
+				<p class="record-banner-counter" id="record-banner-counter"></p>
+				<p class="record-banner-inflight" id="record-banner-inflight" hidden></p>
+			</div>
+			<div class="record-banner-controls" id="record-banner-controls"></div>
+		</div>
+		<p id="tutorial-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+		<section class="tutorial-strip" id="tutorial-strip" aria-labelledby="tutorial-heading" hidden>
+			<p class="tutorial-progress" id="tutorial-progress"></p>
+			<h2 class="guided-step-heading" id="tutorial-heading" tabindex="-1"></h2>
+			<p class="tutorial-instruction" id="tutorial-instruction"></p>
+			<ul class="tutorial-keys" id="tutorial-keys" hidden></ul>
+			<p class="guided-step-hint tutorial-note" id="tutorial-note" hidden></p>
+			<div class="scan-actions" id="tutorial-step-actions"></div>
+			<label class="tutorial-move-on"><input type="checkbox" id="tutorial-move-on" checked><span></span></label>
+			<div class="scan-actions tutorial-nav">
+				<button type="button" class="btn btn-secondary" id="tutorial-back">Back</button>
+				<button type="button" class="btn btn-tonal" id="tutorial-next">Next</button>
+				<button type="button" class="btn btn-ghost btn-sm" id="tutorial-skip">Skip this chapter</button>
+				<button type="button" class="btn btn-ghost btn-sm" id="tutorial-leave">Leave the tutorial</button>
+			</div>
+			<p id="tutorial-status" class="scan-status" role="status" aria-live="polite"></p>
+		</section>
+		<button type="button" id="return-practice-btn" class="btn btn-secondary" hidden></button>
+		<div id="view-scanning" role="tabpanel" tabindex="0" aria-labelledby="view-tab-scanning">
+			<div id="unscannable-card" hidden>
+				<h2 id="unscannable-heading" tabindex="-1"></h2>
+				<p id="unscannable-reason"></p>
+				<div class="scan-actions">
+					<button type="button" id="try-practice-btn" class="btn btn-primary"></button>
+					<button type="button" id="unscannable-import-btn" class="btn btn-secondary" aria-describedby="unscannable-import-hint"></button>
+				</div>
+				<p class="field-hint" id="unscannable-import-hint"></p>
+			</div>
+			<section class="scan-controls" aria-labelledby="current-page-line">
+				<div class="scan-title-row">
+					<div class="scan-page">
+						<h2 class="current-page" id="current-page-line" aria-live="polite" aria-atomic="true">Checking the current tab…</h2>
+						<p class="scan-page-count" id="scan-page-count" hidden></p>
+						<p class="empty-note" id="scan-empty-line" hidden></p>
+					</div>
+				</div>
+				<div class="scan-actions scan-primary-actions">
+					<button type="button" id="scan-btn" class="btn btn-primary" disabled hidden>Scan this page</button>
+					<button type="button" id="more-scans-btn" class="btn btn-secondary more-scans-btn" aria-expanded="false" aria-controls="more-scans" hidden>More scans</button>
+					<button type="button" id="record-toggle-btn" class="btn btn-secondary">Record and scan pages as I browse</button>
+				</div>
+				<div id="scanning-log-home"></div>
+				<details id="page-states" class="page-states" hidden>
+					<summary class="page-states-header">
+						<span id="page-states-title"></span>
+						<span id="page-states-summary" tabindex="-1" aria-live="polite"></span>
+					</summary>
+					<progress class="page-states-progress" id="page-states-progress" max="1" value="0" aria-hidden="true" hidden></progress>
+					<div id="page-states-body" class="page-states-body"></div>
+					<p id="page-states-status" class="scan-status" role="status" aria-live="polite"></p>
+				</details>
+				<div id="scanning-log-form-home"></div>
+				<p id="scanning-log-status" role="status" aria-live="polite" class="guided-stage-status visually-hidden"></p>
+				<div id="more-scans" class="scan-actions more-scans" hidden>
+					<p id="more-scans-first" hidden></p>
+					<button type="button" id="state-scan-btn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="state-scan-form" hidden></button>
+					<button type="button" id="reflow-scan-btn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="reflow-scan-form" hidden></button>
+					<button type="button" id="resize-scan-btn" class="btn btn-ghost btn-sm" aria-expanded="false" aria-controls="resize-scan-form" hidden></button>
+				</div>
+				<div id="state-scan-form" class="state-scan-form" hidden>
+					<label class="state-label-text" for="state-scan-label"></label>
+					<input type="text" id="state-scan-label" class="state-label-input" maxlength="300" required aria-required="true">
+					<button type="button" id="state-scan-confirm" class="btn btn-secondary btn-sm"></button>
+					<button type="button" id="state-scan-countdown-btn" class="btn btn-ghost btn-sm"></button>
+					<button type="button" id="state-scan-anyway" class="btn btn-secondary btn-sm" hidden></button>
+					<button type="button" id="state-scan-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+					<p id="state-scan-countdown" class="reflow-scan-hint state-countdown" hidden></p>
+				</div>
+				<div id="reflow-scan-form" class="state-scan-form" hidden>
+					<p class="reflow-scan-hint" id="reflow-scan-hint"></p>
+					<button type="button" id="reflow-scan-confirm" class="btn btn-secondary btn-sm"></button>
+					<button type="button" id="reflow-scan-cancel" class="btn btn-ghost btn-sm">Cancel</button>
+				</div>
+				<div id="resize-scan-form" class="state-scan-form" hidden>
+					<p class="reflow-scan-hint" id="resize-scan-hint"></p>
+					<button type="button" id="resize-scan-confirm" class="btn btn-secondary btn-sm"></button>
+					<button type="button" id="resize-scan-cancel" class="btn btn-ghost btn-sm"></button>
+				</div>
+				<p id="reflow-scan-status" class="scan-status" role="status" aria-live="polite"></p>
+				<p id="state-scan-note" class="empty-note" hidden></p>
+				<div id="state-offer" class="state-offer" role="group" aria-labelledby="state-offer-line" hidden></div>
+				<p id="state-offer-status" class="scan-status" role="status" aria-live="polite"></p>
+				<p id="scan-status" class="scan-status" role="status" aria-live="polite"></p>
+				<p id="panel-announce" class="scan-status" role="status" aria-live="polite"></p>
+				<div id="state-after" class="scan-actions state-after" hidden></div>
+				<div class="scan-follow-up">
+					<div id="scan-next-step" class="scan-next-step" hidden>
+						<button type="button" id="go-to-results-btn" class="btn btn-secondary btn-sm">Go to the results</button>
+					</div>
+					<button type="button" id="continue-guided-btn" class="btn btn-secondary btn-sm" hidden></button>
+				</div>
+				<p id="ai-vision-auto-status" class="scan-status" role="status" aria-live="polite"></p>
+				<button type="button" id="ai-vision-auto-stop" class="btn btn-ghost btn-sm" hidden></button>
+				<div class="coverage-callout update-notice" id="update-notice" hidden>
+					<span id="update-notice-text"></span>
+					<a id="update-notice-link" href="../whats-new/index.html" target="_blank" rel="noopener noreferrer"></a>
+					<button type="button" id="update-notice-dismiss" class="btn btn-ghost btn-sm"></button>
+				</div>
+				<p id="update-notice-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+
+			</section>
+
+			<section id="tools-launcher" aria-labelledby="tools-heading" hidden>
+				<h2 id="tools-heading" tabindex="-1"></h2>
+				<div class="tool-grid" id="tools-quick"></div>
+				<details>
+					<summary id="tools-more-label"></summary>
+					<div class="tool-grid" id="tools-more"></div>
+				</details>
+			</section>
+			<div class="scanning-columns">
+				<div class="scanning-results">
+					<section class="panel-section" id="scan-project-setup" aria-labelledby="scan-project-heading" hidden>
+						<h2 id="scan-project-heading" class="section-heading section-heading-plain"></h2>
+						<fieldset id="scan-site-content" aria-describedby="scan-authoring-example scan-authoring-hint">
+							<legend id="scan-site-content-label"></legend>
+							<p id="scan-authoring-example" class="field-hint"></p>
+							<label><input type="radio" name="scan-authoring" value="yes"><span id="scan-authoring-yes"></span></label>
+							<label><input type="radio" name="scan-authoring" value="no"><span id="scan-authoring-no"></span></label>
+							<label><input type="radio" name="scan-authoring" value="unsure" checked><span id="scan-authoring-unsure"></span></label>
+						</fieldset>
+						<p id="scan-authoring-hint" class="field-hint"></p>
+					</section>
+					<nav id="summary-bar" hidden class="summary-bar" aria-label="Results overview"></nav>
+
+					<section class="panel-section" id="results-region" aria-labelledby="results-heading" tabindex="-1" hidden>
+						<div class="section-heading-row">
+							<h2 class="section-heading section-heading-plain" tabindex="-1" data-section-heading="results">
+								<span class="section-title" id="results-heading">Results by criterion</span>
+								<span class="section-note" id="results-note"></span>
+							</h2>
+							<div id="ai-reading-toggle-host" class="section-heading-control"></div>
+						</div>
+						<div class="section-body" id="results-body">
+							<div id="ai-advisory-row"></div>
+							<div id="results-list"></div>
+						</div>
+					</section>
+
+					<section class="panel-section" id="advisory-region" aria-labelledby="advisory-heading" tabindex="-1" hidden>
+						<h2 class="section-heading">
+							<button type="button" class="section-toggle" aria-expanded="false" aria-controls="advisory-body" data-section-toggle="advisory">
+								<span class="section-toggle-marker" aria-hidden="true"></span>
+								<span class="section-title" id="advisory-heading">Best-practice suggestions</span>
+								<span class="section-note" id="advisory-note"></span>
+							</button>
+						</h2>
+						<div class="section-body" id="advisory-body" hidden>
+							<div id="advisory-list"></div>
+						</div>
+					</section>
+
+					<section class="panel-section" aria-labelledby="review-heading" id="review-section" hidden>
+						<h2 class="section-heading section-heading-plain" tabindex="-1" data-section-heading="review">
+							<span class="section-title" id="review-heading">Manual checks suggested</span>
+							<span class="section-note" id="review-note"></span>
+						</h2>
+						<div class="section-body" id="review-body">
+							<p id="review-guided-hint" hidden></p>
+							<div id="review-list"></div>
+						</div>
+					</section>
+				</div>
+
+				<section class="panel-section" aria-labelledby="session-heading" id="section-session">
+					<h2 class="section-heading section-heading-plain" tabindex="-1" data-section-heading="session">
+						<span class="section-title" id="session-heading">Sample pages</span>
+						<span class="section-note" id="session-note"></span>
+					</h2>
+					<div class="section-body" id="session-body">
+						<div class="scan-actions">
+							<button type="button" id="add-page-btn" class="btn btn-secondary">Add this page</button>
+							<button type="button" id="add-several-btn" class="btn btn-secondary" aria-controls="sample-paste" aria-expanded="false">Add several pages</button>
+							<button type="button" id="auto-drive-btn" class="btn btn-secondary" hidden>Scan all sample pages</button>
+							<button type="button" id="auto-drive-cancel-btn" class="btn btn-ghost" hidden>Stop scanning pages</button>
+						</div>
+						<div id="sample-paste" class="log-fields" hidden>
+							<label for="sample-paste-text">Pages to add</label>
+							<p class="field-hint" id="sample-paste-hint"></p>
+							<textarea id="sample-paste-text" rows="3" spellcheck="false" aria-describedby="sample-paste-hint"></textarea>
+							<strong id="sample-paste-count" role="status"></strong>
+							<ul class="log-list" id="sample-paste-pages"></ul>
+							<div class="scan-actions">
+								<button type="button" class="btn btn-primary" id="sample-paste-add" disabled>Add pages</button>
+								<button type="button" class="btn btn-secondary" id="sample-paste-cancel">Cancel</button>
+							</div>
+						</div>
+						<details class="page-types" id="page-types-details" hidden>
+							<summary id="page-types-summary"></summary>
+							<div id="page-types-body"></div>
+							<p id="page-types-status" role="status" aria-live="polite" class="scan-status"></p>
+						</details>
+						<p class="hint-text" id="auto-drive-hint" hidden></p>
+						<details class="sample-more" id="sample-more-details">
+							<summary>More ways to build the sample</summary>
+							<div class="scan-actions">
+								<button type="button" id="adopt-pages-btn" class="btn btn-ghost">Adopt pages from Workbench tab</button>
+								<button type="button" id="import-plan-btn" class="btn btn-ghost" aria-describedby="import-plan-hint">Import pages from audit JSON</button>
+								<span class="field-hint" id="import-plan-hint">Use the file from Back up in the Workbench.</span>
+								<input type="file" id="import-plan-input" accept=".json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+								<button type="button" id="sitemap-suggest-btn" class="btn btn-ghost">Suggest a sample from the sitemap</button>
+							</div>
+						</details>
+						<p id="auto-drive-status" role="status" aria-live="polite" class="scan-status"></p>
+
+						<p id="record-status" role="status" aria-live="polite" class="scan-status"></p>
+						<div id="record-live"></div>
+						<div id="record-review"></div>
+
+						<p id="sitemap-status" role="status" aria-live="polite" class="scan-status"></p>
+						<form id="sitemap-address-form" class="state-scan-form" novalidate hidden>
+							<label class="state-label-text" for="sitemap-address-input">Sitemap address</label>
+							<input type="url" id="sitemap-address-input" class="state-label-input" autocomplete="url" spellcheck="false" placeholder="For example: https://example.com/sitemap.xml">
+							<button type="submit" class="btn btn-secondary btn-sm">Read sitemap</button>
+						</form>
+						<p id="sitemap-confirm" class="confirm-inline" hidden>
+							<span data-role="sitemap-confirm-text"></span>
+							<button type="button" id="sitemap-confirm-yes" class="btn btn-secondary btn-sm">Scan candidate pages</button>
+							<button type="button" id="sitemap-confirm-no" class="btn btn-ghost btn-sm">Cancel</button>
+						</p>
+						<div id="sitemap-review"></div>
+
+						<div id="ai-coverage"></div>
+
+						<div id="coverage-list" tabindex="-1"></div>
+					</div>
+				</section>
+			</div>
+
+			<!-- The helper cards' one home. Each shows only in the tool view,
+			     opened from the launcher, a check, Find or the tutorial. -->
+			<div id="helpers-list" hidden></div>
+
+			<section class="panel-section" aria-labelledby="elements-heading" id="elements-section" hidden>
+				<h2 class="section-heading">
+					<button type="button" class="section-toggle" aria-expanded="false" aria-controls="elements-body" data-section-toggle="elements">
+						<span class="section-toggle-marker" aria-hidden="true"></span>
+						<span class="section-title" id="elements-heading">Page elements detected</span>
+						<span class="section-note" id="elements-note"></span>
+					</button>
+				</h2>
+				<div class="section-body" id="elements-body" hidden>
+					<div id="elements-list"></div>
+				</div>
+			</section>
+
+			<section class="panel-section" aria-labelledby="export-heading" id="export-section" hidden>
+				<h2 class="section-heading section-heading-plain" tabindex="-1" data-section-heading="export">
+					<span class="section-title" id="export-heading">Export</span>
+					<span class="section-note" id="export-note"></span>
+				</h2>
+				<div class="section-body" id="export-body">
+					<p class="section-hint capture-width-hint" id="capture-width-hint" role="note" hidden><span id="capture-width-text"></span> <button type="button" id="capture-width-dismiss" class="btn btn-ghost btn-sm" aria-label="Dismiss this hint">Dismiss</button></p>
+					<div id="export-warnings"></div>
+					<div class="scan-actions">
+						<button type="button" id="bridge-send-btn" class="btn btn-secondary">Send to Workbench tab</button>
+						<button type="button" id="export-btn" class="btn btn-ghost">Export as JSON</button>
+					</div>
+					<p id="export-status" class="scan-status" role="status" aria-live="polite"></p>
+					<details class="page-types" id="export-site-content" hidden>
+						<summary id="export-site-content-summary"></summary>
+					</details>
+				</div>
+			</section>
+			<div class="scan-controls-secondary">
+				<button type="button" id="clear-session-btn" class="btn btn-danger-ghost btn-sm btn-icon" aria-expanded="false" aria-controls="clear-confirm" hidden><svg data-icon="trash" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span>Clear all results</span></button>
+				<p id="clear-confirm" class="confirm-inline" hidden>
+					<span id="clear-confirm-audit">This will remove your sample pages, scan results, screenshots, walkthrough answers, observations, sample suggestions and feedback on AI results.</span>
+					<span id="clear-confirm-tutorial" hidden>You will clear your practice results and close the tutorial. Your saved audit is unchanged.</span>
+					<button type="button" id="clear-yes" class="btn btn-danger btn-sm btn-icon"><svg data-icon="trash" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span>Clear all results</span></button>
+					<button type="button" id="clear-no" class="btn btn-ghost btn-sm">Cancel</button>
+				</p>
+			</div>
+			<p class="engine-line" id="engine-line"></p>
+		</div>
+
+		<div id="view-guided" role="tabpanel" tabindex="0" aria-labelledby="view-tab-guided" hidden>
+			<section aria-labelledby="guided-heading" id="guided-section">
+				<h2 id="guided-heading" class="visually-hidden">Guided audit</h2>
+				<p id="guided-stage-trail"></p>
+				<p class="guided-summary-line" id="guided-summary-note" hidden></p>
+				<div id="guided-pack-warning" class="guided-pack-warning" hidden></div>
+				<div class="guided-body">
+					<div id="guided-log-home"><div id="guided-log">
+						<button type="button" id="guided-log-btn" class="btn btn-secondary btn-icon" aria-haspopup="menu" aria-expanded="false" aria-controls="guided-log-menu"><svg data-icon="flag" aria-hidden="true" viewBox="0 0 24 24"></svg><span>Log something</span><svg data-icon="chevronDown" aria-hidden="true" viewBox="0 0 24 24"></svg></button>
+						<div id="guided-log-menu" role="menu" aria-labelledby="guided-log-btn" hidden>
+							<button type="button" role="menuitem" tabindex="-1" id="guided-problem-btn" class="btn btn-icon btn-ghost"><svg data-icon="flag" aria-hidden="true" viewBox="0 0 24 24"></svg><span>A problem</span></button>
+							<button type="button" role="menuitem" tabindex="-1" id="guided-element-btn" class="btn btn-icon btn-ghost"><svg data-icon="element" aria-hidden="true" viewBox="0 0 24 24"></svg><span>An element</span></button>
+							<button type="button" role="menuitem" tabindex="-1" id="guided-people-btn" class="btn btn-icon btn-ghost"><svg data-icon="people" aria-hidden="true" viewBox="0 0 24 24"></svg><span>Something people can add</span></button>
+						</div>
+					</div>
+					</div>
+					<div id="guided-log-form-home">
+						<div id="guided-log-form" class="log-fields" hidden></div>
+						<details id="guided-people" class="guided-jump" hidden>
+							<summary>What people can add</summary>
+							<ul id="guided-people-list" class="log-list"></ul>
+						</details>
+						<div id="guided-people-undo" class="scan-actions" hidden>
+							<span>Entry removed</span>
+							<button type="button" class="btn btn-secondary btn-sm">Undo</button>
+						</div>
+					</div>
+					<p id="guided-stage-status" role="status" aria-live="polite" class="guided-stage-status visually-hidden"></p>
+					<p id="guided-announce" class="visually-hidden" role="status" aria-live="polite"></p>
+					<div id="guided-atsafe" class="guided-atsafe" hidden></div>
+					<div id="guided-stage-card" class="guided-stage-card"></div>
+					<div class="scan-actions guided-stage-nav">
+						<button type="button" id="guided-prev-btn" class="btn btn-secondary"></button>
+						<button type="button" id="guided-next-btn" class="btn btn-primary"></button>
+					</div>
+					<div class="guided-nav-more" id="guided-nav-more">
+						<button type="button" id="guided-undo-btn" class="btn btn-ghost btn-sm" hidden>Undo last answer</button>
+					</div>
+					<p class="guided-export-line" id="guided-export-line" hidden><a href="#export-section" id="guided-export-link" hidden></a></p>
+					<div class="scan-actions" id="guided-repeat-row" hidden>
+						<button type="button" id="guided-repeat-btn" class="btn btn-ghost btn-sm">Read the current step</button>
+					</div>
+					<div id="guided-observations" class="guided-observations" hidden>
+						<h3 class="guided-observations-heading">Observations to write up <span class="guided-summary-note" id="guided-observations-count">none</span></h3>
+						<div id="guided-observations-list" class="guided-observations-list"></div>
+					</div>
+					<details class="guided-jump guided-sample-pages" id="guided-sample-pages" hidden>
+						<summary id="guided-sample-pages-summary">Sample pages</summary>
+						<ul id="guided-sample-pages-list" class="guided-sample-pages-list"></ul>
+					</details>
+					<details class="guided-jump" id="guided-jump-details">
+						<summary>Jump to another stage</summary>
+						<div id="guided-jump-list" class="guided-jump-list"></div>
+					</details>
+					<details class="guided-jump guided-shortcuts" id="guided-shortcuts">
+						<summary>Keyboard shortcuts</summary>
+						<div class="guided-shortcuts-body">
+							<h3 class="guided-shortcuts-heading">Keys in this panel and on the card</h3>
+							<p id="guided-single-keys-off" hidden></p>
+							<ul class="guided-shortcuts-list">
+								<li data-single-key-help id="guided-panel-keys-help" hidden></li>
+								<li data-single-key-help id="guided-card-keys-help" hidden></li>
+								<li>On the card&rsquo;s Move card button: <kbd>Shift</kbd> with an arrow key moves the card. Arrow keys on their own move between the card&rsquo;s buttons.</li>
+							</ul>
+							<h3 class="guided-shortcuts-heading">Commands that work on any page</h3>
+							<div class="scan-actions"><button type="button" id="guided-shortcuts-open-btn" class="btn btn-secondary btn-sm">Open Keyboard settings</button></div>
+						</div>
+					</details>
+				</div>
+			</section>
+		</div>
+
+		<section id="tool-view" class="tool-view" role="tabpanel" aria-labelledby="view-tab-scanning" hidden>
+			<h2 id="tool-view-heading"></h2>
+			<div class="tool-view-nav">
+				<button type="button" id="tool-view-back" class="btn btn-secondary btn-icon tool-view-back"><svg data-icon="chevronLeft" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg><span id="tool-view-back-label"></span></button>
+			</div>
+			<div id="tool-view-host" class="tool-view-host"></div>
+		</section>
+	</main>
+
+	<div class="modal-overlay find-overlay" id="find-overlay" role="dialog" aria-modal="true" aria-labelledby="find-heading" hidden>
+		<div class="modal find-dialog">
+			<h2 id="find-heading" class="visually-hidden"></h2>
+			<div class="find-bar">
+				<div class="find-field">
+					<svg data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg>
+					<label for="find-input" class="visually-hidden" id="find-input-label"></label>
+					<input type="text" id="find-input" class="find-input" role="combobox" aria-expanded="true" aria-controls="find-results" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+					<button type="button" id="find-clear" class="find-clear" hidden><svg data-icon="cross" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg></button>
+				</div>
+				<button type="button" id="find-close" class="btn btn-ghost find-close"></button>
+			</div>
+			<div class="find-body">
+				<ul id="find-results" class="find-results" role="listbox"></ul>
+				<p id="find-empty" class="find-empty" hidden></p>
+				<p id="find-keys" class="find-keys"></p>
+			</div>
+			<p id="find-status" class="visually-hidden" role="status" aria-live="polite"></p>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="settings-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-modal-heading" hidden>
+		<div class="modal sheet">
+			<div class="settings-title-row">
+				<h2 id="settings-modal-heading">Settings</h2>
+				<button type="button" id="settings-close-btn" class="btn btn-secondary">Close</button>
+			</div>
+			<section class="tutorial-strip" id="settings-tutorial-strip" aria-labelledby="settings-tutorial-heading" hidden>
+				<p class="tutorial-progress" id="settings-tutorial-progress"></p>
+				<h3 class="guided-step-heading" id="settings-tutorial-heading" tabindex="-1"></h3>
+				<p class="tutorial-instruction" id="settings-tutorial-instruction" aria-live="polite"></p>
+				<ul class="tutorial-keys" id="settings-tutorial-keys" hidden></ul>
+				<p class="guided-step-hint tutorial-note" id="settings-tutorial-note" hidden></p>
+				<div class="scan-actions" id="settings-tutorial-step-actions"></div>
+				<label class="tutorial-move-on"><input type="checkbox" id="settings-tutorial-move-on" checked><span></span></label>
+				<div class="scan-actions tutorial-nav">
+					<button type="button" class="btn btn-secondary" id="settings-tutorial-back">Back</button>
+					<button type="button" class="btn btn-tonal" id="settings-tutorial-next">Next</button>
+					<button type="button" class="btn btn-ghost btn-sm" id="settings-tutorial-skip">Skip this chapter</button>
+					<button type="button" class="btn btn-ghost btn-sm" id="settings-tutorial-leave">Leave the tutorial</button>
+				</div>
+				<p id="settings-tutorial-status" class="scan-status" role="status" aria-live="polite"></p>
+			</section>
+			<div class="settings-layout" id="settings-layout">
+			<label class="settings-search">
+				<svg data-icon="search" aria-hidden="true" focusable="false" viewBox="0 0 24 24"></svg>
+				<span class="visually-hidden">Find a setting</span>
+				<input type="search" id="settings-search" autocomplete="off" placeholder="Find a setting" aria-controls="settings-matches">
+			</label>
+			<p role="status" id="settings-search-status" class="scan-status"></p>
+			<div id="settings-matches" hidden></div>
+			<div class="settings-body settings-panel" id="settings-body">
+				<details class="settings-group" name="scanner-settings" data-glyph="list" id="settings-group-walkthrough" data-settings-page="settings-walkthrough">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-walkthrough">Walk<wbr>through</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-walkthrough">
+						<fieldset class="guided-fieldset-box" id="guidance-dial-fieldset">
+							<legend class="visually-hidden">Auditpad preset</legend>
+							<label class="setting-choice"><span>Auditpad preset</span><select id="set-guidance-dial">
+								<option value="barebones">Barebones</option>
+								<option value="balanced" selected>Balanced</option>
+								<option value="full">Full helper</option>
+							</select></label>
+						</fieldset>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-answer-advance" checked> Move to the next unanswered check</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-sweep-offers" checked> Offer page-by-page sweeps</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-auto-arm" checked> Start read-only tools automatically</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-auto-navigate"> Open each detected page automatically</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-page-card" aria-labelledby="page-card-label" aria-describedby="page-card-experimental page-card-hint"><span><span id="page-card-label">Show a card on the page when Auditpad is closed</span> <span id="page-card-experimental">(Experimental)</span></span></label>
+						<p class="hint-text" id="page-card-hint">Answer guided checks on the page you’re testing</p>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-close-panel-checks"> Close this panel when on-page testing starts</label>
+						<fieldset class="guided-fieldset-box" id="card-style-fieldset">
+							<legend>On-page card detail</legend>
+							<div class="option-stack">
+								<label class="option-card"><input type="radio" name="set-card-style" value="minimal" checked><span class="option-card-text"><span class="option-card-name">Minimal – question, answers, one next-element control</span></span></label>
+								<label class="option-card"><input type="radio" name="set-card-style" value="full"><span class="option-card-text"><span class="option-card-name">Full – progress, guidance, detected counts and shortcut hints</span></span></label>
+							</div>
+						</fieldset>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-card-shortcut-hints" checked> Show shortcuts on the card</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-card-focus"> Focus each detected element</label>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="guided-quiet-toggle"> Quiet mode</label>
+						<h3 class="settings-part-heading" id="settings-heading-sample">Sample</h3>
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-keep-repeats"> Keep pages whose only findings repeat ones already seen</label>
+						<fieldset class="guided-fieldset-box">
+							<legend id="sample-targets-label">Remind me when a sample lacks</legend>
+							<div id="sample-targets-list"></div>
+						</fieldset>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="camera" id="settings-group-evidence" data-settings-page="settings-evidence">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-evidence">Findings and screenshots</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-evidence">
+						<div class="settings-part" id="settings-part-findings">
+							<h3 class="settings-part-heading" id="settings-part-heading-findings">Findings</h3>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-full-descriptions"> Who is affected</label>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-fixes" checked> Guidance and code examples</label>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-enhanced-contrast"> Show enhanced contrast (7:1, or 4.5:1 for large text) on measured checks</label>
+							<label class="checkbox-label">
+								<input type="checkbox" role="switch" id="tag-strip-toggle" checked>
+								Include the tag strip (WCAG, rule, date) on screenshots
+							</label>
+						</div>
+						<div class="settings-part" id="settings-part-screenshots">
+							<h3 class="settings-part-heading" id="settings-part-heading-screenshots">Screenshots</h3>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-manual-capture"> Take screenshots myself</label>
+						</div>
+						<div class="settings-part" id="settings-part-annotation">
+							<h3 class="settings-part-heading" id="settings-part-heading-annotation">Highlight and card</h3>
+							<div class="annotation-preview" id="annotation-preview" aria-hidden="true"></div>
+							<fieldset class="guided-fieldset-box" id="annotation-colour-fieldset">
+								<legend class="visually-hidden">Highlight colour</legend>
+								<label class="setting-choice"><span>Highlight colour</span><select id="set-annotation-colour">
+									<option value="magenta">Magenta</option>
+									<option value="blue">Blue</option>
+									<option value="vermillion">Vermillion</option>
+									<option value="orange">Orange</option>
+									<option value="skyBlue">Sky blue</option>
+									<option value="custom">Custom colour</option>
+								</select></label>
+								<label class="field-label" for="set-annotation-custom">Custom colour hex</label>
+								<input type="text" id="set-annotation-custom" autocomplete="off" spellcheck="false" placeholder="For example: #0a7d5f">
+								<p class="card-status" id="set-annotation-faint" hidden></p>
+							</fieldset>
+							<fieldset class="guided-fieldset-box" id="annotation-thickness-fieldset">
+								<legend class="visually-hidden">Line thickness</legend>
+								<label class="setting-choice"><span>Line thickness</span><select id="set-annotation-thickness">
+									<option value="2">2 px</option>
+									<option value="3">3 px</option>
+									<option value="4">4 px</option>
+									<option value="6">6 px</option>
+								</select></label>
+							</fieldset>
+							<fieldset class="guided-fieldset-box" id="annotation-line-fieldset">
+								<legend class="visually-hidden">Line style</legend>
+								<label class="setting-choice"><span>Line style</span><select id="set-annotation-line">
+									<option value="solid">Solid</option>
+									<option value="dashed">Dashed</option>
+								</select></label>
+							</fieldset>
+							<details class="annotation-card-options" id="annotation-card-options" open>
+								<summary>Card options</summary>
+								<fieldset class="guided-fieldset-box" id="card-position-fieldset">
+									<legend class="visually-hidden">Card position</legend>
+									<label class="setting-choice"><span>Card position</span><select id="set-card-position">
+										<option value="auto">Wherever it fits</option>
+										<option value="aboveStart">Above at start</option>
+										<option value="aboveEnd">Above at end</option>
+										<option value="belowStart">Below at start</option>
+										<option value="belowEnd">Below at end</option>
+									</select></label>
+								</fieldset>
+								<fieldset class="guided-fieldset-box" id="card-detail-fieldset">
+									<legend class="visually-hidden">Card detail</legend>
+									<label class="setting-choice"><span>Card detail</span><select id="set-card-detail">
+										<option value="detailed">Detailed</option>
+										<option value="compact">Compact</option>
+									</select></label>
+								</fieldset>
+								<fieldset class="guided-fieldset-box" id="card-scheme-fieldset">
+									<legend class="visually-hidden">Card colours</legend>
+									<label class="setting-choice"><span>Card colours</span><select id="set-card-scheme">
+										<option value="light">Light card</option>
+										<option value="dark">Dark card</option>
+									</select></label>
+								</fieldset>
+								<label class="checkbox-label"><input type="checkbox" role="switch" id="set-card-accent"> Coloured card edge</label>
+								<fieldset class="guided-fieldset-box" id="card-chips-fieldset">
+									<legend>Tags on the card</legend>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="criterion"> WCAG criterion</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="bestPractice"> Best practice</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="rule"> Rule name</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="element"> Element</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="page"> Page</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="tool"> Tool name</label>
+									<label class="checkbox-label"><input type="checkbox" role="switch" name="set-card-chip" value="date"> Date</label>
+								</fieldset>
+							</details>
+						</div>
+						<div class="settings-part" id="settings-part-scanning">
+							<h3 class="settings-part-heading" id="settings-part-heading-scanning">Scanning</h3>
+							<label class="checkbox-label switch-with-state"><input type="checkbox" role="switch" id="set-state-scan-offers" checked><span>Offer to scan detected page states <strong aria-hidden="true"><span>On</span><span>Off</span></strong></span></label>
+							<label class="checkbox-label switch-with-state"><input type="checkbox" role="switch" id="set-scan-screenshots" aria-describedby="scan-screenshots-note" checked><span><span id="scan-screenshots-label"></span> <strong aria-hidden="true"><span>On</span><span>Off</span></strong></span></label>
+							<p class="field-hint" id="scan-screenshots-note" hidden></p>
+						</div>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="people" id="settings-group-organisation" hidden data-settings-page="settings-organisation">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-organisation">Team</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-organisation">
+						<div class="settings-part" id="settings-part-packs">
+							<h3 class="settings-part-heading" id="settings-part-heading-packs">Auditpad pack</h3>
+							<div class="pack-card" id="question-pack-card">
+								<div class="pack-top has-rule" id="pack-folder-top" role="group" aria-labelledby="pack-folder-top-text" hidden></div>
+								<div class="pack-state" id="question-pack-state" tabindex="-1"></div>
+								<div id="organisation-pack-trust" hidden></div>
+								<div class="coverage-callout is-warning" id="organisation-pack-confirm" role="group" aria-labelledby="organisation-pack-confirm-text" hidden>
+									<svg class="banner-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" data-icon="warning"></svg>
+									<p id="organisation-pack-confirm-text"></p>
+									<div class="scan-actions">
+										<button type="button" id="organisation-pack-confirm-yes" class="btn btn-secondary btn-sm"></button>
+										<button type="button" id="organisation-pack-confirm-no" class="btn btn-secondary btn-sm"></button>
+									</div>
+								</div>
+								<p class="pack-set-aside" id="question-pack-set-aside" hidden><span id="question-pack-set-aside-text"></span> <button type="button" class="btn btn-secondary btn-sm" data-pack-see-in-find></button></p>
+								<div class="pack-folder" id="pack-folder-line" hidden></div>
+								<div class="scan-actions">
+									<button type="button" id="question-pack-import-btn" class="btn btn-primary"></button>
+									<input type="file" id="question-pack-input" accept=".json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+									<button type="button" id="question-pack-remove-btn" class="btn btn-secondary btn-sm" hidden>Remove this Auditpad pack</button>
+									<button type="button" id="organisation-key-file-btn" class="btn btn-secondary btn-sm" hidden></button>
+									<input type="file" id="organisation-key-file-input" accept=".json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+								</div>
+							</div>
+							<div class="pack-receipt">
+								<p id="question-pack-status" class="scan-status" role="status" aria-live="polite"></p>
+								<div id="pack-key-receipt"></div>
+							</div>
+						</div>
+						<div class="settings-part" id="settings-part-workbench">
+							<h3 class="settings-part-heading" id="settings-part-heading-workbench"><label for="set-workbench-origin">Workbench address</label></h3>
+							<input type="url" id="set-workbench-origin" autocomplete="off" spellcheck="false" placeholder="For example: https://example.com/">
+						</div>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="ai" id="settings-group-ai" data-settings-page="settings-ai">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-ai">AI</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-ai">
+						<p class="scan-status" id="ai-organisation-loading" role="status" aria-live="polite"></p>
+						<div id="ai-settings-content" hidden>
+						<div class="pack-state" id="ai-state"></div>
+						<div class="ai-service" id="ai-service">
+							<div class="ai-connection">
+								<div class="ai-connection-row">
+									<label class="field-label" for="ai-service-choice">AI service</label>
+									<select id="ai-service-choice">
+										<option value="">Choose a service</option>
+										<option value="other">Other</option>
+									</select>
+									<p class="field-hint" id="ai-base-url-hint" hidden></p>
+								</div>
+								<div class="ai-connection-row" id="ai-address-row" hidden>
+									<label class="field-label" for="ai-base-url">Service address</label>
+									<input type="url" id="ai-base-url" autocomplete="off" spellcheck="false">
+								</div>
+								<div class="ai-connection-row">
+									<div>
+										<label class="field-label" for="ai-key">Your key</label>
+										<p class="field-hint" id="ai-key-hint">From your AI service’s website</p>
+									</div>
+									<input type="password" id="ai-key" autocomplete="off" spellcheck="false" aria-describedby="ai-key-hint">
+								</div>
+								<div class="picker ai-model-picker ai-connection-row" id="ai-model-picker" data-model-picker="ai-model">
+									<label class="field-label" for="ai-model" id="ai-model-label">Text model</label>
+									<div class="ai-connection-model">
+										<p class="field-hint" id="ai-model-hint" hidden></p>
+										<input type="search" id="ai-model-filter" class="picker-filter ai-model-filter" autocomplete="off" spellcheck="false" aria-labelledby="ai-model-label" aria-describedby="ai-model-hint ai-model-count" hidden>
+										<p class="picker-count" id="ai-model-count" aria-live="polite" hidden></p>
+										<div class="picker-list" id="ai-model-list" role="radiogroup" aria-labelledby="ai-model-label" hidden></div>
+										<input type="text" id="ai-model" class="ai-model-value" autocomplete="off" spellcheck="false" aria-describedby="ai-model-hint">
+										<button type="button" id="ai-check-model-btn" class="btn btn-secondary btn-sm">Check this model</button>
+									</div>
+								</div>
+							</div>
+							<label class="checkbox-label">
+								<span><span id="remember-label"><span class="setting-name">Remember my key</span><span class="visually-hidden"> on this device</span></span><small id="ai-remember-key-warning">Anyone who can use this browser profile can read a remembered key.</small></span>
+								<input type="checkbox" role="switch" id="ai-remember-key" aria-labelledby="remember-label" aria-describedby="ai-remember-key-warning ai-remember-key-hint">
+							</label>
+							<p hidden id="ai-remember-key-hint">Leave this off to enter the key again each browser session</p>
+							<p id="ai-models-status" class="scan-status" role="status" aria-live="polite"></p>
+							<div class="scan-actions">
+								<button type="button" id="ai-test-btn" class="btn btn-secondary">Test connection</button>
+								<button type="button" id="ai-save-btn" class="btn btn-primary">Save</button>
+							</div>
+							<p id="ai-status" class="scan-status" role="status" aria-live="polite"></p>
+							<label class="checkbox-label"><strong>Advanced</strong><input type="checkbox" role="switch" id="ai-advanced"></label>
+							<div class="ai-advanced">
+								<div class="scan-actions">
+									<button type="button" id="ai-import-btn" class="btn btn-secondary btn-sm" aria-describedby="ai-import-hint">Import AI settings</button>
+									<input type="file" id="ai-import-input" accept=".json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+								</div>
+								<p class="field-hint" id="ai-import-hint">Use the AI settings file from your organisation.</p>
+								<div id="ai-zero-retention-row" hidden>
+									<label class="checkbox-label"><input type="checkbox" role="switch" id="ai-zero-retention" checked aria-describedby="ai-zero-retention-hint"> Ask the service not to store or train on what is sent</label>
+									<p class="hint-text" id="ai-zero-retention-hint">Some models are unavailable with this on</p>
+								</div>
+							</div>
+						</div>
+						<div class="ai-feature-list" id="ai-feature-list"></div>
+						<div id="ai-feedback-settings"></div>
+						<p class="hint-text" id="ai-hint"><span id="ai-hint-shared"></span><span class="hint-line" id="ai-all-on-wording-hint"></span></p>
+						<div class="scan-actions">
+							<button type="button" id="ai-all-on-btn" class="btn btn-secondary btn-sm" aria-describedby="ai-hint" data-label-on="Turn on all AI features" data-label-off="Turn off all AI features">Turn on all AI features</button>
+							<button type="button" id="ai-remove-btn" class="btn btn-secondary btn-sm">Remove AI settings</button>
+						</div>
+						<p class="field-hint" id="ai-remove-reason" hidden></p>
+						</div>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="keyboard" id="settings-group-keyboard" data-settings-page="settings-keyboard">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-keyboard">Keyboard</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-keyboard">
+						<label class="checkbox-label"><input type="checkbox" role="switch" id="set-single-keys" checked aria-labelledby="single-key-label" aria-describedby="single-key-scope"><span class="setting-name" id="single-key-label">Single-key shortcuts</span><span hidden id="single-key-scope">Letter, number and Enter keys in this panel and on the card</span></label>
+						<details class="keyboard-bindings" id="keyboard-commands">
+							<summary id="keyboard-commands-summary">Browser commands</summary>
+							<ul class="guided-shortcuts-list" id="keyboard-command-list" aria-labelledby="keyboard-commands-summary"></ul>
+							<p class="hint-text" id="keyboard-command-defaults"></p>
+							<button type="button" id="keyboard-shortcuts-open-btn" class="btn btn-secondary btn-sm" aria-describedby="keyboard-shortcuts-hint"></button>
+							<p class="hint-text" id="keyboard-shortcuts-hint">Or go to <code class="guided-shortcuts-route" id="keyboard-shortcuts-route">chrome://extensions/shortcuts</code></p>
+						</details>
+						<div class="keyboard-bindings" id="keyboard-bindings-panel">
+							<h3 class="settings-part-heading">Change the walkthrough&rsquo;s keys in this panel</h3>
+							<ul class="keyboard-binding-list" id="keyboard-binding-list-panelWide" data-binding-surface="panelWide"></ul>
+							<ul class="keyboard-binding-list" id="keyboard-binding-list-panel" data-binding-surface="panel"></ul>
+						</div>
+						<div class="keyboard-bindings" id="keyboard-bindings-card">
+							<h3 class="settings-part-heading">Change the on-page card&rsquo;s keys</h3>
+							<p class="hint-text">Card keys work while the experimental card has focus</p>
+							<ul class="keyboard-binding-list" id="keyboard-binding-list-card" data-binding-surface="card"></ul>
+						</div>
+						<div class="keyboard-bindings">
+							<h3 class="settings-part-heading">Tab-stop recording</h3>
+							<ul class="keyboard-binding-list" id="keyboard-binding-list-recorder" data-binding-surface="recorder"></ul>
+						</div>
+						<p id="keyboard-bindings-status" class="scan-status" role="status" aria-live="polite"></p>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="eye" id="settings-group-display" data-settings-page="settings-display">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-display">Display</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-display">
+						<div class="settings-part" id="settings-part-display">
+							<fieldset class="guided-fieldset-box" id="theme-fieldset">
+								<legend class="visually-hidden">Theme</legend>
+								<label class="setting-choice"><span>Theme</span><select id="set-theme">
+									<option value="system" selected>System</option>
+									<option value="light">Light</option>
+									<option value="dark">Dark</option>
+								</select></label>
+							</fieldset>
+							<fieldset class="guided-fieldset-box" id="reading-fieldset">
+								<legend>Reading</legend>
+								<fieldset class="reading-choice" id="light-colours-fieldset"><legend>Light colours</legend><div class="palette-options"></div></fieldset>
+								<fieldset class="reading-choice" id="dark-colours-fieldset"><legend>Dark colours</legend><div class="palette-options"></div></fieldset>
+								<fieldset class="reading-choice">
+									<legend>Font</legend>
+									<div class="option-stack">
+										<label class="option-card"><input type="radio" name="set-reading-font" value="default" checked><span class="option-card-text"><span class="option-card-name">Atkinson Hyperlegible Next</span></span></label>
+										<label class="option-card"><input type="radio" name="set-reading-font" value="device"><span class="option-card-text"><span class="option-card-name">This device&rsquo;s font</span></span></label>
+										<label class="option-card"><input type="radio" name="set-reading-font" value="browser"><span class="option-card-text"><span class="option-card-name">The browser&rsquo;s font</span></span></label>
+									</div>
+								</fieldset>
+								<div class="reading-choice setting-choice">
+									<label class="field-label" for="set-reading-size">Text size</label>
+									<select id="set-reading-size">
+										<option value="100" selected>100%</option>
+										<option value="112.5">112.5%</option>
+										<option value="125">125%</option>
+										<option value="150">150%</option>
+										<option value="175">175%</option>
+										<option value="200">200%</option>
+										<option value="250">250%</option>
+										<option value="300">300%</option>
+										<option value="400">400%</option>
+									</select>
+								</div>
+								<fieldset class="reading-choice">
+									<legend class="visually-hidden">Spacing</legend>
+									<label class="setting-choice"><span>Spacing</span><select id="set-reading-spacing">
+										<option value="default" selected>Standard</option>
+										<option value="wider">Wider</option>
+										<option value="widest">Widest</option>
+									</select></label>
+								</fieldset>
+								<label class="checkbox-label"><input type="checkbox" role="switch" id="set-reading-motion"> Reduce motion</label>
+							</fieldset>
+							<button type="button" id="restore-hints-btn" class="btn btn-secondary btn-sm">Restore dismissed hints</button>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-summary" checked> Show the results overview strip</label>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-advisory" checked> Show advisory (best-practice) results</label>
+							<label class="checkbox-label"><input type="checkbox" role="switch" id="set-elements" checked> Show the “Page elements detected” section</label>
+						</div>
+						<div class="settings-part" id="settings-part-tutorial">
+							<label class="checkbox-label switch-with-state"><input type="checkbox" role="switch" id="set-open-window"><span>Always open in a window <strong aria-hidden="true"><span>On</span><span>Off</span></strong></span></label>
+							<h3 class="settings-part-heading" id="settings-part-heading-tutorial">Tutorial</h3>
+							<button type="button" id="tutorial-start-btn" class="btn btn-secondary">Take the tutorial</button>
+						</div>
+					</div>
+				</details>
+				<details class="settings-group" name="scanner-settings" data-glyph="folder" id="settings-group-setup" data-settings-page="settings-setup">
+					<summary class="settings-group-heading"><span class="section-title" id="settings-heading-setup">My setup</span></summary>
+					<div class="section-body settings-page-body" id="settings-body-setup">
+						<label class="checkbox-label" id="team-choice-row"><input type="checkbox" role="switch" id="set-team"> I work in a team</label>
+						<h3 class="settings-part-heading" id="settings-file-heading"></h3>
+						<p class="hint-text" id="settings-import-hint">Use the file from Save my setup.</p>
+						<div class="scan-actions" id="settings-file-actions">
+							<button type="button" id="settings-export-btn" class="btn btn-secondary btn-sm">Save my setup</button>
+							<button type="button" id="settings-import-btn" class="btn btn-secondary btn-sm" aria-describedby="settings-import-hint">Restore settings from file</button>
+							<input type="file" id="settings-import-input" accept=".json,application/json" class="visually-hidden" tabindex="-1" aria-hidden="true">
+						</div>
+						<p id="settings-file-status" class="scan-status" role="status" aria-live="polite"></p>
+					</div>
+				</details>
+			</div>
+				<p class="hint-text settings-meta" id="settings-version" hidden>
+					<span id="settings-version-text"></span>
+					<a id="settings-version-link" href="../whats-new/index.html" target="_blank" rel="noopener noreferrer"></a>
+				</p>
+				<p class="hint-text settings-meta">
+					<span id="settings-privacy-text"></span>
+					<a id="settings-privacy-link" href="https://auditpad.org/workbench/privacy/" target="_blank" rel="noopener noreferrer"></a>
+				</p>
+			</div>
+			<div class="settings-footer">
+				<p id="settings-status" class="scan-status" role="status" aria-live="polite"></p>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="screenshot-overlay" role="dialog" aria-modal="true" aria-labelledby="screenshot-heading" hidden>
+		<div class="modal sheet screenshot-dialog">
+			<div class="settings-title-row">
+				<h2 id="screenshot-heading"></h2>
+				<button type="button" id="screenshot-close" class="btn btn-secondary">Close</button>
+			</div>
+			<div class="screenshot-scroll" tabindex="0" role="region" aria-labelledby="screenshot-heading">
+				<img id="screenshot-full" alt="">
+			</div>
+		</div>
+	</div>
+
+	<div class="modal-overlay" id="record-wait-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="record-wait-heading" aria-describedby="record-wait-text" hidden>
+		<div class="modal">
+			<h2 id="record-wait-heading">Wait for scanning to finish?</h2>
+			<p id="record-wait-text"></p>
+			<div class="modal-actions">
+				<button type="button" id="record-wait-stop-btn" class="btn btn-ghost">Stop recording now</button>
+				<button type="button" id="record-wait-continue-btn" class="btn btn-primary">Wait for scanning to finish</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="boot.js"></script>
+	<script src="../shared/reading-settings.js"></script>
+	<script src="../shared/wcag.js"></script>
+	<script src="../shared/dom-identity.js"></script>
+	<script src="../shared/session-merge.js"></script>
+	<script src="../shared/finding.js"></script>
+	<script src="../shared/state-scan.js"></script>
+	<script src="../shared/copy.js"></script>
+	<script src="../shared/tutorial-engine.js"></script>
+	<script src="../shared/tutorial.js"></script>
+	<script src="../shared/ai-session.js"></script>
+	<script src="../shared/descriptions.js"></script>
+	<script src="../shared/recommendations.js"></script>
+	<script src="../shared/normalise.js"></script>
+	<script src="../shared/question-bank.js"></script>
+	<script src="../shared/workbench-question-pack.js"></script>
+	<script src="../shared/report-prose.js"></script>
+	<script src="../shared/fettle-ai.js"></script>
+	<script src="../shared/ai-model-catalogue.js"></script>
+	<script src="../shared/picker-markup.js"></script>
+	<script src="../shared/segment-motion.js"></script>
+	<script src="../shared/check-detect.js"></script>
+	<script src="../shared/ai-page-context.js"></script>
+	<script src="../shared/workbench-ai-style.js"></script>
+	<script src="../shared/wcag-exceptions.js"></script>
+	<script src="../shared/workbench-wcag-retrieval.js"></script>
+	<script src="../shared/workbench-coach.js"></script>
+	<script src="../shared/ai-scanner.js"></script>
+	<script src="../shared/workbench-team-bundle.js"></script>
+	<script src="../shared/workbench-pack-trust.js"></script>
+	<script src="../shared/workbench-pack-folder.js"></script>
+	<script src="../shared/pack-folder-store.js"></script>
+	<script src="../shared/organisation-pack.js"></script>
+	<script src="../shared/workbench-page-identity.js"></script>
+	<script src="../shared/sample-plan.js"></script>
+	<script src="../shared/bridge-origins.js"></script>
+	<script src="../shared/question-pack-summary.js"></script>
+	<script src="../shared/guided.js"></script>
+	<script src="../shared/evidence.js"></script>
+	<script src="../shared/export.js"></script>
+	<script src="../shared/helpers.js"></script>
+	<script src="../shared/palette.js"></script>
+	<script src="../shared/consistency.js"></script>
+	<script src="../shared/input-purpose.js"></script>
+	<script src="../shared/contrast.js"></script>
+	<script src="../shared/link-cues.js"></script>
+	<script src="../shared/text-language.js"></script>
+	<script src="../shared/at-preview.js"></script>
+	<script src="../shared/keyboard-chords.js"></script>
+	<script src="../shared/keyboard-bindings.js"></script>
+	<script src="../shared/settings-file.js"></script>
+	<script src="../shared/settings-cards.js"></script>
+	<script src="../shared/find-index.js"></script>
+	<script src="../shared/panel-log.js"></script>
+	<script src="../shared/panel-status.js"></script>
+	<script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# Line-ending discipline. The suite's contracts depend on byte-identical
+# files (the shared question bank and pack-composition mirrors, and the
+# deterministic distribution packages), so text files are normalised to
+# LF everywhere — a CRLF checkout on Windows must never change what the
+# sync smokes or the package hasher see.
+* text=auto eol=lf
+
+# Binary artefacts, declared rather than sniffed.
+*.png binary
+*.woff2 binary
+*.docx binary
+
+# The bundled WCAG sources are pinned by sha256, so the file is LF on every
+# checkout whatever the platform's own line ending is.
+vendor/wcag-sources.js text eol=lf
+vendor/wcag-sources.txt text eol=lf
+
+# The root modules the Scanner mirrors byte for byte (tools/sync-mirrors.js),
+# and the Scanner's copies. Named explicitly rather than left to text=auto,
+# so a file's line endings never depend on how git classifies its content.
+/question-bank.js text eol=lf
+/tutorial-engine.js text eol=lf
+/workbench-question-pack.js text eol=lf
+/report-prose.js text eol=lf
+/fettle-ai.js text eol=lf
+/ai-model-catalogue.js text eol=lf
+/picker-markup.js text eol=lf
+/segment-motion.js text eol=lf
+/segment-motion.css text eol=lf
+/info-note.css text eol=lf
+/workbench-ai-style.js text eol=lf
+/ai-exemplars.js text eol=lf
+/wcag-exceptions.js text eol=lf
+/workbench-wcag-retrieval.js text eol=lf
+/workbench-coach.js text eol=lf
+/workbench-team-bundle.js text eol=lf
+/workbench-pack-trust.js text eol=lf
+/workbench-pack-folder.js text eol=lf
+/workbench-page-identity.js text eol=lf
+/workbench-sample-page-list.js text eol=lf
+/keyboard-chords.js text eol=lf
+/reading-settings.js text eol=lf
+/palettes.css text eol=lf
+extension/shared/*.js text eol=lf
+
+# Vendored files whose sha256 is pinned: the Scanner's axe-core, language
+# identifier and WCAG sources with their licence texts and pin manifest,
+# the Word document libraries with their licence texts, and the
+# webfont stylesheet, manifest and LF licence text.
+extension/vendor/* text eol=lf
+vendor/*.txt text eol=lf
+vendor/docx/** text eol=lf
+vendor/lucide/** text eol=lf
+fonts/fonts.css text eol=lf
+fonts/fonts.sha256 text eol=lf
+fonts/OFL-jetbrainsmono.txt text eol=lf
+extension/fonts/OFL-jetbrainsmono.txt text eol=lf
+
+# Vendored third-party licence text ships exactly as distributed, and this
+# one is distributed with CRLF line endings.
+fonts/OFL-dmsans.txt -text

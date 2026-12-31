@@ -1,0 +1,10 @@
+{
+	"type": "object",
+	"properties": {
+		"aiOrganisation": {
+			"title": "Organisation AI settings",
+			"description": "Your organisation's Auditpad AI settings document, as JSON text. It never holds a key. Auditpad Scanner checks the document itself and names a refused one, with the reason, in Settings, on the AI page.",
+			"type": "string"
+		}
+	}
+}

@@ -1,0 +1,339 @@
+[
+	{
+		"id": "inv-01",
+		"input": {
+			"linkText": "Read more",
+			"surroundingText": "Weekly bin collection times have changed for the winter months. Read more",
+			"destinationPath": "/news/item-14",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear",
+		"secondLabel": "unclear"
+	},
+	{
+		"id": "inv-02",
+		"input": {
+			"linkText": "Click here",
+			"surroundingText": "To request a replacement recycling box, click here",
+			"destinationPath": "/forms/form-7",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-03",
+		"input": {
+			"linkText": "here",
+			"surroundingText": "Details of the consultation are available here",
+			"destinationPath": "/consult/c2",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-04",
+		"input": {
+			"linkText": "More",
+			"surroundingText": "Upcoming events at the community hall. More",
+			"destinationPath": "/events",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-05",
+		"input": {
+			"linkText": "Learn more",
+			"surroundingText": "The garden scheme pairs volunteers with older neighbours. Learn more",
+			"destinationPath": "/schemes/s3",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-06",
+		"input": {
+			"linkText": "Find out more",
+			"surroundingText": "Parking permits can now be renewed online. Find out more",
+			"destinationPath": "/permits/p1",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-07",
+		"input": {
+			"linkText": "Details",
+			"surroundingText": "Spring opening hours for the swimming pool. Details",
+			"destinationPath": "/leisure/pool",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear",
+		"secondLabel": "unclear"
+	},
+	{
+		"id": "inv-08",
+		"input": {
+			"linkText": "Link",
+			"surroundingText": "A summary of the annual survey results. Link",
+			"destinationPath": "/survey/2025",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-09",
+		"input": {
+			"linkText": "this page",
+			"surroundingText": "You can change your contact preferences on this page",
+			"destinationPath": "/account/prefs",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-10",
+		"input": {
+			"linkText": "Continue",
+			"surroundingText": "Continue",
+			"destinationPath": "/apply/step-2",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-11",
+		"input": {
+			"linkText": "Go",
+			"surroundingText": "Search the planning register. Go",
+			"destinationPath": "/planning/search",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-12",
+		"input": {
+			"linkText": "Download",
+			"surroundingText": "Download",
+			"destinationPath": "/files/doc-41",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-13",
+		"input": {
+			"linkText": "See more",
+			"surroundingText": "Photographs from the river clean-up day. See more",
+			"destinationPath": "/gallery/g9",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-14",
+		"input": {
+			"linkText": "Read more",
+			"surroundingText": "The library lending rules were revised in March. Read more",
+			"destinationPath": "/news/item-15",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear",
+		"secondLabel": "clear"
+	},
+	{
+		"id": "inv-15",
+		"input": {
+			"linkText": "Click here",
+			"surroundingText": "Click here",
+			"destinationPath": "/promo/a1",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": true
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-16",
+		"input": {
+			"linkText": "Info",
+			"surroundingText": "Info",
+			"destinationPath": "/info/x",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-17",
+		"input": {
+			"linkText": "www.example.test/forms",
+			"surroundingText": "Paper forms are listed at www.example.test/forms",
+			"destinationPath": "/forms",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear",
+		"secondLabel": "unclear"
+	},
+	{
+		"id": "inv-18",
+		"input": {
+			"linkText": "Here",
+			"surroundingText": "Here",
+			"destinationPath": "/misc/m3",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "unclear"
+	},
+	{
+		"id": "inv-19",
+		"input": {
+			"linkText": "Apply for a parking permit",
+			"surroundingText": "Residents can apply for a parking permit online.",
+			"destinationPath": "/permits/apply",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-20",
+		"input": {
+			"linkText": "Report a missed bin collection",
+			"surroundingText": "Report a missed bin collection",
+			"destinationPath": "/bins/missed",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-21",
+		"input": {
+			"linkText": "[3]",
+			"surroundingText": "The scheme cut waiting times by a third [3].",
+			"destinationPath": "/refs#3",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-22",
+		"input": {
+			"linkText": "Swimming pool opening hours",
+			"surroundingText": "Swimming pool opening hours",
+			"destinationPath": "/leisure/pool-hours",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-23",
+		"input": {
+			"linkText": "Read more about the garden scheme",
+			"surroundingText": "Volunteers visit once a week. Read more about the garden scheme",
+			"destinationPath": "/schemes/s3",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear",
+		"secondLabel": "clear"
+	},
+	{
+		"id": "inv-24",
+		"input": {
+			"linkText": "Annual survey results 2025 (PDF, 2 pages)",
+			"surroundingText": "Annual survey results 2025 (PDF, 2 pages)",
+			"destinationPath": "/files/survey-2025",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-25",
+		"input": {
+			"linkText": "Contact the housing team",
+			"surroundingText": "Contact the housing team",
+			"destinationPath": "/contact/housing",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear",
+		"secondLabel": "clear"
+	},
+	{
+		"id": "inv-26",
+		"input": {
+			"linkText": "Planning applications",
+			"surroundingText": "Planning applications",
+			"destinationPath": "/planning",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-27",
+		"input": {
+			"linkText": "Read more",
+			"surroundingText": "Library news. The lending rules were revised in March. Read more",
+			"destinationPath": "/news/item-15",
+			"sharedTextOnPage": true,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-28",
+		"input": {
+			"linkText": "Events at the community hall",
+			"surroundingText": "Events at the community hall",
+			"destinationPath": "/events",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-29",
+		"input": {
+			"linkText": "Change your contact preferences",
+			"surroundingText": "Change your contact preferences",
+			"destinationPath": "/account/prefs",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear"
+	},
+	{
+		"id": "inv-30",
+		"input": {
+			"linkText": "Council tax bands explained",
+			"surroundingText": "Council tax bands explained",
+			"destinationPath": "/tax/bands",
+			"sharedTextOnPage": false,
+			"sameTextOtherDestination": false
+		},
+		"label": "clear",
+		"secondLabel": "clear"
+	}
+]

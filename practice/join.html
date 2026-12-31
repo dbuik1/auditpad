@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Your details – Join the library – Fennick Libraries</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to main content</a>
+	<header>
+		<div class="practice-banner">
+			<p>Practice site for the Auditpad tutorial – it has accessibility errors on purpose. <a href="../index.html">Back to Auditpad</a></p>
+		</div>
+		<div class="masthead">
+			<a class="site-name" href="index.html">
+				<svg class="site-mark" viewBox="0 0 34 36" width="34" height="36" aria-hidden="true" focusable="false">
+					<rect class="mark-a" x="1" y="4" width="8" height="32"/>
+					<rect class="mark-b" x="11" y="0" width="8" height="36"/>
+					<rect class="mark-c" x="21" y="6" width="8" height="30" transform="rotate(-9 29 36)"/>
+				</svg>
+				Fennick Libraries
+			</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="events.html">Events</a></li>
+					<li><a href="search.html">Search the catalogue</a></li>
+					<li><a href="join.html" aria-current="page">Join the library</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main" tabindex="-1">
+		<div class="page-head">
+			<div class="wrap">
+				<p class="step">Step 1 of 3</p>
+				<h1>Your details</h1>
+				<p class="lede">Use made-up details. They stay in this browser tab.</p>
+			</div>
+		</div>
+
+		<div class="wrap split split-form">
+			<div>
+				<p class="form-error" id="join-error" hidden>There is a problem. Check the form and try again.</p>
+				<p>Fill in every field.</p>
+				<form id="join-form" action="join-check.html" method="get" novalidate>
+					<div class="field">
+						<label for="full-name">Full name</label>
+						<input type="text" id="full-name" autocomplete="name">
+					</div>
+					<div class="field">
+						<label for="email">Email address</label>
+						<span class="hint" id="email-hint">We send your card number here</span>
+						<input type="email" id="email" autocomplete="email" aria-describedby="email-hint" spellcheck="false">
+					</div>
+					<div class="field">
+						<label for="birth-year">Year of birth</label>
+						<span class="hint" id="birth-year-hint">For example, 1990</span>
+						<input class="input-short" type="text" id="birth-year" inputmode="numeric" autocomplete="bday-year" aria-describedby="birth-year-hint">
+					</div>
+					<div class="field">
+						<span class="field-label">Postcode</span>
+						<input class="input-short" type="text" id="postcode" autocomplete="postal-code">
+					</div>
+					<div class="field">
+						<label for="branch">Home branch</label>
+						<select id="branch">
+							<option>Central Library</option>
+							<option>Riverside</option>
+							<option>Hill Street</option>
+						</select>
+					</div>
+					<button class="button button-continue" type="submit">Continue</button>
+				</form>
+			</div>
+			<section class="aside" aria-labelledby="card-heading">
+				<h2 id="card-heading">With a card you can borrow</h2>
+				<ul class="ruled">
+					<li>15 items at a time, for three weeks</li>
+					<li>Titles from any branch, sent to yours</li>
+					<li>A library computer, for two hours a day</li>
+					<li>A sewing machine for a week, from Hill Street</li>
+				</ul>
+			</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>Fennick Libraries, Central Library, 12 Mill Lane, Fennick</p>
+			<p>Email <a href="mailto:hello@fennick-libraries.example">hello@fennick-libraries.example</a> or call 01632 960 214.</p>
+		</div>
+	</footer>
+	<script src="site.js"></script>
+</body>
+</html>

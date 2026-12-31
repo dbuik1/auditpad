@@ -1,0 +1,27 @@
+{
+	"schema": "fettle-profile",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "example-organisation",
+	"values": {
+		"assistiveTechnologies": ["JAWS", "NVDA", "VoiceOver", "Dragon", "Read&Write"],
+		"accessibilityStatementReviewMonths": 6,
+		"alternativeFormatContactPolicy": {
+			"minimumMethods": 2,
+			"recommendedMethods": 2,
+			"wording": {
+				"managerHint": "Add contact details for alternative-format requests. Two completed contact methods are needed so people can choose how to get in touch. Choose the methods first so only relevant fields are shown.",
+				"selectionLabel": "two required",
+				"chooseMethods": "Choose at least two contact methods.",
+				"chooseRemainingMethod": "Choose one more contact method – two are needed.",
+				"completeMethods": "Fill in each chosen contact method – two completed methods are needed.",
+				"missingExport": "No contact has two completed contact methods for alternative-format requests.",
+				"incompleteExport": "Contact {contact} has fewer than two completed contact methods."
+			}
+		},
+		"accentColours": {
+			"light": { "accent": "#1d4ed8", "accentFill": "#1d4ed8" },
+			"dark": { "accent": "#8ab4f8", "accentFill": "#8ab4f8" }
+		}
+	}
+}

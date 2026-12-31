@@ -1,0 +1,51 @@
+{
+	"schema": "fettle-question-pack",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "example-organisation",
+	"version": 1,
+	"description": "Example Organisation’s Auditpad pack shows all three operations. It removes two Android checks, rewords a check from the question bank and adds two checks of its own.",
+	"operations": [
+		{
+			"op": "remove",
+			"questionId": "q-p3-android-zoom"
+		},
+		{
+			"op": "remove",
+			"questionId": "q-p3-tts-android"
+		},
+		{
+			"op": "reword",
+			"questionId": "q-p2-visible-labels",
+			"text": "Does every field have a visible label and show the required format before someone types?",
+			"tip": "Placeholder text is not a label. Check the label stays on screen beside its field, and that date formats, password rules and required markers are given in text."
+		},
+		{
+			"op": "add",
+			"section": "p5-compliance",
+			"after": "q-p5-help-section",
+			"question": {
+				"id": "qx-exampleorg-plain-language",
+				"text": "Is the page free of unexplained jargon and abbreviations?",
+				"tip": "Use the organisation’s style guide and check that abbreviations are expanded on first use. Record failures as practice findings.",
+				"failOn": "no",
+				"passText": "The pages tested used plain language, with abbreviations expanded on first use."
+			}
+		},
+		{
+			"op": "add",
+			"section": "p3-magnification",
+			"after": "q-p3-magnification-level",
+			"question": {
+				"id": "qx-exampleorg-text-only-zoom",
+				"text": "Does the site stay usable with text-only zoom at 200% in the browsers the organisation supports?",
+				"tip": "Firefox: View → Zoom → Zoom Text Only, then 200%. Text must grow without loss of content or function – this contributes evidence to WCAG 1.4.4 Resize Text.",
+				"failOn": "no",
+				"criteria": [
+					"1.4.4"
+				],
+				"passText": "Text-only zoom at 200% enlarged the text without loss of content or functionality."
+			}
+		}
+	]
+}

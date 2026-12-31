@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab recorder frame shapes fixture</title>
+<style>
+	body { font: 16px Arial, sans-serif; margin: 12px; }
+	a, button { display: block; margin: 8px 0; }
+	iframe { display: block; border: 1px solid #666; margin: 8px 0; }
+</style>
+</head>
+<body>
+<a id="s-1" href="#one">Shape one</a>
+<iframe id="frame-tabindex" title="Frame with its own tab stop" tabindex="0" src="frame-a.html" width="320" height="110"></iframe>
+<a id="s-2" href="#two">Shape two</a>
+<iframe id="frame-empty" title="Frame with nothing focusable" src="frame-empty.html" width="320" height="60"></iframe>
+<a id="s-3" href="#three">Shape three</a>
+</body>
+</html>

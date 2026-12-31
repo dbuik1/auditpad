@@ -1,0 +1,31 @@
+{
+	"schema": "fettle-profile-overlay",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "example-organisation",
+	"values": {
+		"statementOrganisationName": "Replace with the organisation named in the statement",
+		"statementFeedbackContact": "Replace with the contact details for reporting accessibility problems",
+		"statementEmail": "accessibility@example.com",
+		"statementPhone": "01632 960000",
+		"statementTestedBy": "Replace with who carried out the test",
+		"statementImprovements": "Replace with how and when your organisation plans to improve accessibility",
+		"statementMethodology": "Replace with your standing description of how the website was tested.",
+		"statementOtherContact": "Replace with another way to get in touch, written as one line of the contact list",
+		"statementResponseDays": "10",
+		"statementUserContent": "Replace with your standing wording about content added by the website’s users.",
+		"statementAssurance": "Replace with how your organisation keeps the website accessible between audits.",
+		"statementStandardLinks": [
+			{
+				"label": "Replace with the link text",
+				"url": "https://www.example.com/accessibility"
+			}
+		],
+		"statementCustomSections": [
+			{
+				"heading": "Replace with the section heading",
+				"body": "Replace with the section text.\n\nA blank line starts a new paragraph."
+			}
+		]
+	}
+}

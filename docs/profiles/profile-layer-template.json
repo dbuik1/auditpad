@@ -1,0 +1,12 @@
+{
+	"schema": "fettle-profile",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "your-organisation",
+	"values": {
+		"assistiveTechnologies": ["Replace with each assistive technology your organisation tests with"],
+		"platforms": ["Replace with each platform your organisation tests on"],
+		"accessibilityStatementRequired": true,
+		"accessibilityStatementReviewMonths": 12
+	}
+}

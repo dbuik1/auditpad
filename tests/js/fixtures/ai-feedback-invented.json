@@ -1,0 +1,386 @@
+{
+	"schema": "fettle-ai-feedback-set",
+	"schemaVersion": 1,
+	"product": "workbench",
+	"exportedAt": "2026-10-06T09:00:00.000Z",
+	"containsAuditContent": true,
+	"records": [
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-01",
+			"product": "workbench",
+			"feature": "criterion-prose-polish",
+			"promptVersion": 3,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does every image have a text alternative?",
+				"answerState": "fail",
+				"reportText": "Images on the home page has no text alternative."
+			},
+			"output": {
+				"rewritten": "Images on the home page have no text alternative.",
+				"changes": [
+					"Corrected the verb."
+				],
+				"uncertain": false
+			},
+			"verdict": "useful",
+			"outcome": "accepted",
+			"events": [
+				{
+					"type": "accepted",
+					"at": "2026-10-06T09:00:00.000Z",
+					"rejectedChanges": [],
+					"totalChanges": 1
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"style": "example-organisation-style@1",
+			"mode": "house-style",
+			"repairs": 2
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-02",
+			"product": "workbench",
+			"feature": "criterion-prose-polish",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does every page have a title that names it?",
+				"answerState": "fail",
+				"reportText": "The title of the search page is Untitled."
+			},
+			"output": {
+				"rewritten": "The search page is titled Untitled, which is bad.",
+				"changes": [],
+				"uncertain": false
+			},
+			"verdict": "not-right",
+			"outcome": "dismissed",
+			"events": [
+				{
+					"type": "dismissed",
+					"at": "2026-10-06T09:00:00.000Z"
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"style": "neutral@1",
+			"mode": "house-style",
+			"repairs": 0
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-03",
+			"product": "workbench",
+			"feature": "criterion-prose-polish",
+			"promptVersion": 3,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Can every control be reached with the keyboard?",
+				"answerState": "fail",
+				"reportText": "The filter chips cannot be reached with Tab."
+			},
+			"output": {
+				"rewritten": "The filter chips cannot be reached with the Tab key.",
+				"changes": [],
+				"uncertain": false
+			},
+			"verdict": null,
+			"outcome": "edited-after-accept",
+			"events": [
+				{
+					"type": "accepted",
+					"at": "2026-10-06T09:00:00.000Z",
+					"rejectedChanges": [
+						1
+					],
+					"totalChanges": 2
+				},
+				{
+					"type": "edited-after-accept",
+					"at": "2026-10-06T09:00:00.000Z"
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"style": "neutral@1",
+			"mode": "proofread",
+			"repairs": 0
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-04",
+			"product": "workbench",
+			"feature": "finding-description-draft",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"component": "Date picker",
+				"observed": "Arrow keys did not move between days",
+				"impact": "Keyboard users cannot choose a date",
+				"mappedCriteria": [
+					"2.1.1"
+				]
+			},
+			"output": {
+				"description": "The date picker did not respond to the arrow keys.",
+				"missing_inputs": [],
+				"uncertain": false
+			},
+			"verdict": "useful",
+			"outcome": "inserted",
+			"events": [
+				{
+					"type": "inserted",
+					"at": "2026-10-06T09:00:00.000Z"
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"style": "neutral@1",
+			"mode": "house-style",
+			"repairs": 1
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-05",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does text have a contrast ratio of at least 4.5:1?",
+				"answerState": "fail",
+				"mappedCriteria": [
+					"1.4.3"
+				],
+				"reportText": "The site name in the header measured 2.1:1 against its background."
+			},
+			"output": {
+				"kind": "possible-exception",
+				"criterion": "1.4.3",
+				"grounding": "curated",
+				"exception_id": "1.4.3-logotype",
+				"evidence_quote": null,
+				"source": null,
+				"message": "Check whether the site name in the header is part of a logo.",
+				"field": "reportText"
+			},
+			"verdict": "useful",
+			"outcome": null,
+			"events": [],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "possible-exception",
+				"grounding": "curated",
+				"citedId": "1.4.3-logotype"
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-06",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does text have a contrast ratio of at least 4.5:1?",
+				"answerState": "fail",
+				"mappedCriteria": [
+					"1.4.3"
+				],
+				"reportText": "The site name in the header measured 2.1:1 against its background."
+			},
+			"output": {
+				"kind": "possible-exception",
+				"criterion": "1.4.3",
+				"grounding": "curated",
+				"exception_id": "1.4.3-large-text",
+				"evidence_quote": null,
+				"source": null,
+				"message": "Check whether the site name counts as large text.",
+				"field": "reportText"
+			},
+			"verdict": "not-right",
+			"outcome": "dismissed",
+			"events": [
+				{
+					"type": "dismissed",
+					"at": "2026-10-06T09:00:00.000Z"
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "possible-exception",
+				"grounding": "curated",
+				"citedId": "1.4.3-large-text"
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-07",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does text have a contrast ratio of at least 4.5:1?",
+				"answerState": "fail",
+				"mappedCriteria": [
+					"1.4.3"
+				],
+				"reportText": "The site name in the header measured 2.1:1 against its background."
+			},
+			"output": {
+				"kind": "missing-evidence",
+				"criterion": "1.4.3",
+				"grounding": "curated",
+				"exception_id": null,
+				"evidence_quote": null,
+				"source": null,
+				"message": "Check the screenshot evidence, which is not attached.",
+				"field": "screenshot"
+			},
+			"verdict": "useful",
+			"outcome": null,
+			"events": [],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "missing-evidence",
+				"grounding": "curated",
+				"citedId": ""
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-08",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does text have a contrast ratio of at least 4.5:1?",
+				"answerState": "fail",
+				"mappedCriteria": [
+					"1.4.3"
+				],
+				"reportText": "The site name in the header measured 2.1:1 against its background."
+			},
+			"output": {
+				"kind": "related-consideration",
+				"criterion": "1.4.3",
+				"grounding": "model",
+				"exception_id": null,
+				"evidence_quote": null,
+				"source": null,
+				"message": "Check whether the header text sits over an image.",
+				"field": null
+			},
+			"verdict": "not-right",
+			"outcome": null,
+			"events": [],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "related-consideration",
+				"grounding": "model",
+				"citedId": ""
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-09",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does text have a contrast ratio of at least 4.5:1?",
+				"answerState": "fail",
+				"mappedCriteria": [
+					"1.4.3"
+				],
+				"reportText": "The site name in the header measured 2.1:1 against its background."
+			},
+			"output": {
+				"kind": "scope-question",
+				"criterion": "1.4.3",
+				"grounding": "model",
+				"exception_id": null,
+				"evidence_quote": null,
+				"source": null,
+				"message": "Check whether the header text is decorative.",
+				"field": null
+			},
+			"verdict": null,
+			"outcome": "dismissed",
+			"events": [
+				{
+					"type": "dismissed",
+					"at": "2026-10-06T09:00:00.000Z"
+				}
+			],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "scope-question",
+				"grounding": "model",
+				"citedId": ""
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-10",
+			"product": "workbench",
+			"feature": "testing-coach",
+			"promptVersion": 2,
+			"model": "example/text-model",
+			"input": {
+				"questionText": "Does every page have a title that names it?",
+				"answerState": "pass",
+				"mappedCriteria": [
+					"2.4.2"
+				],
+				"reportText": "Every sample page had a title naming the page and the site."
+			},
+			"output": {
+				"notes": []
+			},
+			"verdict": null,
+			"outcome": null,
+			"events": [],
+			"recordedAt": "2026-10-06T09:00:00.000Z",
+			"updatedAt": "2026-10-06T09:00:00.000Z",
+			"coach": {
+				"kind": "",
+				"grounding": "curated",
+				"citedId": ""
+			}
+		},
+		{
+			"schema": "fettle-ai-feedback",
+			"schemaVersion": 1,
+			"id": "fb-invented-11",
+			"feature": "not-a-feature",
+			"output": {},
+			"verdict": "useful",
+			"events": []
+		}
+	]
+}

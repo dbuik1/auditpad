@@ -1,0 +1,35 @@
+/* The Workbench's reading settings on the hosted pages. reading-settings.js
+   puts the stored settings on <html> before first paint; a default writes
+   no attribute, so nothing here applies until a person chooses. Code keeps
+   its monospace face. */
+html[data-reading-font='device'] body,
+html[data-reading-font='device'] body :not(code, pre, kbd, samp) { font-family: system-ui, sans-serif; }
+html[data-reading-font='browser'] body,
+html[data-reading-font='browser'] body :not(code, pre, kbd, samp) { font-family: sans-serif; }
+
+html[data-reading-size='112.5'] { font-size: 112.5%; }
+html[data-reading-size='125'] { font-size: 125%; }
+html[data-reading-size='150'] { font-size: 150%; }
+html[data-reading-size='175'] { font-size: 175%; }
+html[data-reading-size='200'] { font-size: 200%; }
+
+html[data-reading-spacing='wider'] * {
+	line-height: 1.5 !important;
+	letter-spacing: 0.12em !important;
+	word-spacing: 0.16em !important;
+}
+html[data-reading-spacing='wider'] p:not(:last-child) { margin-block-end: 2em !important; }
+html[data-reading-spacing='widest'] * {
+	line-height: 2 !important;
+	letter-spacing: 0.18em !important;
+	word-spacing: 0.32em !important;
+}
+html[data-reading-spacing='widest'] p:not(:last-child) { margin-block-end: 2.5em !important; }
+
+html[data-reading-motion='reduce'] *,
+html[data-reading-motion='reduce'] *::before,
+html[data-reading-motion='reduce'] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}

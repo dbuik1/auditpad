@@ -1,0 +1,20 @@
+# The bundled WCAG 2.2 sources for the Testing coach. Pinned to one build.
+#
+# vendor/wcag-sources.js holds text taken from the W3C documents named
+# here. tools/build-wcag-sources.js checks the committed file against the
+# digest below, and with --refresh fetches the sources again and rewrites
+# both files. tests/js/smoke_dependency_manifest.js holds the file, this
+# manifest and docs/DEPENDENCIES.md to each other.
+#
+# To move the pin: run `node tools/build-wcag-sources.js --refresh`, update
+# the inventory row, raise the Testing coach's prompt version in
+# fettle-ai.js, then run the smoke above.
+wcag-version 2.2
+wcag-date    2024-12-12
+source       https://www.w3.org/TR/2024/REC-WCAG22-20241212/
+source       https://www.w3.org/WAI/WCAG22/Understanding/
+licence      https://www.w3.org/copyright/document-license-2023/
+retrieved    2026-10-06
+passages     926
+content      sha256:4ed530788f34d112e228bb5880f617c09842097ad5fd8807c2f6be44e8ed2e5d
+file         wcag-sources.js  sha256:952cd8a8ddf54d97278473818b18fd720d36b8165c5ebbeac370418dd0ea310d

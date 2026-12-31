@@ -1,0 +1,197 @@
+{
+	"format": "fettle-practice-answers",
+	"version": 1,
+	"site": "Fennick Libraries",
+	"standard": "WCAG 2.2 AA",
+	"axeRulesMeaning": "The axe-core rules, from its default rule set, that report each failure. An empty list means only a person testing finds it.",
+	"alsoFailsMeaning": "Other criteria the same fault fails, where there are any. One finding can name them all.",
+	"looksWrongButPassesMeaning": "Things a tester may be tempted to report that meet WCAG 2.2 AA.",
+	"pages": [
+		{ "path": "index.html", "title": "Home", "kind": "home" },
+		{ "path": "events.html", "title": "Events", "kind": "content with a data table" },
+		{ "path": "search.html", "title": "Search the catalogue", "kind": "search results" },
+		{ "path": "join.html", "title": "Join the library – your details", "kind": "form, step 1 of 3" },
+		{ "path": "join-check.html", "title": "Join the library – check your details", "kind": "form, step 2 of 3" },
+		{ "path": "join-done.html", "title": "Join the library – card created", "kind": "form, step 3 of 3, with no failures" }
+	],
+	"failures": [
+		{
+			"id": "home-image-alt",
+			"page": "index.html",
+			"element": ".hero-picture",
+			"criterion": "1.1.1",
+			"criterionName": "Non-text Content",
+			"checkId": "q-p1-alttext-exists",
+			"axeRules": ["image-alt"],
+			"description": "The picture of people reading in the library has no alt attribute, so a screen reader reads its file name or nothing.",
+			"howToFind": "Read the page with a screen reader, or inspect the image and look for an alt attribute."
+		},
+		{
+			"id": "home-skip-link",
+			"page": "index.html",
+			"element": ".skip-link",
+			"criterion": "2.4.1",
+			"criterionName": "Bypass Blocks",
+			"checkId": "q-p2-skip-link",
+			"axeRules": ["skip-link", "region"],
+			"description": "Skip to main content points at #main, which this page does not have, so it moves neither focus nor the view.",
+			"howToFind": "Press Tab once, then Enter, then Tab again: focus lands on Back to Auditpad in the header, not in the main content."
+		},
+		{
+			"id": "events-heading-skip",
+			"page": "events.html",
+			"element": "h3.section-title",
+			"criterion": "1.3.1",
+			"criterionName": "Info and Relationships",
+			"checkId": "q-p4-heading-markup",
+			"axeRules": ["heading-order"],
+			"description": "Weekly groups is a peer of the h2 sections after it, and looks like one, but its heading is an h3 straight after the h1.",
+			"howToFind": "Open the screen reader's headings list, or a headings bookmarklet, and compare the levels with how the page looks."
+		},
+		{
+			"id": "events-table-headers",
+			"page": "events.html",
+			"element": ".table-head td",
+			"criterion": "1.3.1",
+			"criterionName": "Info and Relationships",
+			"checkId": "q-p4-table-headers",
+			"axeRules": [],
+			"description": "The weekly groups table's header row is made of ordinary td cells styled bold, so no cell is announced with its column header.",
+			"howToFind": "Move through the table cell by cell with a screen reader's table commands: it says Monday, not Day, Monday."
+		},
+		{
+			"id": "events-hours-reflow",
+			"page": "events.html",
+			"element": ".hours li",
+			"criterion": "1.4.10",
+			"criterionName": "Reflow",
+			"checkId": "q-p3-reflow",
+			"axeRules": [],
+			"description": "Each row of Central Library opening times has a fixed width of 356 CSS pixels, so at 320 CSS pixels wide the closing times are cut off and the page scrolls sideways to show them. On most phones the rows fit.",
+			"howToFind": "Set a 1280 pixel wide window to 400% zoom, or the browser's responsive view to 320 pixels wide, and scroll to the opening times."
+		},
+		{
+			"id": "events-french-language",
+			"page": "events.html",
+			"element": "#french-heading + p",
+			"criterion": "3.1.2",
+			"criterionName": "Language of Parts",
+			"checkId": "q-p5-language-parts",
+			"axeRules": [],
+			"description": "The first paragraph of French story time is in French, but nothing in the code says so, so a screen reader reads it with English pronunciation.",
+			"howToFind": "Listen to the paragraph with a screen reader, or inspect it and look for a lang attribute."
+		},
+		{
+			"id": "search-page-title",
+			"page": "search.html",
+			"element": "head",
+			"criterion": "2.4.2",
+			"criterionName": "Page Titled",
+			"checkId": "q-p1-page-title",
+			"axeRules": ["document-title"],
+			"description": "The search page has no title element, so its browser tab shows the address and a screen reader announces no page name.",
+			"howToFind": "Look at the browser tab's name, or listen to what the screen reader says when the page loads."
+		},
+		{
+			"id": "search-link-contrast",
+			"page": "search.html",
+			"element": ".reserve-link",
+			"criterion": "1.4.3",
+			"criterionName": "Contrast (Minimum)",
+			"checkId": "q-p1-text-contrast",
+			"axeRules": ["color-contrast"],
+			"description": "Each result's Reserve link is a pale green, about 3.3:1 against the page in light mode and 3.2:1 in dark mode. The criterion asks for 4.5:1 for text this size.",
+			"howToFind": "Check the Reserve link colour against the page background with a contrast checker."
+		},
+		{
+			"id": "search-colour-only",
+			"page": "search.html",
+			"element": ".stock-dot",
+			"criterion": "1.4.1",
+			"criterionName": "Use of Color",
+			"alsoFails": ["1.1.1"],
+			"checkId": "q-p1-color-only",
+			"axeRules": [],
+			"description": "Whether a branch has a title on the shelf or on loan is shown only by a green or red dot beside the branch name.",
+			"howToFind": "View the results in greyscale, or listen with a screen reader: nothing says which titles are on loan."
+		},
+		{
+			"id": "join-postcode-label",
+			"page": "join.html",
+			"element": "#postcode",
+			"criterion": "4.1.2",
+			"criterionName": "Name, Role, Value",
+			"alsoFails": ["1.3.1"],
+			"checkId": "q-p4-name-role-value",
+			"axeRules": ["label"],
+			"description": "Postcode is shown above its field but is not a label tied to it, so the field has no accessible name.",
+			"howToFind": "Tab into the postcode field with a screen reader on: it announces edit text with no name. Clicking the word Postcode does not move into the field either."
+		},
+		{
+			"id": "join-error-unlinked",
+			"page": "join.html",
+			"element": "#join-error",
+			"criterion": "3.3.1",
+			"criterionName": "Error Identification",
+			"alsoFails": ["3.3.3", "4.1.3"],
+			"checkId": "q-p2-error-identification",
+			"axeRules": [],
+			"description": "A missing or wrongly formatted answer brings up one message above the form. It names no field, is not announced and does not move focus.",
+			"howToFind": "Leave the email address empty, select Continue, and listen and look for which field is wrong."
+		},
+		{
+			"id": "join-focus-hidden",
+			"page": "join.html",
+			"element": ".button-continue",
+			"criterion": "2.4.7",
+			"criterionName": "Focus Visible",
+			"checkId": "q-p2-focus-visible",
+			"axeRules": [],
+			"description": "The Continue button shows no focus indicator, so a keyboard user cannot see when it has focus.",
+			"howToFind": "Tab through the form: the outline seen on every other control does not appear on Continue."
+		},
+		{
+			"id": "check-div-button",
+			"page": "join-check.html",
+			"element": "#change-details",
+			"criterion": "2.1.1",
+			"criterionName": "Keyboard",
+			"alsoFails": ["4.1.2"],
+			"checkId": "q-p2-keyboard-access",
+			"axeRules": [],
+			"description": "Change your details is a div that answers a click only. Tab never reaches it, so a keyboard user cannot go back to change an answer.",
+			"howToFind": "Fill in step 1, continue, then Tab through the check page: focus goes from the last navigation link to Create library card."
+		},
+		{
+			"id": "check-button-name",
+			"page": "join-check.html",
+			"element": "button[aria-label]",
+			"criterion": "2.5.3",
+			"criterionName": "Label in Name",
+			"checkId": "q-p4-label-in-name",
+			"axeRules": ["label-content-name-mismatch"],
+			"description": "The button reads Create library card but its accessible name is Submit application, so saying click Create library card to voice control does nothing.",
+			"howToFind": "Speak the button's visible words to voice control, or compare them with what a screen reader announces."
+		}
+	],
+	"looksWrongButPasses": [
+		{
+			"id": "home-cover-alt",
+			"page": "index.html",
+			"element": ".shelf-cover img",
+			"criterion": "1.1.1",
+			"criterionName": "Non-text Content",
+			"description": "The book covers have an empty alt attribute. They add nothing to the title linked under each one, so a screen reader is right to skip them. The covers on the search page work the same way.",
+			"howToCheck": "Compare them with the large picture above, which has no alt attribute at all."
+		},
+		{
+			"id": "search-reserve-links",
+			"page": "search.html",
+			"element": ".reserve-link",
+			"criterion": "2.4.4",
+			"criterionName": "Link Purpose (In Context)",
+			"description": "Every link reads Reserve, but each is in the same list item as its book's title, which gives its purpose. Naming the book in the link would be better, and Level AAA asks for it, but this passes. The links' contrast is a separate failure.",
+			"howToCheck": "Inspect a Reserve link and find the list item around it: the title is inside."
+		}
+	]
+}

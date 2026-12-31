@@ -1,0 +1,5 @@
+{
+	"schema": "fettle-report-kit-layout",
+	"schemaVersion": 1,
+	"extends": "twelve-area"
+}

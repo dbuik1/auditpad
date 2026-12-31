@@ -1,0 +1,88 @@
+[
+	{
+		"name": "an automated finding with a screenshot needs nothing",
+		"audit": { "findings": [{ "section": "p1-automated", "screenshotState": "lost", "images": ["data:image/png;base64,iVBORw0KGgo="] }] },
+		"imageDisclosure": { "required": 0, "disclosed": 0 }
+	},
+	{
+		"name": "an automated finding with no recorded state still needs a screenshot",
+		"audit": { "findings": [{ "section": "p1-automated" }] },
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	},
+	{
+		"name": "no screenshot yet (lost) still needs a screenshot",
+		"audit": { "findings": [{ "section": "p1-automated", "screenshotState": "lost" }] },
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	},
+	{
+		"name": "lost recorded on the screenshot evidence still needs a screenshot",
+		"audit": { "findings": [{ "section": "p1-automated", "screenshotEvidence": { "state": "lost" } }] },
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	},
+	{
+		"name": "present without an image still needs a screenshot",
+		"audit": { "findings": [{ "section": "p1-automated", "screenshotState": "present" }] },
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	},
+	{
+		"name": "failed, unsupported and declined captures disclose the gap",
+		"audit": { "findings": [
+			{ "section": "p1-automated", "screenshotState": "failed" },
+			{ "section": "p1-automated", "screenshotState": "unsupported" },
+			{ "section": "p1-automated", "screenshotEvidence": { "state": "declined" } }
+		] },
+		"imageDisclosure": { "required": 3, "disclosed": 3 }
+	},
+	{
+		"name": "no screenshot needed removes the requirement",
+		"audit": { "findings": [{ "section": "p1-automated", "screenshotState": "not-required" }] },
+		"imageDisclosure": { "required": 0, "disclosed": 0 }
+	},
+	{
+		"name": "findings outside the automated section are not counted",
+		"audit": { "findings": [{ "section": "p2-manual", "screenshotState": "lost" }] },
+		"imageDisclosure": { "required": 0, "disclosed": 0 }
+	},
+	{
+		"name": "no screenshot yet on a failing screenshot-required answer still needs a screenshot",
+		"audit": {
+			"criteriaSnapshot": { "q-shot": { "screenshotRequired": true, "failOn": "yes" }, "q-plain": { "failOn": "yes" } },
+			"checklist": { "q-shot": { "answer": "yes", "screenshotState": "lost" }, "q-plain": { "answer": "yes" } }
+		},
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	},
+	{
+		"name": "a failed capture on a failing screenshot-required answer discloses the gap",
+		"audit": {
+			"criteriaSnapshot": { "q-shot": { "screenshotRequired": true, "failOn": "yes" } },
+			"checklist": { "q-shot": { "answer": "yes", "screenshotState": "failed" } }
+		},
+		"imageDisclosure": { "required": 1, "disclosed": 1 }
+	},
+	{
+		"name": "a passing screenshot-required answer needs nothing",
+		"audit": {
+			"criteriaSnapshot": { "q-shot": { "screenshotRequired": true, "failOn": "yes" } },
+			"checklist": { "q-shot": { "answer": "no", "screenshotState": "lost" } }
+		},
+		"imageDisclosure": { "required": 0, "disclosed": 0 }
+	},
+	{
+		"name": "only unresolved review items with a failed capture count, disclosed by the disposition",
+		"audit": {
+			"reportReadinessOptions": { "unresolvedReviewDisposition": "appendix" },
+			"scannerReviewItems": [
+				{ "disposition": "unresolved", "screenshotState": "failed" },
+				{ "disposition": "unresolved", "screenshotState": "lost" },
+				{ "disposition": "unresolved" },
+				{ "disposition": "confirmed", "screenshotState": "failed" }
+			]
+		},
+		"imageDisclosure": { "required": 1, "disclosed": 1 }
+	},
+	{
+		"name": "an unresolved review item with a failed capture needs a disposition",
+		"audit": { "scannerReviewItems": [{ "disposition": "unresolved", "screenshotState": "unsupported" }] },
+		"imageDisclosure": { "required": 1, "disclosed": 0 }
+	}
+]

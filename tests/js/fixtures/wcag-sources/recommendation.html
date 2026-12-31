@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invented fixture – a specification in the shape the build tool reads</title>
+</head>
+<body>
+<!-- Invented wording throughout. Only the markup shape mirrors the source the
+     build tool reads: a section per criterion whose id is the criterion's
+     fragment, a numbered heading with a permalink, links out to other
+     documents, a level line, definition links, notes with a marker, and a
+     glossary of dt/dd pairs holding a dfn. -->
+<div class="head">
+	<p class="copyright">Copyright © 2001 Example Standards Body. Fixture terms apply.</p>
+</div>
+<main>
+<section id="sample-alpha" class="guideline">
+	<div class="header-wrapper"><h4 id="x1-1-1-sample-alpha"><bdi class="secno">Success Criterion 1.1.1 </bdi>Sample Alpha</h4><a class="self-link" href="#sample-alpha" aria-label="Permalink for Section 1.1.1"></a></div>
+	<div class="doclinks"><a href="https://example.org/understanding/sample-alpha.html">Understanding Sample Alpha</a> <span class="screenreader">|</span> <br><a href="https://example.org/quickref/#sample-alpha">How to Meet Sample Alpha</a></div>
+	<p class="conformance-level">(Level A)</p>
+	<p>Every   <a href="#dfn-fixture-widget" class="internalDFN">fixture
+		widget</a> shows a green lamp, except in the cases below.
+	</p>
+	<dl>
+		<dt>Workshop</dt>
+		<dd>
+			<p>A widget on the workshop bench needs no lamp.</p>
+		</dd>
+		<dt>Spare</dt>
+		<dd>
+			<p>A spare widget kept in a <a href="#dfn-storage-crate" class="internalDFN">storage crate</a> needs no lamp.</p>
+		</dd>
+	</dl>
+	<div class="note" id="issue-container-generatedID-1"><div role="heading" class="note-title marker" id="h-note-1" aria-level="5"><span>Note 1</span></div><p class="">A lamp that blinks counts as a lamp.</p></div>
+	<div class="note" id="issue-container-generatedID-2"><div role="heading" class="note-title marker" id="h-note-2" aria-level="5"><span>Note 2</span></div><p class="">Paint is not a lamp.</p></div>
+</section>
+<section id="sample-beta" class="guideline">
+	<div class="header-wrapper"><h4 id="x1-4-3-sample-beta"><bdi class="secno">Success Criterion 1.4.3 </bdi>Sample Beta (Minimum)</h4><a class="self-link" href="#sample-beta" aria-label="Permalink for Section 1.4.3"></a></div>
+	<div class="doclinks"><a href="https://example.org/understanding/sample-beta.html">Understanding Sample Beta</a></div>
+	<p class="conformance-level">(Level AA)</p>
+	<p class="change">New</p>
+	<p>The lamp on a <a href="#dfn-fixture-widget" class="internalDFN">fixture widget</a> is at least twice as bright as its casing.</p>
+</section>
+<section id="sample-gamma" class="guideline">
+	<div class="header-wrapper"><h4 id="x2-4-13-sample-gamma"><bdi class="secno">Success Criterion 2.4.13 </bdi>Sample Gamma</h4></div>
+	<p class="conformance-level">(Level AAA)</p>
+	<p>The lamp is visible from the far wall.</p>
+</section>
+<section id="glossary">
+	<h2>Glossary</h2>
+	<dl class="termlist">
+		<dt><dfn id="dfn-fixture-widget" tabindex="0">fixture widget</dfn></dt>
+		<dd>
+			<p>a part made up for this test, where</p>
+			<ul>
+				<li>it has a casing, and</li>
+				<li>it has a lamp.</li>
+			</ul>
+			<div class="note" id="issue-container-generatedID-3"><div role="heading" class="note-title marker" id="h-note-3" aria-level="3"><span>Note</span></div><p class="">A drawing of a widget is not a widget.</p></div>
+			<aside class="example" id="example-1"><div class="marker"><span>Example</span></div><p>A widget bolted to the test rig.</p></aside>
+		</dd>
+		<dt><dfn id="dfn-storage-crate" tabindex="0">storage crate</dfn></dt>
+		<dd>
+			<p>a closed box that holds spare parts</p>
+		</dd>
+		<dt><dfn id="dfn-unused-term" tabindex="0">unused term</dfn></dt>
+		<dd>
+			<p>a term no criterion in this fixture links</p>
+		</dd>
+	</dl>
+</section>
+</main>
+</body>
+</html>

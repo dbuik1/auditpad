@@ -1,0 +1,68 @@
+[
+	{
+		"name": "missing report requirements stay draft",
+		"signals": {
+			"finalSummary": { "present": false },
+			"unresolvedReviews": { "count": 2, "disposition": "" },
+			"templateAnchors": { "status": "not-checked", "errorCount": 0 },
+			"imageDisclosure": { "required": 2, "disclosed": 1 }
+		},
+		"status": "draft",
+		"issues": ["final-summary-missing", "unresolved-review-disposition-missing", "image-disclosure-incomplete"]
+	},
+	{
+		"name": "content complete before template validation is review ready",
+		"signals": {
+			"finalSummary": { "present": true },
+			"unresolvedReviews": { "count": 0, "disposition": "" },
+			"templateAnchors": { "status": "not-checked", "errorCount": 0 },
+			"imageDisclosure": { "required": 1, "disclosed": 1 }
+		},
+		"status": "review-ready",
+		"issues": []
+	},
+	{
+		"name": "unresolved records cannot be declared resolved",
+		"signals": {
+			"finalSummary": { "present": true },
+			"unresolvedReviews": { "count": 1, "disposition": "resolved" },
+			"templateAnchors": { "status": "passed", "errorCount": 0 },
+			"imageDisclosure": { "required": 0, "disclosed": 0 }
+		},
+		"status": "draft",
+		"issues": ["unresolved-review-disposition-missing"]
+	},
+	{
+		"name": "validated report requirements are publication ready",
+		"signals": {
+			"finalSummary": { "present": true },
+			"unresolvedReviews": { "count": 1, "disposition": "appendix" },
+			"templateAnchors": { "status": "passed", "errorCount": 0 },
+			"imageDisclosure": { "required": 3, "disclosed": 3 }
+		},
+		"status": "publication-ready",
+		"issues": []
+	},
+	{
+		"name": "leaving unresolved reviews out of the report is a decision",
+		"signals": {
+			"finalSummary": { "present": true },
+			"unresolvedReviews": { "count": 4, "disposition": "omit" },
+			"templateAnchors": { "status": "passed", "errorCount": 0 },
+			"imageDisclosure": { "required": 1, "disclosed": 1 }
+		},
+		"status": "publication-ready",
+		"issues": []
+	},
+	{
+		"name": "invalid template stays draft",
+		"signals": {
+			"finalSummary": { "present": true },
+			"unresolvedReviews": { "count": 0, "disposition": "" },
+			"templateAnchors": { "status": "failed", "errorCount": 2 },
+			"imageDisclosure": { "required": 0, "disclosed": 0 }
+		},
+		"status": "draft",
+		"issues": ["template-anchors-not-ready"]
+	}
+]

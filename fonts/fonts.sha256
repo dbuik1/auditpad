@@ -1,0 +1,16 @@
+# Bundled webfonts and the stylesheet generated from them, hash-pinned.
+# tools/fetch_fonts.py verifies every download and the rendered stylesheet
+# against this list and refuses anything that differs; run it with
+# --refresh to accept new files and rewrite the list. tests/js/smoke_offline_capability.js
+# holds the committed files to these digests, and requires every font,
+# licence file and fonts.css in fonts/ to be listed.
+7dae0c6c66af1aec82e096186aeb1f0e6fa36ab8061ed65422f2b7daf4dd93f3  atkinson-hyperlegible-next-normal-200-800-latin-ext.woff2
+18b2a1a39a2fa298b0ba5390aca68462669826c90925656f1c1f6796e0e1bbaf  atkinson-hyperlegible-next-normal-200-800-latin.woff2
+5d18d31d23ada61ebee1d589b11d5da30db9e158f589d5e35221ba2b1a45de54  dm-sans-normal-300-700-latin-ext.woff2
+ca72d2bcea8f4daa783dbdfa2d9b46068c3ce38168e05918fb867aa453b4f890  dm-sans-normal-300-700-latin.woff2
+db5ff4db83e580426280e9337a58dc57d3a83784a1b03ad80914651594441d52  jetbrains-mono-normal-400-latin-ext.woff2
+83c005d49d8a6a50474c73a5a36ac0468076e9c4a29da7bdb14995d80560a5be  jetbrains-mono-normal-400-latin.woff2
+aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030  OFL-atkinsonhyperlegiblenext.txt
+9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1  OFL-dmsans.txt
+b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d  OFL-jetbrainsmono.txt
+679ad36eaab1e916af48164cfe198c6cc71beca09bdcc9bfcc81f864cfa469b3  fonts.css

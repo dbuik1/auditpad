@@ -1,0 +1,1485 @@
+{
+	"schemaVersion": 1,
+	"supportPolicy": {
+		"minimumMinorReleases": 2,
+		"minimumDocumentedMigrationCycles": 1,
+		"removalRequires": [
+			"a tested migration or an explicit no-migration disposition",
+			"fixture-backed usage evidence or explicit product-owner approval",
+			"release-note and package-manifest updates"
+		]
+	},
+	"entries": [
+		{
+			"id": "report-readiness-contract",
+			"kind": "document-identifier",
+			"value": "fettle-report-readiness",
+			"owner": "Workbench and Report Kit",
+			"purpose": "Classifies draft, report-review and publication readiness consistently across JavaScript and Python.",
+			"introduced": "report-readiness-version-1",
+			"tests": ["tests/js/smoke_report_readiness.js", "tests/python/smoke_report_readiness.py", "tests/python/smoke_report_generator.py"],
+			"retirement": "Protected until the support policy is met and every supported readiness version has a cross-runtime migration."
+		},
+		{
+			"id": "report-readiness-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Initial shared report-readiness classification and issue-code contract.",
+			"introduced": "report-readiness-version-1",
+			"tests": ["tests/js/smoke_report_readiness.js", "tests/python/smoke_report_readiness.py"],
+			"retirement": "Protected until the support policy is met and version-1 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "workbench-audit-schema",
+			"kind": "document-identifier",
+			"value": "fettle-workbench-audit",
+			"owner": "Workbench and Report Kit",
+			"purpose": "Identifies versioned whole-audit documents independently of product display names.",
+			"introduced": "workbench-schema-version-1",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js"],
+			"retirement": "Protected until the support policy is met and every supported whole-audit version has a tested migration."
+		},
+		{
+			"id": "workbench-audit-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Initial explicit schema version for Auditpad Workbench whole-audit documents.",
+			"introduced": "workbench-schema-version-1",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js", "tests/python/smoke_report_generator.py"],
+			"retirement": "Protected until the support policy is met and version-1 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "workbench-audit-version-2",
+			"kind": "document-version",
+			"value": 2,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Adds the accessibility-statement inputs and the verification round's review-feedback list. Stamped only on documents that carry either, so plain audits stay version 1.",
+			"introduced": "workbench-schema-version-2",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js"],
+			"retirement": "Protected until the support policy is met and version-2 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "workbench-audit-version-3",
+			"kind": "document-version",
+			"value": 3,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Adds the retest's provenance layer: the earlier audit export the audit was started from, its failing-criteria snapshot and, when recorded, its failing issues (baseIssues). Stamped only on documents that carry it, so non-retest audits stay on the lower versions.",
+			"introduced": "workbench-schema-version-3",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js", "tests/js/smoke_annual_retest.js"],
+			"retirement": "Protected until the support policy is met and version-3 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "workbench-audit-version-4",
+			"kind": "document-version",
+			"value": 4,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Adds the \"Could not test\" answer (answer \"untested\" with its untestedReason) and the untestedCombinations list on a checklist record. Stamped only on documents that carry either, because an older reader would print them as a pass.",
+			"introduced": "workbench-schema-version-4",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js", "tests/js/smoke_not_tested_answer.js"],
+			"retirement": "Protected until the support policy is met and version-4 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "workbench-audit-version-5",
+			"kind": "document-version",
+			"value": 5,
+			"owner": "Workbench and Report Kit",
+			"purpose": "Adds the WCAG-EM method record: a sample page's selection (random) and selectionReason, the processes list, conformanceRequirements and the method details in projectDetails. Stamped only on documents that carry any of them, because an older reader would drop the random sample and the processes.",
+			"introduced": "workbench-schema-version-5",
+			"tests": ["tests/js/smoke_workbench_audit_schema.js", "tests/js/smoke_wcag_em_method.js"],
+			"retirement": "Protected until the support policy is met and version-5 fixtures have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "profile-schema",
+			"kind": "document-identifier",
+			"value": "fettle-profile",
+			"owner": "Workbench",
+			"purpose": "Identifies versioned profile layer documents composed over the neutral defaults.",
+			"introduced": "profile-version-1",
+			"tests": ["tests/js/smoke_profile_layers.js"],
+			"retirement": "Protected until the support policy is met and every supported profile version has a tested migration."
+		},
+		{
+			"id": "profile-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Workbench",
+			"purpose": "Initial profile layer document version: jurisdiction, organisation and audit overrides of the typed content-profile values.",
+			"introduced": "profile-version-1",
+			"tests": ["tests/js/smoke_profile_layers.js"],
+			"retirement": "Protected until the support policy is met and version-1 documents have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "scanner-export-format",
+			"kind": "protocol-identifier",
+			"value": "accessibility-audit-scanner-export",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies Scanner merge-import envelopes across product renames.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_export_shape.js", "tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Protected until the support policy is met and every supported Scanner export has a tested migration."
+		},
+		{
+			"id": "scanner-export-version-1",
+			"kind": "protocol-version",
+			"value": 1,
+			"owner": "Scanner and Workbench",
+			"purpose": "Plain Scanner scan exports without guided checklist answers.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_export_shape.js", "tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Protected until the support policy is met and version-1 fixtures have an explicit migration or removal approval."
+		},
+		{
+			"id": "scanner-export-version-2",
+			"kind": "protocol-version",
+			"value": 2,
+			"owner": "Scanner and Workbench",
+			"purpose": "Scanner exports that include guided checklist answers.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_export_shape.js", "tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Protected until the support policy is met and version-2 fixtures have an explicit migration or removal approval."
+		},
+		{
+			"id": "scanner-export-people-content",
+			"kind": "protocol-field",
+			"value": "peopleContent",
+			"owner": "Scanner and Workbench",
+			"purpose": "Optional list of people-content records, each with id, pageId, who, kinds and pictureText. Scanner keeps page URLs or site-wide in session.guided.peopleContent. Export maps URLs to sample page IDs and Workbench import maps those IDs to its own sample.",
+			"introduced": "scanner-log-menu",
+			"tests": ["extension/tests/smoke_guided.js", "tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Keep reading supported envelopes and preserve existing records across storage migrations."
+		},
+		{
+			"id": "scanner-bridge-attribute",
+			"kind": "protocol-identifier",
+			"value": "data-a11y-workbench",
+			"owner": "Scanner and Workbench",
+			"purpose": "The attribute the Workbench sets to 1 on its page root. The Scanner reads it to recognise a Workbench tab before it sends an export or asks for pages.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_cross_product_contracts.js", "tests/js/smoke_workbench_bridge.js", "extension/tests/smoke_bridge_copy.js"],
+			"retirement": "Rename only by changing extension/content/bridge.js and script.js in the same release and keeping the old name answered on both sides until the support policy is met: an installed Scanner and a hosted Workbench update separately."
+		},
+		{
+			"id": "scanner-bridge-export-message",
+			"kind": "protocol-identifier",
+			"value": "a11y-scanner-export",
+			"owner": "Scanner and Workbench",
+			"purpose": "The window message type that carries a Scanner export into a Workbench tab for the auditor to accept.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_cross_product_contracts.js", "tests/js/smoke_workbench_bridge.js", "extension/tests/smoke_bridge_copy.js"],
+			"retirement": "Rename only by changing extension/content/bridge.js and script.js in the same release and keeping the old name answered on both sides until the support policy is met: an installed Scanner and a hosted Workbench update separately."
+		},
+		{
+			"id": "scanner-bridge-import-result-message",
+			"kind": "protocol-identifier",
+			"value": "a11y-workbench-import-result",
+			"owner": "Scanner and Workbench",
+			"purpose": "The window message type the Workbench replies with after an export is accepted, declined or refused.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_cross_product_contracts.js", "tests/js/smoke_workbench_bridge.js", "extension/tests/smoke_bridge_copy.js"],
+			"retirement": "Rename only by changing extension/content/bridge.js and script.js in the same release and keeping the old name answered on both sides until the support policy is met: an installed Scanner and a hosted Workbench update separately."
+		},
+		{
+			"id": "scanner-bridge-request-pages-message",
+			"kind": "protocol-identifier",
+			"value": "a11y-scanner-request-pages",
+			"owner": "Scanner and Workbench",
+			"purpose": "The window message type by which the Scanner asks a Workbench tab for its sample pages.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_cross_product_contracts.js", "tests/js/smoke_workbench_bridge.js", "extension/tests/smoke_bridge_copy.js"],
+			"retirement": "Rename only by changing extension/content/bridge.js and script.js in the same release and keeping the old name answered on both sides until the support policy is met: an installed Scanner and a hosted Workbench update separately."
+		},
+		{
+			"id": "scanner-bridge-pages-message",
+			"kind": "protocol-identifier",
+			"value": "a11y-workbench-pages",
+			"owner": "Scanner and Workbench",
+			"purpose": "The window message type the Workbench replies with, carrying its sample pages.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_cross_product_contracts.js", "tests/js/smoke_workbench_bridge.js", "extension/tests/smoke_bridge_copy.js"],
+			"retirement": "Rename only by changing extension/content/bridge.js and script.js in the same release and keeping the old name answered on both sides until the support policy is met: an installed Scanner and a hosted Workbench update separately."
+		},
+		{
+			"id": "scanner-tool-name",
+			"kind": "display-identifier",
+			"value": "Auditpad Scanner",
+			"owner": "Scanner and Workbench",
+			"purpose": "The tool name the Scanner stamps on every finding and export, defined once in extension/shared/finding.js and matched by the Workbench's evidence merge.",
+			"introduced": "0.6.0",
+			"tests": ["tests/js/smoke_compatibility_registry.js", "tests/js/smoke_workbench_evidence.js"],
+			"retirement": "Protected until the support policy is met; a rename needs the input alias below extended and a tested Workbench migration."
+		},
+		{
+			"id": "legacy-scanner-tool-name",
+			"kind": "input-alias",
+			"value": "Accessibility Audit Scanner",
+			"owner": "Workbench import migration",
+			"purpose": "Maps pre-Auditpad Scanner evidence to the current Auditpad Scanner display name.",
+			"introduced": "legacy-pre-0.6.0",
+			"allowedProductionFiles": ["workbench-evidence.js"],
+			"tests": ["tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Input-only alias; remove only after the support policy and explicit migration evidence are satisfied."
+		},
+		{
+			"id": "legacy-answer-narrative",
+			"kind": "input-field-alias",
+			"value": "narrative",
+			"owner": "Workbench and Report Kit",
+			"purpose": "Reads report prose written before reportText became the primary field.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_evidence_model.js", "tests/python/smoke_report_generator.py"],
+			"retirement": "Remove only with cross-runtime migration fixtures and after the support policy is met."
+		},
+		{
+			"id": "storage-audit-data",
+			"kind": "storage-key",
+			"value": "a11yAuditData",
+			"owner": "Workbench persistence",
+			"purpose": "Primary browser-local audit document.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_scanner_import_transaction.js"],
+			"retirement": "Rename only through a transactional storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-audit-backup",
+			"kind": "storage-key",
+			"value": "a11yAuditData_backup",
+			"owner": "Workbench persistence",
+			"purpose": "Recovery copy of the browser-local audit document.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_scanner_import_transaction.js"],
+			"retirement": "Rename only through a transactional storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-guided-state",
+			"kind": "storage-key",
+			"value": "a11yGuidedState",
+			"owner": "Workbench persistence",
+			"purpose": "Maintained Guided fallback progress.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-not-tested-reasons",
+			"kind": "storage-key",
+			"value": "a11yNotTestedReasons",
+			"owner": "Workbench preferences",
+			"purpose": "Reasons a check could not be tested, and limitations for a browser and assistive-technology combination, that the auditor chose to remember in this browser; later audits offer them as suggestions.",
+			"introduced": "workbench-schema-version-4",
+			"tests": ["tests/js/smoke_not_tested_answer.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "scanner-storage-not-tested-reasons",
+			"kind": "scanner-storage-key",
+			"value": "notTestedReasons",
+			"owner": "Scanner preferences",
+			"purpose": "The Scanner's chrome.storage.local copy of the reasons a check could not be tested, and the limitations for a browser and assistive-technology combination, that the auditor chose to remember in this browser profile; later audits offer them as suggestions on the on-page card. Never read or written while the tutorial runs.",
+			"introduced": "workbench-schema-version-4",
+			"tests": ["extension/tests/smoke_not_tested_card.js", "extension/tests/smoke_tutorial_isolation.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-audit-mode",
+			"kind": "storage-key",
+			"value": "a11yAuditMode",
+			"owner": "Workbench preferences",
+			"purpose": "Restores the selected Workbench mode.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_ui_accessibility.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-pack-keys",
+			"kind": "storage-key",
+			"value": "a11yPackKeys",
+			"owner": "Workbench organisation packs",
+			"purpose": "Records whether a publisher website listed a key. Holds the confirmed public key and the dates it was confirmed and last listed. Keeps the full public keys withdrawn after confirmation. An empty publisher name marks that earlier records could not be read.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_pack_trust.js"],
+			"retirement": "Rename only through a migration that keeps confirmed keys, website history, and withdrawals."
+		},
+		{
+			"id": "storage-working-with",
+			"kind": "storage-key",
+			"value": "a11yWorkingWith",
+			"owner": "Workbench preferences",
+			"purpose": "Whether the auditor works alone or with a team, which decides whether the Team settings offer packs.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_ai_organisation_workbench.js", "tests/js/smoke_open_file.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-file-undo",
+			"kind": "storage-key",
+			"value": "a11yFileUndo",
+			"owner": "Workbench file window",
+			"purpose": "sessionStorage copy of what an opened file replaced, carried across one reload so the notice can offer Undo. The page that arrives takes it into memory and clears it.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_open_file.js"],
+			"retirement": "Rename freely in one release: the value ends with the tab or the next reload."
+		},
+		{
+			"id": "storage-ai-advanced",
+			"kind": "storage-key",
+			"value": "a11yAiAdvanced",
+			"owner": "Workbench preferences",
+			"purpose": "Whether the AI help page shows its extra detail.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_ai_settings.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-tutorial-state",
+			"kind": "storage-key",
+			"value": "a11yTutorialState",
+			"owner": "Workbench tutorial",
+			"purpose": "Holds the chapter and step a running tutorial is on; a page that boots with it set keeps its practice audit in memory only.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_browser.js", "tests/js/smoke_workbench_tutorial_isolation.js"],
+			"retirement": "Remove only with the tutorial itself; a stale value repairs to a valid position."
+		},
+		{
+			"id": "storage-tutorial-audit",
+			"kind": "storage-key",
+			"value": "a11yTutorialAudit",
+			"owner": "Workbench tutorial",
+			"purpose": "Retired: held the practice audit in an earlier build. Nothing writes it; starting or leaving the tutorial, and Clear all data, remove a leftover value.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_isolation.js"],
+			"retirement": "Remove the cleanup, and this entry, once the support policy is met for builds that wrote the key."
+		},
+		{
+			"id": "storage-tutorial-audit-backup",
+			"kind": "storage-key",
+			"value": "a11yTutorialAuditBackup",
+			"owner": "Workbench tutorial",
+			"purpose": "Retired: held the practice audit's rolling backup in an earlier build. Nothing writes it; starting or leaving the tutorial, and Clear all data, remove a leftover value.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_isolation.js"],
+			"retirement": "Remove the cleanup, and this entry, once the support policy is met for builds that wrote the key."
+		},
+		{
+			"id": "storage-tutorial-guided",
+			"kind": "storage-key",
+			"value": "a11yTutorialGuided",
+			"owner": "Workbench tutorial",
+			"purpose": "Retired: held the practice audit's guided position in an earlier build. Nothing writes it; starting or leaving the tutorial, and Clear all data, remove a leftover value.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_isolation.js"],
+			"retirement": "Remove the cleanup, and this entry, once the support policy is met for builds that wrote the key."
+		},
+		{
+			"id": "storage-tutorial-invite",
+			"kind": "storage-key",
+			"value": "a11yTutorialInvite",
+			"owner": "Workbench tutorial",
+			"purpose": "Remembers that the tutorial was left or finished, so it starts by itself only on a first visit; it is reopened from Settings › Display and help.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_browser.js"],
+			"retirement": "Remove only with the tutorial itself; any stored value stops it starting by itself."
+		},
+		{
+			"id": "storage-tutorial-move-on",
+			"kind": "storage-key",
+			"value": "a11yTutorialMoveOn",
+			"owner": "Workbench tutorial",
+			"purpose": "Holds 'off' once the auditor has turned off moving on by itself in the tutorial; absent otherwise.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_tutorial_moves_on.js"],
+			"retirement": "Remove only with the tutorial itself; an unknown value leaves moving on switched on."
+		},
+		{
+			"id": "storage-tutorial-setup",
+			"kind": "storage-key",
+			"value": "a11yTutorialSetup",
+			"owner": "Workbench tutorial",
+			"purpose": "Held per tab while the tutorial has stepped aside for Report setup, so it carries on after the setup closes or reloads the page.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_tutorial_moves_on.js"],
+			"retirement": "Remove only with the tutorial itself; an unknown value is cleared the next time the tutorial opens."
+		},
+		{
+			"id": "storage-tutorial-exit",
+			"kind": "storage-key",
+			"value": "a11yTutorialExit",
+			"owner": "Workbench tutorial",
+			"purpose": "Carries the line shown after leaving the tutorial across the reload.",
+			"introduced": "workbench-tutorial",
+			"tests": ["tests/js/smoke_workbench_tutorial.js", "tests/js/smoke_workbench_tutorial_browser.js"],
+			"retirement": "Remove only with the tutorial itself; the value is read once and deleted."
+		},
+		{
+			"id": "storage-tutorial-return",
+			"kind": "storage-key",
+			"value": "a11yTutorialReturn",
+			"owner": "Workbench tutorial",
+			"purpose": "Session storage: the place a running tutorial was started from, so leaving it lands on the audits page when it began there.",
+			"introduced": "audit-library",
+			"tests": ["tests/js/smoke_workbench_tutorial.js"],
+			"retirement": "Remove only with the tutorial itself; the value is deleted when the tutorial ends, and an unknown value lands on the open audit."
+		},
+		{
+			"id": "storage-last-seen-version",
+			"kind": "storage-key",
+			"value": "a11yLastSeenVersion",
+			"owner": "Workbench preferences",
+			"purpose": "Holds the newest Workbench version this browser has shown its update notice for, outside the audit and every export.",
+			"introduced": "update-notice",
+			"tests": ["tests/js/smoke_update_notice.js"],
+			"retirement": "Remove only with the update notice itself; without the value, a browser that holds an audit sees the notice once more."
+		},
+		{
+			"id": "storage-linear-preset",
+			"kind": "storage-key",
+			"value": "a11yLinearWorkspacePreset",
+			"owner": "Workbench preferences",
+			"purpose": "Stores the Linear workspace preset outside audit meaning.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_evidence_model.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-linear-settings",
+			"kind": "storage-key",
+			"value": "a11yLinearWorkspaceSettings",
+			"owner": "Workbench preferences",
+			"purpose": "Stores Linear workspace component overrides outside audit meaning.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_evidence_model.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-report-version-style",
+			"kind": "storage-key",
+			"value": "a11yReportVersionStyle",
+			"owner": "Workbench preferences",
+			"purpose": "Stores the auditor's version style (date, number, or draft then final) outside the audit and every export.",
+			"introduced": "report-versions",
+			"tests": ["tests/js/smoke_report_version.js"],
+			"retirement": "Rename only through a tested preference migration; an unknown value reads as the date style."
+		},
+		{
+			"id": "storage-report-version-format",
+			"kind": "storage-key",
+			"value": "a11yReportVersionFormat",
+			"owner": "Workbench preferences",
+			"purpose": "Stores the parts a report version is built from and their order, outside the audit and every export.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_report_version.js"],
+			"retirement": "Rename only through a tested preference migration; an unknown value reads as the stored version style."
+		},
+		{
+			"id": "storage-last-modified",
+			"kind": "storage-key",
+			"value": "a11yLastModified",
+			"owner": "Workbench persistence",
+			"purpose": "Tracks unsaved audit changes.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_scanner_import_transaction.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-last-export",
+			"kind": "storage-key",
+			"value": "a11yLastExport",
+			"owner": "Workbench persistence",
+			"purpose": "Tracks the last durable audit export checkpoint.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-theme",
+			"kind": "storage-key",
+			"value": "a11yTheme",
+			"owner": "Workbench preferences",
+			"purpose": "Restores the selected colour theme before first paint.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_ui_accessibility.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-reading-settings",
+			"kind": "storage-key",
+			"value": "a11yReadingSettings",
+			"owner": "Workbench preferences",
+			"purpose": "Stores Settings › Display and help › Reading (font, text size, spacing, motion and the light and dark theme colours) as one JSON object, applied by reading-settings.js before first paint and followed by the hosted pages. Kept in this browser and in no audit; Export settings on Settings › Keyboard carries it.",
+			"introduced": "workbench-reading-settings",
+			"tests": ["tests/js/smoke_workbench_keyboard.js"],
+			"retirement": "Rename only through a tested preference migration; an unreadable value reads as the defaults, which write no attribute."
+		},
+		{
+			"id": "storage-tips",
+			"kind": "storage-key",
+			"value": "a11yTips",
+			"owner": "Workbench preferences",
+			"purpose": "Stores Settings › Display and help › Show tips, once the auditor sets it, and the last tip shown, so the next session carries on from it. Kept in this browser and in no audit; Export settings on Settings › Keyboard carries Show tips, never the last tip.",
+			"introduced": "workbench-tips",
+			"tests": ["tests/js/smoke_workbench_tips.js"],
+			"retirement": "Rename only through a tested preference migration; an unreadable value reads as nothing set, so tips follow the workspace preset."
+		},
+		{
+			"id": "storage-show-how-it-prints",
+			"kind": "storage-key",
+			"value": "a11yShowHowItPrints",
+			"owner": "Workbench preferences",
+			"purpose": "Stores whether a failed check shows how it prints beside its fields. Kept in this browser and in no audit.",
+			"introduced": "workbench-print-preview",
+			"tests": ["tests/js/smoke_report_exports_workbench.js"],
+			"retirement": "Rename only through a tested preference migration; an unreadable value reads as on."
+		},
+		{
+			"id": "storage-user-defaults",
+			"kind": "storage-key",
+			"value": "a11yUserDefaults",
+			"owner": "Workbench report setup and settings",
+			"purpose": "Stores browser-local workflow defaults (default report text style, default audit target, default tester name and department, and two-tester preference) that seed fresh audits without overriding existing audits.",
+			"introduced": "first-time-workflow-setup",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values fall back to neutral defaults."
+		},
+		{
+			"id": "storage-local-setup-profile",
+			"kind": "storage-key",
+			"value": "a11yLocalSetupProfile",
+			"owner": "Workbench report setup (unsigned local setup)",
+			"purpose": "Stores a single validated fettle-profile document saved for local unsigned use in this browser, strictly separate from signed-pack sessionStorage keys.",
+			"introduced": "modular-onboarding",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values are ignored at startup."
+		},
+		{
+			"id": "storage-local-setup-question-pack",
+			"kind": "storage-key",
+			"value": "a11yLocalSetupQuestionPack",
+			"owner": "Workbench report setup (unsigned local setup)",
+			"purpose": "Stores a single validated fettle-question-pack document saved for local unsigned use in this browser, strictly separate from signed-pack sessionStorage keys.",
+			"introduced": "modular-onboarding",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values are ignored at startup."
+		},
+		{
+			"id": "storage-local-setup-ai-style",
+			"kind": "storage-key",
+			"value": "a11yLocalSetupAiStyle",
+			"owner": "Workbench report setup (unsigned local setup)",
+			"purpose": "Stores a single validated fettle-ai-style document saved for local unsigned use in this browser, strictly separate from signed-pack sessionStorage keys.",
+			"introduced": "modular-onboarding",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values are ignored at startup."
+		},
+		{
+			"id": "storage-local-setup-report-kit",
+			"kind": "storage-key",
+			"value": "a11yLocalSetupReportKit",
+			"owner": "Workbench report setup (unsigned local setup)",
+			"purpose": "Stores a single validated fettle-report-kit-document saved for local unsigned use in this browser, read by workbench-local-setup.js before report-content-contract.js.",
+			"introduced": "modular-onboarding",
+			"tests": ["tests/js/smoke_pack_wizard.js", "tests/js/smoke_report_setup.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values are ignored at startup."
+		},
+		{
+			"id": "storage-local-setup-meta",
+			"kind": "storage-key",
+			"value": "a11yLocalSetupMeta",
+			"owner": "Workbench report setup (unsigned local setup)",
+			"purpose": "Stores metadata (name, unsigned flag, updatedAt) for the browser's local unsigned setup.",
+			"introduced": "modular-onboarding",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values are ignored."
+		},
+		{
+			"id": "storage-live-question-pack-draft",
+			"kind": "storage-key",
+			"value": "a11yLiveQuestionPackDraft",
+			"owner": "Workbench live wording editor",
+			"purpose": "Stores live on-page checklist rewording edits (text, tip, passText, heading, shortName) as an audit-layer draft in this browser, excluded during tutorial practice.",
+			"introduced": "live-wording-editor",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values read as empty."
+		},
+		{
+			"id": "storage-live-profile-draft",
+			"kind": "storage-key",
+			"value": "a11yLiveProfileDraft",
+			"owner": "Workbench live wording editor",
+			"purpose": "Stores live on-page section heading and introduction overrides as a local draft in this browser, excluded during tutorial practice.",
+			"introduced": "live-wording-editor",
+			"tests": ["tests/js/smoke_pack_wizard.js"],
+			"retirement": "Rename only through a tested preference migration; unreadable values read as empty."
+		},
+		{
+			"id": "storage-key-bindings",
+			"kind": "storage-key",
+			"value": "a11yKeyBindings",
+			"owner": "Workbench preferences",
+			"purpose": "Stores the Workbench keys changed or turned off on Settings › Keyboard, as JSON naming each action's chord, or an empty string for a key turned off; a key on its default is absent. Kept in this browser and in no audit; Export settings carries it.",
+			"introduced": "workbench-keyboard",
+			"tests": ["tests/js/smoke_workbench_keyboard.js"],
+			"retirement": "Rename only through a tested preference migration; each entry is checked again on load, and one that fails falls back to its default."
+		},
+		{
+			"id": "workbench-settings-file-format",
+			"kind": "document-identifier",
+			"value": "fettle-workbench-settings",
+			"owner": "Workbench preferences",
+			"purpose": "Identifies a Workbench settings file: kind fettle-workbench-settings, version, exported and settings. Export settings writes it and Replace settings from file reads it, both on Settings › Keyboard. It holds the theme, workspace preset and components, report version style, Show tips and key bindings, never an audit, organisation packs or the AI settings. A file of another kind is refused, and so is a newer version.",
+			"introduced": "workbench-keyboard",
+			"tests": ["tests/js/smoke_workbench_keyboard.js"],
+			"retirement": "Protected until the support policy is met and a tested migration reads version-1 files; a renamed kind would refuse every file already saved."
+		},
+		{
+			"id": "workbench-settings-file-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Workbench preferences",
+			"purpose": "The Workbench settings file's first version. A reader keeps each preference it knows whose value passes its check, checks every key binding again, and reports the rest as skipped.",
+			"introduced": "workbench-keyboard",
+			"tests": ["tests/js/smoke_workbench_keyboard.js"],
+			"retirement": "Protected until the support policy is met and version-1 files have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "storage-session-message",
+			"kind": "storage-key",
+			"value": "a11yAuditSessionMessage",
+			"owner": "Workbench navigation",
+			"purpose": "Carries one post-reload status message.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_ui_accessibility.js", "tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Rename only through a tested session-storage migration after the support policy is met."
+		},
+		{
+			"id": "storage-post-import-triage",
+			"kind": "storage-key",
+			"value": "a11yPostImportTriage",
+			"owner": "Workbench Scanner import",
+			"purpose": "Carries post-import review targets across reload for the dismissible triage strip without modifying the audit document schema.",
+			"introduced": "post-import-triage",
+			"tests": ["tests/js/smoke_scanner_merge_import.js"],
+			"retirement": "Ephemeral sessionStorage key; may be retired whenever the post-import triage strip no longer survives a page reload."
+		},
+		{
+			"id": "storage-indexeddb-audit",
+			"kind": "storage-key",
+			"value": "a11yAudit",
+			"owner": "Workbench persistence",
+			"purpose": "IndexedDB database name holding both audit persistence object stores: the key-value store behind the auto-save handle, the handle of the folder the organisation's packs are saved in (packFolderHandle), the handle of the folder of audit copies (auditFolderHandle), a part-finished report setup (a11yReportSetupDraft) and the audits kept beside the open one, and the screenshots store behind evidence references.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_clear.js", "tests/js/smoke_screenshot_store.js", "tests/js/smoke_report_setup.js"],
+			"retirement": "Rename only through a tested IndexedDB migration after the support policy is met."
+		},
+		{
+			"id": "storage-report-setup-draft",
+			"kind": "storage-key",
+			"value": "a11yReportSetupDraft",
+			"owner": "Workbench report setup",
+			"purpose": "Key in the a11yAudit key-value store holding a part-finished report setup: the Word files added to it, the answers given and the question it was left on. Removed once no question is open, when its last file is removed and by Clear all data.",
+			"introduced": "report-setup",
+			"tests": ["tests/js/smoke_report_setup.js", "tests/js/smoke_clear.js"],
+			"retirement": "Part-finished work, not a saved setting: a record this version can't read is ignored, so the key may be dropped with the flow that writes it."
+		},
+		{
+			"id": "storage-screenshot-ref",
+			"kind": "storage-value-format",
+			"value": "fettle-screenshot:1:",
+			"owner": "Workbench persistence",
+			"purpose": "Prefix of the reference a stored audit carries in place of screenshot bytes; the trailing 1 is the stored record's shape, not the audit schema version.",
+			"introduced": "legacy-unversioned-audit",
+			"tests": ["tests/js/smoke_screenshot_store.js", "tests/js/smoke_screenshot_export_inlining.js"],
+			"retirement": "Change the prefix only through a tested migration that rewrites every stored audit and rolling backup after the support policy is met."
+		},
+		{
+			"id": "storage-audit-library-prefix",
+			"kind": "storage-value-format",
+			"value": "library:",
+			"owner": "Workbench persistence",
+			"purpose": "Prefix of the keys in the a11yAudit database's kv store that hold the audits kept in this browser beside the open one. The rest of each key is a random slot, never the audit's id. Each record holds the stored audit string unchanged, its screenshot references, step position, timestamps, auto-save file handle and a summary.",
+			"introduced": "audit-library",
+			"tests": ["tests/js/smoke_audit_library.js"],
+			"retirement": "Change the prefix or the record shape only through a tested migration that moves every shelved record, after the support policy is met. Without one, the audits kept beside the open one disappear from the list and their screenshots are swept."
+		},
+		{
+			"id": "storage-audit-slot",
+			"kind": "storage-key",
+			"value": "a11yAuditSlot",
+			"owner": "Workbench persistence",
+			"purpose": "The library: slot the open audit was opened from, so shelving it again writes over that slot instead of adding a second copy. Absent for a new or imported audit.",
+			"introduced": "audit-library",
+			"tests": ["tests/js/smoke_audit_library.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met. Without the key, the next shelve takes a new slot, so a copy left in the old slot can show twice."
+		},
+		{
+			"id": "storage-audit-folder-mark",
+			"kind": "storage-key",
+			"value": "a11yAuditFolderMark",
+			"owner": "Workbench persistence",
+			"purpose": "The open audit's id and last change when its copy in the folder of audit copies was last written, or 'behind' when a copy fell due while the folder could not be written, so the next load with access copies every audit again. The folder's handle is the auditFolderHandle key in the a11yAudit database's kv store.",
+			"introduced": "audit-library",
+			"tests": ["tests/js/smoke_audit_library.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met. Without the key, the open audit's copy is written once more on the next load, unless the folder holds a later revision."
+		},
+		{
+			"id": "storage-ai-settings",
+			"kind": "storage-key",
+			"value": "a11yAiSettings",
+			"owner": "Workbench preferences",
+			"purpose": "Stores the AI service address, the model names, the per-feature switches, the per-feature context choices, the writing-help mode, where the person says the model runs and the service origin that answer is about, and an AI writing style document imported in AI settings, outside audit meaning. Never holds the API key.",
+			"introduced": "ai-foundation",
+			"tests": ["tests/js/smoke_ai_config_isolation.js", "tests/js/smoke_clear.js", "tests/js/smoke_ai_writing_style_import.js", "tests/js/smoke_ai_writing_mode.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-ai-remembered-key",
+			"kind": "storage-key",
+			"value": "a11yAiKey",
+			"owner": "Workbench preferences",
+			"purpose": "Holds the AI API key on this device, written only while the auditor's remember option is ticked. Seeds the session store at boot; removed by unticking, by removing the AI settings and by clearing all audit data. Never reaches auditData, an export, a save, a backup or the auto-save file.",
+			"introduced": "ai-remembered-key",
+			"tests": ["tests/js/smoke_ai_config_isolation.js", "tests/js/smoke_ai_settings.js", "tests/js/smoke_clear.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-ai-remembered-key-origin",
+			"kind": "storage-key",
+			"value": "a11yAiKeyOrigin",
+			"owner": "Workbench preferences",
+			"purpose": "The origin (scheme, host and port) of the AI service the remembered key was entered for, written and removed with a11yAiKey. The key is sent only to that origin: where an organisation AI settings document names a service on another origin, the key is withheld and AI settings ask for one. A remembered key with no origin beside it belongs to the person's own service address.",
+			"introduced": "ai-key-origin",
+			"tests": ["tests/js/smoke_ai_key_origin.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met."
+		},
+		{
+			"id": "storage-ai-feedback",
+			"kind": "storage-key",
+			"value": "a11yAiFeedback",
+			"owner": "Workbench AI feedback",
+			"purpose": "IndexedDB database name holding the auditor's feedback on AI results: one record per rated or acted-on result, with the context that was sent and the output. Kept in this browser only; never part of auditData, an export, a save, a backup or the auto-save file, and neither opened nor written while a tutorial practice page is running.",
+			"introduced": "ai-feedback",
+			"tests": ["tests/js/smoke_ai_feedback_store.js", "tests/js/smoke_ai_config_isolation.js", "tests/js/smoke_workbench_tutorial_isolation.js"],
+			"retirement": "Rename only through a tested IndexedDB migration after the support policy is met; deleting the database loses feedback and no audit data."
+		},
+		{
+			"id": "scanner-storage-ai-feedback",
+			"kind": "scanner-storage-key",
+			"value": "aiFeedback",
+			"owner": "Scanner AI feedback",
+			"purpose": "The Scanner's chrome.storage.local list of the auditor's ratings of AI results, each with the context that was sent and the output. Kept on this device only; never part of the session, an export or a send to the Workbench, and never written while the tutorial runs.",
+			"introduced": "ai-feedback",
+			"tests": ["extension/tests/smoke_panel_views.js", "extension/tests/smoke_export_shape.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met; removing the key loses feedback and no audit data."
+		},
+		{
+			"id": "scanner-storage-ai-models",
+			"kind": "scanner-storage-key",
+			"value": "aiModels",
+			"owner": "Scanner preferences",
+			"purpose": "The list of models the AI service last gave the panel, with the service address it belongs to, kept where the worker reads it so a feature's own model that the service has dropped falls back to the text model when a request is sent. Holds model names only.",
+			"introduced": "ai-model-list",
+			"tests": ["extension/tests/smoke_ai_model_list.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Remove only with the per-feature model choice; a missing value means every stored choice is used as it stands."
+		},
+		{
+			"id": "scanner-storage-ai-vision-usage",
+			"kind": "scanner-storage-key",
+			"value": "aiVisionUsage",
+			"owner": "Scanner AI image reading",
+			"purpose": "How many images each of the most recent audits has sent to the AI service for the alt-text image reading, and which images on each page were read, by selector, keyed by the session's run identity, so the per-audit image cap holds across runs. Holds no image, alt text or address beyond the page key the session already uses.",
+			"introduced": "ai-alt-text-vision",
+			"tests": ["extension/tests/smoke_ai_alt_text_vision.js"],
+			"retirement": "Remove only with the image reading; a missing value means each audit starts with its full allowance."
+		},
+		{
+			"id": "scanner-storage-update-notice",
+			"kind": "scanner-storage-key",
+			"value": "updateNotice",
+			"owner": "Scanner update notice",
+			"purpose": "Holds the version an extension update came from and the version it went to, written by the worker on the browser's update event, until the panel's notice is dismissed or its release notes link is followed. Outside the session, the panel settings and every export.",
+			"introduced": "update-notice",
+			"tests": ["tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Remove only with the update notice itself; a missing value means no notice shows, and a value for a version other than the running one is removed unshown."
+		},
+		{
+			"id": "provenance-source-ai",
+			"kind": "protocol-value",
+			"value": "ai",
+			"owner": "Scanner and Workbench",
+			"purpose": "Marks report text drafted by an AI service and not yet edited by the auditor.",
+			"introduced": "ai-foundation",
+			"tests": ["tests/js/smoke_ai_provenance.js", "extension/tests/smoke_export_shape.js"],
+			"retirement": "Input-only after any removal; a stored 'ai' source must keep normalising rather than being refused."
+		},
+		{
+			"id": "question-pack-schema",
+			"kind": "document-identifier",
+			"value": "fettle-question-pack",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies question pack layer documents (schemaVersion 1, organisation or audit layer) that add, remove or reword checks over the shared question bank. Made in the Workbench pack editor or by hand, carried whole inside every Workbench audit export so the Scanner composes the same question set, imported into the Scanner, and bundled by the team edition builder.",
+			"introduced": "question-packs",
+			"tests": ["tests/js/smoke_question_packs.js", "tests/js/smoke_question_pack_boot.js", "tests/js/smoke_pack_editor.js", "extension/tests/smoke_scanner_pack_composition.js", "extension/tests/smoke_scanner_pack_import.js"],
+			"retirement": "Protected until the support policy is met and every supported pack version has a tested migration; exported audits carry the documents, so the Scanner and Workbench keep reading the identifier for as long as those exports are supported."
+		},
+		{
+			"id": "ai-style-schema",
+			"kind": "document-identifier",
+			"value": "fettle-ai-style",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies AI writing style documents (schemaVersion 1, organisation or audit layer): directives, guidance and example records layered over the neutral style. Imported in either product's AI settings, supplied by a page or the team edition, and never written into an audit.",
+			"introduced": "ai-writing-style",
+			"tests": ["tests/js/smoke_ai_style.js", "tests/js/smoke_ai_style_workbench.js", "tests/js/smoke_ai_writing_style_import.js", "tests/js/smoke_team_gate.js"],
+			"retirement": "Protected until the support policy is met and a tested migration rewrites the style documents already stored in a11yAiSettings and in the Scanner's aiConfig."
+		},
+		{
+			"id": "exemplar-schema",
+			"kind": "document-identifier",
+			"value": "fettle-exemplar",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies a single AI example record (schemaVersion 1): a feature's input and ideal output with provenance and licence, used in the built-in example set and in an AI writing style document's exemplars. Only invented or owner-authored records are accepted.",
+			"introduced": "ai-exemplars",
+			"tests": ["tests/js/smoke_ai_style.js"],
+			"retirement": "Change only together with the AI writing style format, through a tested migration that rewrites the example records stored styles carry, after the support policy is met; the built-in set moves in the same change."
+		},
+		{
+			"id": "report-kit-document-schema",
+			"kind": "document-identifier",
+			"value": "fettle-report-kit-document",
+			"owner": "Workbench and Report Kit",
+			"purpose": "Identifies a supplied report format (schemaVersion 1, 2, 3 or 4): its content contract, layout and optional tagged Word template at version 2, plus modular section controls, grouping, language and opt-in custom checks at version 3 (Workbench only), or a structure of its own in place of those sections at version 4 (Workbench only). Read from the FettleReportKitDocuments global, which an overlay, local setup or the team edition supplies.",
+			"introduced": "report-kits",
+			"tests": ["tests/js/smoke_report_kit_layout.js", "tests/js/smoke_report_structure.js", "tests/js/smoke_team_gate.js"],
+			"retirement": "Protected until the support policy is met and every supported document version has a tested migration; a format already built into a team bundle keeps loading until that bundle is rebuilt."
+		},
+		{
+			"id": "report-kit-layout-schema",
+			"kind": "document-identifier",
+			"value": "fettle-report-kit-layout",
+			"owner": "Workbench and Report Kit",
+			"purpose": "Identifies a report format's layout (schemaVersion 1): the template fields, headings, markers and anchors its tagged Word template must carry, given whole or extending the shipped layout. Travels in a kit folder's layout.json and inside version-2 report kit documents.",
+			"introduced": "report-kit-layouts",
+			"tests": ["tests/js/smoke_report_kit_layout.js", "tests/js/smoke_template_strict_format.js", "tests/js/smoke_team_gate.js"],
+			"retirement": "Protected until the support policy is met and a tested migration rewrites layout.json files and the layouts inside version-2 report kit documents."
+		},
+		{
+			"id": "team-bundle-format",
+			"kind": "document-identifier",
+			"value": "fettle-team-bundle",
+			"owner": "Workbench team edition",
+			"purpose": "Identifies the plaintext inside a team edition blob (version 1): the question packs, profile layers, AI writing styles and report formats the team gate seeds into the Workbench session. The gate also opens the earlier bare list of pack documents. Version 2 is the signed organisation pack's content, with its publisher, revision, minimum Auditpad version, name and optional Word template.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/js/smoke_team_bundle_signing.js"],
+			"retirement": "A new bundle version is added beside version 1, never in place of it; version 1 stays readable by the team gate until every published blob is rebuilt and the support policy is met."
+		},
+		{
+			"id": "team-bundle-version-2",
+			"kind": "document-version",
+			"value": 2,
+			"owner": "Workbench organisation packs",
+			"purpose": "The signed organisation pack's bundle version: version 1's documents plus name, publisher, revision, minFettleVersion, an optional licence, an optional wordTemplate and an optional aiOrganisation document. Unknown fields are refused, and a pack whose minFettleVersion is newer than the running Auditpad is refused with the version it needs.",
+			"introduced": "signed-packs",
+			"tests": ["tests/js/smoke_team_bundle_signing.js", "tests/js/smoke_team_pack_browser.js", "tests/js/smoke_ai_organisation_workbench.js"],
+			"retirement": "Protected until the support policy is met and every published signed pack has been re-signed under its replacement."
+		},
+		{
+			"id": "ai-organisation-format",
+			"kind": "document-identifier",
+			"value": "fettle-ai-organisation",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies the organisation AI settings document: the service address, whether that service is a contracted one allowed to receive client material, the model for each kind of feature and the models a person may choose, the features on offer, an optional writing style and optional prompt overrides for Writing help features. It never holds a credential. The Workbench reads it as window.FettleAiOrganisation from organisation-config.js or from a signed pack's aiOrganisation field; its managed-policy form carries it as text under the policy name aiOrganisation. Only fields are ever added.",
+			"introduced": "organisation-ai-settings",
+			"tests": ["tests/js/smoke_ai_organisation.js", "tests/js/smoke_ai_organisation_workbench.js", "tests/js/smoke_ai_client_material.js"],
+			"retirement": "Protected until the support policy is met and every organisation has been given a replacement document through the same routes."
+		},
+		{
+			"id": "ai-organisation-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Scanner and Workbench",
+			"purpose": "The organisation AI settings document's version. Unknown fields are refused; a later version only adds fields.",
+			"introduced": "organisation-ai-settings",
+			"tests": ["tests/js/smoke_ai_organisation.js"],
+			"retirement": "Protected until the support policy is met and a tested migration reads version 1 documents."
+		},
+		{
+			"id": "session-ai-organisation-documents",
+			"kind": "session-storage-key",
+			"value": "fettleAiOrganisationDocuments",
+			"owner": "Workbench organisation packs",
+			"purpose": "sessionStorage list of at most one organisation AI settings document, seeded by a signed organisation pack for the Workbench to check at boot. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "organisation-ai-settings",
+			"tests": ["tests/js/smoke_ai_organisation_workbench.js"],
+			"retirement": "Rename only by changing the pack loader and the Workbench reader in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "setup-file-format",
+			"kind": "document-identifier",
+			"value": "fettle-setup",
+			"owner": "Workbench setup files",
+			"purpose": "Identifies a setup file (version 1): the preferences, writing style, report setup and AI connection a person chose to save. It never holds an AI key or a private pack key.",
+			"introduced": "workbench-settings-window",
+			"tests": ["tests/js/smoke_setup_file.js"],
+			"retirement": "Replace only by adding a new version beside version 1 after the support policy is met."
+		},
+		{
+			"id": "signed-bundle-format",
+			"kind": "document-identifier",
+			"value": "fettle-signed-bundle",
+			"owner": "Workbench organisation packs",
+			"purpose": "Identifies a signed organisation pack (version 1): the bundle file's bytes as stored, base64-encoded, with the publisher's web domain, the signing key's id and an Ed25519 signature over those bytes.",
+			"introduced": "signed-packs",
+			"tests": ["tests/js/smoke_team_bundle_signing.js", "tests/js/smoke_team_pack_browser.js"],
+			"retirement": "Replace only by adding a new envelope version beside version 1, after every published signed pack has been re-signed and the support policy is met."
+		},
+		{
+			"id": "publisher-keys-format",
+			"kind": "document-identifier",
+			"value": "fettle-publisher-keys",
+			"owner": "Workbench organisation packs",
+			"purpose": "Identifies a publisher's key file (version 1), published at /.well-known/auditpad-keys.json under its web domain: the Ed25519 public keys that sign its packs, each current or revoked, with an id that is the first 16 hexadecimal characters of the key's SHA-256.",
+			"introduced": "signed-packs",
+			"tests": ["tests/js/smoke_team_bundle_signing.js", "tests/js/smoke_team_pack_browser.js"],
+			"retirement": "Protected while any publisher serves a version-1 key file; a replacement is read beside it until the support policy is met."
+		},
+		{
+			"id": "signing-key-format",
+			"kind": "document-identifier",
+			"value": "fettle-signing-key",
+			"owner": "Workbench organisation packs",
+			"purpose": "Identifies a publisher's private signing key file (version 1), created and downloaded by Settings › Organisation in the Workbench and read only while a pack is signed. Never stored by Auditpad and never part of an export.",
+			"introduced": "signed-packs",
+			"tests": ["tests/js/smoke_team_bundle_signing.js", "tests/js/smoke_team_pack_browser.js"],
+			"retirement": "Protected while publishers hold version-1 key files; a replacement is read beside it until the support policy is met."
+		},
+		{
+			"id": "encrypted-pack-format",
+			"kind": "document-identifier",
+			"value": "fettle-encrypted-pack",
+			"owner": "Workbench team edition",
+			"purpose": "Identifies the self-describing encrypted envelope (version 1, PBKDF2 then AES-GCM, parameters read from the blob) that the team and AI gate pages decrypt in the browser.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/js/smoke_ai_gate.js", "tests/python/smoke_pages_site.py"],
+			"retirement": "After the support policy is met, replace in a release that rebuilds the encrypted team and AI files and updates both gate pages."
+		},
+		{
+			"id": "ai-config-format",
+			"kind": "document-identifier",
+			"value": "fettle-ai-config",
+			"owner": "Workbench AI gate",
+			"purpose": "Identifies the AI configuration the ai/ gate page decrypts (version 1): the service address, model names and offered models, never a key. Refused if it carries one.",
+			"introduced": "ai-gate",
+			"tests": ["tests/js/smoke_ai_gate.js"],
+			"retirement": "After the support policy is met, replace in a release that rebuilds the encrypted AI configuration and updates the AI gate page and the local development server."
+		},
+		{
+			"id": "profile-overlay-schema",
+			"kind": "document-identifier",
+			"value": "fettle-profile-overlay",
+			"owner": "Workbench team edition",
+			"purpose": "Identifies a partial profile document (schemaVersion 1), kept outside the repository, that the team edition builder and the local development server merge over the profile it names before validation. Deliberately not the profile identifier, so every route that loads whole profiles refuses it.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/python/smoke_dev_server.py"],
+			"retirement": "Rename only by changing the builder and the development server together, after every kept overlay has been relabelled; it must never become equal to the profile identifier."
+		},
+		{
+			"id": "bundle-inputs-format",
+			"kind": "document-identifier",
+			"value": "fettle-bundle-inputs",
+			"owner": "Workbench team edition",
+			"purpose": "Identifies the input manifest for a team edition bundle (version 1). The builder uses it to record and reuse inputs. The local development server reads it to serve the same documents unencrypted.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/python/smoke_dev_server.py"],
+			"retirement": "Rename only by changing the builder and the development server together and rewriting every kept list, after the support policy is met."
+		},
+		{
+			"id": "session-question-pack-documents",
+			"kind": "session-storage-key",
+			"value": "fettleQuestionPackDocuments",
+			"owner": "Workbench team edition",
+			"purpose": "sessionStorage list of question pack documents the team gate or the pack editor's Apply to this session places for the Workbench to compose at boot. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/js/smoke_pack_editor.js", "tests/js/smoke_keystroke_save.js"],
+			"retirement": "Rename only by changing the team gate page, the pack editor and the Workbench reader in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "session-profile-layer-documents",
+			"kind": "session-storage-key",
+			"value": "fettleProfileLayerDocuments",
+			"owner": "Workbench team edition",
+			"purpose": "sessionStorage list of profile layer documents the team gate places for the Workbench to compose at boot. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js"],
+			"retirement": "Rename only by changing the team gate page and the Workbench reader in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "session-ai-style-documents",
+			"kind": "session-storage-key",
+			"value": "fettleAiStyleDocuments",
+			"owner": "Workbench team edition",
+			"purpose": "sessionStorage list of AI writing style documents the team gate places for the Workbench to compose at boot. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/js/smoke_ai_style_workbench.js"],
+			"retirement": "Rename only by changing the team gate page and the Workbench reader in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "session-report-kit-documents",
+			"kind": "session-storage-key",
+			"value": "fettleReportKitDocuments",
+			"owner": "Workbench team edition",
+			"purpose": "sessionStorage list of report kit documents the team gate places; workbench-report-kits.js hands them to the report modules as they load. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js", "tests/js/smoke_report_kit_layout.js"],
+			"retirement": "Rename only by changing the team gate page and workbench-report-kits.js in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "session-team-bundle-provenance",
+			"kind": "session-storage-key",
+			"value": "fettleTeamBundleProvenance",
+			"owner": "Workbench organisation packs",
+			"purpose": "sessionStorage provenance record of the signed organisation pack loaded in this tab: its name, publisher, revision, SHA-256 digest, signing key id, source, load time and, when the key came from a key file the person chose rather than the one the publisher's domain serves, keyRoute chosen. The export copies all but the name into its teamBundle record. Removed when the pack editor or the team gate replaces the pack's documents. Ends with the tab; a signed pack loaded on Settings › Organisation also keeps a copy under the same name in localStorage until Remove pack, and workbench-report-kits.js copies it into the tab at boot.",
+			"introduced": "signed-packs",
+			"tests": ["tests/js/smoke_team_pack_export.js", "tests/js/smoke_team_pack_browser.js", "tests/js/smoke_team_pack_key_trust.js", "tests/js/smoke_team_pack_revision.js"],
+			"retirement": "Rename only by changing Settings › Organisation, the Workbench export, the pack editor and the team gate in the same release; the session value ends with the tab, but the copy a signed pack keeps in localStorage does not, so a rename also moves that copy at boot."
+		},
+		{
+			"id": "session-ai-config",
+			"kind": "session-storage-key",
+			"value": "fettleAiConfig",
+			"owner": "Workbench preferences",
+			"purpose": "sessionStorage AI configuration for this tab: the service address and model names from the ai/ gate, AI settings or a remembered key, the API key and the origin of the service the key was entered for (keyOrigin), which is the only origin the key is sent to. Never written into an audit; the whole-audit strip refuses the name.",
+			"introduced": "ai-foundation",
+			"tests": ["tests/js/smoke_ai_config_isolation.js", "tests/js/smoke_ai_gate.js", "tests/js/smoke_ai_settings.js", "tests/js/smoke_clear.js", "tests/js/smoke_workbench_audit_schema.js"],
+			"retirement": "Rename only by changing the ai/ gate page, the Workbench reader, Remove AI settings, the kill switch and Clear all data in the same release; the whole-audit strip keeps refusing the old name."
+		},
+		{
+			"id": "session-audit-tab-reclaim",
+			"kind": "session-storage-key",
+			"value": "fettleAuditTabReclaim",
+			"owner": "Workbench persistence",
+			"purpose": "sessionStorage timestamp a tab writes when it leaves a page while holding the audit, or after taking the audit over from another tab, so the next page in that tab takes the one-tab audit lock back from the document it replaces. Read and removed at boot, and honoured for 10 seconds only. Never written into an audit.",
+			"introduced": "audit-tab-lock",
+			"tests": ["tests/js/smoke_audit_tab_guard.js", "tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename freely in one release: the value is read once at the next boot of the same tab and expires after 10 seconds, so nothing kept depends on the name."
+		},
+		{
+			"id": "indexeddb-report-template",
+			"kind": "indexeddb-database",
+			"value": "fettleReportTemplate",
+			"owner": "Workbench persistence",
+			"purpose": "IndexedDB database holding the organisation's own Word template and its mapping, chosen in this browser, up to 20 MB. Never part of an audit, an export, a save, a backup or the auto-save file.",
+			"introduced": "report-template-store",
+			"tests": ["tests/js/smoke_template_store.js"],
+			"retirement": "Rename only through a tested IndexedDB migration that moves the stored template and its mapping, after the support policy is met."
+		},
+		{
+			"id": "indexeddb-scanner-pack-folder",
+			"kind": "indexeddb-database",
+			"value": "fettleScannerPackFolder",
+			"owner": "Scanner organisation pack",
+			"purpose": "IndexedDB database holding the handle of the folder the organisation saves its signed packs in, chosen once in the Scanner, in the object store handles under the key packFolder. Extension storage cannot hold a folder handle. Never part of a session, an export or a settings file.",
+			"introduced": "scanner-pack-folder",
+			"tests": ["tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename the database, its store or its key only through a tested IndexedDB migration that moves the stored handle, after the support policy is met. Without one, every auditor has to choose the folder again."
+		},
+		{
+			"id": "scanner-storage-question-pack",
+			"kind": "scanner-storage-key",
+			"value": "questionPack",
+			"owner": "Scanner preferences",
+			"purpose": "The Scanner's chrome.storage.local copy of the one question pack document imported into this browser profile; the worker composes it into every session it reads.",
+			"introduced": "scanner-question-packs",
+			"tests": ["extension/tests/smoke_scanner_pack_import.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met; the panel's key list and the boot prefetch move in the same change."
+		},
+		{
+			"id": "scanner-storage-organisation-pack",
+			"kind": "scanner-storage-key",
+			"value": "organisationPack",
+			"owner": "Scanner preferences",
+			"purpose": "The Scanner's chrome.storage.local record of the signed organisation pack loaded on Settings › Organisation: its name, its provenance record (publisher, revision, SHA-256 digest, signing key id, source, load time and keyRoute chosen when the key file was the person's own), its question pack documents, which stand in for questionPack while it is in use, and its organisation AI settings document, used when no managed policy sets one. Loading it removes questionPack, and importing a question pack removes it.",
+			"introduced": "scanner-signed-packs",
+			"tests": ["extension/tests/smoke_organisation_pack.js", "extension/tests/smoke_panel_organisation_pack.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met; the panel's key list, the boot prefetch and the worker's session read move in the same change."
+		},
+		{
+			"id": "scanner-storage-pack-keys",
+			"kind": "scanner-storage-key",
+			"value": "a11yPackKeys",
+			"owner": "Scanner preferences",
+			"purpose": "The Scanner's chrome.storage.local copy of the public signing keys of the publishers whose packs the auditor has accepted, held as the same JSON text the Workbench keeps, so a later pack from another key is refused. Holds no private key. Removing the pack in use removes it. Never part of a session, an export or a settings file.",
+			"introduced": "scanner-pack-trust",
+			"tests": ["extension/tests/smoke_scanner_pack_trust.js", "extension/tests/smoke_panel_organisation_pack.js"],
+			"retirement": "Rename only through a tested preference migration that keeps the accepted keys, after the support policy is met. Losing them makes every pack ask for its check code again."
+		},
+		{
+			"id": "scanner-storage-ai-config",
+			"kind": "scanner-storage-key",
+			"value": "aiConfig",
+			"owner": "Scanner preferences",
+			"purpose": "The Scanner's chrome.storage.local AI configuration: the service address, model names, feature switches, writing mode and imported writing style, with the API key only when the auditor chose to remember it. Never named by the Scanner export.",
+			"introduced": "ai-foundation",
+			"tests": ["extension/tests/smoke_panel_views.js", "extension/tests/smoke_panel_coach.js", "extension/tests/smoke_ai_vision_auto_read.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met; the panel's key list, the boot prefetch and every worker read move in the same change."
+		},
+		{
+			"id": "scanner-storage-session",
+			"kind": "scanner-storage-key",
+			"value": "session",
+			"owner": "Scanner audit",
+			"purpose": "The Scanner's chrome.storage.local copy of the audit in progress: the sample, scan results and findings, guided answers, notes and screenshots. The optional problemDraft holds one open finding form and is local to the session. The panel and the worker both write the session and merge concurrent changes. The tutorial's practice audit is kept apart under tutorialSession. Clear all results removes the session.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_session_merge.js", "extension/tests/smoke_tutorial_isolation.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename only through a tested storage migration after the support policy is met; without one the audit in progress is lost. The panel's key list, the boot prefetch, the worker and the tutorial module's key constant move in the same change."
+		},
+		{
+			"id": "scanner-storage-panel-settings",
+			"kind": "scanner-storage-key",
+			"value": "panelSettings",
+			"owner": "Scanner preferences",
+			"purpose": "The panel's preferences: the on-page card and its style, what the results show, the guidance dial, sample targets, keyboard bindings and the Settings page last open, among others. The worker reads it for the on-page card and the auto-drive. Save my setup writes its exportable part as a fettle-scanner-settings file.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_settings_file.js", "extension/tests/smoke_keyboard_settings.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename only through a tested preference migration after the support policy is met; a missing value means every preference is at its default."
+		},
+		{
+			"id": "scanner-storage-theme",
+			"kind": "scanner-storage-key",
+			"value": "theme",
+			"owner": "Scanner preferences",
+			"purpose": "The panel's colour theme preference: system, light or dark. The worker passes it to the on-page card, which resolves system itself; an unknown value reads as system.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename in one change across the panel, the boot prefetch and the worker; a missing value reads as the system theme, so only the auditor's choice is lost."
+		},
+		{
+			"id": "scanner-storage-scan-state",
+			"kind": "scanner-storage-key",
+			"value": "scanState",
+			"owner": "Scanner scanning",
+			"purpose": "The phase of the scan in progress, idle while none runs, written by the worker and read by the panel to show the scan's status and hold the Scan button while a scan runs.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_panel_views.js", "extension/tests/smoke_at_safe_refusal.js"],
+			"retirement": "Status only: rename in one change across the worker, the panel's key list and the boot prefetch. Clear all results removes it, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-storage-auto-drive",
+			"kind": "scanner-storage-key",
+			"value": "autoDrive",
+			"owner": "Scanner scanning",
+			"purpose": "Progress of an auto-drive through the sample pages: whether it is running, its mode, the pages done of the total and the current address, then the results. Written by the worker and shown by the panel.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_panel_polish.js", "extension/tests/smoke_sample_plan.js"],
+			"retirement": "Status only: rename in one change across the worker, the panel's key list and the boot prefetch. Clear all results removes it, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-storage-auto-drive-cancel",
+			"kind": "scanner-storage-key",
+			"value": "autoDriveCancel",
+			"owner": "Scanner scanning",
+			"purpose": "The flag that stops an auto-drive between pages: the worker sets it when the panel asks to stop, reads it before each page and resets it when a drive starts.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename in one change in the worker, which alone reads and writes it; a missing value means no stop was asked for."
+		},
+		{
+			"id": "scanner-storage-recording",
+			"kind": "scanner-storage-key",
+			"value": "recording",
+			"owner": "Scanner sample",
+			"purpose": "Recording pages as the auditor browses: whether recording is on and the pages it collected as sample candidates. The worker adds candidates as tabs load; the panel turns recording off and reviews the list.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_recording_scan_browser.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Status only: rename in one change across the worker, the panel's key list and the boot prefetch. Clear all results removes it, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-storage-sitemap-suggestion",
+			"kind": "scanner-storage-key",
+			"value": "sitemapSuggestion",
+			"owner": "Scanner sample",
+			"purpose": "The sitemap suggestion for the sample: its phase (discovering, discovered, scored or error), the discovery outcome with its counts, the origin, the sitemap address, the candidate pages with their scored grouping, the pages that could not be loaded and whether scoring was stopped. Written by the worker and reviewed in the panel.",
+			"introduced": "legacy-pre-0.6.0",
+			"tests": ["extension/tests/smoke_sample_plan.js", "extension/tests/smoke_panel_polish.js"],
+			"retirement": "Status only: rename in one change across the worker, the panel's key list and the boot prefetch. Clear all results removes it, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-storage-tutorial-state",
+			"kind": "scanner-storage-key",
+			"value": "tutorialState",
+			"owner": "Scanner tutorial",
+			"purpose": "The tutorial's position, kept in chrome.storage.local so it outlives the panel closing, and removed when the tutorial ends. A position written by another build is repaired when it is read. While it is set, the worker keeps the auditor's remembered reasons out of the practice run.",
+			"introduced": "scanner-tutorial",
+			"tests": ["extension/tests/smoke_tutorial_isolation.js", "extension/tests/smoke_tutorial_browser.js"],
+			"retirement": "Rename in one change across the tutorial module, the panel and the worker; a missing value means no tutorial is running, so only a tutorial in progress is lost."
+		},
+		{
+			"id": "scanner-storage-ai-prompt-versions-seen",
+			"kind": "scanner-storage-key",
+			"value": "aiPromptVersionsSeen",
+			"owner": "Scanner AI organisation settings",
+			"purpose": "The version of each organisation prompt override this device has used, by feature, kept apart from aiConfig so removing the AI settings never lets an older override back in. The panel writes it; the worker reads it before every AI request.",
+			"introduced": "organisation-ai-settings",
+			"tests": ["extension/tests/smoke_panel_ai_organisation.js", "extension/tests/smoke_ai_organisation_scanner.js"],
+			"retirement": "Rename only through a tested migration after the support policy is met; losing the value would let an older organisation prompt be accepted again."
+		},
+		{
+			"id": "scanner-session-tutorial-session",
+			"kind": "scanner-session-storage-key",
+			"value": "tutorialSession",
+			"owner": "Scanner tutorial",
+			"purpose": "The tutorial's practice audit, in chrome.storage.session: held in memory, shared by the panel and the worker, and gone when the browser closes or the extension reloads. Ending the tutorial removes it, and also removes a copy an earlier build kept under the same key in chrome.storage.local.",
+			"introduced": "scanner-tutorial",
+			"tests": ["extension/tests/smoke_tutorial.js", "extension/tests/smoke_tutorial_browser.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed. Keep the chrome.storage.local removal while a supported build may have written the practice audit there."
+		},
+		{
+			"id": "scanner-session-stranded-marks",
+			"kind": "scanner-session-storage-key",
+			"value": "strandedMarksRemoved",
+			"owner": "Scanner on-page marks",
+			"purpose": "Notes, in chrome.storage.session, that the worker has taken away the card, outlines and bars an earlier run of the extension left in open pages. Session storage empties when the extension reloads, so the next first start does it again.",
+			"introduced": "scanner-card-opt-in",
+			"tests": ["extension/tests/smoke_card_opt_in_browser.js"],
+			"retirement": "Rename freely; session storage empties when the browser closes or the extension reloads."
+		},
+		{
+			"id": "scanner-session-tutorial-practice",
+			"kind": "scanner-session-storage-key",
+			"value": "tutorialPractice",
+			"owner": "Scanner tutorial",
+			"purpose": "When the current tutorial run started, kept beside the practice audit, so a panel that reopens after the browser or the extension restarted can tell the practice audit is gone and resume at the step that opens the practice page again.",
+			"introduced": "scanner-tutorial",
+			"tests": ["extension/tests/smoke_tutorial_browser.js", "extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-ai-key",
+			"kind": "scanner-session-storage-key",
+			"value": "aiKey",
+			"owner": "Scanner AI",
+			"purpose": "The AI key held for this browser session, written by the panel and read by the worker through ScannerAiSession in shared/ai-session.js, which owns the key name for both. Never written to disk; a copy sits in aiConfig only while the auditor's remember option is ticked. Removing the AI settings removes it.",
+			"introduced": "ai-foundation",
+			"tests": ["extension/tests/smoke_panel_views.js"],
+			"retirement": "Rename only in shared/ai-session.js; the area empties when the browser closes, so a rename costs at most one re-entry of the key."
+		},
+		{
+			"id": "scanner-session-last-normal-window",
+			"kind": "scanner-session-storage-key",
+			"value": "lastNormalWindowId",
+			"owner": "Scanner worker",
+			"purpose": "The last browser window of the normal type to hold focus, so the worker finds the auditor's page tab when the Scanner's own popped-out window has focus. A copy of the worker's variable that outlives the worker being discarded.",
+			"introduced": "scanner-window-mode",
+			"tests": ["tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-reflow320-armed",
+			"kind": "scanner-session-storage-key",
+			"value": "reflow320Armed",
+			"owner": "Scanner reflow",
+			"purpose": "The map of 320 CSS px reflow window entries keyed by tab ID, kept across service worker restarts so closing or restoring a resized tab restores its original window bounds.",
+			"introduced": "scanner-reflow-320",
+			"tests": ["extension/tests/smoke_reflow320_helper.js", "tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename in one change in extension/background/service-worker.js; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-tutorial-recording",
+			"kind": "scanner-session-storage-key",
+			"value": "tutorialRecording",
+			"owner": "Scanner tutorial",
+			"purpose": "The tutorial's page-recording state in chrome.storage.session, keeping practice-page recording separate from the auditor's recording key in chrome.storage.local.",
+			"introduced": "scanner-tutorial",
+			"tests": ["extension/tests/smoke_tutorial_isolation.js", "tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-tutorial-sitemap-suggestion",
+			"kind": "scanner-session-storage-key",
+			"value": "tutorialSitemapSuggestion",
+			"owner": "Scanner tutorial",
+			"purpose": "The tutorial's sitemap-suggestion state in chrome.storage.session, keeping practice suggestions separate from the auditor's sitemapSuggestion key in chrome.storage.local.",
+			"introduced": "scanner-tutorial",
+			"tests": ["extension/tests/smoke_tutorial_isolation.js", "tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-state-offer-store",
+			"kind": "scanner-session-storage-key",
+			"value": "stateOfferStore",
+			"owner": "Scanner state scan",
+			"purpose": "The page states each tab has open, has shown or has had dismissed, with the hints and the offer made from them. Interface state, never audit data and never exported; the worker keeps a copy in memory where chrome.storage.session fails.",
+			"introduced": "scanner-state-scan",
+			"tests": ["extension/tests/smoke_state_scan.js", "extension/tests/smoke_state_scan_browser.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-focus-handover",
+			"kind": "scanner-session-storage-key",
+			"value": "focusHandover",
+			"owner": "Scanner recording",
+			"purpose": "Armed when a recording starts while the panel holds keyboard focus: the page tab to give the keyboard back to once the panel closes. Read once and cleared before the handover runs, so it cannot be replayed.",
+			"introduced": "scanner-focus-handover",
+			"tests": ["extension/tests/smoke_focus_handover.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-handover-notice",
+			"kind": "scanner-session-storage-key",
+			"value": "handoverNotice",
+			"owner": "Scanner recording",
+			"purpose": "The tab whose keyboard the handover could not return to the page, so the page's own focus report can take the on-page card's line down again.",
+			"introduced": "scanner-focus-handover",
+			"tests": ["extension/tests/smoke_focus_handover.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-card-tab",
+			"kind": "scanner-session-storage-key",
+			"value": "cardTabId",
+			"owner": "Scanner on-page card",
+			"purpose": "The tab that shows the on-page card, so the worker can update or remove the card there.",
+			"introduced": "scanner-page-card",
+			"tests": ["extension/tests/smoke_focus_card_command.js", "extension/tests/smoke_focus_handover.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-card-collapsed",
+			"kind": "scanner-session-storage-key",
+			"value": "cardCollapsed",
+			"owner": "Scanner on-page card",
+			"purpose": "Whether the auditor collapsed the on-page card to its pill. It survives the navigations that rebuild the card and is cleared when the panel reconnects.",
+			"introduced": "scanner-page-card",
+			"tests": ["extension/tests/smoke_card_collapse.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-card-record-shot",
+			"kind": "scanner-session-storage-key",
+			"value": "cardRecordShot",
+			"owner": "Scanner on-page card",
+			"purpose": "A screenshot taken in the on-page card's form for recording against another check, with the check it was taken for. Held here, never in the page, until the record is saved, and only ever attached to that check.",
+			"introduced": "scanner-card-record",
+			"tests": ["extension/tests/smoke_card_record_for_check.js"],
+			"retirement": "Rename in one change across every context that reads it; chrome.storage.session empties when the browser closes or the extension reloads, so no stored-data migration is needed."
+		},
+		{
+			"id": "scanner-session-page-types-open",
+			"kind": "scanner-session-storage-key",
+			"value": "pageTypesOpen",
+			"owner": "Scanner sample plan",
+			"purpose": "Whether the auditor left the Page types disclosure open, so it stays open when the panel is opened again in the same browser session.",
+			"introduced": "scanner-page-types",
+			"tests": ["tests/js/smoke_compatibility_registry.js"],
+			"retirement": "Rename freely in one change. A lost value only starts the disclosure closed, and chrome.storage.session empties when the browser closes, so no migration is needed."
+		},
+		{
+			"id": "scanner-managed-ai-organisation",
+			"kind": "scanner-managed-policy-key",
+			"value": "aiOrganisation",
+			"owner": "Scanner AI organisation settings",
+			"purpose": "The managed-policy name under which the Scanner reads the organisation AI settings document, as JSON text, through ScannerAiScanner.readManagedPolicy. extension/managed_schema.json declares it, so administrators set it by browser policy.",
+			"introduced": "organisation-ai-settings",
+			"tests": ["extension/tests/smoke_ai_organisation_scanner.js", "extension/tests/smoke_panel_ai_organisation.js"],
+			"retirement": "Rename only by declaring the new name beside the old one in managed_schema.json and reading both until every organisation has moved its policy and the support policy is met."
+		},
+		{
+			"id": "scanner-settings-file-format",
+			"kind": "document-identifier",
+			"value": "fettle-scanner-settings",
+			"owner": "Scanner preferences",
+			"purpose": "Identifies a Scanner settings file: kind fettle-scanner-settings, version, exported and settings. Save my setup writes it and Restore settings from file reads it, both in My setup. It holds exportable panel preferences and keyboard bindings. A file of another kind or a newer version is refused.",
+			"introduced": "scanner-settings-file",
+			"tests": ["extension/tests/smoke_settings_file.js"],
+			"retirement": "Protected until the support policy is met and a tested migration reads version-1 files; a renamed kind would refuse every file already saved."
+		},
+		{
+			"id": "scanner-settings-file-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Scanner preferences",
+			"purpose": "The settings file's first version. A reader keeps each preference it knows whose value passes its check, and reports the rest as skipped.",
+			"introduced": "scanner-settings-file",
+			"tests": ["extension/tests/smoke_settings_file.js"],
+			"retirement": "Protected until the support policy is met and version-1 files have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "team-bundle-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Workbench team edition",
+			"purpose": "The passphrase team edition's bundle version, written by tools/encrypt-team-pack.js: format, version, questionPacks and profileLayers, with aiStyles and reportKits only when given. The team gate opens version 1 and the earlier bare list of pack documents; a signed organisation pack is version 2.",
+			"introduced": "team-edition",
+			"tests": ["tests/js/smoke_team_gate.js"],
+			"retirement": "Protected until the support policy is met and every published team edition blob is rebuilt under its replacement."
+		},
+		{
+			"id": "redaction-map-format",
+			"kind": "document-identifier",
+			"value": "fettle-redaction-map",
+			"owner": "Report redaction",
+			"purpose": "Identifies a redaction mapping file: format, version, warning and entries, each placeholder with the text it replaced. Written by tools/redact_report.py and by the browser redaction in workbench-redaction.js, and kept under local/, never beside the redacted text. Both readers refuse a file that does not declare the format.",
+			"introduced": "browser-redaction",
+			"tests": ["tests/python/smoke_redact_report.py", "tests/js/smoke_workbench_redaction.js", "tests/python/smoke_workbench_redaction_parity.py"],
+			"retirement": "Change only in tools/redact_report.py and workbench-redaction.js together, through a tested migration of existing mapping files; a map that can no longer be read leaves its redaction impossible to undo."
+		},
+		{
+			"id": "redaction-map-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Report redaction",
+			"purpose": "The mapping file's first version, written by both producers. Neither reader checks it yet, so a later version must stay readable as version 1 or add that check first.",
+			"introduced": "browser-redaction",
+			"tests": ["tests/js/smoke_workbench_redaction.js", "tests/python/smoke_workbench_redaction_parity.py"],
+			"retirement": "Protected until the support policy is met and version-1 maps have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "training-set-format",
+			"kind": "document-identifier",
+			"value": "fettle-training-set",
+			"owner": "Training preparation",
+			"purpose": "Identifies a training set file: format, version and records, each holding the audit's number, its kind, the fields carried unchanged and the redacted text. It holds no date, file name, title or machine detail. Written by workbench-training-prep.js, beside a redaction map that stays on the person's computer.",
+			"introduced": "training-prep",
+			"tests": ["tests/js/smoke_workbench_training_prep.js"],
+			"retirement": "Change only in workbench-training-prep.js, through a tested migration; a set already handed over cannot be rewritten, so its version must stay readable."
+		},
+		{
+			"id": "training-set-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Training preparation",
+			"purpose": "The training set's first version, written by workbench-training-prep.js. A change to the fields it carries needs a new version.",
+			"introduced": "training-prep",
+			"tests": ["tests/js/smoke_workbench_training_prep.js"],
+			"retirement": "Protected until the support policy is met and version-1 sets have a tested migration or explicit removal approval."
+		},
+		{
+			"id": "ai-feedback-format",
+			"kind": "document-identifier",
+			"value": "fettle-ai-feedback",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies one rating of an AI result (schemaVersion 1): the feature, prompt version, model, the context that was sent, the output, the verdict and what the auditor did with it. FettleAi builds it in both products; it is kept on the auditor's machine, in the Workbench's a11yAiFeedback and the Scanner's aiFeedback, and is never part of an audit.",
+			"introduced": "ai-feedback",
+			"tests": ["tests/js/smoke_ai_feedback_store.js", "tests/js/smoke_ai_feedback_scorer.js"],
+			"retirement": "Protected until the support policy is met and a tested migration rewrites the records both products hold and the exported sets already saved."
+		},
+		{
+			"id": "ai-feedback-set-format",
+			"kind": "document-identifier",
+			"value": "fettle-ai-feedback-set",
+			"owner": "Scanner and Workbench",
+			"purpose": "Identifies an exported file of AI result ratings (schemaVersion 1): the records as stored, under a header naming the product and the export time, with containsAuditContent true. Downloaded from either product and read by tools/score_feedback.js.",
+			"introduced": "ai-feedback",
+			"tests": ["tests/js/smoke_ai_feedback_store.js", "tests/js/smoke_ai_feedback_scorer.js"],
+			"retirement": "Protected until the support policy is met and tools/score_feedback.js reads the replacement beside it."
+		},
+		{
+			"id": "ai-feedback-version-1",
+			"kind": "document-version",
+			"value": 1,
+			"owner": "Scanner and Workbench",
+			"purpose": "The version both AI feedback documents carry, a single rating and an exported set alike.",
+			"introduced": "ai-feedback",
+			"tests": ["tests/js/smoke_ai_feedback_store.js", "tests/js/smoke_ai_feedback_scorer.js"],
+			"retirement": "Protected until the support policy is met and version-1 records have a tested migration or explicit removal approval."
+		}
+	]
+}

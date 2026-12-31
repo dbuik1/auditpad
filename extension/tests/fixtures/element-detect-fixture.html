@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!--
+	Auditpad Scanner — element-detect fixture.
+
+	Exercises every ELEMENT_TYPE_IDS detector at least once (see
+	extension/shared/element-detect.js), plus a set of negative cases that
+	must NOT be detected. The negative cases are also re-created in isolation
+	inside extension/tests/smoke_element_detect.js, so this file's copies are
+	for human review/documentation rather than being parsed by that half of
+	the smoke test.
+-->
+<html lang="en-GB">
+<head>
+	<meta charset="utf-8">
+	<title>Element detection fixture</title>
+</head>
+<body>
+
+	<h1>Element detection fixture</h1>
+
+	<!-- images: a meaningful img, a labelled inline svg, and an ARIA role=img -->
+	<section aria-label="Images">
+		<img src="team-photo.jpg" alt="The accessibility team at their desks">
+		<svg viewBox="0 0 20 20"><title>Company logo</title><circle cx="10" cy="10" r="9"></circle></svg>
+		<span role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+	</section>
+
+	<!-- complex-images: a drawing canvas, a chart-named img, and a figure/figcaption pairing -->
+	<section aria-label="Complex images">
+		<canvas id="salesChart" width="400" height="200"></canvas>
+		<img src="quarterly-sales-chart.png" alt="Quarterly sales chart">
+		<figure>
+			<img src="centre-map.jpg" alt="Centre map">
+			<figcaption>Figure 1: Centre map</figcaption>
+		</figure>
+	</section>
+
+	<!-- icons: an icon-only button, a standalone icon-font glyph, and a small standalone icon image -->
+	<section aria-label="Icons">
+		<button type="button" aria-label="Close dialogue" class="icon-btn">
+			<svg viewBox="0 0 10 10"><path d="M1 1L9 9M9 1L1 9"></path></svg>
+		</button>
+		<p>Featured: <i class="fa-star" aria-hidden="true"></i></p>
+		<img src="bullet.png" alt="" width="16" height="16">
+	</section>
+
+	<!-- video: a native video element and a video-hosting iframe -->
+	<section aria-label="Video">
+		<video src="clip.mp4" controls></video>
+		<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Promotional video"></iframe>
+	</section>
+
+	<!-- audio: a native audio element and an audio/podcast-hosting iframe -->
+	<section aria-label="Audio">
+		<audio src="podcast-episode.mp3" controls></audio>
+		<iframe src="https://w.soundcloud.com/player/?url=example" title="Podcast episode"></iframe>
+	</section>
+
+	<!-- forms: a real form, plus a text input living outside any form -->
+	<section aria-label="Forms">
+		<form id="contact-form">
+			<label for="full-name">Full name</label>
+			<input type="text" id="full-name" name="full-name">
+			<input type="hidden" name="csrf_token" value="abc123">
+			<button type="submit">Send</button>
+		</form>
+		<label for="standalone-field">Standalone field</label>
+		<input type="text" id="standalone-field" placeholder="Standalone field outside any form">
+	</section>
+
+	<!-- search: a search input and a free-text textarea -->
+	<section aria-label="Search">
+		<label for="site-search">Search</label>
+		<input type="search" id="site-search" name="site-search" placeholder="Search the site">
+		<label for="feedback">Feedback</label>
+		<textarea id="feedback" placeholder="Tell us what you think"></textarea>
+	</section>
+
+	<!-- tables: a genuine multi-row data table -->
+	<section aria-label="Tables">
+		<table>
+			<caption>Quarterly results</caption>
+			<thead>
+				<tr><th scope="col">Quarter</th><th scope="col">Revenue</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Q1</td><td>&pound;10,000</td></tr>
+				<tr><td>Q2</td><td>&pound;12,500</td></tr>
+			</tbody>
+		</table>
+	</section>
+
+	<!-- tooltips: a titled interactive element and an aria-describedby tooltip reference -->
+	<section aria-label="Tooltips">
+		<button type="button" title="Save your changes">Save</button>
+		<span role="tooltip" id="tip-info">Additional detail about this field</span>
+		<a href="#" aria-describedby="tip-info">Info</a>
+	</section>
+
+	<!-- carousels: an ARIA carousel roledescription with slider-style class markers -->
+	<section aria-label="Carousels">
+		<div class="carousel swiper" aria-roledescription="carousel" aria-label="Featured articles">
+			<div class="carousel-slide">Slide 1</div>
+			<div class="carousel-slide">Slide 2</div>
+		</div>
+	</section>
+
+	<!-- animation: an animated GIF and an autoplaying video -->
+	<section aria-label="Animation">
+		<img src="loading-spinner.gif" alt="Loading" class="animated">
+		<video src="background-loop.mp4" autoplay muted loop></video>
+	</section>
+
+	<!-- custom: an ARIA tablist widget, a contenteditable region, and a tabindex click control -->
+	<section aria-label="Custom controls">
+		<div role="tablist" aria-label="Report sections">
+			<div role="tab" tabindex="0" aria-selected="true">Summary</div>
+			<div role="tab" tabindex="-1">Detail</div>
+		</div>
+		<div contenteditable="true">Editable notes area</div>
+		<div tabindex="0" class="btn-toggle">Toggle panel</div>
+	</section>
+
+	<!-- documents: a PDF link (by extension) and an Office document link with a query string -->
+	<section aria-label="Documents">
+		<a href="/reports/annual-report.pdf">Download the annual report (PDF)</a>
+		<a href="/policies/accessibility-policy.docx?version=2">Accessibility policy</a>
+	</section>
+
+	<!-- Negative cases: none of these must be detected as any element type. -->
+	<section aria-label="Negative cases">
+		<!-- decorative image: empty alt must exclude it from "images" -->
+		<img src="divider.png" alt="">
+		<!-- a lone hidden input outside any form must NOT trigger "forms" -->
+		<input type="hidden" name="tracking_id" value="xyz789">
+		<!-- a single-row table must NOT trigger "tables" -->
+		<table><tr><td>Solo cell, not tabular data</td></tr></table>
+		<!-- role="presentation" is not an ARIA widget role and must NOT trigger "custom" -->
+		<div role="presentation">Layout wrapper only</div>
+	</section>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab recorder cross-origin frame fixture</title>
+<style>
+	body { font: 16px Arial, sans-serif; margin: 12px; }
+	a { display: block; margin: 8px 0; }
+	iframe { display: block; border: 1px solid #666; margin: 8px 0; }
+</style>
+</head>
+<body>
+<!-- __OTHER_ORIGIN__ is rewritten by the smoke's fixture server to a second
+     host name, so Chromium's site isolation puts these frames in their own
+     renderer processes — the shape a third-party widget really has. -->
+<a id="top-1" href="#one">Top one</a>
+<iframe id="frame-a" title="Frame A" src="__OTHER_ORIGIN__/frame-a.html" width="320" height="110"></iframe>
+<a id="top-2" href="#two">Top two</a>
+<iframe id="frame-b" title="Frame B" src="__OTHER_ORIGIN__/frame-b.html" width="320" height="220"></iframe>
+<a id="top-3" href="#three">Top three</a>
+</body>
+</html>

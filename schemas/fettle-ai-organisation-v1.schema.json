@@ -1,0 +1,178 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "urn:fettle:schema:ai-organisation:1",
+	"title": "Auditpad organisation AI settings document",
+	"description": "An organisation's AI settings for both Auditpad products: the AI service, the model for each kind of feature and the models a person may choose instead, the features on offer, optionally the writing style and optionally overrides of Writing help features' task texts. It never holds a key or any other credential: each person adds their own key in AI settings, and a document holding anything resembling one is refused whole. Offering a feature never turns it on, and a person's own settings can only narrow the document's service, models and features. Where a person has a writing style of their own as well, they choose which of the two applies. An override replaces one feature's task text alone; the reply shape, the fenced data and every check on the reply stay Auditpad's. This schema describes the shape; Auditpad's own validator (WorkbenchAiStyle.validateOrganisationDocument) also refuses credentials, inputs a feature does not send, Testing coach features and example records that fail the writing style check. Later versions only add fields.",
+	"type": "object",
+	"required": [
+		"format",
+		"version",
+		"id",
+		"revision",
+		"service",
+		"offeredFeatures"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"format": {
+			"const": "fettle-ai-organisation"
+		},
+		"version": {
+			"const": 1
+		},
+		"id": {
+			"type": "string",
+			"pattern": "^[a-z0-9][a-z0-9-]{1,60}$"
+		},
+		"revision": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 120
+		},
+		"service": {
+			"type": "object",
+			"required": [
+				"baseUrl"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"baseUrl": {
+					"type": "string",
+					"description": "An https address, or an http address on the person's own computer, with no user name, password, query or fragment."
+				},
+				"authentication": {
+					"enum": [
+						"personal-key"
+					]
+				},
+				"contractedForClientMaterial": {
+					"type": "boolean",
+					"description": "True where this is a cloud service under contract that the organisation allows to receive client material, such as a filled-in report or a recording. Each person must still say in AI settings that the service is the contracted one. Absent or false, a contracted service is sent no client material."
+				}
+			}
+		},
+		"models": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"writing": {
+					"$ref": "#/$defs/modelId"
+				},
+				"coach": {
+					"$ref": "#/$defs/modelId"
+				},
+				"vision": {
+					"$ref": "#/$defs/modelId"
+				},
+				"allowed": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"oneOf": [
+							{
+								"$ref": "#/$defs/modelId"
+							},
+							{
+								"type": "object",
+								"required": [
+									"id"
+								],
+								"additionalProperties": false,
+								"properties": {
+									"id": {
+										"$ref": "#/$defs/modelId"
+									},
+									"label": {
+										"type": "string",
+										"maxLength": 80
+									},
+									"note": {
+										"type": "string",
+										"maxLength": 120
+									},
+									"vision": {
+										"type": "boolean"
+									},
+									"context": {
+										"type": "integer",
+										"minimum": 1
+									}
+								}
+							}
+						]
+					}
+				}
+			}
+		},
+		"offeredFeatures": {
+			"type": "array",
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"description": "A feature id from Auditpad's AI feature manifest (fettle-ai.js)."
+			}
+		},
+		"writingStyle": {
+			"type": "object",
+			"description": "A fettle-ai-style document at the organisation layer."
+		},
+		"promptOverrides": {
+			"type": "array",
+			"maxItems": 40,
+			"items": {
+				"type": "object",
+				"required": [
+					"id",
+					"version",
+					"feature",
+					"task"
+				],
+				"additionalProperties": false,
+				"properties": {
+					"id": {
+						"type": "string",
+						"pattern": "^[a-z0-9][a-z0-9-]{1,60}$"
+					},
+					"version": {
+						"type": "integer",
+						"minimum": 1,
+						"description": "Only ever rises: a device that has used a higher version refuses a lower one."
+					},
+					"feature": {
+						"type": "string",
+						"description": "A Writing help feature that this document offers and whose task text Auditpad writes."
+					},
+					"variant": {
+						"type": "string",
+						"description": "For a feature that writes more than one kind of text, which one; the first is used when left out."
+					},
+					"task": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 6000
+					},
+					"exemplars": {
+						"type": "array",
+						"maxItems": 20,
+						"items": {
+							"type": "object",
+							"description": "A fettle-exemplar record of invented or owner-authored text for the same feature and variant."
+						}
+					}
+				}
+			}
+		}
+	},
+	"$defs": {
+		"modelId": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 200,
+			"pattern": "^\\S+$"
+		}
+	}
+}

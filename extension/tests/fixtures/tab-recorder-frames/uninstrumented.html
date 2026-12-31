@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frames the Scanner cannot instrument</title>
+<style>
+	body { font: 16px Arial, sans-serif; margin: 12px; }
+	a, button { display: block; margin: 8px 0; }
+	iframe { display: block; border: 1px solid #666; margin: 8px 0; }
+</style>
+</head>
+<body>
+<a id="u-1" href="#one">Before the sandboxed frame</a>
+<iframe id="frame-sandboxed" title="Sandboxed frame" sandbox="allow-scripts" src="frame-a.html" width="320" height="110"></iframe>
+<a id="u-2" href="#two">Between the frames</a>
+<iframe id="frame-srcdoc" title="Inline frame" srcdoc="<button id=&quot;d-1&quot;>D one</button>" width="320" height="60"></iframe>
+<a id="u-3" href="#three">After the frames</a>
+</body>
+</html>

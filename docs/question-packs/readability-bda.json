@@ -1,0 +1,89 @@
+{
+	"schema": "fettle-question-pack",
+	"schemaVersion": 1,
+	"layer": "audit",
+	"id": "readability-bda",
+	"version": 1,
+	"description": "Readability checks for dyslexic and low-vision readers, following the British Dyslexia Association Dyslexia Style Guide (2023). Each one is recorded as advisory guidance and assesses no WCAG 2.2 AA success criterion. Add this pack to an audit whose scope includes readability; an organisation that wants it on every audit merges these operations into its own organisation pack.",
+	"operations": [
+		{
+			"op": "add",
+			"section": "p1-visual",
+			"after": "q-p1-sensory-instructions",
+			"question": {
+				"id": "q-p1-fontsize",
+				"heading": "Text and readability",
+				"text": "Is body text set at a comfortable reading size (at least 16px / 12pt) throughout?",
+				"tip": "Measure with the browser developer tools rather than by eye. Watch for small print in captions, footnotes, labels and footer links – undersized text usually hides at the edges of the page.",
+				"failOn": "no",
+				"isNaAllowed": false,
+				"allowImage": true,
+				"screenshotRequired": true,
+				"category": "usability-guidance",
+				"passText": "Body text on the pages tested met the audit’s minimum size."
+			}
+		},
+		{
+			"op": "add",
+			"section": "p1-visual",
+			"after": "q-p1-fontsize",
+			"question": {
+				"id": "q-p1-font-type",
+				"text": "Is any running body text set in a serif face?",
+				"tip": "On screen, sans-serif faces generally read more easily, particularly for people with dyslexia or low vision. A serif display heading matters less than serif paragraphs.",
+				"failOn": "yes",
+				"isNaAllowed": false,
+				"category": "usability-guidance",
+				"passText": "The running text checked used sans-serif faces throughout."
+			}
+		},
+		{
+			"op": "add",
+			"section": "p1-visual",
+			"after": "q-p1-font-type",
+			"question": {
+				"id": "q-p1-italics",
+				"text": "Is any stretch of body text italicised?",
+				"tip": "Slanted letterforms are measurably harder to decode for many readers, including dyslexic readers. Occasional emphasis on a word is tolerable; italicised sentences and paragraphs are the concern.",
+				"failOn": "yes",
+				"isNaAllowed": false,
+				"allowImage": true,
+				"screenshotRequired": true,
+				"category": "usability-guidance",
+				"passText": "The body text checked was free of italicised passages."
+			}
+		},
+		{
+			"op": "add",
+			"section": "p1-visual",
+			"after": "q-p1-italics",
+			"question": {
+				"id": "q-p1-capitals",
+				"text": "Is any heading or passage set entirely in capital letters?",
+				"tip": "Capitals remove the word shapes readers scan by, so all-caps text is read letter by letter. Check headings, buttons and navigation labels – CSS text-transform is the usual source.",
+				"failOn": "yes",
+				"isNaAllowed": false,
+				"allowImage": true,
+				"screenshotRequired": true,
+				"category": "usability-guidance",
+				"passText": "No block of text checked was set in continuous capitals."
+			}
+		},
+		{
+			"op": "add",
+			"section": "p1-visual",
+			"after": "q-p1-capitals",
+			"question": {
+				"id": "q-p1-underline",
+				"text": "Is any ordinary text underlined when it is not a link?",
+				"tip": "On the web an underline is the signature of a link. Underlining plain text invites clicks on things that do nothing – use bold or a heading for emphasis instead.",
+				"failOn": "yes",
+				"isNaAllowed": false,
+				"allowImage": true,
+				"screenshotRequired": true,
+				"category": "usability-guidance",
+				"passText": "Underlining on the pages tested was reserved for links."
+			}
+		}
+	]
+}

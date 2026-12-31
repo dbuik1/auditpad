@@ -1,0 +1,17 @@
+{
+	"name": "auditpad",
+	"version": "0.0.0",
+	"private": true,
+	"description": "Development manifest for the Auditpad accessibility suite. The products are no-build client-side applications; this pins the test-only toolchain (RD-04). Product versioning is defined separately per D9.",
+	"license": "MIT",
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+	},
+	"scripts": {
+		"test": "node tests/run_all.js --python"
+	},
+	"devDependencies": {
+		"@puppeteer/browsers": "3.1.0",
+		"jsdom": "30.0.0"
+	}
+}

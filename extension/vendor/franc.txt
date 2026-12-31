@@ -1,0 +1,11 @@
+# franc-all, vendored for the Scanner as one classic script.
+#
+# tools/build-franc.js builds franc.js beside this file from the npm
+# tarballs it pins by sha512, then writes the file's digest below.
+# tests/js/smoke_dependency_manifest.js hashes the whole committed file
+# against it, so any edit to franc.js that the build did not make fails.
+#
+# To move the pin: change the versions and integrity strings in
+# tools/build-franc.js and run `node tools/build-franc.js`; it updates
+# the digest line.
+file        franc.js              sha256:f7cc1c94405db0280c1a648c5cdf13b47e0810f92ae98465c38d6d6238201500

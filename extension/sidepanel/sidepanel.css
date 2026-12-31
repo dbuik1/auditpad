@@ -1,0 +1,4657 @@
+/* Auditpad Scanner — side panel styling.
+   The Workbench's Ink look: black on white (white on black in dark), one
+   signature teal, square-cut radii and Atkinson Hyperlegible Next. Token
+   colours with a three-state theme (System / Light / Dark set via
+   data-theme on the root; System follows prefers-color-scheme). The yellow
+   and black ring marks focus only; selection and status
+   states use fills and rules. All text meets WCAG AA against its actual
+   background, and interactive component boundaries meet the 3:1 non-text
+   minimum. Base font 16px. Layout favours scannability: a stats strip up
+   top, one-line section hints, collapsible criterion groups and compact
+   cards.
+
+   Palette. The panel and the Workbench share one set of colour roles under
+   one set of names and values, so a token means the same thing in both
+   products. The surfaces the Scanner injects into a page under test keep
+   their own high-visibility palette in extension/shared/palette.js: they
+   sit on arbitrary third-party pages, where a yellow ring with a dark
+   keyline stays visible on any brand colour. Token roles: --accent (links, text, borders) split from
+   --accent-fill (fills that carry --text-on-accent); --signature (the main
+   action, where you are, how far through you are) under --on-signature;
+   --fail / --fail-fill the same way for destructive text, borders and the
+   filled commit; --advisory-bg/--advisory-text (tonal fills);
+   --badge-bg/--badge-text (inverted chips); --warning-border (the export
+   caution); --border decorative against --border-control for the 3:1
+   boundary that identifies a control; --ring (focus only – never
+   selection). Contrast pairs are documented beside the rules that use
+   them – see .btn-primary, .btn-tonal, .btn-danger and .btn-danger-ghost. */
+
+/* The panel's typefaces ship with the extension: a packaged extension can
+   only load what it carries, and the panel must render the same as the
+   Workbench offline. The files are byte-identical copies of the
+   Workbench's fonts/ directory, with their licence text, under the
+   SIL Open Font License, beside them. The surfaces injected into a page
+   under test never load a web font — they keep the host platform's own
+   stack (extension/shared/palette.js). */
+@font-face {
+	font-family: 'Atkinson Hyperlegible Next';
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url(../fonts/atkinson-hyperlegible-next-normal-200-800-latin-ext.woff2) format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'Atkinson Hyperlegible Next';
+	font-style: normal;
+	font-weight: 200 800;
+	font-display: swap;
+	src: url(../fonts/atkinson-hyperlegible-next-normal-200-800-latin.woff2) format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url(../fonts/jetbrains-mono-normal-400-latin-ext.woff2) format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: 'JetBrains Mono';
+	font-style: normal;
+	font-weight: 400 500;
+	font-display: swap;
+	src: url(../fonts/jetbrains-mono-normal-400-latin.woff2) format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+	--font-body: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+
+	/* The suite's one type scale, shared with the Workbench under the same
+	   names. --font-md is the 16px functional-text floor; hierarchy only ever
+	   builds upward from it. Roles: md body, labels, hints, meta, badges,
+	   code; lg (600) finding descriptions, group headings, dialog titles;
+	   xl (700) section headings, the panel title's siblings and stat numbers;
+	   xxl (700) the panel title, once per view. */
+	--font-md: 1rem;
+	--font-lg: 1.1875rem;
+	--font-xl: 1.4375rem;
+	--font-xxl: 1.75rem;
+
+	/* Four line heights: tight for xl and xxl, snug for lg, --leading for
+	   body text. --leading-loose belongs to report prose, which the panel
+	   does not render. */
+	--leading-tight: 1.3;
+	--leading-snug: 1.4;
+	--leading: 1.5;
+
+	/* The 4px spacing scale, in rem so it tracks the 16px root. Roles:
+	   1 icon gaps; 2 control-row gaps; 3 in-card rhythm and input
+	   padding-y; 4 panel card padding and input padding-x; 5 comfortable
+	   card padding; 6 between cards and dialog padding; 7 between
+	   sections; 8 page padding; 9 major divisions; 10 hero spacing.
+	   Spacing between siblings is a flex or grid gap wherever the markup
+	   allows one. */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-7: 2rem;
+	--space-8: 2.5rem;
+	--space-9: 3rem;
+	--space-10: 4rem;
+
+	/* Radius by role: xs checkboxes and code strips; sm inputs, buttons and
+	   chips; md cards and banners; lg dialogs; pill status pills and count
+	   badges. 50% is reserved for true circles. */
+	--radius-xs: 6px;
+	--radius-sm: 12px;
+	--radius-md: 18px;
+	--radius-lg: 24px;
+	--radius-pill: 999px;
+
+	/* The three widths anything may branch on. A media query cannot read a
+	   custom property, so each @media below restates one of these values;
+	   these definitions are what the values mean. --bp-panel is the panel's
+	   own reflow floor, --bp-narrow the header and mode-tab adaptations,
+	   --bp-surface the width past which the panel stops centring a column,
+	   --bp-wide the width at which the panel tiles its card lists, and
+	   --bp-full the width at which the Workbench tiles its own. */
+	--bp-panel: 20rem;
+	--bp-narrow: 30rem;
+	--bp-surface: 40rem;
+	--bp-wide: 64rem;
+	--bp-full: 100rem;
+
+	/* The status row's first column. One width, shared with the
+	   Workbench, so the titles of a status list line up down the panel
+	   whatever each row's status word is. */
+	--status-column: 6.875rem;
+
+	/* The light palette. The dark one is defined once below, as --dark-*,
+	   and both routes into it point at those values rather than restating
+	   them, so the media query (System) and the attribute (an explicit
+	   choice) cannot drift apart. Every value is the Workbench's value for
+	   the same token. */
+	--bg: #f3f3f3;
+	--bg-card: #ffffff;
+	--bg-subtle: #f9f9f9;
+	--bg-pressed: #dbdbdb;
+	--text-secondary: #2c2c2c;
+	--pass-bg: #d9fadf;
+	--surface-pop: #ffffff;
+	--border-pop: #868686;
+	--ring-box-inset: inset 0 0 0 var(--ring-width) var(--ring), inset 0 0 0 calc(var(--ring-width) + var(--ring-gap)) var(--ring-ground);
+	--bg-input: #ffffff;
+	--bg-code: #eeeeee;
+	/* The hover ground: one step off the page, shared with the Workbench. */
+	--bg-hover: #e9e9e9;
+	--text: #0b0b0b;
+	--text-muted: #525252;
+	--text-on-accent: #ffffff;
+	--border: #868686;
+	--border-control: #4d4d4d;
+	/* The quietest rule in the set: table row separators and other
+	   divisions inside a card, where --border would read as a boundary. */
+	--border-light: #cfcfcf;
+	--accent: #0b0b0b;
+	--accent-fill: #0b0b0b;
+	/* The tonal accent surface: the selected tab's fill, and the only place
+	   selection is drawn as a fill (the focus ring is focus-only). */
+	--accent-bg: #eeeeee;
+	--accent-hover: #2c2c2c;
+	/* The signature: one teal on everything else black on white. It marks
+	   the main action, where you are and how far through you are; it is never a tint or beside a status word, so it is not
+	   read as a status, and every teal mark also carries weight, a rule,
+	   words or aria state. Checkboxes and answered options stay on the
+	   accent, so the teal is not spent on every tick. */
+	--signature: #00676a;          /* 6.7:1 on white, 6.0:1 on the page */
+	--signature-hover: #004e51;
+	--on-signature: var(--text-on-accent);
+	--selection: #f5c000;
+	--on-selection: #0b0b0b;
+	--fail: #8a000e;
+	--fail-hover: #5c0009;
+	--fail-fill: #8a000e;
+	/* The tonal failure surface, used by the danger ghost's hover. */
+	--fail-bg: #ffece9;
+	--warning-border: #5c3900;
+	/* The caution banner: its word and its tonal ground. */
+	--warning-text: #3a2600;
+	--warning-bg: #fff3c6;
+	/* Verdict colours for the shared status row, the same values the
+	   Workbench measures them at. */
+	--pass: #00441b;
+	--na: #525252;
+	/* Advisory surface: neutral, so it never reads as a status. Its icon
+	   and wording carry the meaning, not a hue. */
+	--advisory-bg: #eeeeee;
+	--advisory-text: #0b0b0b;
+	/* AI surfaces – the Workbench's AI blue, the one hue besides the status
+	   colours and the signature, never the only signal: the sparkle icon,
+	   the word AI and a dashed edge go with it. */
+	--ai: #0051b3;
+	--ai-bg: #e8f1ff;
+	--ai-bg-hover: #d3e5ff;
+	--ai-border: #0051b3;
+	--badge-bg: #0b0b0b;
+	--badge-text: #ffffff;
+	/* A control that cannot be used right now: the muted text pair on the
+	   quiet ground with the card edge, told apart from an enabled control by
+	   its ground, its edge and the cursor rather than by an opacity that
+	   stacks on whatever is behind it. */
+	--disabled-text: #525252;
+	--disabled-bg: #f9f9f9;
+	--disabled-border: #868686;
+	/* Dialog scrim, matching the Workbench's so one modal pattern reads the
+	   same across the suite. */
+	--scrim: rgb(10 10 10 / 0.5);
+	/* Elevation level 2, the overlay layer: the only shadow in the panel,
+	   and the same one the Workbench's floating surfaces cast. Dark drops
+	   it, as the Workbench does. */
+	--shadow-overlay: 0 4px 12px rgb(0 0 0 / 0.14);
+	/* The focus indicator: yellow and black everywhere, two colours no control
+	   is filled with. In light a black ring stands off the control on a yellow
+	   gap; in dark a yellow ring stands off it on a near-black gap. The ring
+	   and its gap are at least 13:1 against each other, so one of the two
+	   shows on any ground, a filled button of any colour included. */
+	--ring: #0b0b0b;
+	--ring-ground: #ffdd33;
+	--ring-width: 3px;
+	--ring-gap: 3px;
+	--ring-box: 0 0 0 var(--ring-gap) var(--ring-ground), 0 0 0 calc(var(--ring-gap) + var(--ring-width)) var(--ring);
+
+	/* The dark palette, defined once. */
+	--dark-bg: #1e1e1e;
+	--dark-bg-card: #2a2a2a;
+	--dark-bg-subtle: #1e1e1e;
+	--dark-bg-pressed: #4a4a4a;
+	--dark-text-secondary: #e5e5e5;
+	--dark-pass-bg: #365540;
+	--dark-surface-pop: #3a3a3a;
+	--dark-border-pop: #929292;
+	--dark-ring-box-inset: inset 0 0 0 var(--ring-width) var(--ring), inset 0 0 0 calc(var(--ring-width) + var(--ring-gap)) var(--ring-ground);
+	--dark-bg-input: #323232;
+	--dark-bg-code: #3a3a3a;
+	--dark-bg-hover: #424242;
+	--dark-text: #f0f0f0;
+	--dark-text-muted: #d2d2d2;
+	--dark-text-on-accent: #171717;
+	--dark-border: #6c6c6c;
+	--dark-border-control: #a4a4a4;
+	--dark-border-light: #484848;
+	--dark-accent: #f0f0f0;
+	--dark-accent-fill: #f0f0f0;
+	--dark-accent-bg: #3a3a3a;
+	--dark-accent-hover: #fcfcfc;
+	--dark-signature: #50c8c5;
+	--dark-signature-hover: #7fdddb;
+	--dark-selection: #faf068;
+	--dark-on-selection: #171717;
+	--dark-fail: #fa9585;
+	--dark-fail-hover: #ffb3a6;
+	--dark-fail-fill: #fa9585;
+	--dark-fail-bg: #50271f;
+	--dark-warning-border: #feba67;
+	--dark-warning-text: #f6eedc;
+	--dark-warning-bg: #5f4501;
+	--dark-pass: #abefaf;
+	--dark-na: #d2d2d2;
+	--dark-advisory-bg: #3a3a3a;
+	--dark-advisory-text: #f0f0f0;
+	--dark-ai: #aac4fe;
+	--dark-ai-bg: #273b61;
+	--dark-ai-bg-hover: #2e4671;
+	--dark-ai-border: #aac4fe;
+	--dark-badge-bg: #f0f0f0;
+	--dark-badge-text: #171717;
+	--dark-disabled-text: #9e9e9e;
+	--dark-disabled-bg: #1e1e1e;
+	--dark-disabled-border: #555555;
+	--dark-ring: #ffdd33;
+	--dark-ring-ground: #0f0f0f;
+	--dark-scrim: rgb(0 0 0 / 0.6);
+	--dark-shadow-overlay: 0 4px 12px rgb(0 0 0 / 0.36);
+
+	--dur-1: 80ms;
+	--dur-2: 120ms;
+	--dur-3: 180ms;
+	--ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+	--press: 0.98;
+
+	/* Use the panel chevron's 24-unit geometry without an image request. */
+	--icon-chevron: polygon(23% 40%, 28% 35%, 50% 57%, 72% 35%, 77% 40%, 50% 67%);
+
+	--icon-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+
+	/* Native widgets follow the panel theme. */
+	color-scheme: light;
+}
+
+/* Route one into the dark palette: no explicit choice, so the system
+   setting decides. sidepanel.js removes the attribute for System. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: var(--dark-bg);
+		--bg-card: var(--dark-bg-card);
+		--bg-subtle: var(--dark-bg-subtle);
+		--bg-pressed: var(--dark-bg-pressed);
+		--text-secondary: var(--dark-text-secondary);
+		--pass-bg: var(--dark-pass-bg);
+		--surface-pop: var(--dark-surface-pop);
+		--border-pop: var(--dark-border-pop);
+		--ring-box-inset: var(--dark-ring-box-inset);
+		--bg-input: var(--dark-bg-input);
+		--bg-code: var(--dark-bg-code);
+		--bg-hover: var(--dark-bg-hover);
+		--text: var(--dark-text);
+		--text-muted: var(--dark-text-muted);
+		--text-on-accent: var(--dark-text-on-accent);
+		--border: var(--dark-border);
+		--border-control: var(--dark-border-control);
+		--border-light: var(--dark-border-light);
+		--accent: var(--dark-accent);
+		--accent-fill: var(--dark-accent-fill);
+		--accent-bg: var(--dark-accent-bg);
+		--accent-hover: var(--dark-accent-hover);
+		--signature: var(--dark-signature);
+		--signature-hover: var(--dark-signature-hover);
+		--selection: var(--dark-selection);
+		--on-selection: var(--dark-on-selection);
+		--fail: var(--dark-fail);
+		--fail-hover: var(--dark-fail-hover);
+		--fail-fill: var(--dark-fail-fill);
+		--fail-bg: var(--dark-fail-bg);
+		--warning-border: var(--dark-warning-border);
+		--warning-text: var(--dark-warning-text);
+		--warning-bg: var(--dark-warning-bg);
+		--pass: var(--dark-pass);
+		--na: var(--dark-na);
+		--advisory-bg: var(--dark-advisory-bg);
+		--advisory-text: var(--dark-advisory-text);
+		--ai: var(--dark-ai);
+		--ai-bg: var(--dark-ai-bg);
+		--ai-bg-hover: var(--dark-ai-bg-hover);
+		--ai-border: var(--dark-ai-border);
+		--badge-bg: var(--dark-badge-bg);
+		--badge-text: var(--dark-badge-text);
+		--disabled-text: var(--dark-disabled-text);
+		--disabled-bg: var(--dark-disabled-bg);
+		--disabled-border: var(--dark-disabled-border);
+		--ring: var(--dark-ring);
+		--ring-ground: var(--dark-ring-ground);
+		--scrim: var(--dark-scrim);
+		--shadow-overlay: var(--dark-shadow-overlay);
+		color-scheme: dark;
+	}
+}
+
+/* Route two: the auditor chose Dark. Same list, same source values. */
+:root[data-theme="dark"] {
+	--bg: var(--dark-bg);
+	--bg-card: var(--dark-bg-card);
+	--bg-subtle: var(--dark-bg-subtle);
+	--bg-pressed: var(--dark-bg-pressed);
+	--text-secondary: var(--dark-text-secondary);
+	--pass-bg: var(--dark-pass-bg);
+	--surface-pop: var(--dark-surface-pop);
+	--border-pop: var(--dark-border-pop);
+	--ring-box-inset: var(--dark-ring-box-inset);
+	--bg-input: var(--dark-bg-input);
+	--bg-code: var(--dark-bg-code);
+	--bg-hover: var(--dark-bg-hover);
+	--text: var(--dark-text);
+	--text-muted: var(--dark-text-muted);
+	--text-on-accent: var(--dark-text-on-accent);
+	--border: var(--dark-border);
+	--border-control: var(--dark-border-control);
+	--border-light: var(--dark-border-light);
+	--accent: var(--dark-accent);
+	--accent-fill: var(--dark-accent-fill);
+	--accent-bg: var(--dark-accent-bg);
+	--accent-hover: var(--dark-accent-hover);
+	--signature: var(--dark-signature);
+	--signature-hover: var(--dark-signature-hover);
+	--selection: var(--dark-selection);
+	--on-selection: var(--dark-on-selection);
+	--fail: var(--dark-fail);
+	--fail-hover: var(--dark-fail-hover);
+	--fail-fill: var(--dark-fail-fill);
+	--fail-bg: var(--dark-fail-bg);
+	--warning-border: var(--dark-warning-border);
+	--warning-text: var(--dark-warning-text);
+	--warning-bg: var(--dark-warning-bg);
+	--pass: var(--dark-pass);
+	--na: var(--dark-na);
+	--advisory-bg: var(--dark-advisory-bg);
+	--advisory-text: var(--dark-advisory-text);
+	--ai: var(--dark-ai);
+	--ai-bg: var(--dark-ai-bg);
+	--ai-bg-hover: var(--dark-ai-bg-hover);
+	--ai-border: var(--dark-ai-border);
+	--badge-bg: var(--dark-badge-bg);
+	--badge-text: var(--dark-badge-text);
+	--disabled-text: var(--dark-disabled-text);
+	--disabled-bg: var(--dark-disabled-bg);
+	--disabled-border: var(--dark-disabled-border);
+	--ring: var(--dark-ring);
+	--ring-ground: var(--dark-ring-ground);
+	--scrim: var(--dark-scrim);
+	--shadow-overlay: var(--dark-shadow-overlay);
+	color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+/* Corners are superellipses: the curve starts gently and keeps more of the
+   straight edge than a circular arc of the same radius. Browsers without
+   corner-shape draw the same radii as circular arcs. True circles stay round. */
+*, *::before, *::after { corner-shape: squircle; }
+
+/* The hidden attribute must always win, even over classes that set an
+   explicit display (e.g. the inline-confirmation row). */
+[hidden] { display: none !important; }
+
+html {
+	scrollbar-width: thin;
+	scrollbar-color: var(--text-muted) var(--border-light);
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	font-variant-numeric: tabular-nums;
+	caret-color: var(--text);
+	overflow-wrap: break-word;
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: var(--font-md);
+	line-height: var(--leading);
+	background: var(--bg);
+	color: var(--text);
+}
+/* Prose breaks only inside a word too long for its line, so a narrow row
+   never splits ordinary words. Code, key names, selectors and addresses are
+   single unbroken strings and may break at any character. */
+code,
+kbd,
+samp,
+pre,
+a[href^="http"],
+.coverage-url { overflow-wrap: anywhere; }
+
+/* One ink for a link, visited or not, as in the Workbench. It has no
+   specificity, so a component that sets its own link ink keeps it. */
+:where(a, a:visited) { color: var(--accent); }
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+::selection {
+	background: var(--selection);
+	color: var(--on-selection);
+}
+
+main {
+	padding: 0 var(--space-4) var(--space-7);
+	max-width: 46rem;
+	margin-inline: auto;
+}
+
+/* Past the panel width the shell stops centring a 46rem column in empty
+   margin: main spans the surface and the prose caps below carry the readable
+   measure instead. The measure sits on running text only – a guided step's
+   fieldsets, answers, buttons and disclosures take the width of the view. */
+@media (min-width: 40rem) {
+	main {
+		max-width: none;
+		margin-inline: 0;
+		padding-inline: var(--space-5);
+	}
+	.section-hint,
+	.empty-note,
+	.coverage-callout,
+	.export-warning,
+	.capture-width-hint,
+	.helper-note,
+	.guided-record-consequence,
+	.guided-step-hint,
+	.guided-step-intro,
+	.guided-summary-line,
+	.guided-check-legend,
+	.guided-sweep-question,
+	.guided-manual-check-desc,
+	.guided-tip > p {
+		max-width: 46rem;
+	}
+}
+
+/* Wide surfaces – a maximised standalone window, or a side panel dragged
+   wide – use the whole width: card lists tile into columns, and guided
+   content spans the view with only its running text at a reading measure. */
+@media (min-width: 64rem) {
+	main {
+		padding-inline: var(--space-6);
+	}
+	/* Every card-shaped list tiles: a card never drops below the 26rem it was
+	   designed at, and never below half the row, so at most two cards share a
+	   row. auto-fit lets the tracks no card uses collapse, so one card fills
+	   the row and two fill it between them – no empty tracks, and no track
+	   narrower than the container, so no horizontal scroll at any width. */
+	#results-list,
+	#advisory-list,
+	#review-list,
+	#helpers-list,
+	.coverage-entries,
+	.record-live-list,
+	.candidate-list {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, max(26rem, calc(50% - var(--space-3)))), 1fr));
+		gap: var(--space-3);
+		align-items: start;
+	}
+	/* Tiled cards take their spacing from the grid gap, so their own stacking
+	   margins go. */
+	#results-list > .criterion-group,
+	#advisory-list > .criterion-group,
+	#review-list > .criterion-group,
+	#helpers-list > .helper-card,
+	.coverage-entries > .status-row-item,
+	.record-live-list > .record-live-item,
+	.candidate-list > .candidate-item {
+		margin: 0;
+	}
+	/* Helper cards tile as uniform two-line launchers: the criteria chips
+	   drop onto their own line under the title, so a long title and a short
+	   one make the same-shaped card. The summary becomes a grid because the
+	   chevron ::before needs its own column beside the two stacked lines. */
+	#helpers-list > .helper-card > summary {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: var(--space-2);
+		row-gap: var(--space-1);
+		align-items: center;
+	}
+	#helpers-list > .helper-card > summary > .helper-wcag {
+		grid-column: 2;
+		justify-self: start;
+	}
+	/* An open helper leaves the tiling and takes the whole row: its stop
+	   lists, outlines and preset rows get the full width, and the columns
+	   beside it never carry the tall card's empty space. */
+	#helpers-list > .helper-card[open] {
+		grid-column: 1 / -1;
+	}
+	/* A status list tiled into columns stops being one stack of rows, so
+	   each row takes the card boundary the list itself was carrying. */
+	.coverage-entries {
+		background: none;
+		border: none;
+		border-radius: 0;
+	}
+	.coverage-entries > .status-row-item {
+		border: 1px solid var(--border);
+		border-left-width: 4px;
+		border-radius: var(--radius-md);
+	}
+}
+
+/* Each heading level sits one scale step above the content it contains:
+   h1 > h2 (sections) > h3 (criterion groups) = descriptions > controls >
+   metadata. */
+h1 { font-size: var(--font-xxl); font-weight: 700; line-height: var(--leading-tight); margin: 0; }
+h2 { font-size: var(--font-xl); font-weight: 700; line-height: var(--leading-tight); margin: var(--space-7) 0 var(--space-1); }
+h3 { font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); margin: 0; }
+
+/* All header actions precede the tablist in reading and keyboard order. */
+.panel-header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-4) 0;
+	background: var(--bg);
+}
+.panel-header-row,
+.panel-header-actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-2);
+}
+.panel-brand {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	flex: 1 1 max-content;
+	max-inline-size: 100%;
+	min-inline-size: 0;
+}
+.panel-header-icons {
+	display: flex;
+	flex-wrap: wrap;
+	max-inline-size: 100%;
+	flex: none;
+	gap: min(8px, var(--space-2));
+}
+.panel-header-actions {
+	align-self: flex-end;
+	flex-direction: column;
+	align-items: stretch;
+	inline-size: max-content;
+	max-inline-size: 100%;
+	gap: 0;
+	padding: var(--space-2);
+	border: 1px solid var(--border);
+	corner-shape: round;
+	border-radius: var(--radius-md);
+	background: var(--surface-pop);
+}
+.panel-title {
+	flex: 1 1 auto;
+	min-inline-size: 0;
+	overflow-wrap: break-word;
+	margin: 0;
+	font-size: var(--font-lg);
+	font-weight: 700;
+	line-height: var(--leading-tight);
+}
+.panel-title::after {
+	content: "";
+	display: block;
+	width: 32px;
+	height: 3px;
+	margin-top: var(--space-1);
+	background: var(--signature);
+}
+.view-bar-region { display: contents; }
+#overlay-status.is-error { margin: 0; color: var(--fail); font-weight: 600; }
+
+/* Wrapped controls can outgrow the space reserved for fixed navigation. */
+@media (min-height: 36rem) {
+	html:not(.short-panel) {
+		scroll-padding-top: calc(var(--panel-top, 11rem) + var(--space-2));
+		scroll-padding-bottom: calc(var(--panel-bottom, 0px) + var(--space-2));
+	}
+	html:not(.short-panel):not(:has(#record-banner:not([hidden]))) .panel-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+	}
+	html:not(.short-panel) .guided-stage-nav {
+		position: sticky;
+		bottom: 0;
+		z-index: 5;
+	}
+}
+
+/* The mark keeps its own two colours in both themes, 8.2:1 between them. */
+.panel-mark { width: 24px; height: 24px; flex: 0 0 auto; }
+.panel-mark-tile { fill: #3347a0; }
+.panel-mark-shape { fill: #ffffff; }
+
+.find-btn {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-height: 2.5rem;
+	padding: 0 var(--space-3);
+	font: inherit;
+	font-weight: 600;
+	color: var(--text);
+	background: var(--bg-card);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+.find-btn:hover { background: var(--bg-hover); }
+.find-btn svg,
+.find-field svg {
+	width: 1rem;
+	height: 1rem;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.find-btn-key { margin-inline-start: var(--space-2); }
+.panel-header .header-icon-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	inline-size: 44px;
+	block-size: 44px;
+	border: 1px solid var(--border-control);
+	background: var(--bg-card);
+	corner-shape: round;
+	padding: 0;
+	color: var(--text);
+}
+.panel-header .header-icon-btn svg { inline-size: min(1.125rem, 65%); block-size: auto; }
+.header-mark {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	padding-inline: 0.2em;
+	border-radius: var(--radius-pill);
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	font-weight: 700;
+}
+.panel-header .header-icon-btn:hover, .panel-header .header-icon-btn[aria-expanded="true"] { background: var(--bg-hover); }
+.panel-header .panel-header-actions .btn {
+	min-block-size: 44px;
+	justify-content: flex-start;
+	text-align: start;
+	padding: var(--space-2) var(--space-3);
+	border: 0;
+	border-radius: 0;
+}
+.panel-header-actions > .btn:not([hidden]) ~ :is(.btn, .scan-info) { border-block-start: 1px solid var(--border-light); }
+
+/* The Page view menu opens in the header above the tabs and
+   aligned to its end, so it never covers the tabs or the panel below. The
+   ticked choice carries a fill, a heavier weight and a check, never colour
+   alone. */
+.panel-header .header-view-btn { min-height: 2.75rem; padding: 0 var(--space-2); color: var(--text); flex: 0 1 auto; min-width: 0; }
+.header-view-btn[aria-expanded="true"] { background: var(--bg-hover); }
+.header-more-btn[aria-expanded="true"] { background: var(--bg-hover); }
+.view-menu {
+	align-self: flex-end;
+	width: 18rem;
+	max-width: 100%;
+	max-height: calc(100dvh - 80px);
+	overflow-y: auto;
+	margin: 0 0 var(--space-3);
+	padding: var(--space-1);
+	border: 1px solid var(--border-pop);
+	border-radius: var(--radius-md);
+	background: var(--surface-pop);
+}
+.view-menu-item {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	width: 100%;
+	min-height: 2.75rem;
+	padding: 0 var(--space-3);
+	font: inherit;
+	text-align: left;
+	color: var(--text);
+	background: transparent;
+	border: 0;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+.view-menu-item > span { min-inline-size: 0; }
+.view-menu-item:hover { background: var(--bg-hover); }
+.view-menu-item svg {
+	width: 1em;
+	height: 1em;
+	flex: 0 0 auto;
+	visibility: hidden;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.view-menu-item[aria-checked="true"] { background: var(--accent-bg); font-weight: 600; }
+.view-menu-item[aria-checked="true"] svg { visibility: visible; }
+/* The status line under the header while a view is on: the words and the
+   button that ends it share a line where they fit and wrap where they
+   cannot, so nothing scrolls sideways. */
+.view-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-1) var(--space-2);
+	padding: var(--space-1) var(--space-4);
+	background: var(--advisory-bg);
+	color: var(--advisory-text);
+	border-bottom: 1px solid var(--advisory-text);
+}
+.view-bar[hidden] { display: none; }
+.view-bar .btn { padding-inline: var(--space-2); }
+
+.scan-info:has(> [hidden]), .scan-info:has(> [hidden]) + .format-note { display: none; }
+.scan-info > :is(.section-heading, .page-states) { min-width: 0; flex: 1; }
+.scan-info:has(> .engine-line) { margin-block-start: var(--space-4); }
+.scan-info:has(> .page-states) { align-items: flex-start; margin-block-start: var(--space-3); }
+.scan-info > .btn { min-width: 0; }
+.scan-actions > .format-note { flex-basis: 100%; }
+.occurrence-remediation .format-note-btn { vertical-align: middle; }
+.engine-line { margin: 0; font-size: var(--font-md); color: var(--text); }
+
+/* ---- View switcher (Scanning / Guided audit) ---- */
+.view-switcher {
+	display: flex;
+	width: 100%;
+	flex-wrap: wrap;
+	gap: 0 var(--space-4);
+	border-bottom: 1px solid var(--border-light);
+}
+.view-tab {
+	font: inherit;
+	min-block-size: 44px;
+	min-inline-size: 0;
+	padding: var(--space-1) 0;
+	border: 0;
+	border-bottom: 4px solid transparent;
+	background: transparent;
+	color: var(--text);
+	overflow-wrap: anywhere;
+	cursor: pointer;
+	transition: background 120ms ease;
+}
+.view-tab:hover { background: var(--bg-hover); }
+.view-tab[aria-selected="true"] {
+	font-weight: 700;
+	border-bottom-color: var(--signature);
+}
+html:not([data-reading-motion='reduce']) .view-switcher .view-tab.is-gliding[aria-selected='true']::after {
+	inset: auto 0 -4px;
+	border-width: 0 0 4px;
+}
+.view-tab:active, .find-btn:active { background: var(--bg-pressed); }
+
+/* First in the tab order, and the same fill in both products: the accent
+   fill under --text-on-accent, measured in both themes (defect D). */
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: 0;
+	background: var(--accent-fill);
+	color: var(--text-on-accent);
+	padding: var(--space-2) var(--space-3);
+	z-index: 10;
+}
+.skip-link:focus { left: 0; z-index: 21; }
+
+/* In-flow bypass link before a long result list (W3C technique G123):
+   hidden without being display:none so it keeps its
+   place in the tab order, revealed in place on keyboard focus. */
+.section-skip {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+}
+.section-skip:focus {
+	position: static;
+	display: inline-block;
+	width: auto;
+	height: auto;
+	clip: auto;
+	overflow: visible;
+	background: var(--accent-fill);
+	color: var(--text-on-accent);
+	padding: var(--space-2) var(--space-3);
+	border-radius: var(--radius-sm);
+	margin: var(--space-1) 0;
+}
+
+.visually-hidden, .failure-announcement {
+	position: absolute;
+	width: 1px; height: 1px;
+	margin: -1px; padding: 0;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* The surface's one focus rule: every focusable element gets the same ring
+   from the same tokens, and no component restates it. */
+:focus-visible { outline: none; box-shadow: var(--ring-box); border-radius: var(--radius-xs); }
+
+/* ---- FORM CONTROLS ---- */
+/* One rule for every text control in the panel, the Workbench's shape: the
+   3:1 control boundary, the input ground, space-3/space-4 padding and
+   radius-sm, so every field has the same boundary and radius wherever it
+   is written. A label is always visible beside it — a
+   placeholder is not a label.  */
+input,
+select,
+textarea {
+	font: inherit;
+	font-size: var(--font-md);
+	max-width: 100%;
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	background: var(--bg-input);
+	color: var(--text);
+	transition: border-color 120ms ease;
+}
+textarea { resize: vertical; }
+label {
+	font-weight: 500;
+	color: var(--text);
+}
+/* Checkboxes and radios are drawn rather than tinted: explicit 20px in
+   rem, so the box grows with the text, the shared control boundary and a currentColor mark inside, so the same
+   control is the same size and the same boundary in both products. */
+input[type="checkbox"],
+input[type="radio"] {
+	appearance: none;
+	-webkit-appearance: none;
+	flex: 0 0 auto;
+	width: 1.25rem;
+	height: 1.25rem;
+	min-width: 1.25rem;
+	padding: 0;
+	margin: 0;
+	display: inline-grid;
+	place-content: center;
+	border: 1px solid var(--border-control);
+	background: var(--bg-input);
+	cursor: pointer;
+	transition: background 120ms ease;
+}
+input[type="checkbox"] { border-radius: var(--radius-xs); }
+input[type="radio"] { border-radius: 50%; }
+input[type="radio"],
+input[type="radio"]::before { corner-shape: round; }
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+	background: var(--accent-fill);
+	border-color: var(--accent-fill);
+}
+input[type="checkbox"]::before {
+	content: '';
+	width: 0.75rem;
+	height: 0.75rem;
+	transform: scale(0);
+	background: var(--text-on-accent);
+	clip-path: polygon(19% 47%, 8% 58%, 39% 89%, 92% 27%, 81% 17%, 38% 67%);
+}
+input[type="checkbox"]:checked::before { transform: scale(1); }
+input[type="radio"]::before {
+	content: '';
+	width: 0.625rem;
+	height: 0.625rem;
+	border-radius: 50%;
+	transform: scale(0);
+	background: var(--text-on-accent);
+}
+input[type="radio"]:checked::before { transform: scale(1); }
+input:disabled,
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled,
+select:disabled,
+textarea:disabled {
+	background: var(--disabled-bg);
+	border-color: var(--disabled-border);
+	color: var(--disabled-text);
+	cursor: not-allowed;
+}
+input[type="checkbox"]:checked:disabled::before,
+input[type="radio"]:checked:disabled::before {
+	background: var(--disabled-text);
+}
+
+/* One button anatomy for the suite, shared with the Workbench:
+   space-2/space-4 padding (a ~41px tall target at the 16px floor), weight
+   600, radius-sm, a 1px boundary that is transparent where the variant does
+   not need one, and exactly one transition — the background, at 120ms, off
+   under reduced motion. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	font: inherit;
+	font-weight: 600;
+	padding: var(--space-2) var(--space-4);
+	border-radius: var(--radius-sm);
+	border: 1px solid transparent;
+	cursor: pointer;
+	background: transparent;
+	color: var(--text);
+	transition: background 120ms ease;
+}
+/* The main action takes the signature fill, as in the Workbench.
+   --on-signature on --signature is 6.67:1 light (#ffffff on #00676a) and
+   9.44:1 dark (#070707 on #3cc4bf); the fill's own boundary against the
+   page is 6.01:1 light and 9.49:1 dark, past the 3:1 non-text minimum, so
+   no rest border. */
+.btn-primary { background: var(--signature); color: var(--on-signature); border-color: var(--signature); }
+/* Secondary: the card ground behind the control boundary
+   (--border-control on --bg-card is 8.45:1 light and 9.14:1 dark). This is
+   the panel's workhorse — a boxed action that is not the primary. */
+.btn-secondary {
+	background: var(--bg-card);
+	color: var(--text);
+	border-color: var(--border-control);
+}
+/* Filled but subordinate, and the panel's one addition to the shared
+   vocabulary: it marks a control that has been PROMOTED (the tutorial's
+   Next beside the panel's own primary; the recording toggle once a
+   recording is running) without becoming a second filled primary. Advisory-text on advisory-bg is 16.96:1 light
+   (#0b0b0b on #eeeeee) and 15.74:1 dark (#f7f7f7 on #1d1d1d). The
+   rest-state border is --advisory-text, not the fill: the fill alone barely
+   separates from the page, so the boundary needs a real border, and
+   --advisory-text clears 3:1 against both the fill and the page in each
+   theme (17.74:1 light and 18.91:1 dark against --bg). */
+.btn-tonal { background: var(--advisory-bg); color: var(--advisory-text); border-color: var(--advisory-text); }
+/* Ghost: no fill and no boundary at rest, so it never competes with the one
+   filled primary on the surface. Accent text on the page is 17.74:1
+   light (#0b0b0b on #f3f3f3) and 18.91:1 dark (#f7f7f7 on #060606). */
+.btn-ghost { background: transparent; color: var(--accent); }
+/* Destructive hierarchy: the button that
+   INITIATES a destructive flow is the red-outlined ghost below; the button
+   that COMMITS it (inline "Yes, …" confirms and the guided Clear answer,
+   which commits immediately) is this filled red. Danger is its own role,
+   never a second primary. The fill is --fail-fill, the status red itself:
+   #8a000e under white text in light (10.06:1) and the lighter #ffa79e under
+   near-black text in dark (10.81:1). The boundary is --fail, the same value
+   as the fill in each theme, at 9.07:1 light and 10.88:1 dark against the
+   page – past the 3:1 non-text minimum. Focus stays the shared ring. */
+.btn-danger { background: var(--fail-fill); color: var(--text-on-accent); border-color: var(--fail); }
+/* Initiating destructive actions – red text with a transparent fill and boundary
+   at rest so the row stays calm beside filled commits. Text vs --bg: 9.07:1 light
+   (#8a000e on #f3f3f3) / 10.88:1 dark (#ffa79e on #060606); vs a card: 10.06:1
+   light / 10.29:1 dark – AAA text in both themes. */
+.btn-danger-ghost { background: transparent; color: var(--fail); }
+.btn-sm { padding: var(--space-1) var(--space-2); font-size: var(--font-md); }
+
+.btn-text {
+	justify-content: flex-start;
+	text-align: start;
+	min-block-size: 44px;
+	padding-inline: 0 1.5em;
+	border: 0;
+	color: var(--accent);
+	font-weight: 400;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+.btn-text:hover { text-decoration-thickness: .16em; }
+
+.btn-primary:hover { background: var(--signature-hover); border-color: var(--signature-hover); }
+.btn-secondary:hover { background: var(--bg-hover); }
+.btn-tonal:hover { background: var(--bg-hover); }
+/* The ghost's hover shifts its text one step with its ground, as the
+   Workbench's does: --accent-hover on --bg-hover is 11.50:1 light (#2c2c2c on
+   #e9e9e9) and 11.54:1 dark (#d9d9d9 on #202020). */
+.btn-ghost:hover { background: var(--bg-hover); color: var(--accent-hover); }
+.btn-danger:hover { background: var(--fail-hover); border-color: var(--fail-hover); }
+.btn-danger-ghost:hover { background: var(--fail-bg); }
+.coverage-remove-btn { border-color: var(--fail); }
+
+/* Unavailable. The colours are exempt from the text minimum; what matters is
+   that the control stops looking pressable and stops responding. The opacity
+   this replaced dimmed whatever happened to be behind the button, so the
+   same disabled control read differently in each place it appeared. */
+.btn:disabled,
+.btn[disabled] {
+	background: var(--disabled-bg);
+	color: var(--disabled-text);
+	border-color: var(--disabled-border);
+	cursor: not-allowed;
+	pointer-events: none;
+}
+/* aria-disabled is the other half of the pair: the control keeps its place
+   in the tab order and its own handler explains why nothing happened, so it
+   stays clickable and only its appearance changes. */
+.btn[aria-disabled="true"] {
+	background: var(--disabled-bg);
+	color: var(--disabled-text);
+	border-color: var(--disabled-border);
+	cursor: not-allowed;
+}
+
+#view-scanning, #view-guided, .tool-view { padding-top: var(--space-4); }
+.scan-controls, #scan-project-setup, #section-session, #export-section, #tools-launcher,
+#unscannable-card, .guided-step:not(.guided-step-check) {
+	background: var(--bg-card);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+}
+#unscannable-card { border-inline-start: 4px solid var(--signature); }
+#unscannable-heading, #tools-heading, #tool-view-heading {
+	font-size: var(--font-lg);
+	line-height: var(--leading-snug);
+	font-weight: 700;
+	margin: 0;
+}
+#unscannable-reason, #review-guided-hint { color: var(--text-secondary); margin: var(--space-2) 0; }
+#unscannable-card .scan-actions { margin-bottom: 0; }
+#unscannable-card:not([hidden]) ~ .scan-controls,
+#return-practice-btn:not([hidden]) + #view-scanning .scan-controls {
+	padding: 0;
+	border: 0;
+	background: transparent;
+}
+.scan-title-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-2);
+}
+.scan-page { flex: 1 1 10rem; min-width: 0; }
+.scan-page-count { margin: 0; color: var(--text-secondary); }
+.scan-page > .empty-note { margin: 0; }
+#scan-site-content { min-inline-size: 0; border: 0; padding: 0; margin: var(--space-2) 0 0; }
+#scan-site-content legend { font-weight: 700; padding: 0; }
+#scan-site-content label {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	width: fit-content;
+	min-height: max(24px, 1.5rem);
+}
+#scan-site-content input { margin: 0; }
+#scan-authoring-hint { margin-block-end: 0; }
+.scanning-results { min-width: 0; }
+@media (min-width: 47.5rem) {
+	html:not([data-reading-large]) .scanning-columns {
+		display: grid;
+		align-items: start;
+		gap: var(--space-4);
+		grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+	}
+	html:not([data-reading-large]) #results-region {
+		border: 1px solid var(--border-light);
+		border-radius: var(--radius-md);
+		background: var(--bg-card);
+		padding: 0 var(--space-4);
+		corner-shape: round;
+	}
+	html:not([data-reading-large]) #results-list > .criterion-group {
+		margin: 0;
+		border: 0;
+		border-block-start: 1px solid var(--border-light);
+		border-radius: 0;
+	}
+	html:not([data-reading-large]) #results-list > .criterion-group > summary {
+		padding-inline: 0;
+	}
+	html:not([data-reading-large]) #results-list > .criterion-group > summary h3 {
+		font-weight: 400;
+	}
+	html:not([data-reading-large]) #results-list > .criterion-group > summary .count-chip {
+		color: var(--text);
+		background: transparent;
+		padding-inline: 0;
+	}
+}
+#tools-launcher { margin-top: var(--space-4); }
+.tool-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+	gap: var(--space-2);
+	margin-block: var(--space-3);
+}
+.tool-grid .btn { justify-content: start; text-align: start; }
+#tools-more-label { padding-block: var(--space-2); }
+.scan-follow-up { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.scan-follow-up > :not([hidden]), .scan-primary-actions + #scanning-log-home:not(:empty) { margin-top: var(--space-2); }
+.scan-follow-up > * { min-width: 0; }
+#return-practice-btn { margin-top: var(--space-3); }
+.scan-controls > .scan-primary-actions .btn { padding-inline: var(--space-3); }
+.scan-controls > .scan-primary-actions .more-scans-btn { gap: var(--space-1); }
+.scan-controls > .scan-primary-actions { margin-block: var(--space-3) 0; }
+#section-session .section-body, #export-section .section-body { padding: 0; }
+#scan-project-setup .section-heading, #section-session .section-heading, #export-section .section-heading { padding: 0; }
+#session-body > .scan-actions { flex-direction: column; align-items: flex-start; }
+#session-body > .scan-actions .btn, .scan-primary-actions .btn, .tutorial-invite .btn, #tutorial-start-btn {
+	min-block-size: 44px;
+	max-inline-size: 100%;
+	padding-inline: var(--space-3);
+	corner-shape: round;
+}
+.scan-controls, #scan-project-setup, #section-session, .criterion-group, .coverage-entries { corner-shape: round; }
+#section-session .scan-actions, #export-section .scan-actions { margin-bottom: 0; }
+
+.scan-controls-secondary {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-2);
+	margin-top: var(--space-3);
+	padding-top: var(--space-2);
+	border-top: 1px solid var(--border-light);
+}
+.scan-controls-secondary:not(:has(> :not([hidden]))) { display: none; }
+
+.panel-section { margin: var(--space-5) 0 0; }
+.panel-section:not(#section-session, #export-section) { border-top: 1px solid var(--border-light); }
+.section-heading { margin: 0; }
+.section-heading-plain {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	font-size: var(--font-lg);
+	line-height: var(--leading-tight);
+	font-weight: 700;
+	color: var(--text);
+	padding: var(--space-2) var(--space-1);
+}
+/* A plain heading with a control of its own. The row's end alignment holds
+   the control at the trailing edge, beside the heading or on its own line
+   once the two do not fit, so the panel never scrolls sideways. */
+.section-heading-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--space-2);
+}
+.section-heading-row > .section-heading { flex: 1 1 12rem; min-width: 0; }
+.section-heading-control:empty { display: none; }
+.section-toggle {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	width: 100%;
+	min-height: 3rem;
+	text-align: left;
+	font: inherit;
+	font-size: var(--font-lg);
+	line-height: var(--leading-tight);
+	font-weight: 700;
+	padding: var(--space-2) var(--space-1);
+	border: 1px solid transparent;
+	border-radius: var(--radius-md);
+	background: transparent;
+	color: var(--text);
+	cursor: pointer;
+}
+/* A folding section reads at the same step as a plain section heading,
+   so a secondary fold never outranks the sections the auditor works in. */
+.section-toggle:hover { background: var(--bg-hover); color: var(--text); }
+/* ---- The one disclosure pattern ---- */
+/* Every collapsible thing in the panel is this: the whole header row is the
+   control, a chevron leads it, and any count sits at the trailing edge. The
+   chevron points right when the row is closed and turns to point down when
+   it opens; the aria-expanded state, not the chevron, is what assistive
+   technology reads. The section toggles carry the marker in a span they
+   already own; a details row grows it on its summary. */
+/* The marker centres on the heading's line box rather than sitting on its
+   baseline, so the chevron stays level with the heading text whether the row
+   is centred or (below 320px) top-aligned and wrapped. */
+.section-toggle-marker {
+	flex: 0 0 auto;
+	display: inline-flex;
+	align-items: center;
+	min-height: 1.45em;
+}
+.section-toggle-marker::before,
+details > summary::before {
+	content: "";
+	display: inline-block;
+	vertical-align: -0.15em;
+	width: 1em;
+	height: 1em;
+	margin-right: var(--space-2);
+	flex: 0 0 auto;
+	background-color: currentColor;
+	clip-path: var(--icon-chevron);
+	transform: rotate(-90deg);
+	transition: transform 120ms ease;
+}
+.section-toggle-marker::before { margin-right: 0; }
+.section-toggle[aria-expanded="true"] .section-toggle-marker::before,
+details[open] > summary::before { transform: rotate(0deg); }
+/* Suppress the native triangle the ::before marker replaces — flex summaries
+   (helper cards, criterion groups) already lost theirs to display:flex, so
+   this makes the remaining plain summaries consistent with them. */
+details > summary { list-style: none; cursor: pointer; font-weight: 600; }
+details > summary::-webkit-details-marker { display: none; }
+/* A count on a disclosure row sits at the trailing edge, opposite the
+   chevron, so the row reads label-first however long the label is. */
+details > summary > .count-chip { margin-left: auto; }
+/* The title takes the row beside the chevron and wraps inside itself, so a
+   long title never leaves the chevron on a line alone; only the note drops
+   to a line of its own when the two do not fit. */
+.section-title { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+/* The count keeps the trailing edge while it fits and drops to its own line
+   when it does not: the panel body never scrolls sideways, at any width down
+   to the 20rem floor. */
+.section-note {
+	margin-left: auto;
+	font-size: var(--font-md);
+	font-weight: 400;
+	color: var(--text);
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.section-body { padding: var(--space-1) var(--space-1) 0; }
+.section-body > .section-hint:first-child { margin-top: var(--space-2); }
+
+.scan-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
+.current-page { margin: 0; color: var(--text); overflow-wrap: anywhere; font-size: var(--font-lg); font-weight: 700; }
+.scan-status { min-height: 1.4em; font-weight: 700; margin: var(--space-2) 0 0; }
+.scan-status.is-error { color: var(--fail); }
+.scan-status.is-quiet,
+.card-status.is-quiet { color: var(--text); font-weight: 400; }
+/* More scans: a secondary disclosure button beside Scan this page, its
+   chevron after the label pointing down while closed and up while open. */
+.more-scans-btn::after,
+.ai-reading-toggle::after {
+	content: "";
+	width: 1em;
+	height: 1em;
+	flex: 0 0 auto;
+	background-color: currentColor;
+	clip-path: var(--icon-chevron);
+	transition: transform 120ms ease;
+}
+.more-scans-btn[aria-expanded="true"]::after,
+.ai-reading-toggle[aria-expanded="true"]::after { transform: rotate(180deg); }
+.scan-actions.more-scans { margin-top: var(--space-2); }
+/* An idle status line takes no room (several can stack in one section, and
+   empty ones were the main source of dead space between sections). It stays
+   display:block, so the live region keeps announcing when text arrives. */
+.scan-status:empty { min-height: 0; margin: 0; }
+
+.checkbox-label { display: flex; gap: var(--space-2); align-items: flex-start; margin: var(--space-2) 0; font-size: var(--font-md); }
+/* A label that wraps keeps its box beside the first line: the nudge sets
+   the 20px control against the first line of text. */
+.checkbox-label input { margin-top: var(--space-1); }
+
+/* ---- Page-state scans (a labelled scan of an audited page's open dialog
+   or menu). The detected-state offer is an inline block near the scan
+   actions — the sweep-offer treatment — and the manual route reveals the
+   same label-and-confirm row. */
+.state-offer {
+	margin: var(--space-2) 0 0;
+}
+.state-offer-line { margin: 0 0 var(--space-2); font-size: var(--font-md); font-weight: 700; }
+.state-offer-controls,
+.state-scan-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+.state-scan-form { margin: var(--space-2) 0 0; }
+/* The reflow confirm block's consequence hint reads first, full width,
+   above the committing button — stated before the click, never after. */
+.reflow-scan-hint {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: var(--font-md);
+	color: var(--text);
+}
+.state-label-text { font-size: var(--font-md); font-weight: 700; }
+/* Sizing only: the boundary, ground, padding and radius come from the one
+   control rule. */
+.state-label-input {
+	flex: 1 1 12rem;
+	/* Capped at the row so enlarged text never pushes the field past a
+	   narrow panel. */
+	min-width: min(8rem, 100%);
+}
+.state-offer-meta,
+.state-after-line,
+.page-states-line,
+.page-states-dismissed {
+	margin: 0 0 var(--space-2);
+	font-size: var(--font-md);
+	color: var(--text);
+}
+.state-after { align-items: center; }
+.state-after-line { flex-basis: 100%; margin: 0; }
+.state-countdown { font-weight: 700; color: inherit; }
+.page-states-header, .page-state-heading, .page-state-row summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.page-states:not([open]) > summary {
+	width: fit-content;
+	min-block-size: 44px;
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	corner-shape: round;
+}
+.page-states:not([open]) #page-states-summary::before { content: '– '; }
+.page-states summary::before { order: 1; margin: 0; transform: none; }
+.page-states[open] > summary::before, .page-state-row details[open] > summary::before { transform: rotate(180deg); }
+.page-states[open] #page-states-summary { margin-inline-start: auto; font-weight: 400; }
+.page-state-row details { width: 100%; }
+.page-state-row summary { min-block-size: 24px; }
+.page-state-row details > .page-state-meta { display: block; margin-block: var(--space-2); }
+.page-state-row [data-state-list="scan"] { min-block-size: 44px; padding-inline: var(--space-3); corner-shape: round; }
+.page-states-progress {
+	appearance: none;
+	display: block;
+	width: 100%;
+	height: 0.5rem;
+	accent-color: var(--signature);
+	margin: var(--space-3) 0;
+}
+.page-states-progress::-webkit-progress-bar { background: var(--bg); border: 1px solid var(--border-control); border-radius: var(--radius-xs); }
+.page-states-progress::-webkit-progress-value { background: var(--signature); }
+@media (forced-colors: active) {
+	.page-states-progress { appearance: auto; }
+}
+.page-state-heading { flex-basis: 100%; color: var(--text-secondary); }
+.page-state-name { color: var(--text); }
+.page-state-status { display: inline-flex; align-items: center; gap: var(--space-1); }
+[data-state-status="scanned"] .page-state-status { color: var(--pass); }
+.page-state-status svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; }
+.page-states-body { padding: var(--space-1) 0 0; }
+.page-states-heading {
+	margin: var(--space-3) 0 var(--space-1);
+	font-size: var(--font-md);
+	font-weight: 700;
+}
+.page-states-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.page-state-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-3) var(--space-2);
+	padding: var(--space-3) 0;
+	border-top: 1px solid var(--border-light);
+}
+.page-state-name { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+.page-state-meta {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: var(--font-md);
+	color: var(--text);
+	overflow-wrap: anywhere;
+}
+.page-state-warn { flex-basis: 100%; margin: 0; font-size: var(--font-md); font-weight: 700; }
+.page-state-actions { flex-basis: 100%; margin: 0; align-items: center; }
+.page-state-rename { flex-basis: 100%; }
+
+/* A field label owns its own line above the control it names: without this the
+   settings dialog's labels flow inline beside the previous input, so which box
+   a label belongs to is guesswork under magnification. */
+.field-label {
+	display: block;
+	margin: var(--space-3) 0 var(--space-1);
+	font-weight: 600;
+}
+/* The writing style choice is one line: its label, then a select only as
+   wide as its options, wrapping under the label in a narrow panel. */
+.ai-style-choice {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-3);
+	margin: 0 0 var(--space-3);
+}
+.ai-style-choice > .field-label { margin: 0; }
+
+.settings-body input[type="url"],
+.settings-body input[type="text"],
+.settings-body input[type="password"] {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* A count, such as the images an audit may send: wide enough for its
+   digits and no wider. */
+.settings-body input[type="number"] {
+	display: block;
+	width: 6em;
+	box-sizing: border-box;
+}
+
+/* The reasons under a Not right rating sit on their own line. */
+.ai-reason-group { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-1); }
+
+/* Recorded states beneath a page's coverage row. */
+.coverage-states { list-style: none; margin: var(--space-1) 0 0; padding: 0 0 0 var(--space-3); }
+.coverage-state { font-size: var(--font-md); color: var(--text); }
+
+/* Placeholder ("sample") text must meet contrast too — browsers default it
+   to a washed-out grey with reduced opacity. */
+::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* ---- Modal dialogs ---- */
+/* The panel's one modal pattern, structured like the Workbench's
+   (.modal-overlay scrim > .modal panel > heading, body, right-aligned
+   .modal-actions) and drawn entirely in the panel's own tokens and type
+   scale. Inside a side panel a dialog takes the panel's width up to 560px
+   and scrolls inside itself. */
+body.modal-open { overflow: hidden; }
+
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: var(--scrim);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-3);
+	z-index: 100;
+	overscroll-behavior: contain;
+}
+
+.modal {
+	width: 100%;
+	min-width: 0;
+	/* The confirmation measure. Confirmations take the narrower one below;
+	   a working dialog becomes a sheet past the panel width. */
+	max-width: 560px;
+	max-height: 100%;
+	overflow-y: auto;
+	padding: var(--space-6);
+	background: var(--bg-card);
+	color: var(--text);
+	/* Elevation level 2: the scrim, a boundary and the overlay shadow. */
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-overlay);
+}
+
+/* A confirmation asks one question, so it takes the narrower shell. */
+#record-wait-modal-overlay .modal { max-width: 440px; }
+
+/* Working dialogs are sheets. Past the panel width – a standalone window or
+   a panel dragged wide – a dialog where the auditor configures or reviews
+   takes the whole surface less the scrim's gutter, at full height, as the
+   Workbench's sheets do. Inside a side panel it stays the 560px dialog. */
+@media (min-width: 40rem) {
+	.modal.sheet {
+		max-width: none;
+		height: 100%;
+		max-height: none;
+		border-radius: var(--radius-md);
+	}
+}
+
+/* The dialog title is the same step in both products: --font-lg, not the
+   page-section --font-xl the panel's other h2s take. */
+.modal h2 {
+	font-size: var(--font-lg);
+	font-weight: 600;
+	line-height: var(--leading-snug);
+	margin: 0 0 var(--space-4);
+}
+
+.modal-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--space-2);
+	margin-top: var(--space-4);
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--border);
+}
+
+.screenshot-dialog {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0;
+	max-width: none;
+	height: 100%;
+}
+.screenshot-scroll {
+	min-height: 0;
+	overflow: auto;
+	margin: var(--space-2);
+}
+.screenshot-scroll img { display: block; }
+[data-obs-view] { display: flex; margin-bottom: var(--space-2); }
+
+/* ---- Find ---- */
+/* Find drops from the top of the panel over the scrim rather than sitting
+   centred, so the search field stays where the header's Find button was
+   and the results grow down from it. */
+.find-overlay { align-items: flex-start; padding: var(--space-3) var(--space-2); }
+.find-dialog {
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+	max-height: 100%;
+}
+/* Close moves under the field before the field gets too narrow to type in. */
+.find-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1);
+	padding: var(--space-2) var(--space-1) var(--space-2) var(--space-2);
+	border-bottom: 1px solid var(--border);
+}
+.find-field {
+	flex: 1 1 min(100%, 10rem);
+	min-width: 0;
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+	min-height: 2.75rem;
+	padding: 0 var(--space-1) 0 var(--space-3);
+	color: var(--text);
+	background: var(--bg-input);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-md);
+}
+.find-field:focus-within {
+	outline: 2px solid transparent;
+	outline-offset: 2px;
+	box-shadow: var(--ring-box);
+}
+.find-input {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 2.5rem;
+	padding: 0 var(--space-1);
+	font: inherit;
+	font-size: var(--font-md);
+	color: var(--text);
+	background: none;
+	border: 0;
+}
+/* The field's frame carries the focus ring, so the input's own outline
+   would draw a second one inside it. */
+.find-input:focus,
+.find-input:focus-visible { outline: none; box-shadow: none; }
+.find-clear {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+	color: var(--text);
+	background: none;
+	border: 0;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+.find-clear[hidden] { display: none; }
+.find-clear:hover { background: var(--bg-hover); }
+.find-bar .find-close { display: inline-flex; align-items: center; flex: 0 1 auto; min-width: 0; min-height: 2.75rem; padding: 0 var(--space-3); color: var(--text); }
+.find-results {
+	list-style: none;
+	margin: 0;
+	padding: var(--space-2);
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+}
+.find-results:empty { display: none; }
+.find-group { display: flex; flex-direction: column; gap: 0; }
+.find-group-label {
+	padding: var(--space-1) var(--space-3);
+	font-size: var(--font-md);
+	font-weight: 700;
+	color: var(--text);
+}
+.find-group-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.find-option {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 0;
+	min-height: 2.75rem;
+	padding: var(--space-2) var(--space-3);
+	border-radius: var(--radius-md);
+	cursor: pointer;
+}
+.find-option:hover { background: var(--bg-hover); }
+/* The option under the arrow keys: a tonal fill and an accent frame,
+   never the focus ring, since focus stays in the search field. */
+.find-option[aria-selected="true"] {
+	background: var(--accent-bg);
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+.find-option-name { font-weight: 500; color: var(--text); }
+.find-option-detail { font-size: var(--font-md); color: var(--text); }
+.find-group[data-find-group="setAside"] .find-option-name,
+.find-option[aria-disabled="true"] .find-option-name { color: var(--text-muted); }
+.find-option[aria-disabled="true"] { cursor: default; }
+.find-empty { margin: 0; padding: var(--space-4) var(--space-3); color: var(--text); overflow-y: auto; }
+/* On a short screen the key hints scroll with the matches so a whole
+   result fits below the search field. */
+.find-body { display: contents; }
+@media (max-height: 20rem) {
+	.find-body { display: block; overflow-y: auto; }
+	.find-results, .find-empty { overflow: visible; }
+	.find-results, .find-option { padding-block: var(--space-1); }
+	.find-group-label { padding-block: 0; }
+}
+/* Each key and what it does is one group; the groups are set apart by
+   space alone and wrap whole. */
+.find-keys {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-4);
+	margin: 0;
+	padding: var(--space-2) var(--space-3);
+	border-top: 1px solid var(--border);
+	font-size: var(--font-md);
+	color: var(--text);
+}
+
+/* ---- The tool view ---- */
+.tool-view-nav { display: flex; margin: 0 0 var(--space-3); }
+.tool-view-back { min-height: 2.75rem; padding-inline: var(--space-2); }
+
+/* ---- Settings (the settings dialog's body) ---- */
+/* Cards share the sheet's scroll area. At large sizes even the title
+   and Close can take more than one line. */
+/* Leave the switch text and its state room to share a line in a side panel. */
+#settings-modal-overlay {
+	--settings-gutter: clamp(var(--space-1), 50vw - 13rem, var(--space-3));
+	padding-inline: var(--settings-gutter);
+}
+#settings-modal-overlay > .modal.sheet {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0;
+	overflow-wrap: anywhere;
+}
+.settings-title-row {
+	flex: none;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-2);
+	padding: var(--space-3) var(--space-4);
+	border-bottom: 1px solid var(--border);
+}
+.settings-title-row h2 { margin: 0; min-width: 0; }
+.settings-layout {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	padding: var(--space-3) max(var(--space-2), var(--settings-gutter));
+	scroll-padding-block: var(--space-3);
+	background: var(--bg);
+}
+@media (max-height: 35.9375rem) {
+	#settings-modal-overlay > .modal.sheet { overflow: auto; }
+	#settings-modal-overlay .settings-layout { flex: none; overflow: visible; }
+}
+.settings-layout :is(fieldset, input, select, textarea, .btn, .scan-actions > *) { min-width: 0; max-width: 100%; }
+.settings-layout :is(.btn, summary, select, a) { min-height: 24px; white-space: normal; overflow-wrap: anywhere; }
+.settings-layout :is(.scan-status, .card-status):empty { margin: 0; min-height: 0; }
+.settings-layout .panel-failure + .scan-actions { margin-top: var(--space-2); }
+.settings-search { display: block; position: relative; }
+.settings-search input { width: 100%; min-height: 44px; padding: .5em .75em .5em 2.4em; }
+.settings-search svg, .settings-group-heading svg {
+	width: 1.25em;
+	height: 1.25em;
+	flex: none;
+	stroke: currentColor;
+	fill: none;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.settings-search svg { position: absolute; inset-inline-start: .75em; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.settings-body, #settings-matches {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 10px;
+	margin-top: 10px;
+}
+#settings-matches button { display: block; text-align: start; background: var(--bg-card); border: 1px solid var(--border); }
+.settings-layout small { display: block; font: inherit; font-weight: 400; color: var(--text-secondary); }
+.settings-group { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); }
+.settings-group-heading {
+	display: flex;
+	align-items: center;
+	gap: min(.7em, 12px);
+	padding: min(.7em, 14px) min(.9em, 16px);
+	border-radius: inherit;
+	font-weight: 600;
+	color: var(--text);
+}
+.settings-group > .settings-group-heading { min-height: 48px; }
+.settings-group > .settings-group-heading::before { content: none; }
+.settings-group[open] > summary { border-radius: var(--radius-sm) var(--radius-sm) 0 0; border-bottom: 1px solid var(--border-light); }
+.settings-group[open] .setting-chevron { transform: rotate(180deg); }
+.settings-group-heading:has(.tag) { flex-wrap: wrap; }
+.settings-group-heading .tag { order: 1; max-width: 100%; white-space: normal; }
+.settings-group > summary:hover, #settings-matches button:hover, .settings-body label:has([role="switch"]):hover { background: var(--bg-hover); }
+.settings-group .settings-page-body { padding: 8px 14px 12px; margin: 0; }
+.settings-body .guided-fieldset-box { border: 0; padding: 0; margin: 0; }
+.settings-body .guided-fieldset-box legend,
+.settings-body .option-card { padding-inline: 0; }
+.settings-body .setting-choice, .settings-body label:has(> [role="switch"]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	min-height: 48px;
+	padding: 9px 0;
+	margin: 0;
+	cursor: pointer;
+}
+.settings-body .setting-choice { flex-wrap: wrap; }
+.settings-body .setting-choice > * { margin: 0; min-width: 0; }
+.settings-body .setting-choice select { padding: .35em .55em; min-height: 40px; }
+.settings-body :is(label, fieldset):has([role="switch"], select) + label:has([role="switch"], select) { border-top: 1px solid var(--border-light); }
+.settings-body input[role="switch"] {
+	--thumb-travel: max(20px, 1.25rem);
+	order: 1;
+	display: grid;
+	place-content: center start;
+	margin: 0;
+	width: max(44px, 2.75rem);
+	height: max(24px, 1.5rem);
+	padding: 3px;
+	border-radius: 99px;
+	corner-shape: round;
+}
+.settings-body label.switch-with-state:has(> [role="switch"]) {
+	justify-content: flex-start;
+	gap: var(--space-2);
+	font-weight: 400;
+}
+.settings-body .switch-with-state input[role="switch"] { order: 0; flex: none; }
+.switch-with-state > span { min-inline-size: 0; text-wrap: balance; }
+.switch-with-state input:checked ~ span strong span:last-child,
+.switch-with-state input:not(:checked) ~ span strong span:first-child { display: none; }
+#settings-part-heading-tutorial { border-top: 1px solid var(--border-light); padding-top: var(--space-3); }
+.settings-body input[role="switch"]::before {
+	background: var(--border-control);
+	width: max(16px, calc(1.5rem - 8px));
+	height: max(16px, calc(1.5rem - 8px));
+	border-radius: 50%;
+	corner-shape: round;
+	clip-path: none;
+	transform: none;
+	transition: translate var(--dur-3) var(--ease-out);
+}
+.settings-body input[role="switch"]:checked::before {
+	translate: var(--thumb-travel);
+	background: var(--text-on-accent);
+}
+.settings-body input[role="switch"]:checked:dir(rtl)::before { translate: calc(-1 * var(--thumb-travel)); }
+.settings-body input[role="switch"]:disabled::before { background: var(--disabled-text); }
+@media (forced-colors: active) {
+	.settings-body input[role="switch"]::before { background: CanvasText; }
+	.settings-body input[role="switch"]:checked::before { background: HighlightText; }
+}
+.settings-page-body > * + *, .settings-part > * + *, .ai-advanced > * + * { margin-top: var(--space-2); }
+.settings-body .settings-part-heading { margin: 14px 0 6px; }
+.settings-footer { flex: none; padding: var(--space-3); border-top: 1px solid var(--border); }
+.settings-footer:has(.scan-status:empty) { display: none; }
+.settings-footer .scan-status { margin: 0; }
+.settings-meta { margin: var(--space-3) 0 0; }
+.settings-part-heading {
+	font-size: var(--font-md);
+	font-weight: 700;
+	color: var(--text);
+	margin: 0;
+}
+.keyboard-bindings > summary { font-weight: 600; }
+.ai-connection-row {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+	gap: var(--space-1) var(--space-2);
+	align-items: start;
+	padding-block: var(--space-2);
+	border-block-end: 1px solid var(--border-light);
+}
+.ai-connection-row > :is(label, div:first-child) { padding-block-start: var(--space-1); }
+.ai-connection-row > :is(input, select),
+.ai-connection-model > input { width: 100%; min-width: 0; }
+.ai-connection-row > .field-error,
+.ai-connection-row > .field-hint { grid-column: 2; }
+.ai-connection-model { min-width: 0; }
+.ai-connection-model > * + * { margin-block-start: var(--space-1); }
+.ai-connection input[readonly] { overflow-wrap: anywhere; }
+@media (max-width: 340px) {
+	.ai-connection-row { grid-template-columns: minmax(0, 1fr); }
+	.ai-connection-row > :is(.field-error, .field-hint) { grid-column: 1; }
+}
+:where(html[data-reading-max~='12']) .ai-connection-row { grid-template-columns: minmax(0, 1fr); }
+:where(html[data-reading-max~='12']) .ai-connection-row > :is(.field-error, .field-hint) { grid-column: 1; }
+.ai-service > * + * { margin-top: var(--space-2); }
+/* Question packs: the loaded pack and its counts, boxed in the failure
+   colour when the stored document does not compose. */
+.pack-state { font-size: var(--font-md); margin: var(--space-2) 0; }
+.pack-state p { margin: 0 0 var(--space-1); font-size: var(--font-md); }
+.pack-state ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.pack-state li { font-size: var(--font-md); margin: var(--space-1) 0; }
+.pack-state.is-invalid {
+	border: 2px solid var(--fail);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+}
+/* A loaded pack is one card: its name and version, its operations, the
+   tools it sets aside, and Replace and Remove on one row. */
+.pack-card.is-loaded {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-3);
+}
+.pack-card > * + * { margin-top: var(--space-2); }
+.pack-card .pack-state { margin: 0; }
+.pack-card-title { font-weight: 700; }
+.pack-card .pack-state .pack-card-meta { color: var(--text); }
+.pack-trust-card {
+	display: grid;
+	gap: var(--space-2);
+	min-width: 0;
+	padding: var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+}
+.pack-trust-card > * { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.pack-trust-code { font-size: var(--font-lg); word-spacing: 0.2em; }
+.pack-trust-code code { overflow-wrap: normal; }
+.pack-trust-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pack-trust-actions .btn { min-width: 0; max-width: 100%; white-space: normal; }
+.pack-set-aside {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--font-md);
+}
+.pack-set-aside[hidden] { display: none; }
+#sample-targets-list .checkbox-label { margin: var(--space-1) 0 var(--space-1) var(--space-1); }
+/* A small outlined label: the word is the cue, never the colour. */
+.tag {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	padding: 0 var(--space-2);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-pill);
+	background: var(--bg-card);
+	color: var(--text);
+	font-size: var(--font-md);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.tag[hidden] { display: none; }
+.header-settings-btn .tag { padding: 0 var(--space-1); }
+/* A card that can take a folder holds everything about the pack: the top
+   row while there is something to act on, the pack in use, the folder line
+   and Remove. Children keep their natural width; the top row spans it. */
+.pack-card.has-folder {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--space-3);
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-3);
+}
+.pack-card.has-folder > * { margin: 0; }
+.pack-card.has-folder > [role="group"] { align-self: stretch; }
+.pack-card .hint-text { align-self: auto; margin: 0; }
+.pack-folder { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.pack-folder[hidden], .pack-top[hidden] { display: none; }
+.pack-folder > .hint-text { flex: 1 1 100%; }
+.pack-folder-name { overflow-wrap: anywhere; min-width: 0; }
+.pack-receipt { display: flex; align-items: start; gap: var(--space-1); }
+.pack-receipt > .scan-status { min-inline-size: 0; overflow-wrap: anywhere; }
+#pack-key-receipt:empty { display: none; }
+.pack-receipt:has(.format-note:not([hidden])) { flex-direction: column; }
+.pack-top { display: grid; gap: var(--space-2); justify-items: start; }
+.pack-top.has-rule { border-bottom: 1px solid var(--border); padding-bottom: var(--space-3); }
+.pack-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); justify-self: stretch; }
+.pack-row-text { margin: 0; flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+.pack-import { font-size: var(--font-md); }
+.pack-import-body > * + * { margin-top: var(--space-2); }
+.pack-import-body .scan-actions { margin: 0; }
+.hint-text { font-size: var(--font-md); color: var(--text); align-self: center; }
+.hint-text > .hint-line { display: block; margin-top: var(--space-1); }
+
+/* ---- Inline confirmations (no native dialogs) ---- */
+.confirm-inline {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--font-md);
+	font-weight: 700;
+}
+p.confirm-inline { margin: var(--space-2) 0; }
+
+/* The occasional sample-building routes sit behind one closed disclosure so
+   the everyday Sample pages actions stay a short, scannable row. */
+details.sample-more { margin: var(--space-2) 0 var(--space-3); font-size: var(--font-md); }
+details.sample-more > summary { cursor: pointer; }
+
+/* The page types list: a count in the summary, then each group's heading
+   over its own list of rows. The mark is a text glyph beside the state in
+   words, so the state never rests on colour and survives forced colours.
+   Progress stays in neutral tones. */
+details.page-types { margin: var(--space-2) 0 var(--space-3); font-size: var(--font-md); }
+details.page-types > summary { padding: var(--space-1) 0; }
+.page-types-hint { display: block; margin: var(--space-2) 0; }
+.page-types-list {
+	list-style: none;
+	margin: var(--space-2) 0 0;
+	padding: 0;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+}
+.page-type-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-2);
+	padding: var(--space-2) var(--space-3);
+	border-bottom: 1px solid var(--border);
+}
+.page-type-row:last-child { border-bottom: none; }
+.page-type-mark { flex: 0 0 var(--space-5); text-align: center; font-weight: 700; }
+.page-type-row.is-unmet .page-type-mark,
+.page-type-row.is-absent .page-type-mark { color: var(--text); }
+.page-type-text { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+.page-type-name { font-weight: 600; }
+.page-type-state { display: block; color: var(--text); }
+.page-type-row > .btn { margin-left: auto; }
+.page-types-group { margin: var(--space-3) 0 0; font-size: var(--font-md); font-weight: 600; color: var(--text); }
+.coverage-callout > .btn { margin-top: var(--space-2); }
+
+/* The non-recommended helper presets behind their disclosure. */
+details.helper-more-presets { margin: var(--space-2) 0; font-size: var(--font-md); }
+details.helper-more-presets > summary { cursor: pointer; }
+
+/* ---- Finding guidance ---- */
+details.fix-details { margin-top: var(--space-2); font-size: var(--font-md); }
+details.fix-details > summary { cursor: pointer; }
+details.fix-details ul { margin: var(--space-1) 0; padding-left: var(--space-5); }
+details.fix-details li { margin: var(--space-1) 0; }
+details.fix-details a { color: var(--accent); }
+
+.fix-reco {
+	width: 100%;
+	font: inherit;
+	min-height: 2.6em;
+	background: var(--bg-input);
+	color: var(--text);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-xs);
+	padding: var(--space-2);
+}
+
+.card-status { min-height: 0; font-weight: 700; font-size: var(--font-md); margin: var(--space-1) 0 0; }
+.card-status.is-error { color: var(--fail); }
+.card-status-icon { width: 1em; height: 1em; margin-right: var(--space-1); vertical-align: -0.125em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.card-status:empty { margin: 0; }
+/* The error beside a refused field, in the Workbench's field error look. The
+   icon box is one line high, so it centres on the first line. */
+.field-error {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--space-1);
+	margin: var(--space-1) 0 0;
+	font-size: var(--font-md);
+	font-weight: 600;
+	line-height: 1.5;
+	color: var(--fail);
+}
+.field-error::before {
+	content: "";
+	flex: 0 0 auto;
+	width: 1em;
+	height: 1.5em;
+	background: currentColor;
+	-webkit-mask: var(--icon-warning) center / 1em 1em no-repeat;
+	mask: var(--icon-warning) center / 1em 1em no-repeat;
+}
+.state-offer-controls > .field-error,
+.state-scan-form > .field-error { flex: 1 0 100%; margin: 0; }
+
+/* ---- Manual check guidance ---- */
+/* Plain text: the earlier accent-bordered box read
+   as clutter when several checks stack — the bold "How to check:" lead-in
+   already marks the guidance. */
+.check-guidance {
+	margin: var(--space-2) 0 0;
+	font-size: var(--font-md);
+}
+
+.section-hint { color: var(--text); font-size: var(--font-md); margin: 0 0 var(--space-3); }
+/* A text button that grows with the text and is never under 24 by 24 px. */
+.guidance-more-btn { min-width: max(24px, 1.5rem); min-height: max(24px, 1.5rem); background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; font-size: var(--font-md); font-family: inherit; }
+.capture-width-hint {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	max-width: 46rem;
+}
+
+/* ---- Summary stats strip ---- */
+.summary-bar {
+	display: flex;
+	flex-wrap: wrap;
+	column-gap: var(--space-3);
+	margin: var(--space-5) 0 0;
+	padding-inline: var(--space-2);
+	background: var(--bg-card);
+	border: 1px solid var(--border-light);
+	border-radius: var(--radius-md);
+	corner-shape: round;
+}
+.summary-bar:empty { margin: 0; border: 0; }
+.summary-cell {
+	flex: 1 1 calc(50% - var(--space-3));
+	min-width: min(100%, 8rem);
+}
+.summary-cell .format-row { align-items: baseline; }
+.summary-stat {
+	display: flex;
+	gap: var(--space-1);
+	min-width: 0;
+	min-block-size: 44px;
+	padding-block: var(--space-2);
+	color: var(--text);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+	overflow-wrap: anywhere;
+}
+.summary-cell:nth-child(n+3) { border-top: 1px solid var(--border-light); }
+.summary-stat strong { font-size: var(--font-lg); line-height: var(--leading-snug); }
+.summary-cell:first-child .summary-stat { color: var(--fail); }
+
+/* ---- Criterion groups (collapsible) ---- */
+.criterion-group {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	margin: var(--space-3) 0;
+	background: var(--bg-card);
+}
+.criterion-group > summary {
+	cursor: pointer;
+	padding: var(--space-3);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	font-weight: 600;
+	border-radius: var(--radius-md);
+}
+/* A flex summary spaces its own row, so the chevron drops the margin the
+   normal-flow summaries need. */
+.criterion-group > summary::before,
+.helper-card > summary::before { margin-right: 0; }
+.criterion-group[open] > summary { border-bottom: 1px solid var(--border); }
+/* The heading takes the row beside the chevron and wraps inside itself,
+   so a long criterion name never leaves the chevron on a line alone. */
+.criterion-group > summary > h3 { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.criterion-group > .group-body { padding: var(--space-1) var(--space-3) var(--space-3); }
+/* A group inside a section that is already the fold is headed, not folded:
+   the same row as a group summary, without the chevron. */
+.criterion-group-heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	padding: var(--space-3);
+	border-bottom: 1px solid var(--border);
+}
+.criterion-group-heading > h3 { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.criterion-group-heading > .count-chip { margin-left: auto; }
+/* The criterion number takes a column of its own, so the names line up. */
+.criterion-number { display: inline-block; min-width: min(3.5em, 100%); }
+#results-list .criterion-number { min-width: 0; }
+#results-list .criterion-group > summary h3 { font-size: var(--font-md); }
+#results-list .criterion-group > summary { padding-inline: var(--space-2); }
+
+.count-chip {
+	display: inline-block;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	border-radius: var(--radius-pill);
+	padding: 0 var(--space-2);
+	font-size: var(--font-md);
+	font-weight: 700;
+}
+/* ---- Finding cards ---- */
+/* The suite's one card anatomy: the card ground, a 1px boundary,
+   radius-md and the panel's space-4 padding. */
+.finding-card {
+	background: var(--bg-card);
+	color: var(--text);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: var(--space-4);
+	margin: var(--space-6) 0;
+}
+/* Inside a criterion group the group box already frames the cards, so each
+   card drops its own border and side padding to maximise screenshot width. */
+.criterion-group > .group-body .finding-card {
+	border: 0;
+	border-top: 1px solid var(--border-light);
+	border-radius: 0;
+	padding: var(--space-3) 0;
+	margin: 0;
+}
+.criterion-group > .group-body .finding-card:first-of-type {
+	border-top: 0;
+	padding-top: var(--space-2);
+}
+/* The error description is the card's primary content — one step larger
+   than the controls and metadata beneath it. */
+.finding-desc { margin: 0 0 var(--space-1); font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); }
+/* Criteria and severity sit below the finding. */
+.finding-criteria { color: var(--text); font-size: var(--font-md); margin: var(--space-2) 0 0; }
+.finding-meta { color: var(--text); font-size: var(--font-md); margin: var(--space-1) 0 var(--space-2); }
+.finding-page-line { font-size: var(--font-md); color: var(--text); margin: 0 0 var(--space-2); overflow-wrap: anywhere; }
+.finding-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+/* A long label (finding presets carry their criterion number) can wrap at
+   panel width; wrapped lines read left-aligned like every other list, and
+   every button in the row starts at the same edge whether it wraps or not. */
+.finding-actions .btn { text-align: left; justify-content: flex-start; }
+.finding-actions .btn-ghost[data-helper-act="preset"] { border-color: var(--border-control); }
+
+details.shot-details, details.element-list { margin-top: var(--space-2); font-size: var(--font-md); }
+details.shot-details > summary, details.element-list > summary { cursor: pointer; }
+.finding-shot { max-width: 100%; border: 1px solid var(--border-control); border-radius: var(--radius-xs); display: block; margin: var(--space-2) 0; }
+/* A screenshot not taken yet is a neutral hint; only a capture that failed
+   takes the error colour. */
+.finding-shot-missing { color: var(--text); font-size: var(--font-md); margin: var(--space-2) 0; }
+.finding-shot-missing[data-screenshot-state="not-needed"] strong { font-weight: 400; }
+.finding-shot-gap [data-role="card-capture"] { min-block-size: 44px; corner-shape: round; }
+.finding-shot-missing[data-screenshot-state="capture-failed"] { color: var(--fail); }
+/* The card's closing row holds its one destructive action, apart from the
+   evidence and guidance above it. */
+.finding-card-footer {
+	justify-content: flex-end;
+	border-top: 1px solid var(--border-light);
+	padding-top: var(--space-3);
+}
+
+details.element-list ul { list-style: none; margin: var(--space-1) 0; padding: 0; }
+/* Selectors and markup samples wrap inside the row rather than widening the
+   card: wide content scrolls or wraps in its own container, never the panel. */
+details.element-list li { margin: var(--space-2) 0; min-width: 0; overflow-wrap: anywhere; }
+
+.code-caption { margin: 0 0 var(--space-1); font-size: var(--font-md); color: var(--text); overflow-wrap: anywhere; }
+.code-caption code { font-size: var(--font-md); }
+.code-block {
+	margin: 0 0 var(--space-1);
+	padding: var(--space-2);
+	background: var(--bg-code);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-xs);
+	max-width: 100%;
+	min-width: 0;
+	overflow-x: auto;
+	font-size: var(--font-md);
+	line-height: var(--leading-snug);
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+.code-block code { font-family: var(--font-mono); }
+
+.announce-row { margin: 0 0 var(--space-1); font-size: var(--font-md); font-weight: 600; line-height: var(--leading-snug); overflow-wrap: anywhere; }
+.element-selector {
+	min-width: 0;
+	display: block;
+	max-width: 100%;
+	font: inherit;
+	font-family: var(--font-mono);
+	color: var(--text);
+	overflow-wrap: anywhere;
+	margin-block-end: var(--space-1);
+}
+
+/* Canvas contrast sampler assisted-evidence line — plain text, like the
+   manual-check guidance, never a boxed verdict. The compact per-element line
+   sits inside the affected-elements disclosure. */
+.contrast-measure { margin: var(--space-2) 0 0; font-size: var(--font-md); }
+/* The tier, margin and coverage sentences sit under the bracket as their own
+   lines rather than running on as one paragraph. */
+.contrast-measure-line { display: block; margin-top: var(--space-1); }
+.element-measure { margin: var(--space-1) 0 0; font-size: var(--font-md); color: var(--text); }
+
+/* ---- Needs review ---- */
+/* Review cards share the one card anatomy — the Outcome fieldset and
+   the section they sit in carry the needs-review meaning, not an extra
+   accent rule the other findings lists do not have. */
+.review-resolution { border: 1px solid var(--border); border-radius: var(--radius-sm); margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); }
+.review-note-row { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; }
+.review-note-row[hidden] { display: none; }
+.review-note-row input { width: 100%; }
+.review-resolution legend { font-weight: 700; font-size: var(--font-md); padding: 0 var(--space-1); }
+.review-status { font-size: var(--font-md); font-weight: 700; margin: var(--space-2) 0 0; }
+/* The queue filter is one secondary line: the legend floats beside the
+   compact answer group so the three choices share its row. */
+.review-filter { border: 0; margin: var(--space-2) 0; padding: 0; min-width: 0; }
+.review-filter legend { float: left; font-weight: 700; font-size: var(--font-md); padding: var(--space-1) 0; margin-right: var(--space-2); }
+.review-filter .answer-group--compact { gap: var(--space-1); }
+/* An option drops to its own line rather than squeezing its label; only an
+   option wider than the whole line wraps its label. */
+.review-filter .answer-option { flex: 0 0 auto; }
+.review-group-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 var(--space-1); }
+.review-group-actions[hidden] { display: none; }
+
+/* ---- STATUS ROW ---- */
+/* The suite's one status row, shared with the Workbench. Anatomy: a status
+   cell (icon + word) on a fixed column so titles line up down the list, a
+   title, meta or a count, and one action. The word carries the status — the
+   colour and the 4px left rule only reinforce it — and the icon is
+   hidden from assistive technology. Rows live inside one list card rather
+   than each carrying its own border. The panel takes its card padding one
+   step down from the Workbench's. */
+.status-row-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+.status-row-item {
+	border-bottom: 1px solid var(--border);
+	border-left: 4px solid transparent;
+}
+.status-row-item:last-child { border-bottom: none; }
+.status-row-item.is-pass { border-left-color: var(--pass); }
+.status-row-item.is-fail { border-left-color: var(--fail); }
+.status-row-item.is-na { border-left-color: var(--na); }
+.status-row-item.is-warning { border-left-color: var(--warning-border); }
+
+.status-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-2) var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	font-size: var(--font-md);
+	min-width: 0;
+}
+/* The status cell keeps its column width while the row has room and
+   narrows with the row when it does not. */
+.status-row-status {
+	flex: 0 1 var(--status-column);
+	min-width: 0;
+	max-width: 100%;
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-1);
+	font-weight: 600;
+	color: var(--text);
+}
+.status-row-list .is-pass .status-row-status { color: var(--pass); background: var(--pass-bg); }
+.status-row-list .is-fail .status-row-status { color: var(--fail); }
+.status-row-list .is-na .status-row-status { color: var(--na); }
+.status-row-list .is-warning .status-row-status { color: var(--warning-border); }
+/* The panel is the narrow surface: the title takes a smaller basis than the
+   Workbench's so it still shares the line with the status cell at panel
+   widths — a basis wider than the space left beside the status column put
+   every title on a line of its own, which is the opposite of the fixed
+   column's purpose (titles lining up down the list). */
+.status-row-title {
+	flex: 1 1 8rem;
+	min-width: 0;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.status-row-meta { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.status-row-action {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+}
+#coverage-list .status-row-action button,
+.copy-selector-btn {
+	min-block-size: 44px;
+	min-inline-size: 44px;
+	font-size: max(1rem, var(--font-md));
+}
+.status-row-body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: 0 var(--space-4) var(--space-3);
+}
+.status-row-body > p,
+.status-row-body > ul { margin: 0; }
+.status-row-icon {
+	width: 1em;
+	height: 1em;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ---- Coverage ---- */
+.coverage-summary { font-weight: 700; margin: var(--space-2) 0 var(--space-1); }
+.coverage-entries {
+	list-style: none;
+	margin: var(--space-2) 0;
+	padding: 0;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+.coverage-entries > .status-row-item.is-extra { border-inline-start: 0; }
+.coverage-entries > .is-extra :is(.status-row-title, .status-row-action) {
+	display: flex;
+	flex-wrap: wrap;
+	width: 100%;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.coverage-entries > .is-extra .coverage-current { margin: 0 0 0 auto; border-radius: var(--radius-xs); }
+.coverage-entries > .is-extra .status-row-action { border-top: 1px solid var(--border-light); padding-top: var(--space-3); }
+.coverage-entries > .is-extra .status-row-action .btn { corner-shape: round; }
+.coverage-current {
+	display: inline-block;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	border-radius: var(--radius-pill);
+	padding: 0 var(--space-2);
+	font-size: var(--font-md);
+	margin-left: var(--space-2);
+}
+/* The counts follow the page name in the flexible column — the status cell
+   holds the word alone, so the row stays one line of status and name however
+   narrow the panel is. */
+.coverage-count { flex: 0 1 auto; }
+/* The page's address sits under the row's one line rather than competing
+   with the title for it. */
+.coverage-url { flex-basis: 100%; }
+.coverage-count time { display: block; }
+.coverage-entries > .is-extra .status-row { flex-direction: column; align-items: flex-start; }
+.coverage-entries > .is-extra .status-row > * { flex: 0 1 auto; }
+.coverage-entries > .is-extra .status-row-status { color: var(--warning-text); }
+.element-selector-row { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.element-selector-row .copy-selector-btn { margin-inline-start: auto; }
+.element-selector-row .element-selector { min-width: 0; overflow-wrap: anywhere; }
+
+/* ---- Inline rename ---- */
+.rename-inline { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.rename-input { min-width: min(100%, 10rem); }
+
+/* ---- Recording banner (present only while a recording runs) ----
+   Stopping a recording is the one control that has to stay in reach while the
+   auditor browses, so the counter, the in-flight line and the Stop button ride
+   on a sticky band at the top of the panel instead of scrolling away inside
+   the Sample pages section. Every colour is a panel token: a raised surface, a
+   thick leading rule in --advisory-text, and the badge chip the rest of the
+   panel already uses for status.
+   Contrast: --advisory-text on --bg-card is 19.68:1 in light (#0b0b0b on
+   #ffffff) and 17.89:1 in dark (#f7f7f7 on #0f0f0f), past the 3:1 non-text
+   minimum for the leading rule; --border-control on --bg-card is 8.45:1 light
+   (#4d4d4d on #ffffff) and 9.14:1 dark (#b3b3b3 on #0f0f0f), likewise past 3:1.
+   The Stop button inside is .btn-tonal, not a second filled primary: Scan this
+   page holds the surface's one signature fill. Its --advisory-bg fill barely
+   separates from this band (1.16:1 light, 1.14:1 dark), which is why the tonal
+   tier carries its own --advisory-text border — the same 19.68:1/17.89:1 above. */
+.record-banner {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2) var(--space-3);
+	margin: var(--space-3) 0 var(--space-1);
+	padding: var(--space-2) var(--space-3);
+	background: var(--bg-card);
+	color: var(--text);
+	border: 1px solid var(--border-control);
+	border-left: 6px solid var(--advisory-text);
+	border-radius: var(--radius-sm);
+}
+.short-panel .record-banner { position: static; }
+.record-banner-lines { min-width: 0; flex: 1 1 12rem; }
+.record-banner-counter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-1) var(--space-2);
+	margin: 0;
+	font-weight: 700;
+}
+.record-banner-inflight { margin: var(--space-1) 0 0; font-size: var(--font-md); font-weight: 700; }
+.record-banner-controls { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ---- Live recording card (record-as-you-browse, while recording runs) ----
+   The counter reuses the overview strip's number/label pair at status-line
+   scale, and the per-page rows sit directly beneath it so the state of every
+   recorded page is readable at the point of the control. Empty means
+   absent: with recording off and nothing recorded the whole card takes no room. */
+.record-counter .stat-number { font-weight: 700; }
+.record-counter .stat-label { font-weight: 400; color: var(--text); }
+#record-live:empty { display: none; }
+.record-live-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+.record-live-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-1) var(--space-3);
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-2) 0;
+	background: var(--bg-card);
+}
+.record-live-name { font-weight: 700; font-size: var(--font-md); flex: 1 1 auto; min-width: min(100%, 8rem); }
+.record-live-chip { flex: 0 0 auto; }
+.record-live-url {
+	color: var(--text);
+	font-size: var(--font-md);
+	flex-basis: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.record-live-note { font-size: var(--font-md); color: var(--text); flex-basis: 100%; }
+
+/* ---- Candidate review (record-as-you-browse / sitemap suggestion) ---- */
+.candidate-review { margin: var(--space-2) 0; }
+/* A long address in the sitemap status or in the list of pages a scoring
+   run could not load wraps instead of widening the panel. */
+#sitemap-status { overflow-wrap: anywhere; }
+/* The address label takes its own line so the field and Read sitemap
+   share one row at side-panel widths. */
+#sitemap-address-form .state-label-text { flex-basis: 100%; }
+#sitemap-address-form .state-label-input { flex-basis: 8rem; }
+details.sitemap-not-loaded { margin: var(--space-2) 0; font-size: var(--font-md); }
+details.sitemap-not-loaded > summary { cursor: pointer; }
+.sitemap-not-loaded ul { margin: var(--space-1) 0 0; padding-left: var(--space-4); overflow-wrap: anywhere; }
+.candidate-group-heading { font-weight: 700; font-size: var(--font-md); margin: var(--space-3) 0 var(--space-1); }
+.candidate-group-heading:first-child { margin-top: 0; }
+.candidate-list { list-style: none; margin: 0; padding: 0; }
+.candidate-item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-1) var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-2) 0;
+	background: var(--bg-card);
+}
+.candidate-item .checkbox-label { margin: 0; flex: 1 1 auto; min-width: min(100%, 10rem); }
+.candidate-name { font-weight: 700; font-size: var(--font-md); }
+.candidate-url {
+	color: var(--text);
+	font-size: var(--font-md);
+	flex-basis: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.candidate-note {
+	font-size: var(--font-md);
+	color: var(--text);
+	flex-basis: 100%;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+/* ---- BANNERS ---- */
+/* One banner anatomy for the suite: the message on a tonal ground with a
+   matching boundary, radius-md and space-3/space-4 padding. The role says
+   how urgently it interrupts — an advisory is role="status", a failure is
+   role="alert" — and forced colours tell the three apart by border PATTERN
+   rather than by colour. */
+.coverage-callout {
+	border: 1px solid var(--advisory-text);
+	border-radius: var(--radius-md);
+	background: var(--advisory-bg);
+	color: var(--advisory-text);
+	padding: var(--space-3) var(--space-4);
+	margin: 0 0 var(--space-3);
+	font-size: var(--font-md);
+}
+/* A failure and a warning share one style: the card ground, a thick edge and
+   an icon in the state's colour, a bold title, then the line and buttons. */
+.coverage-callout.is-warning,
+.coverage-callout.is-fail,
+.export-warning {
+	position: relative;
+	padding-left: calc(var(--space-4) + 1.25em + var(--space-2));
+	border: 1px solid var(--border);
+	border-left: 5px solid var(--warning-border);
+	background: var(--bg-card);
+	color: var(--text);
+}
+.coverage-callout.is-fail { border-left-color: var(--fail); }
+.banner-icon {
+	position: absolute;
+	left: var(--space-4);
+	width: 1.25em;
+	height: 1.25em;
+	margin-top: 0.13em;
+	fill: none;
+	stroke: var(--warning-border);
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.is-fail > .banner-icon { stroke: var(--fail); }
+.panel-failure {
+	display: block;
+	min-width: 0;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	font-weight: 400;
+	margin-block: var(--space-2);
+}
+.panel-failure .scan-actions { margin-top: var(--space-2); }
+.panel-failure .btn { max-width: 100%; overflow-wrap: anywhere; }
+.banner-title,
+.banner-line { display: block; }
+
+/* The icon of a link that opens a new tab stays on the last word's line. */
+.new-tab-end { white-space: nowrap; }
+.new-tab-end svg {
+	width: 1em;
+	height: 1em;
+	margin-left: 0.25em;
+	vertical-align: -0.1em;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.coverage-callout p { margin: 0; }
+.coverage-callout ul { margin: var(--space-1) 0 0; padding-left: var(--space-5); }
+.coverage-callout li { margin: var(--space-1) 0; }
+
+
+/* ---- Elements table ---- */
+/* The suite's one table: the header band on the input ground, the quiet
+   rule between rows, a fixed layout so a long value cannot widen the panel,
+   and code held in the mono face at the 16px floor. */
+.element-inventory-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: var(--space-2) 0; font-size: var(--font-md); }
+.element-inventory-table th, .element-inventory-table td {
+	text-align: left;
+	border-bottom: 1px solid var(--border-light);
+	padding: var(--space-1) var(--space-2);
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+.element-inventory-table thead th {
+	background: var(--bg-input);
+	border-bottom: 1px solid var(--border);
+}
+.element-inventory-table code {
+	font-family: var(--font-mono);
+	font-size: var(--font-md);
+}
+
+/* ---- Export ---- */
+/* A caution, not a failure, so it takes the warning banner's style above. */
+.export-warning {
+	border-radius: var(--radius-md);
+	padding-block: var(--space-3);
+	padding-right: var(--space-4);
+	margin: var(--space-2) 0;
+	font-size: var(--font-md);
+}
+.export-warning p { margin: var(--space-1) 0; }
+
+.empty-note {
+	color: var(--text);
+	margin: var(--space-2) 0;
+	font-size: var(--font-md);
+}
+
+
+/* ---- Manual test helpers ---- */
+/* The helper cards wait, hidden, in this list until the tool view shows
+   one. The inset and left rule are the contained-group treatment the guided
+   sub-questions use, on shared tokens. */
+#helpers-list {
+	margin: var(--space-1) 0 0 var(--space-1);
+	padding-left: var(--space-3);
+	border-left: 3px solid var(--border-control);
+}
+.helper-card {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	margin: var(--space-3) 0;
+	background: var(--bg-card);
+}
+.helper-card > summary {
+	cursor: pointer;
+	padding: var(--space-3);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	font-weight: 600;
+	border-radius: var(--radius-md);
+}
+.helper-card[open] > summary { border-bottom: 1px solid var(--border-light); }
+#tool-view-host > .helper-card > summary { cursor: default; }
+#tool-view-host > .helper-card > summary::before { display: none; }
+#tool-view-heading { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
+/* As with the section titles: the heading shrinks beside the chevron before
+   anything wraps, and the criteria chip is what drops to the next line. */
+.helper-findings { border-top: 1px solid var(--border-light); margin-top: var(--space-3); }
+.helper-findings > summary { min-block-size: 32px; padding-block-start: var(--space-2); }
+#tool-view-host > :is(#helper-contrastEyedropper, #helper-tabStops, #helper-firstVisitor) {
+	border-color: var(--border-light);
+	corner-shape: round;
+}
+#tool-view-host > :is(#helper-contrastEyedropper, #helper-tabStops, #helper-firstVisitor) > summary {
+	padding: var(--space-4) var(--space-4) var(--space-3);
+	border: 0;
+}
+#tool-view-host > :is(#helper-contrastEyedropper, #helper-tabStops, #helper-firstVisitor) > .helper-body {
+	padding: 0 var(--space-4) var(--space-4);
+}
+:is(#helper-contrastEyedropper, #helper-tabStops, #helper-firstVisitor) .btn {
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+	corner-shape: round;
+}
+.helper-card > summary > h3 { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+.helper-card > .helper-body { padding: var(--space-1) var(--space-3) var(--space-3); }
+.helper-wcag {
+	display: inline-block;
+	max-width: 100%;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	border-radius: var(--radius-pill);
+	padding: var(--space-1) var(--space-2);
+	font-size: var(--font-md);
+	font-weight: 700;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.helper-note { color: var(--text); font-size: var(--font-md); margin: var(--space-2) 0; }
+.helper-warning { font-size: var(--font-md); margin: var(--space-2) 0; }
+.helper-warning strong { color: var(--fail); }
+.helper-list { margin: var(--space-1) 0 var(--space-2); padding-left: var(--space-5); font-size: var(--font-md); }
+.helper-list li { margin: var(--space-1) 0; overflow-wrap: anywhere; }
+.helper-list code { font-family: var(--font-mono); font-size: var(--font-md); }
+.helper-outline { list-style: none; padding-left: var(--space-1); }
+/* Landmarks read as the same kind of evidence list as the outline, so they
+   drop their bullets too. The two lists stay separate. */
+.helper-landmark-list { list-style: none; padding-left: var(--space-1); }
+
+/* Heading depth is six fixed steps on a flat list — the rows never nest,
+   so a hierarchy that jumps stays visibly broken. */
+.helper-outline > .lvl-1 { margin-left: 0; }
+.helper-outline > .lvl-2 { margin-left: var(--space-3); }
+.helper-outline > .lvl-3 { margin-left: var(--space-6); }
+.helper-outline > .lvl-4 { margin-left: var(--space-7); }
+.helper-outline > .lvl-5 { margin-left: var(--space-9); }
+.helper-outline > .lvl-6 { margin-left: var(--space-10); }
+
+/* A skipped level, or an outline starting below H1, carries an accent in
+   the margin as well as its flag chip — never colour alone. */
+.helper-outline > .outline-break {
+	border-left: 4px solid var(--fail);
+	padding-left: var(--space-2);
+}
+
+/* The leading chip on an outline or landmark row: heading level, or the
+   landmark role. Text-based, on the shared chip tokens. */
+.level-badge {
+	display: inline-block;
+	min-width: 2.2em;
+	text-align: center;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	border-radius: var(--radius-pill);
+	padding: 0 var(--space-2);
+	margin-right: var(--space-2);
+	font-size: var(--font-md);
+	font-weight: 700;
+	white-space: nowrap;
+}
+.helper-flag {
+	display: inline-block;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+	border-radius: var(--radius-pill);
+	padding: 0 var(--space-2);
+	font-size: var(--font-md);
+	font-weight: 700;
+	white-space: nowrap;
+}
+.helper-flag-messages {
+	margin: var(--space-1) 0;
+	padding-left: var(--space-5);
+	font-size: var(--font-md);
+	color: var(--text);
+}
+.helper-flag-messages li { margin: var(--space-1) 0; }
+/* Contrast eyedropper: the two picked colours and the ratio between them.
+   The swatch is filled from the sampled colour by the panel, so the rule
+   below owns only its shape and its boundary — a picked colour identical to
+   the card background still reads as a swatch. Every swatch is followed by
+   its hex value in text, so the reading never depends on the fill. */
+.contrast-swatches { list-style: none; margin: 0; padding: 0; font-size: var(--font-md); }
+.contrast-swatches li { margin: 0 0 var(--space-3); display: flex; align-items: center; gap: var(--space-2); }
+.contrast-swatches code { font-family: var(--font-mono); font-size: var(--font-md); }
+.contrast-swatch {
+	display: inline-block;
+	width: 26px;
+	height: 26px;
+	flex: none;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	corner-shape: round;
+	background: var(--bg);
+	forced-color-adjust: none;
+}
+/* Each colour slot: swatch, label, field, Pick button and the slot's own
+   stated value. The row wraps rather than squeezing the field, so the panel
+   at its narrowest still shows a usable box. */
+.contrast-slot { align-items: flex-start; }
+.contrast-slot-body { flex: 1 1 auto; min-width: 0; }
+.contrast-slot-body > label { display: block; font-weight: 700; margin-bottom: var(--space-1); }
+.contrast-slot-row .btn-icon svg { width: 20px; height: 20px; stroke-width: 2; }
+[data-role="eyedrop-actions"] .btn { flex: 1 0 auto; justify-content: center; max-width: 100%; }
+.contrast-slot-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: var(--space-2);
+}
+.contrast-slot-row .btn, [data-role="eyedrop-actions"] .btn {
+	min-block-size: 44px;
+	padding: var(--space-2) var(--space-3);
+}
+.contrast-slot-row input { min-block-size: 46px; corner-shape: round; }
+[data-role="eyedrop-measure"] { padding-top: var(--space-3); border-top: 1px solid var(--border-light); }
+.contrast-hex-field {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex: 1 1 9rem;
+	min-width: 0;
+}
+.contrast-hex-field .contrast-swatch {
+	position: absolute;
+	inset-inline-start: var(--space-3);
+	pointer-events: none;
+}
+.contrast-swatch:not([data-sampled]) {
+	background-image: linear-gradient(135deg, transparent 47%, var(--border-control) 48% 52%, transparent 53%);
+}
+.contrast-slot-input {
+	width: 100%;
+	min-width: 0;
+	padding: var(--space-2) var(--space-3);
+	padding-inline-start: calc(var(--space-3) + 26px + var(--space-2));
+	font-family: var(--font-mono);
+}
+.contrast-slot-state { margin: 0; font-size: var(--font-md); color: var(--text); }
+.contrast-slot-state code { font-family: var(--font-mono); font-size: var(--font-md); }
+/* A refused value keeps a second, non-colour signal: the stated value beside
+   the field carries the wording that says what to enter. */
+input[aria-invalid="true"] { border-color: var(--fail); }
+.contrast-result {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-3);
+}
+.contrast-ratio { font-weight: 700; font-size: 1.75rem; margin: 0; overflow-wrap: anywhere; }
+.contrast-result .format-note-btn { margin-inline-end: auto; }
+.contrast-sample {
+	padding: var(--space-2) var(--space-4);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	corner-shape: round;
+	font-size: 2rem;
+	font-weight: 700;
+	forced-color-adjust: none;
+}
+.contrast-result .helper-list { width: 100%; margin: 0; padding: 0; list-style: none; }
+.contrast-result li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin: 0;
+	border-top: 1px solid var(--border-light);
+	padding-block: var(--space-3);
+}
+.contrast-result li:last-child { padding-bottom: 0; }
+.contrast-result [data-met="true"] strong { color: var(--pass); }
+.contrast-result strong { display: inline-flex; align-items: center; gap: var(--space-1); }
+.contrast-result strong svg { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2.75; stroke-linecap: round; stroke-linejoin: round; }
+.contrast-result [data-met="false"] strong { color: var(--fail); }
+.contrast-slot-state:empty { display: none; }
+.visitor-result-line { display: block; margin-block-end: var(--space-3); }
+span.visitor-result-line { font-weight: 400; }
+.visitor-result-line:nth-child(2) { font-size: var(--font-lg); line-height: var(--leading-snug); }
+.visitor-result-line:is(:nth-last-child(3), :last-child) {
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--border-light);
+}
+#helper-firstVisitor :is(p, li, .btn) { min-width: 0; overflow-wrap: anywhere; }
+#helper-firstVisitor .btn { min-block-size: 44px; padding-inline: var(--space-3); }
+#helper-firstVisitor .helper-results > :is(p, ul) { margin: 0 0 var(--space-3); }
+#helper-firstVisitor .helper-results > ul { padding-inline-start: var(--space-5); }
+#helper-firstVisitor .visitor-warning { border-bottom: 1px solid var(--border-light); padding-bottom: var(--space-3); }
+#helper-firstVisitor .scan-actions { flex-direction: column; align-items: flex-start; margin: 0; }
+#helper-firstVisitor.visitor-reviewed:has(.visitor-result-line) .visitor-site { display: none; }
+#tool-view-host > .tab-review > summary { display: none; }
+#tool-view-host > #helper-tabStops.tab-review > .helper-body { padding-block-start: var(--space-4); }
+.tab-start-controls .finding-actions { margin: 0; }
+#helper-tabStops :is(.tab-start-controls, .tab-options, .tab-list-head, .tab-range) .btn {
+	min-block-size: 44px;
+	padding-inline: var(--space-3);
+}
+.tab-options, .tab-range-edit { margin-top: var(--space-3); }
+.tab-options > summary, .tab-range-edit > summary { min-block-size: 24px; }
+.tab-options[open] > summary, .tab-range-edit[open] > summary { margin-block-end: var(--space-2); }
+.tab-range, .tab-list-head, .tab-range label {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+}
+.tab-list-head { justify-content: space-between; margin-block-end: var(--space-3); }
+.tab-list-head .format-note-btn { margin-inline-end: auto; }
+.tab-list-head h3 { font-size: var(--font-lg); margin: 0; }
+.tab-range label { font-weight: 400; }
+.tab-range select { width: auto; max-width: 100%; margin: 0; min-block-size: 44px; }
+.tab-range .btn { margin-inline-end: auto; }
+#helper-tabStops .tab-stop-removed > ol,
+#helper-tabStops .tab-stop-list { list-style: none; padding: 0; margin: 0; }
+.tab-range-edit .finding-actions { align-items: center; justify-content: space-between; }
+.tab-stop-removed h4 { margin: var(--space-3) 0; }
+#helper-tabStops :is(.tab-stop-removed ol, .tab-stop-list) > li:not(.tab-fold) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	padding: var(--space-2) 0;
+	margin: 0;
+	border-top: 1px solid var(--border-light);
+}
+.tab-stop-removed li s {
+	flex: 1 1 0;
+	text-align: end;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+#helper-tabStops .stop-row {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	width: auto;
+	flex: 1 1 10rem;
+	padding: 0;
+	min-width: 0;
+}
+#helper-tabStops .stop-row:hover { background: var(--bg-hover); }
+#helper-tabStops .stop-number {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	min-inline-size: max(30px, 1.75em);
+	min-block-size: max(30px, 1.75em);
+	padding-inline: var(--space-1);
+	border-radius: 50%;
+	corner-shape: round;
+	font-weight: 700;
+	background: var(--badge-bg);
+	color: var(--badge-text);
+}
+#helper-tabStops .tab-list-start { flex-basis: 100%; font-size: var(--font-lg); }
+#helper-tabStops .helper-flag-messages { flex-basis: 100%; margin: 0; }
+#helper-tabStops .tab-stop-summary { margin: var(--space-3) 0 0; }
+#helper-tabStops.tab-review .card-status:not(.is-error) { font-weight: 400; }
+.confirm-inline .btn-ghost {
+	border: 1px solid var(--border-control);
+	background: var(--bg-card);
+}
+.confirm-inline .btn-ghost:hover { background: var(--bg-hover); }
+.helper-log-label { font-weight: 700; font-size: var(--font-md); margin: var(--space-3) 0 var(--space-1); }
+
+/* The colour picker and hex field need room to wrap at larger text sizes. */
+.display-actions > .btn { flex: 1 1 auto; }
+.colour-field { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-1) 0 0; }
+.colour-field > label { flex: 1 1 auto; min-width: 0; }
+.colour-field input[type="color"] { flex: 0 0 auto; width: 2.5rem; height: 2.625rem; padding: var(--space-1); cursor: pointer; }
+.colour-field input[type="text"] { flex: 0 0 auto; width: 6rem; max-width: 100%; padding: var(--space-2); }
+.colour-field + .card-status { margin: var(--space-1) 0 0; }
+.helper-body > .guided-fieldset-box { min-width: 0; overflow-wrap: anywhere; }
+.guided-fieldset-box select { max-width: 100%; padding-block: var(--space-2); }
+/* The sample shows the page's text as the chosen colours, font and weight draw
+   it. Its colours, font and weight are the auditor's own and are set on the
+   element; inverted colours invert the box as they invert the page. */
+.page-sample { margin: 0 0 var(--space-3); padding: var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-md); }
+.page-sample > .page-sample-heading { margin: 0 0 var(--space-1); font-size: var(--font-lg); font-weight: 700; line-height: var(--leading-snug); }
+.page-sample > p { margin: 0; }
+.page-sample.is-inverted { filter: invert(1); }
+.page-sample-link { text-decoration: underline; }
+
+/* The element inspector. Where the element sits reads as one line of
+   buttons that wrap; the separator is drawn, not typed, so a screen reader
+   hears a list of parts. */
+.inspect-crumb { margin: var(--space-3) 0 var(--space-2); }
+.inspect-crumb ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--font-md); }
+.inspect-crumb li { display: flex; align-items: center; min-width: 0; overflow-wrap: anywhere; }
+.inspect-crumb li + li::before { content: "\203A"; padding-inline: var(--space-1); color: var(--text); }
+.inspect-crumb li[aria-current] { color: var(--text); }
+.inspect-crumb .btn { min-width: 0; text-align: left; overflow-wrap: anywhere; }
+.inspect-crumb li:first-child .btn { margin-inline-start: calc(-1 * var(--space-2)); }
+/* The spoken line is the largest text in the card, on the code ground. */
+.announce-figure { margin: 0 0 var(--space-3); }
+.announce-figure:focus-visible { outline-offset: 2px; border-radius: var(--radius-md); }
+.announce { margin: 0; padding: var(--space-3) var(--space-4); background: var(--bg-code); border-radius: var(--radius-md); font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); overflow-wrap: anywhere; }
+.announce-caption { margin: var(--space-1) 0 0; padding-inline: var(--space-2); color: var(--text); font-size: var(--font-md); }
+/* The facts of the picked element. The one people open the tool for carries
+   a fill, a left edge and bold, so colour is not the only signal. */
+.fact-list { margin: 0 0 var(--space-3); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.fact { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-3); padding: var(--space-2); border-top: 1px solid var(--border-light); border-left: 4px solid transparent; font-size: var(--font-md); }
+.fact:first-child { border-top-color: transparent; border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.fact:last-child { border-radius: 0 0 var(--radius-md) var(--radius-md); }
+.fact dt { color: var(--text); }
+.fact dd { margin: 0; overflow-wrap: anywhere; }
+.fact.is-key { background: var(--accent-bg); border-left-color: var(--accent); }
+.fact.is-key dd { font-weight: 700; }
+.fact-list.is-compact { border: 0; border-radius: 0; }
+.fact-list.is-compact .fact { padding-block: var(--space-1); border-top-color: transparent; }
+.inspect-changes { margin: 0; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-6); font-size: var(--font-md); overflow-wrap: anywhere; }
+.guided-jump > .helper-note { padding: 0 var(--space-3); }
+.helper-results > details[data-role="inspect-changes"] { margin-top: var(--space-3); }
+.helper-results > details[data-role="inspect-changes"] > summary { text-wrap: balance; }
+/* The page as a tree. The list toggle shows its check only while it is on. */
+.inspect-list-btn[aria-pressed="false"] svg { display: none; }
+.tree-search { display: block; width: 100%; box-sizing: border-box; }
+/* Ruled above and below and edge to edge in the card, so names keep the
+   width. Groups add no indent of their own: nesting comes from one indent
+   span per level, which lets a guide line run the full height of a row. */
+.tree { margin: 0 0 var(--space-3); padding: var(--space-1) 0; list-style: none; border-block: 1px solid var(--border); }
+.tree ul, .tree li { margin: 0; padding: 0; list-style: none; }
+.tree-row { display: flex; align-items: flex-start; padding-inline-start: var(--space-2); border: 1px solid transparent; border-left: 4px solid transparent; border-radius: var(--radius-sm); cursor: pointer; }
+.tree-indent { flex: 0 0 var(--space-2); align-self: stretch; box-sizing: border-box; margin-left: var(--space-2); border-left: 1px solid var(--border-control); }
+.tree-text { flex: 1 1 auto; min-width: 0; padding-block: var(--space-2); overflow-wrap: anywhere; }
+.tree-name { font-weight: 600; }
+.tree-role { font-weight: 400; }
+/* The chevron is the panel's disclosure icon: open points down, closed points
+   right. A row that holds nothing keeps the space blank so labels line up. */
+.tree-twisty { flex: 0 0 1em; width: 1em; height: 1em; margin: var(--space-3) var(--space-2) 0 0; background-color: var(--text-muted); clip-path: var(--icon-chevron); transform: rotate(-90deg); }
+.tree-twisty.is-leaf { visibility: hidden; }
+.tree [aria-expanded="true"] > .tree-row > .tree-twisty { transform: rotate(0deg); }
+/* The selected row has a fill, a four-pixel left edge and a full outline, so
+   it reads without colour. */
+.tree [aria-selected="true"] > .tree-row { background: var(--accent-bg); border-color: var(--accent); }
+/* The focus ring belongs on the row, not on the item that also holds its children. */
+.tree [role="treeitem"]:focus-visible { box-shadow: none; }
+.tree-row.has-ring { box-shadow: var(--ring-box); }
+@media (forced-colors: active) {
+	.tree [role="treeitem"]:focus-visible { outline: none; }
+	.tree-row.has-ring { outline: 3px solid Highlight; outline-offset: 2px; box-shadow: none; }
+	.tree [aria-selected="true"] > .tree-row { border-color: Highlight; }
+}
+.helper-form {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-2) 0;
+	background: var(--bg);
+}
+.helper-form label:where(:not(.picker-option)) { display: block; font-size: var(--font-md); margin: var(--space-1) 0; }
+.helper-form label.checkbox-label { font-weight: 400; }
+/* Width only: the boundary, ground, padding and radius come from the one
+   control rule, and the select never overflows the panel column. */
+.helper-form textarea,
+.helper-form select {
+	width: 100%;
+	box-sizing: border-box;
+}
+
+/* Tab stops are buttons: activating one scrolls the page to the element
+   and moves real keyboard focus onto it. */
+.stop-row {
+	display: block;
+	width: 100%;
+	text-align: left;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	border: 1px solid transparent;
+	border-radius: var(--radius-xs);
+	padding: var(--space-1) var(--space-2);
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+.stop-row:hover { background: var(--bg-card); border-color: var(--border); }
+.stop-role { font-weight: 600; }
+.target-code { margin-top: var(--space-1); font-size: var(--font-md); }
+.target-code > code { font-family: var(--font-mono); overflow-wrap: anywhere; }
+
+/* ---- Guided audit (its own panel view — full width, no nesting) ---- */
+.guided-summary-note { font-size: var(--font-md); color: var(--text); font-weight: 400; }
+.guided-summary-line { margin: var(--space-1) 0 var(--space-2); font-size: var(--font-md); color: var(--text); }
+.guided-body { padding: var(--space-2) 0 0; }
+#view-guided .section-hint { margin-top: var(--space-3); }
+
+.guided-stage-status { font-weight: 700; margin: 0 0 var(--space-3); font-size: var(--font-md); }
+/* Previous and Next hold the row's two ends, so the step's one primary
+   action always sits in the same place. */
+.guided-stage-nav {
+	justify-content: space-between;
+	margin: var(--space-3) 0 0;
+	padding-block: var(--space-2);
+	border-top: 1px solid var(--border-light);
+	background: var(--bg);
+}
+#guided-stage-trail {
+	margin: 0 0 var(--space-2);
+	font-weight: 600;
+}
+#guided-stage-card:has(.btn-primary:not([hidden], [hidden] *)) + .guided-stage-nav #guided-next-btn:enabled {
+	background: var(--bg-card);
+	color: var(--text);
+	border-color: var(--border-control);
+}
+#guided-stage-card:has(.btn-primary:not([hidden], [hidden] *)) + .guided-stage-nav #guided-next-btn:enabled:hover { background: var(--bg-hover); }
+.guided-export-line { margin-block: var(--space-2) var(--space-4); }
+/* The rarer move sits on one quiet line under the pair. */
+.guided-nav-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: var(--space-1) 0 var(--space-2); }
+.guided-nav-more .btn { min-height: 2.75rem; padding-left: 0; padding-right: 0; border-color: transparent; background: transparent; }
+
+.guided-page-cursor { margin: var(--space-1) 0 var(--space-2); font-size: var(--font-md); }
+
+.guided-evidence { margin: var(--space-2) 0; font-size: var(--font-md); }
+.guided-evidence > summary { cursor: pointer; min-block-size: 24px; }
+.guided-evidence img { max-width: 100%; border: 1px solid var(--border); border-radius: var(--radius-xs); margin: var(--space-2) 0; }
+[data-obs-picture] img { max-block-size: min(12rem, 28dvh); inline-size: auto; block-size: auto; }
+.shot-figure { margin: 0; }
+.shot-figure > img { margin-bottom: var(--space-1); }
+.shot-figure > figcaption { margin: 0 0 var(--space-2); }
+
+.guided-at-lists { margin: var(--space-2) 0 var(--space-3); }
+/* A listed element is one full-width button: its name over a mono line that
+   wraps rather than widening the panel. */
+.guided-inventory .scan-actions { margin: var(--space-2) 0; }
+.guided-inventory .guided-jump { margin: 0 0 var(--space-3); }
+.guided-inventory .guided-jump-list { min-width: 0; }
+.guided-inventory .guided-manual-checks { margin: 0; }
+.guided-inventory .guided-note-label { overflow-wrap: anywhere; }
+.btn.inventory-row {
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: flex-start;
+	justify-content: flex-start;
+	gap: 0;
+	min-width: 0;
+	margin: 0 0 var(--space-1);
+	font-weight: 400;
+}
+.inventory-row > span { max-width: 100%; }
+.inventory-meta { display: block; font-family: var(--font-mono); color: var(--text); overflow-wrap: anywhere; }
+.guided-at-prep-heading { margin: var(--space-2) 0; font-weight: 700; font-size: var(--font-md); }
+.guided-at-list { margin: var(--space-2) 0; padding-left: var(--space-5); }
+.guided-at-list li { margin: var(--space-2) 0; font-size: var(--font-md); overflow-wrap: anywhere; }
+.guided-at-list code { font-size: var(--font-md); color: var(--text); }
+.guided-at-unnamed, .guided-at-mismatch { color: var(--fail); }
+
+.guided-atsafe {
+	border: 2px solid var(--fail);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+	margin: 0 0 var(--space-3);
+}
+.guided-atsafe p { margin: 0 0 var(--space-2); font-size: var(--font-md); }
+.guided-atsafe .scan-actions { margin: 0; }
+
+/* A resolved review check rests as one row: its name and answer, then
+   Change answer. */
+.guided-folded {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1) var(--space-2);
+	padding: var(--space-1) 0;
+	border-bottom: 1px solid var(--border);
+}
+.guided-folded-line { flex: 1 1 12rem; margin: 0; font-size: var(--font-md); }
+.guided-folded-answer { color: var(--text); white-space: nowrap; }
+.guided-review-table { margin: var(--space-1) 0 var(--space-2); font-size: var(--font-md); }
+.guided-review-table > summary { cursor: pointer; padding: var(--space-1) 0; }
+
+.guided-pack-warning {
+	border: 2px solid var(--fail);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2) var(--space-3);
+	margin: 0 0 var(--space-3);
+}
+.guided-pack-warning.is-composed { border-color: var(--border); }
+.guided-pack-warning p { margin: 0 0 var(--space-2); font-size: var(--font-md); }
+.guided-pack-warning ul { margin: var(--space-2) 0 0; padding-left: var(--space-5); }
+.guided-pack-warning li { font-size: var(--font-md); margin: var(--space-1) 0; }
+.guided-pack-removed-note { color: var(--fail); font-weight: 600; font-size: var(--font-md); margin: 0 0 var(--space-2); }
+
+.guided-sweep-offer {
+	margin: 0 0 var(--space-2);
+}
+.guided-sweep-offer p { margin: 0 0 var(--space-2); font-size: var(--font-md); }
+.guided-sweep-row { border-top: 1px solid var(--border); padding: var(--space-2) 0; }
+.guided-sweep-question { margin: 0 0 var(--space-1); font-size: var(--font-md); font-weight: 700; }
+.guided-sweep-review-list { margin: var(--space-2) 0; padding-left: var(--space-5); }
+.guided-sweep-review-list li { margin: var(--space-2) 0; font-size: var(--font-md); }
+.guided-sweep-skip { color: var(--text); }
+/* Editable proposal card: a bordered raised card, written as an
+   <li> so the list markup stays valid. */
+.guided-sweep-review-item {
+	list-style: none;
+	margin: var(--space-2) 0 var(--space-2) calc(var(--space-5) * -1);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+}
+.guided-sweep-review-note { margin: var(--space-1) 0 0; font-size: var(--font-md); color: var(--text); }
+.guided-sweep-note-label { display: block; font-size: var(--font-md); font-weight: 700; margin: var(--space-2) 0 var(--space-1); }
+
+.guided-observations {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--bg-card);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-3) 0;
+}
+.guided-observations-heading { font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); margin: 0 0 var(--space-1); }
+.guided-observations-list { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-2); }
+.guided-observation-item { border: 1px solid var(--border); border-radius: var(--radius-md); padding: var(--space-4); background: var(--bg-card); }
+.obs-retake-actions { margin: var(--space-2) 0 var(--space-1); flex-wrap: wrap; }
+
+/* One picker anatomy, the Workbench's under the same class names: the
+   observation form's criterion list and every AI model list. The label, the
+   filter, the live count, the scroll cap, the boundary and the row are
+   declared once. */
+.picker { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); min-width: 0; margin: var(--space-1) 0; }
+.picker > .hint-text { margin: 0; }
+.picker-filter {
+	width: 100%;
+	box-sizing: border-box;
+}
+.picker-count {
+	margin: 0;
+	font-size: var(--font-md);
+	color: var(--text);
+	line-height: var(--leading-snug);
+}
+.picker-list {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+	max-height: 12rem;
+	overflow: auto;
+	margin: 0;
+	padding: var(--space-2);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--bg-input);
+}
+.picker-list:empty { display: none; }
+.picker-option,
+.option-card {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-2);
+	align-items: start;
+	margin: 0;
+	padding: var(--space-1);
+	border-radius: var(--radius-sm);
+	font-weight: 400;
+	cursor: pointer;
+}
+.picker-option:hover,
+.option-card:hover { background: var(--bg-hover); }
+/* The row places the control; its size stays the drawn control's. */
+.picker-option input,
+.option-card input { margin: var(--space-1) 0 0; }
+.picker-option-text,
+.option-card-text { display: grid; gap: var(--space-1); min-width: 0; }
+.picker-option-name,
+.option-card-name { line-height: var(--leading-snug); overflow-wrap: anywhere; }
+.picker-option-note,
+.option-card-note {
+	display: block;
+	color: var(--text);
+	font-size: var(--font-md);
+	font-weight: 400;
+	line-height: var(--leading-snug);
+	overflow-wrap: anywhere;
+}
+/* An option card whose name has a note under it reads the name in bold, so
+   the name and its description stay two steps. */
+.option-card-text:has(> .option-card-note) > .option-card-name { font-weight: 700; }
+/* Option cards stack one per line. */
+.option-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+
+/* The answer control: every audit answer and every review outcome, in both
+   products, is a row of segments. A chosen segment is drawn with a
+   text-coloured edge, an inner keyline and a semibold label so it never
+   competes with the focus ring or depends on colour alone. Segments share
+   the row in equal tracks, so a wide card never stretches an answer into a
+   bar; a dense list takes the compact row, which keeps each segment to its
+   label. */
+.answer-group {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 16rem));
+	gap: var(--space-2);
+	min-width: 0;
+}
+.answer-option {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	min-height: 2.75rem;
+	margin: 0;
+	padding: var(--space-2) var(--space-4);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	font-size: var(--font-md);
+	font-weight: 400;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color var(--dur-1) var(--ease-out), background var(--dur-1) var(--ease-out), scale var(--dur-1) var(--ease-out);
+}
+.answer-option:hover {
+	background: var(--bg-hover);
+}
+.answer-option:has(input:checked) {
+	border-color: var(--text);
+	background: var(--bg-card);
+	box-shadow: inset 0 0 0 1px var(--text);
+	font-weight: 600;
+}
+.answer-option:active { scale: var(--press); }
+.answer-group--compact {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+}
+.answer-group--compact .answer-option {
+	min-height: 0;
+	padding: var(--space-1) var(--space-3);
+}
+
+.guided-manual-checks { margin: 0 0 var(--space-3); }
+/* The summary is the one plain line the step shows, its count beside the
+   name; the items open under it. */
+.guided-manual-checks > summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: var(--space-2);
+	min-height: 2.75rem;
+	cursor: pointer;
+	font-size: var(--font-md);
+	padding: var(--space-1) 0;
+}
+.guided-manual-checks[open] > summary { margin-bottom: var(--space-1); }
+.guided-manual-checks-heading { font-weight: 700; }
+.guided-manual-check { border-top: 1px solid var(--border); padding: var(--space-2) 0 var(--space-1); }
+.guided-manual-check:first-of-type { border-top: none; }
+.guided-manual-check-desc { margin: 0 0 var(--space-1); font-size: var(--font-md); font-weight: 700; }
+.guided-manual-check-page { font-weight: 400; color: var(--text); font-size: var(--font-md); }
+.guided-manual-check-count { margin: var(--space-1) 0 0; font-size: var(--font-md); }
+.guided-manual-check-elements { list-style: none; margin: var(--space-1) 0 0; padding: 0; }
+.guided-manual-check-element { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding: var(--space-1) 0; border-top: 1px solid var(--border); }
+.guided-manual-check-element:first-child { border-top: none; }
+.guided-manual-check-element[hidden] { display: none; }
+.guided-manual-check-element-label { font-weight: 700; overflow-wrap: anywhere; }
+.guided-manual-check-evidence { flex: 1 1 100%; font-size: var(--font-md); overflow-wrap: anywhere; }
+/* The Outcome control is the shared answer group the guided question cards
+   use, in a plain fieldset/legend: semantic grouping only, no boxed chrome. */
+.guided-manual-check-outcome { border: 0; padding: 0; margin: var(--space-2) 0 0; min-width: 0; }
+.guided-manual-check-outcome > legend { font-weight: 700; font-size: var(--font-md); padding: 0; margin: 0 0 var(--space-1); }
+.guided-manual-check-outcome .guided-radio-group { margin: 0 0 var(--space-2); }
+.guided-manual-check .review-status { font-size: var(--font-md); font-weight: 700; margin: var(--space-1) 0 0; }
+
+details.review-compact > summary { cursor: pointer; font-size: var(--font-md); margin: var(--space-1) 0 var(--space-2); }
+.guided-observation-meta { margin: 0 0 var(--space-2); font-size: var(--font-md); }
+.guided-cursor-all-pages { margin-top: var(--space-2); font-size: var(--font-md); }
+.guided-cursor-all-pages > summary { cursor: pointer; }
+
+.guided-shortcuts-body { padding: var(--space-2) var(--space-3); }
+.guided-shortcuts-list { margin: 0 0 var(--space-2); padding-left: var(--space-5); font-size: var(--font-md); }
+.guided-shortcuts-list li { margin: var(--space-1) 0; }
+/* Settings › Keyboard: one row per panel or card key, its actions on the
+   same line where they fit, and the chord builder beneath the row it
+   changes. */
+.keyboard-bindings { margin: var(--space-2) 0; }
+.keyboard-binding-list { container-type: inline-size; list-style: none; margin: var(--space-1) 0 0; padding: 0; font-size: var(--font-md); }
+.keyboard-binding {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 4em 10em;
+	align-items: center;
+	gap: var(--space-1) 6px;
+	margin-block: var(--space-2);
+	overflow-wrap: anywhere;
+}
+.keyboard-binding-key { min-width: 0; }
+.keyboard-binding-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.keyboard-binding-actions [data-binding-restore], .keyboard-chord-builder { grid-column: 1 / -1; }
+@container (max-width: 20em) {
+	.keyboard-binding { grid-template-columns: minmax(0, 1fr) 4em; }
+	.keyboard-binding-actions { grid-column: 1 / -1; }
+}
+@container (max-width: 11em) {
+	.keyboard-binding, .keyboard-binding-actions { grid-template-columns: minmax(0, 1fr); }
+}
+.keyboard-chord-builder { margin: var(--space-1) 0 var(--space-2); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-xs); }
+.keyboard-chord-builder .checkbox-label { display: inline-flex; margin-right: var(--space-3); }
+.find-keys-group { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+
+.keyboard-chord-builder label[for] { display: block; margin-top: var(--space-1); }
+.keyboard-chord-key { width: 8ch; }
+/* The rebind route is a real address the auditor has to type, so it is
+   selectable text on the code ground rather than a sentence fragment. */
+.guided-shortcuts-heading { margin: var(--space-3) 0 var(--space-1); font-size: var(--font-md); font-weight: 600; }
+.guided-shortcuts-route { font-family: var(--font-mono); background: var(--bg-code); border-radius: var(--radius-xs); padding: 0 var(--space-1); user-select: all; overflow-wrap: anywhere; }
+kbd {
+	display: inline-block;
+	max-width: 100%;
+	padding: 0 8px;
+	font: inherit;
+	font-weight: 600;
+	color: var(--text-secondary);
+	background: var(--bg-subtle);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-xs);
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.guided-jump {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--bg-card);
+	margin: 0 0 var(--space-2);
+}
+.guided-jump > summary { display: flex; align-items: center; min-height: 2.75rem; cursor: pointer; padding: var(--space-1) var(--space-3); font-size: var(--font-md); }
+.guided-jump[open] > summary { border-bottom: 1px solid var(--border); }
+.guided-jump-list { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
+.guided-jump-btn { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); width: 100%; text-align: left; }
+.guided-jump-list .guided-jump-btn > span:first-child { text-decoration: underline; text-underline-offset: 0.15em; }
+.guided-jump-btn.is-current { border-color: var(--signature); }
+.guided-jump-progress { font-size: var(--font-md); color: var(--text); overflow-wrap: anywhere; }
+
+/* The always-in-reach sample list:
+   name, scanned state and an Open action per plan page, wrapping rather than
+   overflowing at narrow widths. */
+.guided-sample-pages-list { list-style: none; margin: 0; padding: var(--space-2) var(--space-3); display: flex; flex-direction: column; gap: var(--space-2); font-size: var(--font-md); }
+.guided-sample-pages-list li { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; }
+.guided-sample-page-name { font-weight: 700; overflow-wrap: anywhere; }
+.guided-sample-page-state { color: var(--text); font-size: var(--font-md); }
+.guided-sample-pages-list .btn { margin-left: auto; }
+
+.guided-fieldset-box {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	margin: var(--space-2) 0 var(--space-3);
+	padding: var(--space-2) var(--space-3);
+}
+.guided-fieldset-box legend { font-weight: 700; font-size: var(--font-md); padding: 0 var(--space-1); }
+.guided-fieldset-box .checkbox-label { margin: var(--space-1) 0; }
+
+/* The guided question card, on the shared card anatomy. */
+.guided-question {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--bg-card);
+	padding: var(--space-4);
+	margin: var(--space-6) 0;
+}
+.guided-question-sub { margin-left: var(--space-5); border-left: 4px solid var(--accent); }
+.guided-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.guided-fieldset legend { font-size: var(--font-md); font-weight: 400; padding: 0; margin: 0 0 var(--space-2); }
+.guided-tip { margin: 0 0 var(--space-2); font-size: var(--font-md); }
+.guided-tip > summary { cursor: pointer; }
+.guided-radio-group { margin: 0 0 var(--space-2); }
+/* A check's tool open inside the step, under the answers: its heading and
+   Hide share one line, and the tool's card takes the step's width. A
+   fieldset sizes to its widest content unless told otherwise, so every
+   level here may shrink, and long names and selectors wrap rather than
+   widen the panel. */
+.guided-tool-slot { margin: 0 0 var(--space-2); min-width: 0; }
+.guided-tool-slot:empty,
+.guided-untested-block:empty,
+.guided-report-block:empty,
+.guided-code-only-slot:empty,
+.guided-record-slot:empty,
+.guided-subquestion-slot:empty { display: none; margin: 0; }
+.guided-tool-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-2);
+}
+.guided-tool-heading {
+	flex: 1 1 10rem;
+	min-width: 0;
+	margin: 0;
+	font-size: var(--font-md);
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+.guided-tool-host { min-width: 0; }
+.guided-tool-host > .helper-card { margin: 0; overflow-wrap: anywhere; }
+.guided-note-label { display: block; font-size: var(--font-md); font-weight: 700; margin: var(--space-2) 0 var(--space-1); }
+.guided-pages-block:empty { margin: 0; }
+.guided-check-actions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; margin-top: var(--space-2); }
+.guided-clear-btn { margin-top: 0; }
+/* Record for another check: a bordered box under the check it opened from. */
+.guided-record-heading { font-size: var(--font-md); font-weight: 700; margin: 0 0 var(--space-2); }
+.guided-record-target { font-weight: 600; margin: var(--space-2) 0; }
+.guided-record .picker-list { max-height: 14rem; overflow-y: auto; }
+
+/* ---- Guided audit: interactive walkthrough steps ---- */
+.guided-step-heading { font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); margin: var(--space-1) 0 var(--space-2); }
+.guided-step-intro { margin: 0 0 var(--space-3); }
+.guided-step-setup .checkbox-label,
+.guided-step-sample p,
+.guided-step-scan-sample p { font-size: var(--font-md); }
+.guided-session-host {
+	margin-top: var(--space-3);
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--border-light);
+}
+.guided-session-host > #session-body {
+	padding: 0;
+}
+
+.guided-cluster-tag {
+	/* No text-transform: an accessibility tool must not set continuous
+	   capitals – its own question bank flags them. Bold and small
+	   keeps the cluster label distinct without the caps. */
+	font-size: var(--font-md);
+	font-weight: 700;
+	color: var(--text);
+	margin: 0 0 var(--space-2);
+}
+.guided-fieldset legend.guided-check-legend { font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); padding: 0; margin: 0 0 var(--space-2); }
+
+/* A check step opens on the check's short name, its criteria lighter, and a
+   bar for the share of the stage's checks answered with the count in words
+   at its end. The count wraps under the bar when the text is enlarged. */
+.guided-check-head { margin: 0 0 var(--space-2); }
+.guided-check-heading { font-size: var(--font-lg); font-weight: 700; line-height: var(--leading-snug); margin: 0 0 var(--space-1); }
+.guided-check-criterion { font-size: var(--font-md); font-weight: 400; color: var(--text); }
+.guided-check-progress {
+	height: 0.5rem;
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-pill);
+	background: var(--bg-card);
+	overflow: hidden;
+}
+.guided-check-progress-bar { width: 0; height: 100%; background: var(--signature); }
+.guided-check-progress-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); }
+.guided-check-progress-row > .guided-check-progress { flex: 1 1 8rem; }
+.guided-check-progress-value { min-width: 0; overflow-wrap: anywhere; font-size: var(--font-md); line-height: var(--leading-snug); color: var(--text); }
+/* On a check step the question card is the step's main surface: rounder,
+   flush under the heading, its question in bold and its answers wide enough
+   to read as rows on a narrow panel. */
+.guided-step-check > .guided-question { border-radius: var(--radius-lg); padding: var(--space-3); margin: 0 0 var(--space-3); }
+.guided-step-check > .guided-question legend.guided-check-legend { font-size: var(--font-md); font-weight: 700; }
+.guided-question > .guided-fieldset > .guided-radio-group { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-1); }
+.guided-question > .guided-fieldset > .guided-radio-group > .answer-option { min-height: 2.75rem; padding: var(--space-1) var(--space-3); justify-content: flex-start; text-align: left; }
+
+.guided-element-context {
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	padding: var(--space-1) var(--space-2);
+	margin: 0 0 var(--space-2);
+}
+.guided-element-context-heading { font-weight: 700; margin: 0 0 var(--space-1); }
+.guided-element-context-list { list-style: none; margin: 0 0 var(--space-1); padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.guided-element-context-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; }
+.guided-context-page-name { font-size: var(--font-md); }
+.guided-element-context-details > summary { cursor: pointer; }
+.guided-element-context-details > .guided-element-context-list { margin-top: var(--space-1); }
+.guided-element-context-authoring { border-left-color: var(--accent); }
+.guided-element-context-none p { margin: 0 0 var(--space-1); }
+.guided-element-context-none p:last-child { margin-bottom: 0; }
+
+.guided-helper-launch { margin-right: auto; }
+
+/* ---- The element walker, panel side ---- */
+/* The same moves the on-page card carries, so the walkthrough stands up with
+   the card switched off or on a page it cannot inject into. Same boxed
+   element-context shape, one step quieter: the walker reports where it is
+   rather than what was detected. */
+.guided-walker-strip {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	padding: var(--space-2);
+	margin: 0 0 var(--space-2);
+}
+.guided-walker-line { margin: 0 0 var(--space-1); font-size: var(--font-md); line-height: var(--leading-snug); }
+.guided-walker-line .hint-text { display: inline; margin: 0; }
+/* The moves sit on one row: the walk through every instance first, then
+   the instance moves as icon buttons whose names show on hover and focus. */
+.guided-walker-moves { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); }
+.guided-walker-moves .btn-icon-only { min-width: 2rem; min-height: 2rem; padding: var(--space-1); }
+
+/* The code-only remainder inside the walker strip: the problem-code block's
+   list shape, closed by default so the answer radios stay in view. */
+details.guided-code-only > summary { cursor: pointer; }
+details.guided-code-only ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+details.guided-code-only li { margin: 0 0 var(--space-3); min-width: 0; overflow-wrap: anywhere; }
+
+/* ---- Stage streams: brief and review-and-log steps ---- */
+
+/* The stated consequence of the explicit Start action — visible before the
+   button is pressed (etiquette contract). */
+.guided-record-consequence { font-weight: 700; font-size: var(--font-md); margin: var(--space-2) 0 var(--space-1); }
+
+.guided-brief-page-tag { font-size: var(--font-md); color: var(--text); }
+.guided-brief-page-relevant .guided-context-page-name { font-weight: 700; }
+
+.guided-review-trap,
+.guided-review-unreached {
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--fail);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-3) 0;
+}
+.guided-review-checks-heading { font-size: var(--font-lg); font-weight: 600; line-height: var(--leading-snug); margin: var(--space-4) 0 var(--space-2); }
+.guided-consistency-list { list-style: none; padding: 0; }
+/* The page-title evidence on its check: one line, or one folded line that
+   counts the flags. */
+.guided-title-evidence { margin: var(--space-2) 0; }
+.guided-consistency-flag {
+	border: 1px solid var(--border);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	padding: var(--space-2) var(--space-3);
+	margin: var(--space-2) 0;
+}
+.guided-consistency-flag p { margin: 0 0 var(--space-2); }
+.guided-step-review .tab-stop-list button + button { margin-top: var(--space-1); }
+.guided-review-form { margin-top: var(--space-2); }
+
+/* The walkthrough log stays above the changing step. The open menu takes
+   its own space even when the panel holds only a few lines of large text. */
+#guided-log, #guided-people, #guided-people-undo { margin-block-end: var(--space-3); }
+#guided-log .btn {
+	min-height: 2.75rem;
+	overflow-wrap: anywhere;
+}
+#guided-log-home #guided-log-btn { width: 100%; }
+#scanning-log-home #guided-log { margin: 0; }
+#guided-log .btn span { min-width: 0; }
+#guided-log-menu kbd { margin-inline-start: auto; }
+#guided-log svg { flex: none; width: 1.1em; height: 1.1em; }
+#guided-log-btn[aria-expanded="true"] { background: var(--bg-pressed); }
+#guided-log-menu {
+	margin-block-start: var(--space-2);
+	padding: var(--space-1);
+	background: var(--bg-subtle);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-md);
+	box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+}
+#guided-log-menu .btn {
+	width: 100%;
+	justify-content: flex-start;
+	text-align: start;
+	font-weight: 400;
+	padding-inline: var(--space-2);
+}
+#guided-log-menu .btn:hover { background: var(--bg-hover); }
+.log-fields {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-3);
+	padding: var(--space-3);
+	margin-block: var(--space-3);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	background: var(--bg-card);
+	overflow-wrap: anywhere;
+}
+.log-fields :is(fieldset, legend) { min-width: 0; padding: 0; margin: 0; border: 0; }
+#guided-log-form :is(.guided-observation-item, .helper-form) { border: 0; padding: 0; background: transparent; }
+.log-fields :is(label:not(.checkbox-label, .picker-option), legend) { font-weight: 700; }
+.log-fields :is(select, textarea) {
+	display: block;
+	width: 100%;
+	min-width: 0;
+	min-height: 2.75rem;
+	font: inherit;
+	font-weight: 400;
+	background: var(--bg-input);
+	color: var(--text);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	padding: var(--space-2);
+}
+.log-fields select { margin-block-start: var(--space-1); }
+.log-fields textarea { resize: vertical; }
+.log-fields textarea::placeholder { color: var(--text-muted); opacity: 1; }
+.log-choices {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+	gap: var(--space-1) var(--space-2);
+	margin-block-start: var(--space-2);
+}
+.log-choices .checkbox-label { display: flex; align-items: flex-start; gap: var(--space-2); margin: 0; min-height: 2rem; }
+.log-choices input { flex: none; margin: 0.15em 0 0; }
+#log-suggestion { color: var(--text-secondary); margin: var(--space-1) 0; }
+.log-list { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
+.log-list li { padding-block: var(--space-2); }
+.log-list li + li { border-top: 1px solid var(--border-light); }
+.log-list .scan-actions { margin-top: var(--space-2); }
+#sample-paste-pages span { display: block; color: var(--text); }
+#sample-paste :empty:is(strong, ul) { display: none; }
+.guided-step-hint { color: var(--text); font-size: var(--font-md); margin: var(--space-2) 0 0; }
+
+@media (max-width: 20rem) {
+	/* Here one long word can be wider than a button, legend or menu row, so
+	   text breaks at any character rather than widening the panel. */
+	body {
+		overflow-wrap: anywhere;
+	}
+	.panel-header,
+	main {
+		padding-inline: var(--space-2);
+	}
+	.section-toggle,
+	.criterion-group > summary,
+	.helper-card > summary,
+	.guided-jump-btn {
+		align-items: flex-start;
+		flex-wrap: wrap;
+	}
+	.section-note,
+	.guided-jump-progress {
+		margin-left: 0;
+		white-space: normal;
+	}
+	.guided-question-sub {
+		margin-left: 0;
+	}
+	/* A key and its action may share the line break when the pair alone is
+	   wider than the panel. */
+	.find-keys-group {
+		flex-wrap: wrap;
+		max-width: 100%;
+		white-space: normal;
+	}
+	/* A label that wraps stays left-aligned beside its icon, so a two-line
+	   button still reads as one control. */
+	.btn {
+		align-items: flex-start;
+		justify-content: flex-start;
+		text-align: left;
+	}
+	.settings-title-row,
+	.settings-layout,
+	.settings-footer {
+		padding-inline: var(--space-3);
+	}
+	/* The nesting rule stays; its inset shrinks so helper cards keep their
+	   width at the narrowest supported panel. */
+	#helpers-list {
+		margin-left: 0;
+		padding-left: var(--space-2);
+	}
+}
+
+/* At the width a 400% zoom leaves, the gutters around a dialog would take
+   most of the width its text needs. */
+@media (max-width: 12rem) {
+	.modal-overlay { padding: var(--space-1); }
+	.modal { padding: var(--space-3); }
+	.settings-title-row,
+	.settings-layout,
+	.settings-footer {
+		padding-inline: var(--space-2);
+	}
+	/* A single word can be wider than the panel here, so it may break. */
+	.settings-layout { overflow-wrap: anywhere; }
+	.settings-layout :is(.btn, legend, .pack-folder > *) {
+		min-width: 0;
+		max-width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media (forced-colors: active) {
+	:focus-visible,
+	.find-field:focus-within {
+		outline: 3px solid Highlight;
+		outline-offset: 2px;
+		box-shadow: none;
+	}
+	/* Transparent borders become visible here. Text actions keep their underline. */
+	.btn,
+	.section-toggle,
+	.find-btn,
+	.find-field,
+	kbd,
+	input,
+	select,
+	textarea,
+	details,
+	.criterion-group,
+	.helper-card,
+	.guided-question {
+		border-color: ButtonText;
+	}
+	/* The system palette drops the bar's fill, so it draws in the highlight
+	   colour on a canvas track. */
+	.guided-check-progress {
+		forced-color-adjust: none;
+		background: Canvas;
+		border-color: CanvasText;
+	}
+	.guided-check-progress-bar { background: Highlight; }
+	.btn:disabled,
+	.btn[disabled],
+	.btn[aria-disabled="true"] {
+		color: GrayText;
+		border-color: GrayText;
+	}
+	/* Drawn checkboxes and radios have no platform rendering to fall back on
+	   here, so the mark is painted in the system's own selection pair. */
+	input[type="checkbox"],
+	input[type="radio"] {
+		forced-color-adjust: none;
+		background: Canvas;
+		border-color: CanvasText;
+	}
+	input[type="checkbox"]:checked,
+	input[type="radio"]:checked {
+		background: Highlight;
+		border-color: Highlight;
+	}
+	input[type="checkbox"]::before,
+	input[type="radio"]::before {
+		background: HighlightText;
+	}
+	input[type="checkbox"]:disabled,
+	input[type="radio"]:disabled,
+	input[type="checkbox"]:checked:disabled,
+	input[type="radio"]:checked:disabled {
+		background: Canvas;
+		border-color: GrayText;
+	}
+	input[type="checkbox"]:checked:disabled::before,
+	input[type="radio"]:checked:disabled::before {
+		background: GrayText;
+	}
+	/* A forced button border would underline the inactive tab as well. */
+	.view-switcher .view-tab {
+		forced-color-adjust: none;
+		background: Canvas;
+		color: CanvasText;
+		border-color: Canvas;
+	}
+	.view-tab[aria-selected="true"] { border-bottom-color: Highlight; }
+	.find-option[aria-selected="true"],
+	.guided-jump-btn.is-current,
+	.answer-option:has(input:checked) {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+		border-color: Highlight;
+		box-shadow: none;
+	}
+	.field-error::before {
+		forced-color-adjust: none;
+		background: CanvasText;
+	}
+	.scan-status.is-error,
+	.card-status.is-error,
+	.field-error,
+	.finding-shot-missing[data-screenshot-state="capture-failed"] {
+		color: CanvasText;
+		border-color: CanvasText;
+		text-decoration: underline;
+		text-decoration-thickness: 2px;
+	}
+	/* Banners tell themselves apart by border PATTERN here: advisory solid,
+	   warning dashed, failure double. */
+	.coverage-callout {
+		border: 1px solid CanvasText;
+	}
+	.coverage-callout.is-warning,
+	.export-warning {
+		border: 2px dashed CanvasText;
+	}
+	.coverage-callout.is-fail {
+		border: 3px double CanvasText;
+	}
+	/* Status by border pattern on the shared row, the same vocabulary the
+	   Workbench uses. */
+	.status-row-item.is-pass {
+		border-left: 5px solid CanvasText;
+	}
+	.status-row-item.is-fail {
+		border-left: 5px double CanvasText;
+	}
+	.status-row-item.is-na,
+	.status-row-item.is-warning {
+		border-left: 5px dashed CanvasText;
+	}
+	a {
+		color: LinkText;
+	}
+	/* A disclosure row is a control, so it takes the button colour and its
+	   chevron uses the same ink. */
+	details > summary {
+		color: ButtonText;
+	}
+	.section-toggle-marker::before,
+	details > summary::before,
+	.more-scans-btn::after,
+	.ai-reading-toggle::after,
+	.tree-twisty {
+		forced-color-adjust: none;
+		background-color: ButtonText;
+	}
+}
+
+/* ---- Action-family icons ---- */
+/* Additive to the .btn variants above: an action's FAMILY (open a page,
+   locate an element, capture evidence, delete, add, rename) is carried by a
+   glyph beside the label as well as by the button's colour and its position
+   in the row, so the families stay distinguishable when colour is not
+   available and when the labels are scanned rather than read (WCAG 1.4.1).
+   The icon never replaces the label and is hidden from assistive technology,
+   which reads the label itself. Stroke is currentColor, so every icon
+   inherits the variant's own audited colour and needs no palette of its own,
+   including in forced-colours mode. */
+.btn-icon { display: inline-flex; align-items: center; gap: var(--space-2); }
+.ai-label svg,
+.btn-icon svg {
+	/* Sized in em so an icon tracks the text line it sits on, at any button
+	   size and at any zoom. */
+	width: 1em;
+	height: 1em;
+	flex: 0 0 auto;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.75;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* An icon-only button keeps its name as text in the button. The text is
+   hidden until the pointer rests on the button or focus reaches it, then
+   shows as a tooltip under it. The tooltip is part of the button, so the
+   pointer can move onto it without losing it, and Escape hides it until the
+   pointer or focus leaves (WCAG 1.4.13). */
+.btn-icon-only { position: relative; justify-content: center; }
+.btn-icon-only:not(.is-tip-dismissed):hover > .icon-tip,
+.btn-icon-only:not(.is-tip-dismissed):focus-visible > .icon-tip {
+	top: 100%;
+	width: max-content;
+	height: auto;
+	margin: 0;
+	padding: var(--space-1) var(--space-2);
+	clip: auto;
+	overflow: visible;
+	z-index: 30;
+	font-size: var(--font-md);
+	font-weight: 500;
+	line-height: var(--leading-tight);
+	color: var(--text);
+	background: var(--bg-card);
+	border: 1px solid var(--border-control);
+	border-radius: var(--radius-sm);
+	box-shadow: var(--shadow-overlay);
+}
+/* A button near the panel's right edge opens its tooltip leftwards. */
+.btn-icon-only > .icon-tip { left: 0; max-width: min(18rem, 100vw); white-space: normal; }
+.btn-icon-only[data-tip-side="end"] > .icon-tip { left: auto; right: 0; }
+
+/* ---- The update notice ---- */
+.update-notice,
+.save-failed {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 var(--space-3);
+	max-width: 46rem;
+}
+/* The accent ink of a link or ghost button is tuned for the page ground, not
+   for the callout's tonal one, so both take the callout's own ink. */
+.update-notice a,
+.update-notice .btn-ghost { color: inherit; }
+.update-notice a { text-decoration: underline; }
+.save-failed > span { flex: 1 1 100%; }
+
+/* ---- The interactive tutorial ---- */
+/* The strip reuses the guided walkthrough's step-card shapes, so the tutorial
+   reads as the walkthrough rather than as a third design. One renderer, two
+   hosts: the strip in <main> for the results and sample chapters, and a
+   second inside the settings dialog so the settings chapter joins the modal's
+   focus trap. */
+.first-opening {
+	padding: var(--space-4);
+	border: 1px solid var(--border-light);
+	border-inline-start: 5px solid var(--signature);
+	border-radius: var(--radius-md);
+	corner-shape: round;
+	background: var(--bg-card);
+}
+.tutorial-invite { display: grid; gap: var(--space-3); }
+#tutorial-invite-text { font-size: var(--font-lg); line-height: var(--leading-snug); }
+.tutorial-invite:not([hidden]) + .tutorial-invite {
+	border-top: 1px solid var(--border-light);
+	margin-block-start: var(--space-3);
+	padding-block-start: var(--space-3);
+}
+.tutorial-invite .scan-actions { margin: 0; }
+#scanning-log-home:empty, #scanning-log-form-home:empty { display: none; }
+.scan-primary-actions > *, .scan-primary-actions .btn { max-inline-size: 100%; }
+.scan-primary-actions { align-items: flex-start; }
+
+/* The strip inside the settings sheet sits above the scrollable settings
+   layout, so each step's instruction and Next stay visible without covering
+   the active page. */
+#settings-tutorial-strip:not([hidden]) {
+	flex: 0 0 auto;
+	margin: var(--space-3) var(--space-5) 0;
+	position: static;
+	top: auto;
+	box-shadow: none;
+}
+
+.tutorial-move-on {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	min-block-size: 24px;
+}
+.tutorial-strip {
+	border: 1px solid var(--border);
+	border-left: 4px solid var(--accent);
+	border-radius: var(--radius-sm);
+	background: var(--bg-card);
+	padding: var(--space-3);
+	margin: 0 0 var(--space-3);
+}
+
+.tutorial-progress {
+	color: var(--text);
+	font-size: var(--font-md);
+	margin: 0;
+}
+
+.tutorial-instruction {
+	margin: var(--space-2) 0 var(--space-3);
+}
+
+.tutorial-keys {
+	margin: 0 0 var(--space-3);
+	padding-left: var(--space-4);
+}
+
+.tutorial-keys li {
+	margin-bottom: var(--space-1);
+}
+
+.tutorial-note {
+	margin: 0 0 var(--space-3);
+}
+
+.tutorial-nav {
+	margin-top: var(--space-2);
+}
+
+/* On a short screen the strip keeps to its instruction and its controls:
+   tighter spacing, the four navigation controls on as few rows as they fit,
+   and the chapter controls at their compact size, so the step's setting
+   still has room below the pinned strip and Next stays in view. */
+@media (max-height: 45rem) {
+	.tutorial-strip {
+		padding: var(--space-2) var(--space-3);
+		margin-bottom: var(--space-2);
+	}
+	.tutorial-strip .guided-step-heading { margin: 0; }
+	.tutorial-instruction { margin: var(--space-1) 0 var(--space-2); }
+	.tutorial-note,
+	.tutorial-keys { margin-bottom: var(--space-2); }
+	.tutorial-strip .scan-actions {
+		margin: var(--space-1) 0 0;
+		gap: var(--space-1) var(--space-2);
+	}
+	.tutorial-strip .scan-actions:empty { display: none; }
+	.tutorial-nav .btn { padding-block: var(--space-1); }
+	.tutorial-nav .btn-sm { padding-inline: var(--space-1); }
+	.tutorial-progress,
+	.tutorial-strip .guided-step-heading { line-height: var(--leading-snug); }
+	#settings-tutorial-strip .tutorial-nav {
+		position: sticky;
+		bottom: calc(-1 * var(--space-2));
+		background: var(--bg-card);
+		padding-bottom: var(--space-2);
+	}
+}
+
+/* Magnified instructions and navigation can exceed the sheet's height.
+   Both the strip and the settings below it must remain reachable. */
+#settings-tutorial-strip:not([hidden]) {
+	max-height: 40vh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+@media (max-width: 24rem), (max-height: 32rem) {
+	#settings-modal-overlay { padding: 4px; }
+	#settings-modal-overlay .modal.sheet { max-height: calc(100vh - 8px); }
+	#settings-modal-overlay .settings-layout,
+	#settings-modal-overlay .settings-title-row,
+	#settings-modal-overlay .settings-footer { padding: 8px 12px; }
+	.settings-group-heading { font-size: var(--font-md); line-height: var(--leading-snug); }
+	#settings-tutorial-strip:not([hidden]) { padding: 8px; margin: 4px 8px; }
+	#settings-tutorial-strip .tutorial-nav { position: static; }
+
+}
+
+/* The outlined control the current step points at. Dashed --accent, never
+   --ring: the focus ring identifies focus and nothing else
+   (see the token roles at the top of this file). The step copy also names
+   the control by its visible label, so the outline is never the only signal
+   (WCAG 1.4.1). */
+.is-tutorial-target {
+	outline: 2px dashed var(--accent);
+	outline-offset: 3px;
+	border-radius: var(--radius-xs);
+}
+
+/* ---- AI assistance settings ---- */
+.ai-feature-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+/* A family's feature rows stack, and past 64rem they tile across the panel,
+   as they do in the Workbench. */
+.ai-feature-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
+@media (min-width: 64rem) {
+	.ai-feature-rows {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
+		column-gap: var(--space-5);
+		align-items: start;
+	}
+}
+.ai-feature {
+	border-top: 1px solid var(--border);
+	padding-top: var(--space-2);
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+.ai-feature-sends {
+	margin: 0;
+	padding-left: var(--space-4);
+	font-size: var(--font-md);
+	color: var(--text);
+}
+.ai-feature-detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+.ai-feature-destination { margin: 0 0 var(--space-1); }
+.ai-feature-model-disclosure > summary {
+	font-size: var(--font-md);
+	color: var(--text);
+}
+.ai-feature-model-body {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+	padding-top: var(--space-1);
+}
+.ai-family {
+	border-top: 1px solid var(--border);
+	padding-top: var(--space-2);
+}
+.ai-family > * + * { margin-top: var(--space-2); }
+.ai-family-count { font-weight: 400; color: var(--text); }
+/* Each draft's prompt sits in its feature row: the prompt in force, the
+   ways back and the edit box, all behind one disclosure. */
+.ai-prompt-edit > * + * { margin-top: var(--space-1); }
+.ai-prompt-text { display: block; width: 100%; }
+
+/* ---- AI second opinions on the review steps ---- */
+.ai-review-actions { display: grid; gap: var(--space-1); margin: var(--space-2) 0; }
+/* The advisory readings fold into one line in each view until opened. */
+details.ai-advisory-row { margin: var(--space-2) 0; }
+details.ai-advisory-row > .ai-review-actions { margin-bottom: 0; }
+/* The Scanning view's AI reading: its toggle sits in the Results heading
+   row, its panel below the heading. Its topics stack one to a full-width
+   row, and the readings follow as a plain list, the decision controls
+   staying under Manual checks suggested. */
+.ai-reading-toggle { min-height: 2.75rem; }
+.ai-reading-row > .ai-review-actions { margin-top: 0; }
+.ai-topic-list { display: grid; gap: var(--space-1); }
+.ai-topic-list > .btn.ai-trigger { justify-content: flex-start; justify-self: stretch; text-align: left; }
+.ai-readings { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+.ai-reading { border-left: 4px solid var(--ai-border); padding-left: var(--space-2); }
+.ai-reading-page { margin: 0; color: var(--text); }
+.ai-reading-notes { margin: var(--space-1) 0 0; padding-left: var(--space-4); }
+.ai-readings + .scan-actions { margin: var(--space-2) 0 0; }
+/* Every AI surface carries three signals, so none rests on colour alone:
+   the sparkle icon, the word AI in its text, and a dashed AI-blue edge. An AI
+   trigger keeps the quiet secondary weight and takes the AI tint. */
+.btn.ai-trigger {
+	background: var(--ai-bg);
+	color: var(--text);
+	border: 1px dashed var(--ai-border);
+	justify-self: start;
+}
+.btn.ai-trigger:hover { background: var(--ai-bg-hover); }
+.ai-trigger svg,
+.ai-label svg { color: var(--ai); }
+.ai-label {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+.ai-result,
+.ai-verdict {
+	border-left: 4px solid var(--ai-border);
+	background: var(--ai-bg);
+	padding: var(--space-1) var(--space-2);
+	border-radius: var(--radius-xs);
+}
+.ai-result {
+	border-top: 1px dashed var(--ai-border);
+	border-right: 1px dashed var(--ai-border);
+	border-bottom: 1px dashed var(--ai-border);
+	margin: 0;
+}
+.ai-result > p { margin: 0 0 var(--space-1); }
+.ai-verdict { display: block; color: var(--text); }
+/* The rating pair on an AI result, and the reasons under Not right: quiet
+   toggles. At rest they carry no boundary; the pressed one takes a check
+   mark, a solid AI edge and the AI tint, so a choice never rests on colour
+   alone. The mark is hidden from assistive technology, which reads
+   aria-pressed. In forced colours the pressed one takes the system's
+   selection pair. */
+.ai-rating-slot:empty { display: none; }
+.ai-rating {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1);
+}
+.btn.ai-rating-btn {
+	color: var(--text);
+	border: 1px dashed transparent;
+}
+.btn.ai-rating-btn:hover { background: var(--ai-bg-hover); }
+.btn.ai-rating-btn[aria-pressed='true'],
+.btn.ai-reason-btn[aria-pressed='true'] {
+	background: var(--ai-bg);
+	border: 1px solid var(--ai-border);
+	font-weight: 600;
+}
+.btn.ai-rating-btn[aria-pressed='true']::before,
+.btn.ai-reason-btn[aria-pressed='true']::before {
+	content: "✓" / "";
+}
+@media (forced-colors: active) {
+	.btn.ai-rating-btn[aria-pressed='true'],
+	.btn.ai-reason-btn[aria-pressed='true'] {
+		forced-color-adjust: none;
+		background: Highlight;
+		color: HighlightText;
+		border-color: Highlight;
+	}
+}
+.ai-feedback-confirm > p { margin: 0 0 var(--space-1); }
+.ai-verdict .guided-summary-note { margin-right: var(--space-1); }
+
+/* What writing help does: a plain group of option cards inside the
+   writing family, without the fieldset's frame. */
+.ai-writing-mode { border: 0; padding: 0; margin: var(--space-3) 0; min-width: 0; }
+.ai-writing-mode legend { font-weight: 700; font-size: var(--font-md); padding: 0; margin-bottom: var(--space-2); }
+
+/* The highlight and card preview: three page backgrounds the box is drawn
+   on, and the card below them. The samples stand for any page, so they keep
+   their own colours in forced colours, as the drawn box and card do. */
+.annotation-preview { display: flex; flex-direction: column; gap: var(--space-3); margin: var(--space-3) 0; min-width: 0; }
+.annotation-preview-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-2); }
+.annotation-preview-tile { position: relative; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; forced-color-adjust: none; }
+.annotation-preview-tile.is-light { background: white; }
+.annotation-preview-tile.is-mid { background: grey; }
+.annotation-preview-tile.is-dark { background: black; }
+.annotation-preview-element { position: absolute; border-radius: 4px; background: silver; }
+.annotation-preview > :not(.annotation-preview-tiles) { forced-color-adjust: none; }
+.annotation-card-options > summary { cursor: pointer; font-weight: 700; margin: var(--space-3) 0; }
+
+/* ============================================
+   READING SETTINGS
+   ============================================ */
+/* Settings › Display writes these attributes on <html>;
+   a default writes none, so nothing here applies until a person chooses.
+   They style the panel only: nothing the Scanner draws on a page under test
+   or into a screenshot reads them. */
+/* Theme colours: each choice is a small card in its own colours. */
+.palette-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--space-3); width: 100%; }
+.palette-option { display: grid; grid-template-rows: 1fr auto; gap: var(--space-2); min-width: 0; margin: 0; padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-md); font-weight: 400; cursor: pointer; }
+.palette-option:hover { background: var(--bg-hover); }
+.palette-option:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); font-weight: 700; }
+.palette-option-name { display: flex; align-items: center; gap: var(--space-2); min-width: 0; overflow-wrap: anywhere; }
+.palette-option-name input { flex: none; margin: 0; }
+.palette-sample { display: block; padding: var(--space-2); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); font-weight: 400; line-height: 1.35; }
+.palette-sample-card { display: grid; justify-items: start; gap: var(--space-1); padding: var(--space-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-card); }
+.palette-sample-words { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.palette-sample-words i { padding: 0 var(--space-1); border-radius: 999px; font-style: normal; font-weight: 700; }
+.palette-sample-words i:nth-child(1) { background: var(--pass-bg); color: var(--pass); }
+.palette-sample-words i:nth-child(2) { background: var(--fail-bg); color: var(--fail); }
+.palette-sample-words i:nth-child(3) { background: var(--warning-bg); color: var(--warning-text); }
+.palette-sample-field { width: 100%; padding: 0 var(--space-1); border: 1px solid var(--border-control); border-radius: var(--radius-sm); background: var(--bg-input); color: var(--text-muted); }
+.palette-sample-button { padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--signature); color: var(--on-signature); font-weight: 700; }
+.reading-choice { border: 0; padding: 0; margin: var(--space-2) 0 var(--space-3); min-width: 0; }
+.reading-choice > legend { font-weight: 600; font-size: var(--font-md); padding: 0; margin-bottom: var(--space-1); }
+.reading-choice > select { display: block; max-width: 100%; margin-top: var(--space-1); padding-block: var(--space-2); }
+
+html[data-reading-font='device'] { --font-body: system-ui, sans-serif; }
+html[data-reading-font='browser'] { --font-body: sans-serif; }
+
+/* A share of the browser's own size, so its minimum size and zoom still
+   apply on top. */
+html[data-reading-size='112.5'] { font-size: 112.5%; }
+html[data-reading-size='125'] { font-size: 125%; }
+html[data-reading-size='150'] { font-size: 150%; }
+html[data-reading-size='175'] { font-size: 175%; }
+html[data-reading-size='200'] { font-size: 200%; }
+html[data-reading-size='250'] { font-size: 250%; }
+html[data-reading-size='300'] { font-size: 300%; }
+html[data-reading-size='400'] { font-size: 400%; }
+
+html:is([data-reading-size='250'], [data-reading-size='300'], [data-reading-size='400']),
+html:is([data-reading-size='250'], [data-reading-size='300'], [data-reading-size='400']) :is(.view-menu, .modal, .settings-layout, .find-results) {
+	scrollbar-width: auto;
+	scrollbar-color: var(--text-muted) var(--border-light);
+}
+
+/* Large text needs more line space and a bounded gutter. */
+html[data-reading-large] {
+	--space-1: min(0.25rem, 4px);
+	--space-2: min(0.5rem, 8px);
+	--space-3: min(0.75rem, 12px);
+	--space-4: min(1rem, 16px);
+	--space-5: min(1.25rem, 20px);
+	--space-6: min(1.5rem, 24px);
+	--space-7: min(2rem, 32px);
+	--space-8: min(2.5rem, 40px);
+	--space-9: min(3rem, 48px);
+	--space-10: min(4rem, 64px);
+}
+:where(html[data-reading-large]) :is(.panel-header, .modal) :is(.btn, .view-tab, .view-menu-item) {
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	overflow-wrap: break-word;
+}
+:where(html[data-reading-large]) :is(.btn, .view-menu-item) svg {
+	max-inline-size: 24px;
+	max-block-size: 24px;
+}
+:where(html[data-reading-large]) :is(.header-view-btn, .view-menu-item, .find-field, .find-input, .find-bar .find-close) {
+	min-block-size: max(44px, 1lh);
+}
+:where(html[data-reading-large]) .panel-header .header-icon-btn {
+	min-block-size: 0;
+	justify-content: center;
+	align-items: center;
+}
+:where(html[data-reading-large]) :is(h1, h2, h3, h4, summary, .section-title) {
+	hyphens: auto;
+}
+:where(html[data-reading-large]) :is(.section-toggle-marker, details > summary)::before,
+:where(html[data-reading-large]) :is(.more-scans-btn, .ai-reading-toggle)::after {
+	inline-size: 24px;
+	block-size: 24px;
+}
+:where(html[data-reading-large]) .view-menu-item {
+	padding-inline: var(--space-2);
+}
+:where(html[data-reading-large]) .view-menu-item:not([aria-checked="true"]) svg {
+	display: none;
+}
+:where(html[data-reading-large]) :is(.find-field > svg, .find-clear > svg) {
+	inline-size: 24px;
+	block-size: 24px;
+}
+:where(html[data-reading-large]) .find-clear {
+	inline-size: 40px;
+	block-size: 40px;
+}
+
+/* Media queries measure rem at the browser's size, not this one. boot.js
+   marks <html> with each breakpoint below, in rem at the chosen size, that
+   the panel is narrower (data-reading-max) or shorter
+   (data-reading-max-height) than, and the rules after this repeat the panel's
+   max-width and max-height queries against those marks. Keep both lists and
+   the repeated rules in step with those queries. */
+html[data-reading-size] {
+	--reading-width-breakpoints: "12 20 24 40";
+	--reading-height-breakpoints: "20 32 35.9375 45";
+}
+
+/* max-width: 40rem */
+:where(html[data-reading-large]) .panel-header .panel-header-actions .btn { max-inline-size: 100%; }
+
+/* max-height: 20rem */
+:where(html[data-reading-max-height~='20']) .find-body { display: block; overflow-y: auto; }
+:where(html[data-reading-max-height~='20']) :is(.find-results, .find-empty) { overflow: visible; }
+:where(html[data-reading-max-height~='20']) :is(.find-results, .find-option) { padding-block: var(--space-1); }
+:where(html[data-reading-max-height~='20']) .find-group-label { padding-block: 0; }
+
+/* max-height: 35.9375rem */
+:where(html[data-reading-max-height~='35.9375']) #settings-modal-overlay > .modal.sheet {
+	overflow: auto;
+	scroll-padding-block: var(--space-3);
+}
+:where(html[data-reading-max-height~='35.9375']) #settings-modal-overlay .settings-layout {
+	flex: none;
+	min-height: auto;
+	overflow: visible;
+}
+/* max-width: 20rem */
+:where(html[data-reading-max~='20']) .find-field { flex-basis: 100%; }
+:where(html[data-reading-max~='20']) .panel-header-actions .btn { flex: 0 1 auto; }
+:where(html[data-reading-max~='20']) body { overflow-wrap: anywhere; }
+:where(html[data-reading-max~='20']) :is(.panel-header, main) { padding-inline: var(--space-2); }
+:where(html[data-reading-max~='20']) :is(.section-toggle, .criterion-group > summary, .helper-card > summary, .guided-jump-btn) {
+	align-items: flex-start;
+	flex-wrap: wrap;
+}
+:where(html[data-reading-max~='20']) .criterion-group > summary > h3 {
+	flex-basis: calc(100% - 24px - var(--space-2));
+}
+:where(html[data-reading-max~='20']) :is(.section-note, .guided-jump-progress) {
+	margin-left: 0;
+	white-space: normal;
+}
+:where(html[data-reading-max~='20']) .guided-question-sub { margin-left: 0; }
+:where(html[data-reading-max~='20']) .find-keys-group {
+	flex-wrap: wrap;
+	max-width: 100%;
+	white-space: normal;
+}
+:where(html[data-reading-max~='20']) .btn {
+	align-items: flex-start;
+	justify-content: flex-start;
+	text-align: left;
+}
+:where(html[data-reading-max~='20']) :is(.settings-title-row, .settings-layout, .settings-footer) { padding-inline: var(--space-3); }
+:where(html[data-reading-max~='20']) #helpers-list {
+	margin-left: 0;
+	padding-left: var(--space-2);
+}
+
+:where(html[data-reading-max~='20']) .panel-header-icons .header-icon-btn { align-items: center; justify-content: center; }
+:where(html[data-reading-max~='20']) .view-menu-item { flex-wrap: wrap; hyphens: auto; }
+
+/* max-width: 12rem */
+:where(html[data-reading-max~='12']) .modal-overlay { padding: var(--space-1); }
+:where(html[data-reading-max~='12']) .modal:not(.find-dialog, .screenshot-dialog) { padding: var(--space-3); }
+:where(html[data-reading-max~='12']) :is(.settings-title-row, .settings-layout, .settings-footer) { padding-inline: var(--space-2); }
+:where(html[data-reading-max~='12']) .settings-layout { overflow-wrap: anywhere; }
+:where(html[data-reading-max~='12']) .settings-layout :is(.btn, legend, .pack-folder > *) {
+	min-width: 0;
+	max-width: 100%;
+}
+
+/* max-height: 45rem */
+:where(html[data-reading-max-height~='45']) .tutorial-strip {
+	padding: var(--space-2) var(--space-3);
+	margin-bottom: var(--space-2);
+}
+:where(html[data-reading-max-height~='45']) .tutorial-strip .guided-step-heading { margin: 0; }
+:where(html[data-reading-max-height~='45']) .tutorial-instruction { margin: var(--space-1) 0 var(--space-2); }
+:where(html[data-reading-max-height~='45']) :is(.tutorial-note, .tutorial-keys) { margin-bottom: var(--space-2); }
+:where(html[data-reading-max-height~='45']) .tutorial-strip .scan-actions {
+	margin: var(--space-1) 0 0;
+	gap: var(--space-1) var(--space-2);
+}
+:where(html[data-reading-max-height~='45']) .tutorial-strip .scan-actions:empty { display: none; }
+:where(html[data-reading-max-height~='45']) .tutorial-nav .btn { padding-block: var(--space-1); }
+:where(html[data-reading-max-height~='45']) .tutorial-nav .btn-sm { padding-inline: var(--space-1); }
+:where(html[data-reading-max-height~='45']) :is(.tutorial-progress, .tutorial-strip .guided-step-heading) { line-height: var(--leading-snug); }
+:where(html[data-reading-max-height~='45']) #settings-tutorial-strip .tutorial-nav {
+	position: sticky;
+	bottom: calc(-1 * var(--space-2));
+	background: var(--bg-card);
+	padding-bottom: var(--space-2);
+}
+
+/* max-width: 24rem, or max-height: 32rem */
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) #settings-modal-overlay { padding: 4px; }
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) #settings-modal-overlay .modal.sheet { max-height: calc(100vh - 8px); }
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) #settings-modal-overlay :is(.settings-layout, .settings-title-row, .settings-footer) { padding: 8px 12px; }
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) .settings-group-heading { font-size: var(--font-md); line-height: var(--leading-snug); }
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) #settings-tutorial-strip:not([hidden]) { padding: 8px; margin: 4px 8px; }
+:where(html[data-reading-max~='24'], html[data-reading-max-height~='32']) #settings-tutorial-strip .tutorial-nav { position: static; }
+
+/* Wider meets WCAG 1.4.12 text spacing; Widest goes past it. Both have to
+   beat every element's own line height and letter spacing. */
+html[data-reading-spacing='wider'] *,
+html[data-reading-spacing='wider'] *::before,
+html[data-reading-spacing='wider'] *::after {
+	line-height: 1.5 !important;
+	letter-spacing: 0.12em !important;
+	word-spacing: 0.16em !important;
+}
+html[data-reading-spacing='wider'] p:not(:last-child) { margin-block-end: 2em !important; }
+html[data-reading-spacing='widest'] *,
+html[data-reading-spacing='widest'] *::before,
+html[data-reading-spacing='widest'] *::after {
+	line-height: 2 !important;
+	letter-spacing: 0.18em !important;
+	word-spacing: 0.32em !important;
+}
+html[data-reading-spacing='widest'] p:not(:last-child) { margin-block-end: 2.5em !important; }
+
+/* Reduce motion matches the prefers-reduced-motion: reduce rule above. */
+html[data-reading-motion='reduce'] *,
+html[data-reading-motion='reduce'] *::before,
+html[data-reading-motion='reduce'] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+@media (prefers-contrast: more) {
+	body {
+		--text-muted: var(--text);
+		--text-secondary: var(--text);
+		--na: var(--text);
+		--border: var(--border-control);
+		--border-light: var(--border-control);
+	}
+}
+
+/* A control can be wider than the available line even on its own. */
+html[data-reading-max~='12'] main { padding-inline: 8px; }
+html[data-reading-max~='12'] :is(.scan-controls, #scan-project-setup, #export-section, #tools-launcher, .guided-step:not(.guided-step-check)) {
+	padding-inline: 6px;
+}
+html[data-reading-max~='12'] .view-menu { max-height: 60vh; }
+html[data-reading-max~='12'] :is(.view-menu-item, .modal-actions .btn) {
+	min-width: 0;
+	max-width: 100%;
+	padding-inline: 8px;
+	white-space: normal;
+	overflow-wrap: break-word;
+}
+html[data-reading-max~='12'] :is(#section-session, #guided-log-menu, .log-fields, .guided-step-check > .guided-question) {
+	padding-inline: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+html[data-reading-max~='12'] :is(#guided-section, #section-session) :is(.btn, .answer-option, select, textarea, .picker-filter, .picker-list) {
+	min-width: 0;
+	max-width: 100%;
+	padding-inline: 6px;
+	gap: 6px;
+}
+html[data-reading-max~='12'] .log-fields .picker-option { padding-inline: 0; gap: 6px; }
+html[data-reading-max~='12'] #guided-log > .btn { display: block; text-align: start; }
+html[data-reading-max~='12'] #guided-log svg:not([data-icon="chevronDown"]) { display: none; }
+html[data-reading-max~='12'] #guided-log-menu kbd { display: block; width: fit-content; margin: 0; }
+html[data-reading-max~='12'] #guided-log-menu .btn + .btn { border-top: 1px solid var(--border-control); }
+:is(html[data-reading-max~='12'], html[data-reading-large]) .settings-body :is(.btn, select, input:not([type=checkbox], [type=radio]), textarea) {
+	padding-inline: 6px;
+}
+html[data-reading-max~='12'] .settings-body label:has(> [role="switch"]) {
+	flex-wrap: wrap;
+}
+:is(html[data-reading-max~='12'], html[data-reading-large]) .settings-search svg { display: none; }
+:is(html[data-reading-max~='12'], html[data-reading-large]) .settings-search input { padding-inline: 6px; }
+html[data-reading-large]:not([data-reading-max~='12']) .settings-group-heading > svg:not(.setting-chevron) { display: none; }
+html[data-reading-max~='12'] .settings-search input::placeholder { opacity: 0; }
+html[data-reading-max~='12'] .settings-search .visually-hidden {
+	display: block;
+	position: static;
+	clip-path: none;
+	width: auto;
+	height: auto;
+	white-space: normal;
+}
+html[data-reading-max~='12'] .settings-body :is(.keyboard-binding-actions, .option-card-text, .pack-row, .pack-folder, legend) {
+	min-width: 0;
+	max-width: 100%;
+}
+html[data-reading-max~='12'] .settings-body :is(.scan-actions, .pack-row) { flex-wrap: wrap; }
+html[data-reading-max~='12'] .settings-group-heading {
+	display: flex;
+	gap: 4px;
+	padding: 8px;
+}
+html[data-reading-max~='12'] .settings-group-heading > svg:not(.setting-chevron) { display: none; }
+html[data-reading-max~='12'] .settings-group-heading .section-title {
+	flex: 1 1 auto;
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+html[data-reading-max~='12'] :is(.setting-chevron, .new-tab-end svg) {
+	inline-size: 20px;
+	block-size: 20px;
+}
+html[data-reading-max~='12'] .new-tab-end { white-space: normal; overflow-wrap: anywhere; }
+html[data-reading-max~='12'] .settings-body :is(.setting-choice > select, .scan-actions > *) { width: 100%; }
+html[data-reading-max~='12'] .settings-body :is(ul, ol):not(.keyboard-binding-list) { padding-inline-start: 1em; }
+html[data-reading-max~='12'] .settings-group .settings-page-body { padding-inline: 8px; }
+@supports (appearance: base-select) {
+	html[data-reading-max~='12'] .settings-body select,
+	html[data-reading-max~='12'] .settings-body select::picker(select) { appearance: base-select; }
+	html[data-reading-max~='12'] .settings-body select::picker(select) { max-width: 95vw; overflow-wrap: anywhere; }
+}

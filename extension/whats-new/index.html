@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- Generated from distribution/releases.json by tools/make_whats_new.py. Edit the data and run the tool; changes made here are overwritten. -->
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Auditpad release notes</title>
+	<link rel="icon" type="image/png" href="../icons/icon-32.png">
+	<link rel="stylesheet" href="../sidepanel/sidepanel.css">
+	<link rel="stylesheet" href="whats-new.css">
+</head>
+<body>
+	<main id="main-content">
+		<h1>Auditpad release notes</h1>
+		<nav class="page-toc" aria-label="Releases on this page">
+			<div class="page-toc-title" aria-hidden="true">Releases on this page</div>
+			<ul class="page-toc-list">
+				<li class="toc-item"><a href="#v0-10-0">0.10.0</a></li>
+				<li class="toc-item"><a href="#v0-9-0">0.9.0</a></li>
+				<li class="toc-item"><a href="#v0-8-0">0.8.0</a></li>
+				<li class="toc-item"><a href="#v0-7-1">0.7.1</a></li>
+				<li class="toc-item"><a href="#v0-7-0">0.7.0</a></li>
+				<li class="toc-item"><a href="#v0-6-0">0.6.0</a></li>
+			</ul>
+		</nav>
+
+		<section aria-labelledby="v0-10-0">
+			<h2 id="v0-10-0">0.10.0 – 31 December 2026</h2>
+			<p>Scan different page states, keep several audits in one browser and compare retest findings in Word. Saved audits and files from before 0.10.0 are unsupported.</p>
+			<h3 id="scanner-v0-10-0">Auditpad Scanner 0.10.0</h3>
+			<ul>
+				<li>Paste a list of sample pages and scan each state of a page, such as an open menu.</li>
+				<li>Guided checks open their tools in the step. Next check skips checks you have answered.</li>
+				<li>Scan at 200% text size and check focus visibility from screenshots. Get help checking skip links, language and form labels.</li>
+				<li>Inspect the page as a tree of elements. Try different colours, fonts, blur and colour vision settings.</li>
+				<li>Choose how highlights and annotation cards look. Adjust the panel for reading and transfer your settings between browsers.</li>
+				<li>Load a signed Auditpad pack and check its folder for updates.</li>
+				<li>If the browser refuses a save, the Scanner tells you and offers to try again.</li>
+				<li>The Scanner counts app screens separately. It also distinguishes addresses where only the case of the query differs.</li>
+				<li>If a page redirects during an automatic scan, the Scanner stops without counting the planned page as scanned.</li>
+			</ul>
+			<h3 id="workbench-v0-10-0">Auditpad Workbench 0.10.0</h3>
+			<ul>
+				<li>Keep several audits in one browser. Search them, download individual audits or restore copies from a folder you choose.</li>
+				<li>A backup counts once the file is saved or you confirm you have the download.</li>
+				<li>The Workbench protects damaged audits and offers the original data.</li>
+				<li>If the database closes during a save, the Workbench reconnects and tries once more.</li>
+				<li>The Workbench rejects malformed audit files before replacing your work. Unrecognised answers no longer count towards progress or a pass.</li>
+				<li>Separate app screens and queries that differ only in capitalisation count as separate pages.</li>
+				<li>The Workbench keeps separate hand-written Scanner findings distinct on import. You can edit several findings together, duplicate one or move it to another criterion.</li>
+				<li>Adjust reading settings and keyboard shortcuts. Use Find to locate checks and practise importing Scanner results in the tutorial.</li>
+				<li>Build a signed Auditpad pack in Settings or check a shared folder for a newer version.</li>
+				<li>Set up a report format from Word files and preview the full report. You can export conformance results as OpenACR YAML.</li>
+				<li>Each check counts only for the evidence it provides about each WCAG criterion. Criteria that no check can settle say “Needs your decision”.</li>
+				<li>You can set a criterion’s result by hand and record your reason. The Workbench flags it for review when the evidence changes.</li>
+			</ul>
+			<h3 id="report-kit-v0-10-0">Auditpad Report Kit 0.10.0</h3>
+			<ul>
+				<li>Word reports compare retest findings with the previous audit, issue by issue.</li>
+				<li>Reports include page states and show which page view you used for each labelled screenshot.</li>
+				<li>You can generate a WCAG Accessibility Conformance Report from the command line.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="v0-9-0">
+			<h2 id="v0-9-0">0.9.0 – 20 October 2026</h2>
+			<p>Scanner, Workbench and Report Kit move to one number together.</p>
+			<h3 id="scanner-v0-9-0">Auditpad Scanner 0.9.0</h3>
+			<ul>
+				<li>AI drafts follow the configured house style, and a proofread-only writing mode corrects the auditor's own wording without drafting anything.</li>
+				<li>The Testing coach comes to guided checks, grounded in a bundled WCAG 2.2 sources snapshot, with notes in their own card.</li>
+				<li>Page tools for hover content, key shortcuts, data and layout tables, media, status messages, multiple ways and reading order, shown on the checks they serve; the card's suggested checks are worked on the current page.</li>
+				<li>The tab-stop recorder marks a flagged stop's badge on the page, and covers the focus-not-obscured and on-focus checks.</li>
+				<li>Contrast suggests a passing text colour for each element measured below its requirement, and the eyedropper can show the page in greyscale.</li>
+				<li>Experimental image reading for alt text: one image a request, under its own opt-in, with an optional read after each scan.</li>
+				<li>An answer for checks that could not be tested, with a reason, and combinations not tested on the card; needs-review items merge their duplicates, the queue filters to unresolved checks, and review notes travel to the Workbench.</li>
+				<li>A name, role and value (4.1.2) check that counts towards conformance.</li>
+				<li>Operating instructions moved out of the panel and card into the tutorial, which now teaches the page tools, the flag badge and reading order; interface text was trimmed throughout.</li>
+			</ul>
+			<h3 id="workbench-v0-9-0">Auditpad Workbench 0.9.0</h3>
+			<ul>
+				<li>The summary drafts itself from richer audit data when the editor opens, and the summary can be proofread on its own.</li>
+				<li>The Testing coach, an importable AI writing style with the proofread-only mode, and one model list shared with the Scanner.</li>
+				<li>Checks that could not be tested and combinations not tested; a Linear check past six sample pages picks its pages from the shared picker.</li>
+				<li>Working dialogs open as full-screen sheets, the seven phases group into three named bands, and the tutorial is taught in the interface.</li>
+			</ul>
+			<h3 id="report-kit-v0-9-0">Auditpad Report Kit 0.9.0</h3>
+			<ul>
+				<li>The report carries checks that could not be tested and combinations not tested, and maps the new 4.1.2 check.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="v0-8-0">
+			<h2 id="v0-8-0">0.8.0 – 31 August 2026</h2>
+			<p>The first release with AI assistance, and the first the Workbench ships with a version number of its own.</p>
+			<h3 id="scanner-v0-8-0">Auditpad Scanner 0.8.0</h3>
+			<ul>
+				<li>The interactive tutorial: three chapters taught in the panel over a bundled practice page, and a chapter on the walkthrough card. Practice stays out of the audit and is discarded on leaving or reloading.</li>
+				<li>The walker's code-only view: elements that exist only in code are counted, listed as code snippets, and capturable as evidence.</li>
+				<li>The 1.4.6 enhanced-contrast comparison, off by default and applied only where the contrast measurement can be trusted.</li>
+				<li>AI assistance, off until configured, with eighteen advisory evaluators. They include tab-stop flag review from the recording alone, link text and page titles. Language of parts is corroborated by a bundled language detector, and more evaluators follow in a later release. Every one is explicit, labelled, and unable to become a finding on its own.</li>
+			</ul>
+			<h3 id="workbench-v0-8-0">Auditpad Workbench 0.8.0</h3>
+			<ul>
+				<li>Phase 7 puts the report writing first and the final checks after it. A task list in the sidebar replaces the percentage bar, and Findings by page lists every finding its counts include.</li>
+				<li>The summary editor fills the screen and works through the Checks and findings to cover list. Scanner review items have their own editor, where each is logged as a finding or checked with no issue. Each check's follow-up action becomes one entry in Areas to follow up, with the pages it applies to.</li>
+				<li>Screenshot evidence moved to a separate browser store, removing the limit on how much a browser lets one page save; the saved audit and every export are unchanged.</li>
+				<li>The statement lists non-accessible content in the report's nested, linked shape.</li>
+				<li>AI assistance, off until set up. It drafts the summary from Checks and findings to cover, and drafts findings, follow-up actions and statement descriptions. It also rewrites a check's wording, suggests outcomes for review items, proofreads the report to the house style and offers more help with writing. Each result is a suggestion, labelled with its source, and enters the audit only when the auditor accepts it. Zero data retention is requested by default from services that offer it. Each person enters their own key, held for the session unless they choose to remember it on the device.</li>
+				<li>Every export records which Workbench version made it, and the version shows in Tools.</li>
+				<li>The hosted pages publish an accessibility statement, linked from every page; interface links hold one colour in both themes.</li>
+			</ul>
+			<h3 id="report-kit-v0-8-0">Auditpad Report Kit 0.8.0</h3>
+			<ul>
+				<li>In-browser generation runs from files bundled with the package, with no download from the internet; the suite package carries them and leads with the browser route.</li>
+				<li>The unresolved-review disposition gained a leave-out branch.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="v0-7-1">
+			<h2 id="v0-7-1">0.7.1 – 13 August 2026</h2>
+			<p>Refinements to the Scanner's walkthrough card and contrast tools, and to the Workbench's summary and Tools menu.</p>
+			<h3 id="scanner-v0-7-1">Auditpad Scanner 0.7.1</h3>
+			<ul>
+				<li>The on-page walkthrough card was overhauled: it follows the stored theme, stays inside the viewport with its own scroll, and contributes nothing to the audited page's tab order. It also answers the focus shortcut aloud when no card is showing.</li>
+				<li>The card was reshaped around a one-row header, a collapse-to-pill Hide, and one filled action per state, so its controls carry a hierarchy.</li>
+				<li>Commands Chrome refuses to bind were re-keyed. The keyboard help now states the bindings the browser holds rather than the defaults the extension asked for.</li>
+				<li>Checks ask a question for the auditor to answer, in place of Pass and Fail, and Auditpad works out the outcome from the answer.</li>
+				<li>The contrast eyedropper was reworked for keyboard use and typed colours, and contrast is now measured from the text itself, with evidence tiers.</li>
+				<li>The tiles for the manual test tools are bound to the checks their evidence serves.</li>
+				<li>Reminders share one layout and wording pattern across both products.</li>
+			</ul>
+			<h3 id="workbench-v0-7-1">Auditpad Workbench 0.7.1</h3>
+			<ul>
+				<li>A full browser store now produces actionable guidance: the banner names what happened and the remedy by the real control names, clears itself when a save succeeds, and re-arms after dismissal.</li>
+				<li>Findings carry an auditor-set severity, printed by the twelve-area report.</li>
+				<li>The accessibility statement generates in the browser.</li>
+				<li>The summary composer and organiser were made so that they cannot lose content. The follow-up data loss, summary paragraph, undo and warning gaps were fixed.</li>
+				<li>Import JSON asks before it replaces the open audit. The workspace and report writing style choices moved out of the Tools menu to their own settings.</li>
+				<li>Reminders share one layout and wording pattern across both products.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="v0-7-0">
+			<h2 id="v0-7-0">0.7.0 – 11 August 2026</h2>
+			<p>The first store update after the Scanner's initial publication; Scanner, Workbench and Report Kit moved to one number together.</p>
+			<h3 id="scanner-v0-7-0">Auditpad Scanner 0.7.0</h3>
+			<ul>
+				<li>The Scanner gained a store package builder and a privacy policy.</li>
+				<li>Recording was rebuilt as a live surface with evidence-safe capture, tab stops are recorded in every frame, and the panel finds a running recorder.</li>
+				<li>The contrast eyedropper was added as assisted evidence, and reflow evidence is captured at 320 px. Screenshots are stored once rather than re-encoded on every import.</li>
+				<li>The panel's settings moved into a header-opened modal dialog, and a question pack can be imported there.</li>
+				<li>Both products adopted one set of colour tokens, one size scale, one control language, one dialog shell and one disclosure pattern.</li>
+			</ul>
+			<h3 id="workbench-v0-7-0">Auditpad Workbench 0.7.0</h3>
+			<ul>
+				<li>The question bank was rewritten with independent wording, and the earlier voice was kept as an importable question pack.</li>
+				<li>The neutral default question set was added in stages. It brought tool-neutral screen-reader checks with an NVDA-first matrix and 27 missing WCAG 2.2 AA conformance checks. Organisation-specific guidance moved out of the defaults and into question packs.</li>
+				<li>Both products adopted one set of colour tokens, one size scale, one control language, one dialog shell and one disclosure pattern.</li>
+				<li>The header was rebuilt as one slim row with an always-collapsed Tools menu.</li>
+				<li>Report dates moved to month granularity, and the date testing was carried out became required. The contact name with one completed method is required from the start.</li>
+				<li>The Workbench is published as a hosted web app, with a support page beside the privacy policy.</li>
+				<li>The password-gated team edition was added to the hosted site, and the team bundle published.</li>
+			</ul>
+			<h3 id="report-kit-v0-7-0">Auditpad Report Kit 0.7.0</h3>
+			<ul>
+				<li>The Word report format became selectable, with the classic report restored alongside the twelve-area default.</li>
+				<li>The report template was composed from scratch rather than derived from any organisation's document.</li>
+				<li>The Word report can be generated in the browser.</li>
+			</ul>
+		</section>
+
+		<section aria-labelledby="v0-6-0">
+			<h2 id="v0-6-0">0.6.0 – 3 August 2026</h2>
+			<p>The Scanner's first numbered version, from 3 August 2026.</p>
+			<h3 id="scanner-v0-6-0">Auditpad Scanner 0.6.0</h3>
+			<ul>
+				<li>Criterion-grouped axe-core results, auto-captured screenshots and page-element logging for audit hand-off.</li>
+			</ul>
+		</section>
+
+	</main>
+</body>
+</html>

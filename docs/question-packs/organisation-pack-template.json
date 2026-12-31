@@ -1,0 +1,15 @@
+{
+	"schema": "fettle-question-pack",
+	"schemaVersion": 1,
+	"layer": "organisation",
+	"id": "your-organisation",
+	"version": 1,
+	"description": "Starting point for an organisation's own question pack. Replace the id, the description and the operations with your own.",
+	"operations": [
+		{
+			"op": "reword",
+			"questionId": "q-p2-visible-labels",
+			"text": "Replace this text with your organisation's wording for the visible-labels check."
+		}
+	]
+}

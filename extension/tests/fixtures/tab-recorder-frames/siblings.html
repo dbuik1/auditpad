@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adjacent frame fixture</title>
+<style>
+	body { font: 16px Arial, sans-serif; margin: 12px; }
+	a { display: block; margin: 8px 0; }
+	iframe { display: block; border: 1px solid #666; margin: 8px 0; }
+</style>
+</head>
+<body>
+<a id="sib-1" href="#one">Before both frames</a>
+<iframe id="frame-1" title="First frame" src="frame-c.html" width="300" height="70"></iframe>
+<iframe id="frame-2" title="Second frame" src="frame-a.html" width="300" height="110"></iframe>
+<a id="sib-2" href="#two">After both frames</a>
+</body>
+</html>

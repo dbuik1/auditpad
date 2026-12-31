@@ -1,0 +1,452 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "urn:fettle:schema:profile:1",
+	"title": "Auditpad profile layer document",
+	"description": "One override layer over the neutral defaults. Layers compose jurisdiction, then organisation, then audit, most specific last. A document can only set the typed values defined here – profile layers have no reach into normative WCAG checks, compatibility identifiers or the audit schema.",
+	"type": "object",
+	"required": [
+		"schema",
+		"schemaVersion",
+		"layer",
+		"id",
+		"values"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"schema": {
+			"const": "fettle-profile"
+		},
+		"schemaVersion": {
+			"const": 1
+		},
+		"layer": {
+			"enum": [
+				"jurisdiction",
+				"organisation",
+				"audit"
+			]
+		},
+		"id": {
+			"type": "string",
+			"minLength": 1
+		},
+		"values": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"assistiveTechnologies": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"platforms": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"alternativeFormatContactPolicy": {
+					"type": "object",
+					"required": [
+						"minimumMethods",
+						"wording"
+					],
+					"additionalProperties": false,
+					"properties": {
+						"minimumMethods": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3
+						},
+						"recommendedMethods": {
+							"type": "integer",
+							"minimum": 0,
+							"maximum": 3
+						},
+						"wording": {
+							"type": "object",
+							"required": [
+								"managerHint",
+								"selectionLabel",
+								"chooseMethods",
+								"chooseRemainingMethod",
+								"completeMethods",
+								"missingExport",
+								"incompleteExport"
+							],
+							"additionalProperties": false,
+							"properties": {
+								"managerHint": {
+									"type": "string"
+								},
+								"selectionLabel": {
+									"type": "string"
+								},
+								"chooseMethods": {
+									"type": "string"
+								},
+								"chooseRemainingMethod": {
+									"type": "string"
+								},
+								"completeMethods": {
+									"type": "string"
+								},
+								"missingExport": {
+									"type": "string"
+								},
+								"incompleteExport": {
+									"type": "string"
+								}
+							}
+						}
+					}
+				},
+				"accessibilityStatementRequired": {
+					"type": "boolean"
+				},
+				"accessibilityStatementReviewMonths": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"statementOrganisationName": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementFeedbackContact": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementEmail": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementPhone": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementTestedBy": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementDisproportionateBurden": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementOutOfScope": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementImprovements": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementOtherContact": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementResponseDays": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementUserContent": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementAssurance": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementMethodology": {
+					"type": "string",
+					"minLength": 1
+				},
+				"statementStandardLinks": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["label", "url"],
+						"properties": {
+							"label": {
+								"type": "string",
+								"minLength": 1
+							},
+							"url": {
+								"type": "string",
+								"pattern": "^https?://\\S+$"
+							}
+						}
+					}
+				},
+				"statementCustomSections": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["heading", "body"],
+						"properties": {
+							"heading": {
+								"type": "string",
+								"minLength": 1
+							},
+							"body": {
+								"type": "string",
+								"minLength": 1
+							}
+						}
+					}
+				},
+				"statementTemplate": {
+					"type": "object",
+					"additionalProperties": false,
+					"minProperties": 1,
+					"properties": {
+						"preset": {
+							"type": "string",
+							"enum": ["uk-psbar-gb", "uk-psbar-ni", "eu-wad", "us-ada", "voluntary", "custom"]
+						},
+						"subjectTerm": {
+							"type": "string",
+							"minLength": 1,
+							"pattern": "^[^<>]*$"
+						},
+						"language": {
+							"type": "string",
+							"pattern": "^[a-zA-Z]{2,3}(?:-[a-zA-Z0-9]{2,8})*$"
+						},
+						"sections": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"howAccessible": { "type": "boolean" },
+								"alternativeFormats": { "type": "boolean" },
+								"enforcement": { "type": "boolean" },
+								"disproportionateBurden": { "type": "boolean" },
+								"outOfScope": { "type": "boolean" },
+								"improvements": { "type": "boolean" },
+								"preparation": { "type": "boolean" },
+								"changelog": { "type": "boolean" }
+							}
+						},
+						"contactChannels": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"email": { "type": "boolean" },
+								"phone": { "type": "boolean" },
+								"other": { "type": "boolean" }
+							}
+						},
+						"enforcement": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"bodyName": { "type": "string", "pattern": "^[^<>]*$" },
+								"linkLabel": { "type": "string", "pattern": "^[^<>]*$" },
+								"linkUrl": { "type": "string", "pattern": "^(|https?://\\S+)$" },
+								"customText": { "type": "string", "pattern": "^[^<>]*$" }
+							}
+						},
+						"headings": {
+							"type": "object",
+							"additionalProperties": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" }
+						},
+						"wording": {
+							"type": "object",
+							"additionalProperties": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" }
+						},
+						"criterionForm": {
+							"type": "string",
+							"enum": ["named", "short"]
+						},
+						"contentPeopleAdd": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"show": { "type": "boolean" },
+								"after": {
+									"type": "string",
+									"enum": ["nonAccessible", "nonCompliance", "disproportionateBurden", "outOfScope", "improvements", "preparation"]
+								},
+								"wording": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"plain": { "type": "string", "pattern": "^[^<>]*$" },
+										"formatted": { "type": "string", "pattern": "^[^<>]*$" },
+										"code": { "type": "string", "pattern": "^[^<>]*$" },
+										"pictures": { "type": "string", "pattern": "^[^<>]*$" },
+										"links": { "type": "string", "pattern": "^[^<>]*$" },
+										"documents": { "type": "string", "pattern": "^[^<>]*$" },
+										"media": { "type": "string", "pattern": "^[^<>]*$" }
+									}
+								}
+							}
+						},
+						"whenNone": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"disproportionateBurden": { "type": "string", "enum": ["say", "omit"] },
+								"outOfScope": { "type": "string", "enum": ["say", "omit"] }
+							}
+						}
+					}
+				},
+				"sectionWording": {
+					"type": "object",
+					"minProperties": 1,
+					"patternProperties": {
+						"^fs-[a-z0-9-]+$": {
+							"type": "object",
+							"additionalProperties": false,
+							"minProperties": 1,
+							"properties": {
+								"title": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" },
+								"intro": { "type": "string", "minLength": 1, "pattern": "^[^<>]*$" }
+							}
+						}
+					},
+					"additionalProperties": false
+				},
+				"summaryInserts": {
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"browserCustomisationRequired": {
+					"type": "boolean"
+				},
+				"browserSpellcheckRequired": {
+					"type": "boolean"
+				},
+				"consistentHelpContactRequired": {
+					"type": "boolean"
+				},
+				"minimumBodyTextPixels": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"windowsMagnifierMaximumPercent": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"zoomTextMaximumPercent": {
+					"type": "integer",
+					"minimum": 1
+				},
+				"reportKit": {
+					"description": "Which Word report format an audit starts with: twelve-area, the shipped format, or the id of a format the page supplies. The Workbench refuses an id it does not offer.",
+					"type": "string",
+					"pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+				},
+				"reportPresentation": {
+					"type": "object",
+					"minProperties": 1,
+					"additionalProperties": false,
+					"properties": {
+						"browserVersions": { "enum": ["none", "main", "full"] },
+						"screenReaderVersions": { "enum": ["none", "main", "full"] },
+						"brailleVersions": { "enum": ["none", "main", "full"] },
+						"requirePassDetail": { "type": "boolean" },
+						"requireFailDetail": { "type": "boolean" },
+						"showCheckCriterion": { "type": "boolean" },
+						"showFindingCriterion": { "type": "boolean" }
+					}
+				},
+				"reportDates": {
+					"description": "Which dates the report and accessibility statement show and whether the auditor has to enter them. The planned fix for each problem defaults to optional own words.",
+					"type": "object",
+					"minProperties": 1,
+					"additionalProperties": false,
+					"properties": {
+						"testing": {
+							"type": "object",
+							"required": ["show"],
+							"additionalProperties": false,
+							"properties": {
+								"show": { "type": "string", "enum": ["range", "day", "month", "none"] },
+								"required": { "type": "boolean" }
+							}
+						},
+						"issued": {
+							"type": "object",
+							"required": ["show"],
+							"additionalProperties": false,
+							"properties": {
+								"show": { "type": "string", "enum": ["day", "month", "none"] },
+								"required": { "type": "boolean" }
+							}
+						},
+						"fixes": {
+							"type": "object",
+							"required": ["show"],
+							"additionalProperties": false,
+							"properties": {
+								"show": { "type": "string", "enum": ["day", "month", "quarter", "words", "none"] },
+								"required": { "type": "boolean" }
+							},
+							"not": { "required": ["required"], "properties": { "show": { "const": "none" }, "required": { "const": true } } }
+						}
+					}
+				},
+				"accentColours": {
+					"type": "object",
+					"required": [
+						"light",
+						"dark"
+					],
+					"additionalProperties": false,
+					"properties": {
+						"light": {
+							"type": "object",
+							"required": [
+								"accent",
+								"accentFill"
+							],
+							"additionalProperties": false,
+							"properties": {
+								"accent": {
+									"type": "string",
+									"pattern": "^#[0-9a-fA-F]{6}$"
+								},
+								"accentFill": {
+									"type": "string",
+									"pattern": "^#[0-9a-fA-F]{6}$"
+								}
+							}
+						},
+						"dark": {
+							"type": "object",
+							"required": [
+								"accent",
+								"accentFill"
+							],
+							"additionalProperties": false,
+							"properties": {
+								"accent": {
+									"type": "string",
+									"pattern": "^#[0-9a-fA-F]{6}$"
+								},
+								"accentFill": {
+									"type": "string",
+									"pattern": "^#[0-9a-fA-F]{6}$"
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

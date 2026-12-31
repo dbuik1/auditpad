@@ -1,0 +1,218 @@
+{
+	"description": "Invented UK corpus for the browser redaction module. Every person, organisation, address, postcode, telephone number and domain is invented: domains use the reserved example labels, telephone numbers sit in Ofcom's 01632 960000 to 960999 drama range, and postcodes use area letters no UK postcode area uses. Each document carries the profile and audit values that seed its term list, the names not on that list, and phrases that must survive.",
+	"documents": [
+		{
+			"id": "statement-council",
+			"profile": {
+				"values": {
+					"statementOrganisationName": "Fernhollow Borough Council",
+					"statementEmail": "accessibility@fernhollow.example.gov.uk",
+					"statementPhone": "01632 960214",
+					"statementTestedBy": "Fernhollow Digital Services"
+				}
+			},
+			"audit": {
+				"projectDetails": {
+					"project-title": "Fernhollow Bins and Recycling",
+					"project-url": "https://www.fernhollow.example.gov.uk/bins",
+					"tester-name": "Marisa Kettley",
+					"tester-department": "Fernhollow Digital Services",
+					"contacts": [
+						{ "name": "Owain Prydderch", "email": "o.prydderch@fernhollow.example.gov.uk", "phone": "01632 960377", "other": "Civic Offices, 4 Tanner Row, Fernhollow FX4 7QT" }
+					]
+				},
+				"samplePages": [
+					{ "name": "Bin collection days", "url": "https://www.fernhollow.example.gov.uk/bins/days" }
+				]
+			},
+			"text": "Accessibility statement for Fernhollow Bins and Recycling\n\nThis accessibility statement applies to www.fernhollow.example.gov.uk/bins and is published by FERNHOLLOW BOROUGH COUNCIL. The website is run by Fernhollow Borough Council's Digital Services team. We want as many people as possible to be able to use it.\n\nFeedback and contact information\n\nIf you need information on this website in a different format, email accessibility@fernhollow.example.gov.uk or call 01632 960214. You can also write to Owain Prydderch, Civic Offices, 4 Tanner Row, Fernhollow FX4 7QT. We'll consider your request and get back to you in 10 working days.\n\nOur customer services manager, Dr Funmilayo Adebanjo, reviews every complaint about accessibility. If you are not happy with how we respond, contact the Equality Advisory and Support Service.\n\nTechnical information about this website's accessibility\n\nMarisa Kettley tested the main bins pages in March 2026, with help from Callum Strachan and Bethan Rhys-Morgan of the Customer Contact Centre. The collection calendar on the Bin collection days page is supplied by Tidewell Software Ltd; their account manager, Yusuf Karaca, has agreed to fix the calendar's keyboard trap by June 2026. Mr Karaca will confirm the date with Owain.\n",
+			"unlistedNames": ["Funmilayo Adebanjo", "Callum Strachan", "Bethan Rhys-Morgan", "Yusuf Karaca"],
+			"unlistedOrganisations": ["Tidewell Software Ltd"],
+			"postcodes": ["FX4 7QT"],
+			"keep": ["Equality Advisory and Support Service", "Customer Contact Centre", "Digital Services", "March 2026", "June 2026", "Technical information"]
+		},
+		{
+			"id": "report-library",
+			"profile": { "values": {} },
+			"audit": {
+				"projectDetails": {
+					"project-title": "Library Search",
+					"project-url": "https://search.library.hollinsmere.example.co.uk/",
+					"evaluationCommissioner": "Hollinsmere University Library",
+					"tester-name": "Joel Abernethy",
+					"tester-department": "Digital Accessibility Team",
+					"secondTesterEnabled": true,
+					"secondTesterName": "Ngozi Eze",
+					"contacts": [
+						{ "name": "Rebecca Thistlewood", "email": "r.thistlewood@hollinsmere.example.co.uk", "phone": "+44 (0)1632 960581" }
+					]
+				}
+			},
+			"text": "Executive summary\n\nHollinsmere University Library commissioned this audit of Library Search. Testing was carried out by Joel Abernethy and Ngozi Eze between 2 and 13 February 2026. Rebecca Thistlewood (r.thistlewood@hollinsmere.example.co.uk, +44 (0)1632 960581) was the main contact throughout.\n\nWe met the library systems team on 4 February. Present: Rebecca Thistlewood, Arjun Venkataraman, Kirsty McAllister, Tomasz Wiśniewski and Dr Halima Abdi. Arjun explained that the search interface is a hosted product from Quarrywell Discovery Ltd, so changes to the results page must be requested through their support portal at https://support.quarrywell.example.com/tickets.\n\nFindings\n\nIssue 1 – Search results are not announced. When a search completes, NVDA and JAWS say nothing. Kirsty confirmed that the live region was removed in the last upgrade. Ms McAllister has raised ticket QD-4471 with the supplier.\n\nIssue 2 – Filter buttons have no accessible name. VoiceOver on iOS reads 'button' for each facet. Mr Wiśniewski suggested reusing the labels from the old catalogue.\n\nIssue 3 – The Ask a Librarian chat widget traps focus. Halima Abdi noted that the same widget is used on the Students' Union site. Joel retested it on 20 February.\n",
+			"unlistedNames": ["Arjun Venkataraman", "Kirsty McAllister", "Tomasz Wiśniewski", "Halima Abdi"],
+			"unlistedOrganisations": ["Quarrywell Discovery Ltd"],
+			"postcodes": [],
+			"keep": ["Executive summary", "NVDA", "JAWS", "VoiceOver", "Ask a Librarian", "Students' Union", "Issue 1", "February 2026"]
+		},
+		{
+			"id": "notes-trust",
+			"profile": { "values": {} },
+			"audit": {
+				"projectDetails": {
+					"project-title": "Patient Portal",
+					"project-url": "https://portal.ashwold.example.nhs.uk",
+					"evaluationCommissioner": "Ashwold Community Health NHS Trust",
+					"tester-name": "Priscilla Okafor",
+					"tester-department": "Clinical Systems",
+					"contacts": [
+						{ "name": "Declan Fahey", "email": "declan.fahey@ashwold.example.nhs.uk", "phone": "01632 960090" }
+					]
+				}
+			},
+			"text": "Remediation review – Patient Portal\n\nAttendees: Declan Fahey (chair), Priscilla Okafor, Siobhán Gallagher, Mohammed Iqbal, Wei Ling Tan, Grace Fletcher\nApologies: Dr Rajesh Kulkarni\n\n1. Appointment booking\nSiobhán reported that the date picker now works with the keyboard. Mohammed Iqbal will retest with Dragon NaturallySpeaking next week. Wei Ling asked whether the fix covers the mobile app; Declan said it does not.\n\n2. Letters in PDF\nGrace Fletcher said that clinic letters are still produced as scanned images. Dr Kulkarni's team is piloting tagged letters from the Ashwold Community Health NHS Trust document service, and will share results at the next review.\n\nActions\n- Mohammed: retest the booking flow with speech recognition.\n- Siobhán Gallagher: confirm the release date with Brightmoor Health Systems.\n- Grace: send the list of letter templates to accessibility@ashwold.example.nhs.uk.\n\nNext review: Tuesday 14 April, Room 3, Hollybank House, Ashwold YX3 9DW. Call 01632 960090 if you cannot attend.\n",
+			"unlistedNames": ["Siobhán Gallagher", "Mohammed Iqbal", "Wei Ling Tan", "Grace Fletcher", "Rajesh Kulkarni"],
+			"unlistedOrganisations": ["Brightmoor Health Systems"],
+			"postcodes": ["YX3 9DW"],
+			"keep": ["Remediation review", "Attendees", "Apologies", "Appointment booking", "Dragon NaturallySpeaking", "Letters in PDF", "Actions", "Tuesday 14 April"]
+		},
+		{
+			"id": "email-web-manager",
+			"profile": {
+				"values": {
+					"statementOrganisationName": "Crestfield College",
+					"statementEmail": "webteam@crestfield.example.co.uk",
+					"statementPhone": "01632 960733"
+				}
+			},
+			"audit": {
+				"projectDetails": {
+					"project-title": "Crestfield College website",
+					"project-url": "https://www.crestfield.example.co.uk",
+					"tester-name": "Hamish Calderwood",
+					"contacts": [
+						{ "name": "Leanne Pothecary", "email": "l.pothecary@crestfield.example.co.uk" }
+					]
+				}
+			},
+			"text": "From: Leanne Pothecary <l.pothecary@crestfield.example.co.uk>\nTo: Hamish Calderwood\nSubject: Re: Retest of the course finder\n\nHi Hamish,\n\nThanks for the report. I've passed issues 4 to 9 to Oluwaseun, who looks after the course finder now that Gemma Strickland has moved to Admissions. Can you send the screen reader recordings to Oluwaseun Bankole directly? His number is 01632 960845.\n\nMrs Patel in Learning Support asked whether the colour contrast fixes will also reach the customer portal. I said I'd check with Lewis.\n\nBest wishes,\nLeanne\n\nLeanne Pothecary | Web Manager | Crestfield College\nTel: 01632 960733 | www.crestfield.example.co.uk\nCrestfield College, Mill Lane, Crestfield JK12 3NP\n",
+			"unlistedNames": ["Oluwaseun Bankole", "Gemma Strickland", "Patel", "Lewis"],
+			"unlistedOrganisations": [],
+			"postcodes": ["JK12 3NP"],
+			"keep": ["Retest of the course finder", "Admissions", "Learning Support", "Best wishes", "Web Manager"]
+		},
+		{
+			"id": "report-planning",
+			"profile": {
+				"values": {
+					"statementOrganisationName": "Marlbeck District Council"
+				}
+			},
+			"audit": {
+				"projectDetails": {
+					"project-title": "Planning Applications",
+					"project-url": "https://planning.marlbeck.example.gov.uk",
+					"tester-name": "Anwen Treharne",
+					"tester-department": "ICT Accessibility",
+					"contacts": [
+						{ "name": "Kofi Mensah-Bonsu", "email": "kofi.mensah-bonsu@marlbeck.example.gov.uk", "phone": "01632 960502" }
+					]
+				}
+			},
+			"text": "Testing with assistive technology users\n\nTwo members of staff helped with testing. Ravinder Dhaliwal, who uses JAWS daily, tried to submit a comment on application 26/00412/FUL and could not find the submit button. Eleanor Whitcombe-Hart, who uses ZoomText at 400%, found that the map panel covered the form.\n\nKofi Mensah-Bonsu arranged both sessions. Mr Dhaliwal asked us to note that the planning portal's timeout gave him no warning. Ms Whitcombe-Hart's comments are included in Appendix B. Anwen Treharne observed both sessions.\n\nThe map is supplied by Northvale Mapping Ltd under contract to Marlbeck District Council. Their developer, Krzysztof Zieliński, said a keyboard-accessible version is planned. Contact planning.support@marlbeck.example.gov.uk or write to Planning Services, Town Hall, Marlbeck GX7 2HE.\n",
+			"unlistedNames": ["Ravinder Dhaliwal", "Eleanor Whitcombe-Hart", "Krzysztof Zieliński"],
+			"unlistedOrganisations": ["Northvale Mapping Ltd"],
+			"postcodes": ["GX7 2HE"],
+			"keep": ["26/00412/FUL", "JAWS", "ZoomText", "Appendix B", "Planning Services", "Town Hall"]
+		},
+		{
+			"id": "statement-housing",
+			"profile": {
+				"values": {
+					"statementOrganisationName": "Glenmorran Housing Association",
+					"statementEmail": "hello@glenmorran.example.org.uk",
+					"statementPhone": "01632 960310",
+					"statementTestedBy": "Glenmorran Housing Association"
+				}
+			},
+			"audit": {
+				"projectDetails": {
+					"project-title": "Tenant Self-Service",
+					"project-url": "https://myhome.glenmorran.example.org.uk",
+					"tester-name": "Ruaridh Buchanan",
+					"contacts": [
+						{ "name": "Catriona Macintyre", "email": "c.macintyre@glenmorran.example.org.uk" }
+					]
+				}
+			},
+			"text": "How accessible this website is\n\nWe know some parts of Tenant Self-Service are not fully accessible. Our tenant panel, chaired by Morag Ferguson, tested the repairs form in January. Panel members Eilidh Nicolson, Darragh Quinn and Fatima Benali found that error messages were not read out. Catriona Macintyre is the officer responsible for the fixes.\n\nWhat we're doing to improve accessibility\n\nRuaridh Buchanan from our IT team has set up monthly checks. Councillor Jean Moffat has asked for a progress update at the board meeting in May. If you would like to join the tenant panel, contact Ailsa at Glenmorran House, 12 Kirk Wynd, Glenmorran UW9 5RT, email hello@glenmorran.example.org.uk or call 01632 960310.\n",
+			"unlistedNames": ["Morag Ferguson", "Eilidh Nicolson", "Darragh Quinn", "Fatima Benali", "Jean Moffat", "Ailsa"],
+			"unlistedOrganisations": [],
+			"postcodes": ["UW9 5RT"],
+			"keep": ["How accessible this website is", "What we're doing to improve accessibility", "IT team", "January", "May"]
+		},
+		{
+			"id": "report-museum",
+			"profile": { "values": {} },
+			"audit": {
+				"projectDetails": {
+					"project-title": "Collections Online",
+					"project-url": "https://collections.pennickvalley.example.org",
+					"evaluationCommissioner": "Pennick Valley Museums Trust",
+					"tester-name": "Zara Holloway",
+					"contacts": [
+						{ "name": "Imogen Fairclough", "email": "imogen.fairclough@pennickvalley.example.org", "phone": "01632 960667" }
+					]
+				}
+			},
+			"text": "Scope\n\nCollections Online was tested against WCAG 2.2 at level AA in Microsoft Edge and Google Chrome on Windows 11, Safari on macOS Sonoma, and Firefox. Assistive technologies were NVDA 2025.1, JAWS 2025, VoiceOver, TalkBack and Dragon Professional.\n\nSample\n\nThe sample included the Home page, Search Results, Object Record, the Rose Garden virtual tour, the Baker Gallery page, Visit Us, Opening Times and Contact Us.\n\nSummary of findings\n\nThe site meets most success criteria. Failures were found for 1.1.1 Non-text Content, 1.4.3 Contrast (Minimum), 2.4.7 Focus Visible and 4.1.2 Name, Role, Value. The object record for Portrait of a Lady in Blue has no text alternative for the main image; Imogen Fairclough said the curators will write descriptions. The Head of Collections, Dr Lucas Ferreira, asked that catalogue numbers be read correctly by screen readers. Zara Holloway retested on 9 March 2026 at 14:30 for Pennick Valley Museums Trust.\n\nTamsin from the visitor services team reported that the booking widget from Ticketlark times out after 10 minutes.\n",
+			"unlistedNames": ["Lucas Ferreira", "Tamsin"],
+			"unlistedOrganisations": ["Ticketlark"],
+			"postcodes": [],
+			"keep": ["WCAG 2.2", "Microsoft Edge", "Google Chrome", "Windows 11", "Safari", "Sonoma", "Firefox", "NVDA", "JAWS", "VoiceOver", "TalkBack", "Dragon Professional", "Home page", "Search Results", "Object Record", "Rose Garden", "Baker Gallery", "Visit Us", "Opening Times", "Contact Us", "Non-text Content", "Contrast (Minimum)", "Focus Visible", "Name, Role, Value", "Portrait of a Lady in Blue", "Head of Collections"]
+		},
+		{
+			"id": "signoff-fire",
+			"profile": {
+				"values": {
+					"statementOrganisationName": "Sedgecombe Fire and Rescue Service",
+					"statementTestedBy": "Sedgecombe Fire and Rescue Service"
+				}
+			},
+			"audit": {
+				"projectDetails": {
+					"project-title": "Home Fire Safety Visit booking",
+					"project-url": "https://www.sedgecombe-fire.example.gov.uk/visit",
+					"tester-name": "Nkechi Obi",
+					"contacts": [
+						{ "name": "Stuart Lennox", "phone": "01632 960129" }
+					]
+				}
+			},
+			"text": "Sign-off\n\nPrepared by: Nkechi Obi\nReviewed by: P. Ramdhanie\nApproved by: STUART LENNOX, Head of Digital\nDistribution: Group Manager Aled Prosser; Station Manager Hollie Grainger; Thanh Huong Nguyen (Data Protection Officer)\n\nVersion history\nv0.1 – first draft by Nkechi Obi.\nv0.2 – comments from Ms Ramdhanie and Aled.\nv1.0 – approved by Stuart Lennox for Sedgecombe Fire and Rescue Service.\n",
+			"unlistedNames": ["P. Ramdhanie", "Aled Prosser", "Hollie Grainger", "Thanh Huong Nguyen"],
+			"unlistedOrganisations": [],
+			"postcodes": [],
+			"keep": ["Sign-off", "Prepared by", "Head of Digital", "Group Manager", "Station Manager", "Data Protection Officer", "Version history"]
+		},
+		{
+			"id": "training-academy",
+			"profile": { "values": {} },
+			"audit": {
+				"projectDetails": {
+					"project-title": "Parent Portal",
+					"project-url": "https://parents.kestrelbrook.example.sch.uk",
+					"evaluationCommissioner": "Kestrelbrook Academy Trust",
+					"tester-name": "Ffion Gwilliam",
+					"contacts": [
+						{ "name": "Desmond Achterberg", "email": "d.achterberg@kestrelbrook.example.sch.uk" }
+					]
+				}
+			},
+			"text": "Training\n\nAfter the audit Ffion Gwilliam ran two workshops for content editors at Kestrelbrook Academy Trust. The morning session was attended by Shirley Blackwood, Dimitra Konstantinou, Abdirahman Warsame, Rumana Begum and Lukas Petrauskas. The afternoon session was attended by Marcus Liang, Ama Owusu, Ionela Dumitru, Deniz Aydın and Bishnu Gurung.\n\nShirley and Ama both edit the parent newsletter, which is sent as a PDF. Marcus asked about alt text for charts; we pointed him to the W3C images tutorial. Mr Warsame will lead the next session with Desmond Achterberg.\n",
+			"unlistedNames": ["Shirley Blackwood", "Dimitra Konstantinou", "Abdirahman Warsame", "Rumana Begum", "Lukas Petrauskas", "Marcus Liang", "Ama Owusu", "Ionela Dumitru", "Deniz Aydın", "Bishnu Gurung"],
+			"unlistedOrganisations": [],
+			"postcodes": [],
+			"keep": ["Training", "W3C", "PDF", "parent newsletter"]
+		}
+	]
+}

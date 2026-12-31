@@ -1,0 +1,43 @@
+{
+	"set": "solo",
+	"about": "One short report by a sole auditor, written in the first person: few headings, pages as a list, findings as one numbered list ordered by importance, no severity labels.",
+	"documents": [
+		{ "name": "Marrowby Gardens accessibility check - Rowan Aske.docx", "kind": "report", "blocks": [
+			{"p":"Accessibility check: marrowbygardens.example","style":"Title"},
+			{"p":"For Marrowby Community Garden Trust\nBy Rowan Aske, Aske Accessibility\n12 November 2026"},
+			{"h":1,"text":"Summary"},
+			{"p":"I checked six pages of the Marrowby Community Garden Trust website against WCAG 2.2 at level AA. The site is small, clearly written and mostly easy to use. I found seven problems. Three of them stop some people from doing things the site exists for: signing up to volunteer, booking a plot and donating."},
+			{"p":"None of the fixes needs a redesign. Most are changes a web developer could make in a day, and some can be made by whoever edits the site’s content."},
+			{"h":1,"text":"What I tested"},
+			{"p":"I tested the public website at https://www.marrowbygardens.example on 4 and 5 November 2026. I didn’t test the online shop, which is run by another company, or the newsletter emails."},
+			{"h":2,"text":"Pages"},
+			{"list":["Home: https://www.marrowbygardens.example/","Volunteer with us: https://www.marrowbygardens.example/volunteer","Book a plot: https://www.marrowbygardens.example/plots/book","Events: https://www.marrowbygardens.example/events","Donate: https://www.marrowbygardens.example/donate","Visit us: https://www.marrowbygardens.example/visit"]},
+			{"h":1,"text":"How I tested"},
+			{"p":"I worked through each page with a keyboard only, then with the NVDA screen reader in Firefox, and then with VoiceOver on an iPhone. I zoomed each page to 400% and checked it with my own text spacing and colour settings. I used an automated checker as a final sweep, and I’ve only reported problems I confirmed by hand."},
+			{"p":"I’ve listed the problems in the order I’d fix them, most important first."},
+			{"h":1,"text":"What I found"},
+			{"list":["The volunteer sign-up form has no labels on its date of birth boxes. A screen reader announces three boxes as “edit text” with no clue which is the day, month or year. Give each box a visible label. (WCAG 1.3.1 and 3.3.2; Volunteer with us)","Plots can only be chosen by clicking a picture of the site plan. There’s no way to choose a plot with a keyboard or a screen reader. Add a list of available plots, with their number and size, under the plan. (WCAG 2.1.1; Book a plot)","The donation amount buttons don’t say which one is selected. The chosen amount changes colour, but a screen reader just says “button”. Use radio buttons, or add aria-pressed to each button. (WCAG 4.1.2; Donate)","The events calendar opens in a pop-up that a keyboard user can’t close. Escape does nothing and the close button can’t be reached with Tab. Make the close button a real button and let Escape close the pop-up. (WCAG 2.1.2; Events)","Light green link text on the cream background is hard to read. It has a contrast ratio of 2.9:1 and needs at least 4.5:1. Darken the green to #2E6B30 or darker. (WCAG 1.4.3; all pages)","The opening times on the Visit us page are an image of a noticeboard. Its alternative text is “noticeboard”, so the times are lost to screen reader users and can’t be enlarged without blurring. Type the times out as text. (WCAG 1.1.1 and 1.4.5; Visit us)","Several links just say “click here”. Out of context they don’t say where they go. Change them to describe where they lead, such as “read our plot rules”. (WCAG 2.4.4; Home, Volunteer with us)"],"ordered":true},
+			{"h":1,"text":"What to do next"},
+			{"p":"If you only have time for three things, fix problems 1 to 3. They’re the ones that stop people volunteering, booking and giving."},
+			{"p":"Once the fixes are in, I’m happy to check them again at no charge, and I can help you write an accessibility statement for the site if you’d like one."},
+			{"h":1,"text":"About this report"},
+			{"p":"This is an expert review, not a certificate. It covers the pages listed on the dates I tested them, and it can’t promise that other pages are free of problems. If you’ve any questions, email me at rowan@aske-accessibility.example."}
+		] }
+	],
+	"key": { "numbering": "none", "parts": [
+		{"kind":"section","heading":"Summary","parts":[{"kind":"text","text":"{summary.text}"}]},
+		{"kind":"section","heading":"What I tested","parts":[{"kind":"block","block":"scope"},{"kind":"section","heading":"Pages","parts":[{"kind":"list","items":["{page.name}: {page.address}"],"over":"page"}]}]},
+		{"kind":"section","heading":"How I tested","parts":[{"kind":"text","text":"[to be completed]"}]},
+		{"kind":"section","heading":"What I found","parts":[{"kind":"list","items":["{finding.description} {finding.recommendation} (WCAG {finding.criteria}; {finding.scope})"],"over":"finding","ordered":true}]},
+		{"kind":"section","heading":"What to do next","parts":[{"kind":"text","text":"[to be completed]"}]},
+		{"kind":"section","heading":"About this report","parts":[{"kind":"text","text":"[to be completed]"}]}
+	] },
+	"asks": [
+		{"at":"How I tested","what":"Whether the method paragraphs are the auditor’s standing wording","why":"One report proves nothing about what is fixed; it names one screen reader and browser that may change per audit."},
+		{"at":"What I found","what":"How findings are ordered","why":"The report says they are in the order the auditor would fix them, which no recorded field holds; ask whether severity may stand in for it."},
+		{"at":"What I found","what":"Whether findings carry a severity","why":"None is printed; the format may need none, or a scale the auditor keeps to themselves."},
+		{"at":"What to do next","what":"Whether any of this is fixed wording","why":"It refers to problems 1 to 3 of this audit and offers a free recheck, which may or may not be the auditor’s usual terms."},
+		{"at":"About this report","what":"Whether the disclaimer and contact line are fixed","why":"One report shows them once; they read like standing text but cannot be proven so."},
+		{"at":"What I tested","what":"Whether the opening sentence on dates and exclusions is written per audit","why":"It mixes the testing dates, the address and the exclusions in first-person prose; the scope block may not read the same way."}
+	]
+}

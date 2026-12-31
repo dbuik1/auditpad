@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<!-- The page fetches its encrypted file from this site and nothing else.
+	     Scripts and styles run only from this site, plus the inline script
+	     and style below by their hashes: any change to either needs its new
+	     hash here, which tests/js/helpers/gate-policy.js computes and checks.
+	     form-action 'none' keeps the passphrase out of any address if the
+	     script does not run. -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Pp0UhpCvCauq1z2Be6UXYqii8shEIzAH36KhZVs/Th0='; style-src 'self' 'sha256-TgbOX7sKVLRjCHx5ObpSegqGMbrc4PgoePBidRzqT2E='; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+	<title>Auditpad Workbench – team edition</title>
+	<script src="../reading-settings.js"></script>
+	<script src="../pages/theme.js"></script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cstyle%3Epath{fill:%233347a0}%40media (prefers-color-scheme:dark){path{fill:%23fff}}%3C/style%3E%3Cpath fill-rule=%27evenodd%27 d=%27M4 4H60V60H4V44H12V52H52V12H12V20H4Z M0 28H16V20L32 32L16 44V36H0Z M36 20H44V44H36Z%27/%3E%3C/svg%3E" />
+	<link rel="stylesheet" href="../fonts/fonts.css" />
+	<link rel="stylesheet" href="../pages/reading.css" />
+	<style>
+		:root {
+			--bg: #f3f3f3;
+			--bg-card: #ffffff;
+			--text: #0b0b0b;
+			--text-secondary: #2c2c2c;
+			--accent: #0b0b0b;
+			--signature: #00676a;
+			--signature-hover: #004e51;
+			--text-on-accent: #ffffff;
+			--disabled-text: #525252;
+			--disabled-bg: #f9f9f9;
+			--disabled-border: #868686;
+			--border: #868686;
+			--border-control: #4d4d4d;
+			--fail: #8a000e;
+			--ring: #0b0b0b;
+			--ring-ground: #ffdd33;
+			--focus-ring: 0 0 0 3px var(--ring-ground), 0 0 0 6px var(--ring);
+			color-scheme: light;
+		}
+		/* The dark values appear twice: the attribute rule serves a stored
+		   choice, the media query serves a reader with no stored choice and no
+		   script. Every colour is a style.css token with its value there, and
+		   `node tools/sync-mirrors.js --check` fails on one that drifts. */
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-theme='light']) {
+				--bg: #1e1e1e;
+				--bg-card: #2a2a2a;
+				--text: #f0f0f0;
+				--text-secondary: #e5e5e5;
+				--accent: #f0f0f0;
+				--signature: #50c8c5;
+				--signature-hover: #7fdddb;
+				--text-on-accent: #171717;
+				--disabled-text: #9e9e9e;
+				--disabled-bg: #1e1e1e;
+				--disabled-border: #555555;
+				--border: #6c6c6c;
+				--border-control: #a4a4a4;
+				--fail: #fa9585;
+				--ring: #ffdd33;
+				--ring-ground: #0f0f0f;
+				color-scheme: dark;
+			}
+		}
+		:root[data-theme='dark'] {
+			--bg: #1e1e1e;
+			--bg-card: #2a2a2a;
+			--text: #f0f0f0;
+			--text-secondary: #e5e5e5;
+			--accent: #f0f0f0;
+			--signature: #50c8c5;
+			--signature-hover: #7fdddb;
+			--text-on-accent: #171717;
+			--disabled-text: #9e9e9e;
+			--disabled-bg: #1e1e1e;
+			--disabled-border: #555555;
+			--border: #6c6c6c;
+			--border-control: #a4a4a4;
+			--fail: #fa9585;
+			--ring: #ffdd33;
+			--ring-ground: #0f0f0f;
+			color-scheme: dark;
+		}
+		* { box-sizing: border-box; corner-shape: squircle; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font-family: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+			font-size: 1.0625rem;
+			line-height: 1.6;
+		}
+		/* One reading measure across the site: the hosted pages, the Scanner
+		   panel and the Workbench all cap running prose at 46rem, so the line
+		   length does not change between a page, a gate and the app. */
+		main {
+			max-width: 46rem;
+			margin: 0 auto;
+			padding: 2.5rem 1.25rem 2.5rem;
+		}
+		h1 {
+			font-size: 1.75rem;
+			line-height: 1.3;
+			margin: 0 0 0.5rem;
+		}
+		p { margin: 0 0 1rem; }
+		.lede { color: var(--text-secondary); margin-bottom: 2rem; }
+		form {
+			background: var(--bg-card);
+			border: 1px solid var(--border);
+			border-radius: 18px;
+			padding: 1.5rem;
+		}
+		label {
+			display: block;
+			font-weight: 600;
+			margin-bottom: 0.375rem;
+		}
+		input[type="password"] {
+			width: 100%;
+			font: inherit;
+			padding: 0.625rem 0.75rem;
+			border: 1px solid var(--border-control);
+			border-radius: 12px;
+			background: var(--bg-card);
+			color: var(--text);
+		}
+		input[type="password"][aria-invalid="true"] {
+			border-color: var(--fail);
+			border-width: 2px;
+		}
+		button {
+			font: inherit;
+			font-weight: 600;
+			margin-top: 1rem;
+			padding: 0.625rem 1.25rem;
+			border: 1px solid transparent;
+			border-radius: 12px;
+			background: var(--signature);
+			color: var(--text-on-accent);
+			cursor: pointer;
+		}
+		button:hover:not(:disabled) {
+			background: var(--signature-hover);
+		}
+		button:disabled {
+			background: var(--disabled-bg);
+			color: var(--disabled-text);
+			border-color: var(--disabled-border);
+			cursor: not-allowed;
+		}
+		input:focus-visible, button:focus-visible, a:focus-visible {
+			outline: 2px solid transparent;
+			box-shadow: var(--focus-ring);
+		}
+		a:focus-visible {
+			border-radius: 6px;
+		}
+		.status {
+			margin: 1rem 0 0;
+			min-height: 1.6em;
+			font-weight: 600;
+		}
+		.status[data-tone="error"] { color: var(--fail); }
+		.note {
+			margin-top: 1.5rem;
+			color: var(--text-secondary);
+			font-size: 1rem;
+		}
+		a { color: var(--accent); }
+		footer {
+			max-width: 46rem;
+			margin: 0 auto;
+			padding: 0 1.25rem 4rem;
+			color: var(--text-secondary);
+		}
+		footer nav {
+			padding-top: 1rem;
+			border-top: 1px solid var(--border);
+		}
+		.page-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem 1.5rem;
+			list-style: none;
+			margin: 0 0 1rem;
+			padding: 0;
+		}
+		.page-links li { margin: 0; }
+		@media (forced-colors: active) {
+			form,
+			input[type="password"] {
+				border-color: CanvasText;
+			}
+			button {
+				border-color: ButtonText;
+			}
+			button:disabled {
+				color: GrayText;
+				border-color: GrayText;
+			}
+			:focus-visible {
+				outline: 3px solid Highlight;
+				outline-offset: 2px;
+				box-shadow: none;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Auditpad Workbench – team edition</h1>
+		<p class="lede">Opens the Workbench with your organisation's wording and settings.</p>
+
+		<form id="gate-form" novalidate>
+			<label for="passphrase">Team passphrase</label>
+			<input type="password" id="passphrase" name="passphrase" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="status" />
+			<button type="submit" id="unlock">Open the team Workbench</button>
+			<p class="status" id="status" role="status" aria-live="polite"></p>
+		</form>
+
+		<p class="note">Your passphrase is not saved on this device; team settings last for this browser session.</p>
+		<p class="note">Or <a href="../">open the standard Workbench</a>.</p>
+	</main>
+	<footer>
+		<nav aria-label="Related pages">
+			<ul class="page-links">
+				<li><a href="../accessibility/">Auditpad’s accessibility statement</a></li>
+				<li><a href="../privacy/">Privacy policy</a></li>
+				<li><a href="../support/">Support</a></li>
+				<li><a href="../whats-new/">Release notes</a></li>
+			</ul>
+		</nav>
+	</footer>
+
+	<script src="../workbench-team-bundle.js"></script>
+	<script>
+	(function () {
+		'use strict';
+
+		/* --- decrypt: tests/js/smoke_team_gate.js extracts and runs this exact block --- */
+		function decodeBase64Bytes(text) {
+			var binary = atob(String(text));
+			var bytes = new Uint8Array(binary.length);
+			for (var index = 0; index < binary.length; index += 1) {
+				bytes[index] = binary.charCodeAt(index);
+			}
+			return bytes;
+		}
+
+		// Two plaintext shapes open here. A bundle envelope carries the
+		// team's question packs, its profile layers, its AI writing style and
+		// its report formats together; a bare JSON array is the earlier
+		// shape, question packs only, and keeps working until the blob is
+		// re-encrypted.
+		function classifyTeamBundle(payload) {
+			if (Array.isArray(payload)) {
+				if (!payload.length) throw new Error('unreadable-pack');
+				return { questionPacks: payload, profileLayers: [], aiStyles: [], reportKits: [] };
+			}
+			if (payload && typeof payload === 'object'
+				&& payload.format === 'fettle-team-bundle' && payload.version === 1) {
+				var questionPacks = Array.isArray(payload.questionPacks) ? payload.questionPacks : [];
+				var profileLayers = Array.isArray(payload.profileLayers) ? payload.profileLayers : [];
+				var aiStyles = Array.isArray(payload.aiStyles) ? payload.aiStyles : [];
+				var reportKits = Array.isArray(payload.reportKits) ? payload.reportKits : [];
+				if (!questionPacks.length && !profileLayers.length && !aiStyles.length && !reportKits.length) throw new Error('unreadable-pack');
+				return { questionPacks: questionPacks, profileLayers: profileLayers, aiStyles: aiStyles, reportKits: reportKits };
+			}
+			throw new Error('unreadable-pack');
+		}
+
+		// The decrypted bundle goes to the keys the Workbench reads at boot.
+		// Every key a pack can occupy (WorkbenchTeamBundle.SEED_KEYS) is
+		// cleared first, so neither an earlier unlock nor a signed pack loaded
+		// earlier in the tab leaves anything behind that this bundle does not
+		// carry. A signed pack's provenance describes that pack's documents
+		// only, so it goes with them.
+		function seedTeamBundle(bundle, storage) {
+			var seedKeys = WorkbenchTeamBundle.SEED_KEYS;
+			Object.keys(seedKeys).forEach(function (kind) { storage.removeItem(seedKeys[kind]); });
+			storage.removeItem('fettleTeamBundleProvenance');
+			if (bundle.questionPacks.length) storage.setItem('fettleQuestionPackDocuments', JSON.stringify(bundle.questionPacks));
+			if (bundle.profileLayers.length) storage.setItem('fettleProfileLayerDocuments', JSON.stringify(bundle.profileLayers));
+			if (bundle.aiStyles && bundle.aiStyles.length) storage.setItem('fettleAiStyleDocuments', JSON.stringify(bundle.aiStyles));
+			if (bundle.reportKits && bundle.reportKits.length) storage.setItem('fettleReportKitDocuments', JSON.stringify(bundle.reportKits));
+		}
+
+		// The blob is public and states its own key derivation, so a file
+		// whose stated work factor is weaker than the encrypting tools write
+		// is refused rather than opened: PBKDF2 with SHA-256, at least this
+		// many iterations. A stronger work factor needs no change here.
+		var MIN_KDF_ITERATIONS = 600000;
+
+		async function decryptTeamBundle(blob, passphrase, subtle) {
+			if (!blob || typeof blob !== 'object' || blob.format !== 'fettle-encrypted-pack' || blob.version !== 1) {
+				throw new Error('unreadable-blob');
+			}
+			var kdf = blob.kdf;
+			var cipher = blob.cipher;
+			if (!kdf || kdf.name !== 'PBKDF2' || kdf.hash !== 'SHA-256'
+				|| !Number.isInteger(kdf.iterations) || kdf.iterations < MIN_KDF_ITERATIONS
+				|| typeof kdf.salt !== 'string'
+				|| !cipher || cipher.name !== 'AES-GCM' || typeof cipher.iv !== 'string'
+				|| typeof blob.ciphertext !== 'string') {
+				throw new Error('unreadable-blob');
+			}
+			var baseKey = await subtle.importKey(
+				'raw', new TextEncoder().encode(passphrase), { name: kdf.name }, false, ['deriveKey']
+			);
+			var key = await subtle.deriveKey(
+				{ name: kdf.name, hash: kdf.hash, salt: decodeBase64Bytes(kdf.salt), iterations: kdf.iterations },
+				baseKey,
+				{ name: cipher.name, length: 256 },
+				false,
+				['decrypt']
+			);
+			var plain;
+			try {
+				plain = await subtle.decrypt(
+					{ name: cipher.name, iv: decodeBase64Bytes(cipher.iv) }, key, decodeBase64Bytes(blob.ciphertext)
+				);
+			} catch (error) {
+				throw new Error('wrong-passphrase');
+			}
+			var text = new TextDecoder().decode(plain);
+			var payload;
+			try {
+				payload = JSON.parse(text);
+			} catch (error) {
+				throw new Error('unreadable-pack');
+			}
+			return classifyTeamBundle(payload);
+		}
+		/* --- end decrypt --- */
+
+		var form = document.getElementById('gate-form');
+		var input = document.getElementById('passphrase');
+		var button = document.getElementById('unlock');
+		var status = document.getElementById('status');
+
+		function say(message, tone) {
+			status.textContent = message;
+			if (tone) status.setAttribute('data-tone', tone);
+			else status.removeAttribute('data-tone');
+		}
+
+		function refuse(message) {
+			say(message, 'error');
+			button.disabled = false;
+			input.setAttribute('aria-invalid', 'true');
+			input.focus();
+			input.select();
+		}
+
+		input.addEventListener('input', function () {
+			input.removeAttribute('aria-invalid');
+		});
+
+		form.addEventListener('submit', async function (event) {
+			event.preventDefault();
+			var passphrase = input.value;
+			if (!passphrase) {
+				refuse('Enter your team passphrase, then select Open the team Workbench.');
+				return;
+			}
+			input.removeAttribute('aria-invalid');
+			button.disabled = true;
+			say('Checking the passphrase…');
+
+			var blob;
+			try {
+				var response = await fetch('pack.enc.json', { cache: 'no-store' });
+				if (!response.ok) throw new Error('fetch-failed');
+				blob = await response.json();
+			} catch (error) {
+				refuse('Your team\'s wording and settings could not be loaded. Check your connection, then reload the page.');
+				return;
+			}
+
+			var bundle;
+			try {
+				bundle = await decryptTeamBundle(blob, passphrase, crypto.subtle);
+			} catch (error) {
+				if (error && error.message === 'wrong-passphrase') {
+					refuse('The passphrase was not recognised – check it and try again.');
+				} else {
+					refuse('Your team\'s wording and settings could not be read. Ask whoever set up the team edition for an up-to-date copy.');
+				}
+				return;
+			}
+
+			try {
+				seedTeamBundle(bundle, sessionStorage);
+			} catch (error) {
+				refuse('This browser would not store your team\'s wording and settings. Turn off private browsing or allow site data, then try again.');
+				return;
+			}
+			input.value = '';
+			say('Passphrase accepted – opening the Workbench.');
+			location.replace('../');
+		});
+	}());
+	</script>
+</body>
+</html>

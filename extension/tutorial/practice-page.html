@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Whitebridge Library – practice page</title>
+	<link rel="stylesheet" href="practice-page.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<header class="site-header">
+		<div class="wrap">
+			<div class="site-title">Whitebridge Library</div>
+			<p class="site-strap">A practice page for the Auditpad Scanner tutorial. Nothing here is a real library.</p>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="#main-content">What is on this week</a></li>
+					<li><a href="#opening-hours">Opening hours</a></li>
+					<li><a href="#join">Join the library</a></li>
+				</ul>
+			</nav>
+			<form class="search-row" role="search" action="#" method="get">
+				<div>
+					<label for="site-search">Search the catalogue</label>
+					<input type="search" id="site-search" name="q">
+				</div>
+				<button type="submit">Search the catalogue</button>
+			</form>
+		</div>
+	</header>
+
+	<main id="main-content" class="wrap">
+		<h1>What is on this week</h1>
+
+		<!-- Teaching defect 1: a content photograph with no alt attribute. -->
+		<figure class="hero-figure">
+			<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMTgwIiB2aWV3Qm94PSIwIDAgMzIwIDE4MCI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNkZmU2ZWMiLz48cmVjdCB4PSIyNCIgeT0iNDAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMTAiIGZpbGw9IiM4YTZmNGUiLz48cmVjdCB4PSIxMjAiIHk9IjcwIiB3aWR0aD0iMTcwIiBoZWlnaHQ9IjgwIiBmaWxsPSIjNWI3Yzk5Ii8+PGNpcmNsZSBjeD0iMjUwIiBjeT0iNDIiIHI9IjE4IiBmaWxsPSIjZThjNTZiIi8+PC9zdmc+" width="320" height="180">
+			<!-- Teaching defect 4: caption text over a gradient. The ratio cannot
+			     be settled from the styles alone, so it arrives as needs review. -->
+			<figcaption class="figure-caption">The reading room, open every weekday.</figcaption>
+		</figure>
+
+		<p>The reading room hosts a story hour on Tuesday mornings and a repair cafe on Saturday afternoons. Both are free and need no booking.</p>
+
+		<!-- Teaching defect 3: about 2.85:1 against the page background. -->
+		<p class="body-note">Volunteers run the front desk between two and four each afternoon.</p>
+
+		<!-- Teaching defect 7a: a paragraph styled to read as a heading. -->
+		<p class="pseudo-heading">Borrowing and returns</p>
+		<p>Books can be borrowed for three weeks and renewed twice. Returns go in the trolley beside the entrance.</p>
+
+		<!-- Teaching defect 7b: the heading level jumps from h1 to h3. -->
+		<h3>This month's reading group</h3>
+		<p>The group meets on the last Thursday of the month. New members are welcome at any meeting.</p>
+
+		<figure class="chart-figure">
+			<svg width="320" height="160" viewBox="0 0 320 160" role="img" aria-labelledby="chart-title chart-desc">
+				<title id="chart-title">Chart of loans by month</title>
+				<desc id="chart-desc">Loans rose from 900 in January to 1,500 in April, then settled near 1,300.</desc>
+				<rect width="320" height="160" fill="#eef2f6"></rect>
+				<rect x="30" y="70" width="40" height="70" fill="#1a4fa0"></rect>
+				<rect x="90" y="52" width="40" height="88" fill="#1a4fa0"></rect>
+				<rect x="150" y="34" width="40" height="106" fill="#1a4fa0"></rect>
+				<rect x="210" y="20" width="40" height="120" fill="#1a4fa0"></rect>
+			</svg>
+			<figcaption>Loans by month, January to April.</figcaption>
+		</figure>
+
+		<h2 id="opening-hours">Opening hours</h2>
+		<!-- Teaching defect 6: a data table larger than three by three whose
+		     cells carry no headers. axe reports this through an extra rule the
+		     Scanner demotes to needs review. -->
+		<table class="hours-table">
+			<caption>Opening hours by day and desk</caption>
+			<tbody>
+				<tr>
+					<td>Day</td>
+					<td>Main desk</td>
+					<td>Children's room</td>
+					<td>Local archive</td>
+				</tr>
+				<tr>
+					<td>Monday</td>
+					<td>9am to 6pm</td>
+					<td>9am to 4pm</td>
+					<td>Closed</td>
+				</tr>
+				<tr>
+					<td>Wednesday</td>
+					<td>9am to 8pm</td>
+					<td>9am to 4pm</td>
+					<td>1pm to 5pm</td>
+				</tr>
+				<tr>
+					<td>Saturday</td>
+					<td>10am to 4pm</td>
+					<td>10am to 1pm</td>
+					<td>Closed</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<h2 id="join">Join the library</h2>
+		<form class="join-form" action="#" method="post">
+			<div>
+				<label for="join-name">Full name</label>
+				<input type="text" id="join-name" name="name" autocomplete="name">
+			</div>
+			<div>
+				<!-- Teaching defect 2: an email field with no label of any kind. -->
+				<input type="email" name="email" autocomplete="email">
+			</div>
+			<div>
+				<button type="submit">Join the library</button>
+			</div>
+		</form>
+
+		<p>
+			<!-- Teaching defect 5: an icon-only link with no accessible name. -->
+			<a class="icon-link" href="#main-content">
+				<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" stroke="#1a4fa0" stroke-width="2" fill="none"></path></svg>
+			</a>
+			<a href="#opening-hours">Back to opening hours</a>
+		</p>
+
+		<section aria-labelledby="notices-heading">
+			<h2 id="notices-heading">Library notices</h2>
+			<p>Read the latest closure dates and room bookings before you visit.</p>
+			<p><button type="button" id="open-library-notice">Open library notices</button></p>
+			<dialog id="library-notice-dialog" class="notice-dialog" aria-labelledby="library-notice-title">
+				<h3 id="library-notice-title">This week’s library notices</h3>
+				<p>The reading room closes at 5pm on Wednesday for electrical testing.</p>
+				<p><button type="button" id="close-library-notice">Close notice</button></p>
+			</dialog>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap footer-row">
+			<p>Whitebridge Library is invented for this tutorial.</p>
+			<!-- Teaching defect 8: two 20 x 20 px controls two pixels apart,
+			     under the 24 x 24 minimum of WCAG 2.5.8 and too close together
+			     for its spacing exception. The Scanner's own pseudo-rule finds
+			     them; axe does not run this criterion. -->
+			<div class="tiny-actions">
+				<button type="button" class="tiny-icon-btn" aria-label="Print this page"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="3" y="1" width="6" height="3" fill="#ffffff"></rect><rect x="1" y="4" width="10" height="4" fill="#ffffff"></rect><rect x="3" y="8" width="6" height="3" fill="#ffffff"></rect></svg></button>
+				<button type="button" class="tiny-icon-btn" aria-label="Save this page"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="10" height="10" fill="#ffffff"></rect><rect x="4" y="1" width="4" height="4" fill="#1a4fa0"></rect></svg></button>
+			</div>
+		</div>
+	</footer>
+
+	<!-- The Scanner's content script and helpers are self-hosted here.
+	     chrome.scripting.executeScript cannot target extension pages.
+	     Load CONTENT_FILES and then the remaining HELPER_FILES from the worker. -->
+	<script src="../vendor/axe.min.js"></script>
+	<script src="../shared/dom-identity.js"></script>
+	<script src="../shared/axe-rules.js"></script>
+	<script src="../shared/element-detect.js"></script>
+	<script src="../shared/authoring-detect.js"></script>
+	<script src="../shared/check-detect.js"></script>
+	<script src="../shared/content-style.js"></script>
+	<script src="../shared/ai-page-context.js"></script>
+	<script src="../shared/consistency.js"></script>
+	<script src="../shared/finding.js"></script>
+	<script src="../shared/state-scan.js"></script>
+	<script src="../shared/reflow-scan.js"></script>
+	<script src="../shared/text-resize-scan.js"></script>
+	<script src="../shared/wcag.js"></script>
+	<script src="../shared/helpers.js"></script>
+	<script src="../shared/palette.js"></script>
+	<script src="../content/content-script.js"></script>
+	<script src="../shared/copy.js"></script>
+	<script src="../shared/keyboard-chords.js"></script>
+	<script src="../shared/keyboard-bindings.js"></script>
+	<script src="../shared/target-size.js"></script>
+	<script src="../shared/structure.js"></script>
+	<script src="../shared/input-purpose.js"></script>
+	<script src="../content/input-purpose.js"></script>
+	<script src="../shared/contrast.js"></script>
+	<script src="../shared/link-cues.js"></script>
+	<script src="../shared/text-language.js"></script>
+	<script src="../content/helpers.js"></script>
+	<script src="practice-page.js"></script>
+</body>
+</html>

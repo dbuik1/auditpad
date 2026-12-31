@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invented seed shop – page states</title>
+<style>
+	body { font: 16px/1.4 sans-serif; margin: 0; padding: 16px; color: #111; background: #fff; }
+	.popup { position: absolute; top: 120px; left: 320px; width: 280px; background: #fff; border: 2px solid #333; padding: 12px; }
+	#newsletter { position: fixed; inset: 0; background: rgba(255, 255, 255, .97); padding: 40px; }
+	#size-guide { opacity: 0; }
+	[role="menu"], [role="listbox"] { list-style: none; padding: 4px; border: 1px solid #333; background: #fff; width: 200px; }
+	[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main id="app">
+	<h1>Invented seed shop</h1>
+	<p>Invented content for the page-state smoke. Nothing here names a real place, organisation or person.</p>
+	<img id="base-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40">
+	<button id="base-btn" type="button"></button>
+
+	<p>
+		<button id="open-delivery" type="button" aria-haspopup="dialog" aria-controls="delivery">Delivery choices</button>
+		<button id="open-basket" type="button">Basket</button>
+		<button id="account-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="account-menu">Account</button>
+		<button id="quick-btn" type="button" popovertarget="quick-view">Quick view</button>
+		<button id="notes-btn" type="button" aria-expanded="false" aria-controls="notes">Growing notes</button>
+		<a id="route-link" href="/route-b">Order history</a>
+	</p>
+	<ul id="account-menu" role="menu" aria-label="Account" hidden>
+		<li role="menuitem" tabindex="-1">Orders</li>
+		<li role="menuitem" tabindex="-1">Sign out</li>
+	</ul>
+	<div id="notes" hidden><p>Invented notes: sow thinly and keep moist.</p></div>
+
+	<details id="shipping"><summary>Shipping details</summary><p>Invented shipping text.</p></details>
+
+	<div role="tablist" aria-label="Product info">
+		<button role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" type="button">Overview</button>
+		<button role="tab" id="tab-care" aria-selected="false" aria-controls="panel-care" tabindex="-1" type="button">Care</button>
+	</div>
+	<div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview"><p>Invented overview.</p></div>
+	<div role="tabpanel" id="panel-care" aria-labelledby="tab-care" hidden><p>Invented care advice.</p></div>
+
+	<label for="plant-search">Plant search</label>
+	<input id="plant-search" type="text" role="combobox" aria-expanded="false" aria-controls="plant-list" aria-autocomplete="list">
+	<ul id="plant-list" role="listbox" aria-label="Suggestions" hidden>
+		<li role="option">Invented tomato</li>
+		<li role="option">Invented tarragon</li>
+	</ul>
+</main>
+
+<dialog id="delivery" aria-labelledby="delivery-title">
+	<h2 id="delivery-title">Delivery preferences</h2>
+	<p>Invented delivery choices.</p>
+	<img id="delivery-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40">
+	<button id="delivery-close" type="button">Close</button>
+</dialog>
+
+<div id="basket" class="popup" role="dialog" aria-modal="true" aria-labelledby="basket-title" hidden>
+	<h2 id="basket-title">Basket</h2>
+	<p>Invented basket contents.</p>
+	<div id="confirm" role="alertdialog" aria-labelledby="confirm-title" hidden>
+		<h3 id="confirm-title">Remove this item?</h3>
+		<button type="button">Remove</button>
+	</div>
+</div>
+
+<div data-fixture="unnamed-a" role="dialog" style="position: absolute; top: 300px; left: 320px; width: 240px; background: #fff; border: 1px solid #333; padding: 8px" hidden>
+	<p>Invented offer: free seed packet with every order.</p>
+</div>
+<div data-fixture="unnamed-b" role="dialog" style="position: absolute; top: 400px; left: 320px; width: 240px; background: #fff; border: 1px solid #333; padding: 8px" hidden>
+	<p>Invented reminder: your basket is saved for later.</p>
+</div>
+
+<div id="quick-view" popover><p>Invented quick view of a seed packet.</p></div>
+
+<div id="size-guide" class="popup" role="dialog" aria-label="Size guide" hidden><p>Invented sizes.</p></div>
+<div id="gift-wrap" class="popup" role="dialog" aria-label="Gift wrap" inert hidden><p>Invented wrapping.</p></div>
+
+<div id="newsletter" hidden><p>Invented newsletter offer.</p><button id="newsletter-close" type="button">Close</button></div>
+
+<script>
+(function () {
+	const $ = id => document.getElementById(id);
+	const byData = name => document.querySelector(`[data-fixture="${name}"]`);
+	const shown = el => { el.hidden = false; };
+	const hide = el => { el.hidden = true; };
+	const states = {
+		delivery: { open: () => $('delivery').show(), close: () => $('delivery').close() },
+		basket: { open: () => shown($('basket')), close: () => { hide($('confirm')); hide($('basket')); } },
+		confirm: { open: () => shown($('confirm')), close: () => hide($('confirm')) },
+		'unnamed-a': { open: () => shown(byData('unnamed-a')), close: () => hide(byData('unnamed-a')) },
+		'unnamed-b': { open: () => shown(byData('unnamed-b')), close: () => hide(byData('unnamed-b')) },
+		account: {
+			open: () => { shown($('account-menu')); $('account-btn').setAttribute('aria-expanded', 'true'); },
+			close: () => { hide($('account-menu')); $('account-btn').setAttribute('aria-expanded', 'false'); },
+		},
+		quick: { open: () => $('quick-view').showPopover(), close: () => { try { $('quick-view').hidePopover(); } catch (e) { /* already closed */ } } },
+		plants: {
+			open: () => { shown($('plant-list')); $('plant-search').setAttribute('aria-expanded', 'true'); },
+			close: () => { hide($('plant-list')); $('plant-search').setAttribute('aria-expanded', 'false'); },
+		},
+		newsletter: { open: () => shown($('newsletter')), close: () => hide($('newsletter')) },
+		notes: {
+			open: () => { shown($('notes')); $('notes-btn').setAttribute('aria-expanded', 'true'); },
+			close: () => { hide($('notes')); $('notes-btn').setAttribute('aria-expanded', 'false'); },
+		},
+		shipping: { open: () => { $('shipping').open = true; }, close: () => { $('shipping').open = false; } },
+		care: {
+			open: () => {
+				$('tab-overview').setAttribute('aria-selected', 'false'); $('tab-care').setAttribute('aria-selected', 'true');
+				hide($('panel-overview')); shown($('panel-care'));
+			},
+			close: () => {
+				$('tab-care').setAttribute('aria-selected', 'false'); $('tab-overview').setAttribute('aria-selected', 'true');
+				hide($('panel-care')); shown($('panel-overview'));
+			},
+		},
+		'size-guide': { open: () => shown($('size-guide')), close: () => hide($('size-guide')) },
+		'gift-wrap': { open: () => shown($('gift-wrap')), close: () => hide($('gift-wrap')) },
+	};
+	window.fixture = {
+		open: name => { states[name].open(); return true; },
+		close: name => { states[name].close(); return true; },
+		closeAll: () => { Object.keys(states).forEach(name => { try { states[name].close(); } catch (e) { /* not open */ } }); return true; },
+	};
+	$('open-delivery').addEventListener('click', () => states.delivery.open());
+	$('delivery-close').addEventListener('click', () => states.delivery.close());
+	$('open-basket').addEventListener('click', () => states.basket.open());
+	$('account-btn').addEventListener('click', () => states.account.open());
+	$('notes-btn').addEventListener('click', () => states.notes.open());
+	$('newsletter-close').addEventListener('click', () => states.newsletter.close());
+	$('route-link').addEventListener('click', event => {
+		event.preventDefault();
+		history.pushState({}, '', '/route-b');
+		$('app').innerHTML = '<h1>Invented order history</h1><p>Invented orders.</p>';
+	});
+})();
+</script>
+</body>
+</html>

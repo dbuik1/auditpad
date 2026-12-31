@@ -145,7 +145,7 @@ check('the one Workbench feature that sends stored page markup is described with
 	pageContent.join(',') === 'review-item-disposition' && policy.includes('where one was stored, the element\'s markup'),
 	pageContent.join(', '));
 check('the policy says AI requests go only to the service the auditor set',
-	policy.includes('Every AI request from either product goes only to the service address you set, under your own key'));
+	policy.includes('Every AI request from either product goes only to the service address you set, with your own key if it needs one'));
 
 // ---- the Scanner's own network use ----
 // The worker's requests need a live site and a service, so where each one

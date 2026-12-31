@@ -102,7 +102,7 @@ Use Open an Auditpad pack in Settings, on Team or My setup. When you do, the Sca
 
 **AI-assisted checks, if you turn them on**
 
-AI assistance is off until it has a service address, a model and your own key in Settings – the address and the model may come from your organisation's AI settings, which never hold a key – and each feature is off until you turn it on. Your key is kept for that browser session, or in the local extension storage if you tick Remember my key on this device, and is never part of a session, an export or anything handed to the Workbench. Once you have entered an address and a key, the Scanner asks that service for its list of models, and Test connection and Check this model each send it a short fixed test message; none of these sends anything from your audit.
+AI assistance is off until it has a service address, a model and your own key in Settings – the address and the model may come from your organisation's AI settings, which never hold a key – and each feature is off until you turn it on. Your key is kept for that browser session, or in the local extension storage if you tick Remember my key on this device, and is never part of a session, an export or anything handed to the Workbench. From version 0.10.1, the Scanner sends a saved key only to the service you entered it for. Once you have entered an address and a key, the Scanner asks that service for its list of models, and Test connection and Check this model each send it a short fixed test message; none of these sends anything from your audit.
 
 - **Page checks.** The features that check a page or give a second opinion are listed under Page checks in Settings. When you then run an AI-assisted check, the Scanner sends that feature's inputs – named on screen before you turn it on, and reducible there – to the service you set, under your own key. Depending on the feature, that can be excerpts of the page you are testing – the markup around the elements being checked, page titles and headings, passages of text and the language the page declares, link wording with the sentence around it, the navigation and help links of your sample pages, form labels and error messages, accessible names, a table's structure and the text of its first rows, image alt text and file names, and the order and position of keyboard tab stops – the automated rule's name and help text, and a check's question, its tip and the kinds of content found on the page. Sample coverage suggestions send the names and page types of your sample pages, with the link text and paths of other pages found on the site. A feature that sends where a link or page leads sends its path without the site's address.
 - **Writing help.** A draft of a check's report wording sends the check's question, your answer and the report wording you typed, the names of your sample pages and the markup of the evidence you attached. That draft and a drafted recommendation also send example texts that come with the Scanner or with an AI writing style you import, and any wording preferences that style sets; these are invented examples, not your audit, and you can leave the example texts out. Where your organisation's AI settings, or your own edit in Settings, change a writing feature's instructions, those instructions are sent in place of the Scanner's, with any example texts your organisation's settings carry; your own edits are kept in the local extension storage and are never part of a session or an export. Noticing report wording that belongs to another check sends the check's question, the criteria it maps to and its report wording, with the identifier, question and criteria of each other check in your audit. It reads an AI draft once the draft is in the field, and reads wording you type only if you also tick Also check wording you type, when you leave the field in Settings (off until you tick it or select Turn on all AI features). It never moves the wording itself.
@@ -186,110 +186,115 @@ export.
 
 **AI assistance in Auditpad Workbench**
 
-The Workbench offers the same
-optional AI assistance, set up separately on Settings › AI help. It is off
-until it has a service address, a model and your own key. The address
-and the model may come from your organisation's AI settings, which never
-hold a key. Each feature is off until you turn it on. Your key is kept
-for that browser session, or on your own device if you ask the Workbench
-to remember it. It is left out of every export, saved audit, backup and
-auto-save file. Once you have entered an address and a key, the
-Workbench asks that service for its list of models. Testing the
-connection or checking a model sends it a short fixed test message. A
-passing test also asks the service for your spending so far, where it
-reports it. None of these sends anything from your audit. Before you
-turn a feature on, the settings name what it would send and let you
-leave parts of it out. Drafts of the summary, of a finding, of a
-follow-up action, of accessibility statement wording and of the retest
-changelog also send example texts. So do rewrites and proofreads of a
-check's wording, the report proofread and suggested groups of follow-up
+The Workbench offers the same optional AI assistance, set up separately on
+Settings › AI help. It is off until it has a service address, a model and
+your own key. An address on your own computer needs no key. The address and
+the model may come from your organisation's AI settings, which never hold a
+key. Each feature is off until you turn it on. Your key is kept for that
+browser session, or on your own device if you ask the Workbench to remember
+it. The Workbench sends a saved key only to the service you entered it for.
+The key is left out of every export, saved audit, backup and auto-save file.
+Once you have entered an address, and a key if it needs one, the Workbench
+asks that service for its list of models. Testing the connection or checking
+a model sends it a short fixed test message. A passing test also asks the
+service for your spending so far, where it reports it. None of these sends
+anything from your audit. To see what each feature sends, and to leave parts
+of it out, turn on Advanced in those settings. Drafts of the summary, of a
+finding, of a follow-up action, of accessibility statement wording and of
+the retest changelog also send example texts. So do rewrites and proofreads
+of a check's wording, the report proofread and suggested groups of follow-up
 actions. The example texts come with the Workbench or with your Auditpad
-pack, and these features also send any wording preferences that pack
-sets. The example texts are invented, not your audit, and you can leave
-them out. Your organisation's AI settings, or your own edit on Settings
-› AI help, can change a writing feature's instructions. Those instructions
-are then sent in place of the Workbench's, with any example texts your
-organisation's settings carry. Your own edits are kept in your browser
-and left out of every export. A draft of statement wording sends one of
-two things: the report wording and criteria of the finding it is for, or
-the compliance status, the names of the failing criteria and your
-follow-up actions. A draft of a planned-fix sentence also sends the date
-and the controller you typed for that finding. A draft of the summary
-sends the checks and findings left to cover in your summary. Each is
-sent with its report wording, success criteria and how widely it was
-found, and an automated finding with its severity. It also sends the
-names of your sample pages and the summary written so far. For the
-opening, it sends the audit's counts, the checks you recorded as not
-tested and why, and what changed since your last audit. For the opening,
-it also sends both audit dates, the compliance status recorded for the
-statement, the standard and the test date. It sends your service's name
-only if you switch that on. If you switch it on, summary drafting starts
-on its own when you open the summary editor and there are findings not
-yet drafted; it is off until you do. A draft of how the website was
-tested sends the test date, the tools recorded in Project details and
-how many pages your sample has. A draft of the note about content your
-website's users add sends the kinds of content Project details says
-people can add. None of them sends the names or addresses of your sample
-pages, the statement's contact fields or its fixed sentences. The
-Testing coach is a separate switch there, off until you turn it on.
-While it is on, each check has a control that asks the coach about that
-check. Using it sends one request to the same service. The request holds
-the check's question, your answer, the criteria it maps to, your report
-wording and the failure details you recorded. It also holds whether a
-screenshot is attached, the descriptions of automated findings for the
-same criteria, and reference text that comes with the Workbench. While
-the coach is set to WCAG sources, that reference text is passages of
-WCAG 2.2 and its Understanding documents, as W3C publishes them. While
-it is set to curated exceptions, it is Auditpad's own list of WCAG
-exceptions for those criteria. It sends no page name, web address or
-image, and its notes never change an answer or reach the report.
+pack, and these features also send any wording preferences that pack sets.
+The example texts are invented, not your audit, and you can leave them out.
+Your organisation's AI settings, or your own edit on Settings › AI help, can
+change a writing feature's instructions. Those instructions are then sent in
+place of the Workbench's, with any example texts your organisation's
+settings carry. Your own edits are kept in your browser and left out of
+every export. A draft of statement wording sends one of two things: the
+report wording and criteria of the finding it is for, or the compliance
+status, the names of the failing criteria and your follow-up actions. A
+draft of a planned-fix sentence also sends the date and the controller you
+typed for that finding. A draft of the summary sends the checks and findings
+left to cover in your summary. Each is sent with its report wording, success
+criteria and how widely it was found, and an automated finding with its
+severity. It also sends the names of your sample pages and the summary
+written so far. For the opening, it sends the audit's counts, the checks you
+recorded as not tested and why, and what changed since your last audit. For
+the opening, it also sends both audit dates, the compliance status recorded
+for the statement, the standard and the test date. It sends your service's
+name only if you switch that on. If you switch it on, summary drafting
+starts on its own when you open the summary editor and there are findings
+not yet drafted; it is off until you do. A draft of how the website was
+tested sends the test date, the tools recorded in Project details and how
+many pages your sample has. A draft of the note about content your website's
+users add sends the kinds of content Project details says people can add.
+None of them sends the names or addresses of your sample pages, the
+statement's contact fields or its fixed sentences. The Testing coach is a
+separate switch there, off until you turn it on. While it is on, each check
+has a control that asks the coach about that check. Using it sends one
+request to the same service. The request holds the check's question, your
+answer, the criteria it maps to, your report wording and the failure details
+you recorded. It also holds whether a screenshot is attached, the
+descriptions of automated findings for the same criteria, and reference text
+that comes with the Workbench. While the coach is set to WCAG sources, that
+reference text is passages of WCAG 2.2 and its Understanding documents, as
+W3C publishes them. While it is set to curated exceptions, it is Auditpad's
+own list of WCAG exceptions for those criteria. It sends no page name, web
+address or image, and its notes never change an answer or reach the report.
 
-The other features send only what their task needs. A rewrite or
-proofread of a check's wording sends the check's question, your answer
-and its report wording. A draft of a finding sends the component, what
-you observed, its impact, what should happen instead and your additional
-notes, with the check's question, the criteria it maps to, the names of
-your sample pages, whether a screenshot is attached, the browser and
-assistive-technology results you recorded on the check and the kinds of
-content people can add to the platform themselves. A rewrite of a
-follow-up action sends its wording, the labels of the checks it came from
-and those kinds of content. Suggested groups of follow-up actions send the
-wording of every follow-up action. The report proofread sends every piece of
-report wording in the audit. A suggested outcome for a review item the
-scan could not settle sends the item's description, the automated rule's
-name, the page and screenshot state recorded with it, the related
-check's question and, where one was stored, the element's markup.
-Cross-checking answers against logged findings sends, for each answer,
-the check's question, your answer, its report wording and the
-descriptions of findings mapped to the same criterion. Listing the
-failures with little recorded evidence, at final review, sends, for each
-failing criterion, whether report wording, page scope, a screenshot and
-a recommendation are recorded, and the first words of its report
+The other features send only what their task needs. A rewrite or proofread
+of a check's wording sends the check's question, your answer and its report
+wording. A draft of a finding sends the component, what you observed, its
+impact, what should happen instead and your additional notes, with the
+check's question, the criteria it maps to, the names of your sample pages,
+whether a screenshot is attached, the browser and assistive-technology
+results you recorded on the check and the kinds of content people can add to
+the platform themselves. A rewrite of a follow-up action sends its wording,
+the labels of the checks it came from and those kinds of content. Suggested
+groups of follow-up actions send the wording of every follow-up action. The
+report proofread sends up to 20 pieces of report wording each time you run
+it. A suggested outcome for a review item the scan could not settle sends
+the item's description, the automated rule's name, the page and screenshot
+state recorded with it, the related check's question and, where one was
+stored, the element's markup. Cross-checking answers against logged findings
+sends, for each answer, the check's question, your answer, its report
+wording and the descriptions of findings mapped to the same criterion.
+Listing the failures with little recorded evidence, at final review, sends,
+for each failing criterion, whether report wording, page scope, a screenshot
+and a recommendation are recorded, and the first words of its report
 wording. A summary of a reviewer comment sends the comment, the report
 section it is about and that section's current wording, and never the
 reviewer's name. Suggested choices for your organisation's Word template
-send an outline of the template – each paragraph's style and heading
-level, which fields it holds and, unless you leave them out, the first
-words of each paragraph and content control placeholder – with the names
-of its fields and the names of the cover values the report can fill in.
-They never send the template itself or anything from your audit.
-Suggested answers when you set up your reports send the headings of the
-report Auditpad drafted from your files, and each open question with the
-headings above it and the answers it offers. Unless you leave them out,
-they also send the start of up to three passages for each question.
-Names, addresses and contact details found in your files are replaced
-first, and a heading or passage that still holds one is held back. That
-check can miss a name, so What is sent shows the request before it goes.
-The files themselves are never sent. Where any file is a filled-in report,
-the request goes only to a model you have said may receive it. That is one
-on your own computer, on your organisation's servers or in a cloud service
-under contract to your organisation. Auditpad refuses to send it anywhere else. Suggested answers with a recording of an audit are a separate feature with its own switch. They also need the switch that lets features send images. They send the same, with up to 12 still pictures from the video and, unless you leave them out, sentences from its transcript. Names found in those sentences are replaced, and a sentence that still holds one is held back. The pictures are sent as they are, with any names, web addresses, page content or results they show. What is sent shows each picture, and you can remove any of them. A request with a recording goes only to a model you have said may receive filled-in reports. The check for missed names on Prepare audits for training
-sends the text in the After column, with every name the page found
-already replaced. It never sends the audit files, your names list
-or the redaction map. What it sends and finds is not kept as
-feedback. Every AI request from either product goes only to the
-service address you set, under your own key. Nothing goes to the
-developer.
+send an outline of the template – each paragraph's style and heading level,
+which fields it holds and, unless you leave them out, the first words of
+each paragraph and content control placeholder – with the names of its
+fields and the names of the cover values the report can fill in. They never
+send the template itself or anything from your audit. Suggested answers when
+you set up your reports send the headings of the report Auditpad drafted
+from your files, and each open question with the headings above it and the
+answers it offers. Unless you leave them out, they also send the start of up
+to three passages for each question. Names, addresses and contact details
+found in your files are replaced first, and a heading or passage that still
+holds one is held back. That check can miss a name, so What is sent shows
+the request before it goes. The files themselves are never sent. Where any
+file is a filled-in report, the request goes only to a model you have said
+may receive it. That is one on your own computer, on your organisation's
+servers or in a cloud service under contract to your organisation. Auditpad
+refuses to send it anywhere else. Suggested answers with a recording of an
+audit are a separate feature with its own switch. They also need the switch
+that lets features send images. They send the same, with up to 12 still
+pictures from the video and, unless you leave them out, sentences from its
+transcript. Names found in those sentences are replaced, and a sentence that
+still holds one is held back. The pictures are sent as they are, with any
+names, web addresses, page content or results they show. What is sent shows
+each picture, and you can remove any of them. A request with a recording
+goes only to a model you have said may receive filled-in reports. The check
+for missed names on Prepare audits for training sends the text in the After
+column, with every name the page found already replaced. It never sends the
+audit files, your names list or the redaction map. What it sends and finds
+is not kept as feedback. Every AI request from either product goes only to
+the service address you set, with your own key if it needs one. Nothing goes
+to the developer.
 
 **Feedback on AI suggestions in Auditpad Workbench**
 

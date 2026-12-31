@@ -340,8 +340,10 @@ check(
     "a11y" not in statement_text.lower() and "—" not in statement_text,
 )
 check(
-    "the statement embeds no direct contact address",
-    "mailto:" not in statement_html and "@" not in statement_text,
+    "the statement's only contact address is the product's own",
+    statement_html.count("mailto:") == 1
+    and 'href="mailto:accessibility@auditpad.org"' in statement_html
+    and "@" not in statement_text.replace("accessibility@auditpad.org", ""),
 )
 
 # ---- the team edition ships as a gate page and ciphertext only ----

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Auditpad – privacy policy</title>
+	<script src="../reading-settings.js"></script>
+	<script src="../pages/theme.js"></script>
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cstyle%3Epath{fill:%233347a0}%40media (prefers-color-scheme:dark){path{fill:%23fff}}%3C/style%3E%3Cpath fill-rule=%27evenodd%27 d=%27M4 4H60V60H4V44H12V52H52V12H12V20H4Z M0 28H16V20L32 32L16 44V36H0Z M36 20H44V44H36Z%27/%3E%3C/svg%3E" />
+	<link rel="stylesheet" href="../fonts/fonts.css" />
+	<link rel="stylesheet" href="../pages/reading.css" />
+	<style>
+		:root {
+			--bg: #f3f3f3;
+			--text: #0b0b0b;
+			--text-secondary: #2c2c2c;
+			--accent: #0b0b0b;
+			--border: #868686;
+			--ring: #0b0b0b;
+			--ring-ground: #ffdd33;
+			--focus-ring: 0 0 0 3px var(--ring-ground), 0 0 0 6px var(--ring);
+			color-scheme: light;
+		}
+		/* The dark values appear twice: the attribute rule serves a stored
+		   choice, the media query serves a reader with no stored choice and no
+		   script. Every colour is a style.css token with its value there, and
+		   `node tools/sync-mirrors.js --check` fails on one that drifts. */
+		@media (prefers-color-scheme: dark) {
+			:root:not([data-theme='light']) {
+				--bg: #1e1e1e;
+				--text: #f0f0f0;
+				--text-secondary: #e5e5e5;
+				--accent: #f0f0f0;
+				--border: #6c6c6c;
+				--ring: #ffdd33;
+				--ring-ground: #0f0f0f;
+				color-scheme: dark;
+			}
+		}
+		:root[data-theme='dark'] {
+			--bg: #1e1e1e;
+			--text: #f0f0f0;
+			--text-secondary: #e5e5e5;
+			--accent: #f0f0f0;
+			--border: #6c6c6c;
+			--ring: #ffdd33;
+			--ring-ground: #0f0f0f;
+			color-scheme: dark;
+		}
+		* { box-sizing: border-box; corner-shape: squircle; }
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--text);
+			font-family: 'Atkinson Hyperlegible Next', -apple-system, BlinkMacSystemFont, sans-serif;
+			font-size: 1.0625rem;
+			line-height: 1.6;
+		}
+		/* One reading measure across the site: the hosted pages, the Scanner
+		   panel and the Workbench all cap running prose at 46rem, so the line
+		   length does not change between a page, a gate and the app. */
+		main {
+			max-width: 46rem;
+			margin: 0 auto;
+			padding: 2.5rem 1.25rem 2.5rem;
+		}
+		h1 {
+			font-size: 1.75rem;
+			line-height: 1.3;
+			margin: 0 0 0.5rem;
+		}
+		h2 {
+			font-size: 1.4375rem;
+			line-height: 1.3;
+			margin: 2rem 0 0.75rem;
+		}
+		h3 {
+			font-size: 1.1875rem;
+			line-height: 1.4;
+			margin: 1.5rem 0 0.5rem;
+		}
+		p, li { margin: 0 0 1rem; }
+		ul { padding-left: 1.4rem; margin: 0 0 1rem; }
+		a { color: var(--accent); }
+		a:focus-visible {
+			outline: 2px solid transparent;
+			box-shadow: var(--focus-ring);
+			border-radius: 6px;
+		}
+		.updated { color: var(--text-secondary); margin-bottom: 2rem; }
+		.page-toc {
+			margin: 0 0 2rem;
+			padding: 1rem 0;
+			border-top: 1px solid var(--border);
+			border-bottom: 1px solid var(--border);
+		}
+		.page-toc-title {
+			font-size: 1rem;
+			font-weight: 700;
+			color: var(--text-secondary);
+			margin: 0 0 0.75rem;
+		}
+		.page-toc-list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+			gap: 0.5rem 1.5rem;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+		.page-toc .toc-item { margin: 0; }
+		.page-toc a {
+			display: inline-block;
+			padding: 0.125rem 0;
+		}
+		@media (forced-colors: active) {
+			.page-toc { border-color: CanvasText; }
+			a:focus-visible {
+				outline: 3px solid Highlight;
+				outline-offset: 2px;
+				box-shadow: none;
+			}
+		}
+		footer {
+			max-width: 46rem;
+			margin: 0 auto;
+			padding: 0 1.25rem 4rem;
+			color: var(--text-secondary);
+		}
+		footer nav {
+			padding-top: 1rem;
+			border-top: 1px solid var(--border);
+		}
+		.page-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem 1.5rem;
+			list-style: none;
+			margin: 0 0 1rem;
+			padding: 0;
+		}
+		.page-links li { margin: 0; }
+	</style>
+</head>
+<body>
+	<main>
+		<h1>Auditpad – privacy policy</h1>
+		<p class="updated">Last updated: 28 December 2026</p>
+
+		<nav class="page-toc" aria-label="On this page">
+			<div class="page-toc-title" aria-hidden="true">On this page</div>
+			<ul class="page-toc-list">
+				<li class="toc-item"><a href="#what-the-scanner-does-with-page-content">What the Scanner does with page content</a></li>
+				<li class="toc-item"><a href="#what-the-scanner-stores">What the Scanner stores</a></li>
+				<li class="toc-item"><a href="#screenshots">Screenshots</a></li>
+				<li class="toc-item"><a href="#question-packs">Auditpad question packs</a></li>
+				<li class="toc-item"><a href="#feedback-on-ai-results">Feedback on AI results</a></li>
+				<li class="toc-item"><a href="#what-leaves-your-computer">What leaves your computer</a></li>
+				<li class="toc-item"><a href="#handing-an-audit-to-the-workbench">Handing an audit to the Workbench</a></li>
+				<li class="toc-item"><a href="#what-the-workbench-stores">What the Workbench stores</a></li>
+				<li class="toc-item"><a href="#postcode-lookup-in-auditpad-workbench">Postcode lookup in Auditpad Workbench</a></li>
+				<li class="toc-item"><a href="#fettle-packs-in-auditpad-workbench">Auditpad packs in Auditpad Workbench</a></li>
+				<li class="toc-item"><a href="#ai-assistance-in-auditpad-workbench">AI assistance in Auditpad Workbench</a></li>
+				<li class="toc-item"><a href="#feedback-on-ai-suggestions-in-auditpad-workbench">Feedback on AI suggestions in Auditpad Workbench</a></li>
+				<li class="toc-item"><a href="#permissions">Permissions</a></li>
+				<li class="toc-item"><a href="#hosting">Hosting</a></li>
+				<li class="toc-item"><a href="#data-sharing-and-sale">Data sharing and sale</a></li>
+				<li class="toc-item"><a href="#changes">Changes</a></li>
+			</ul>
+		</nav>
+
+		<p>This policy covers Auditpad Scanner, the browser extension, and Auditpad Workbench, the reporting app published on this website.</p>
+
+		<p>Auditpad Scanner is an accessibility testing tool for auditors. It runs entirely inside your browser.</p>
+
+		<h2 id="what-the-scanner-does-with-page-content">What the Scanner does with page content</h2>
+		<p>When you start a scan, the Scanner runs the axe-core accessibility engine against the page open in your tab and reads that page's markup, computed styles and element positions. This analysis happens in your browser. Page content goes nowhere else unless you turn on AI assistance and use it, which is described below.</p>
+
+		<h2 id="what-the-scanner-stores">What the Scanner stores</h2>
+		<p>Audit session data – the pages you added to your sample, the findings, your answers to manual checks, your notes, and the screenshots the Scanner captures as evidence – is written to your browser's extension storage on your own computer. It stays there until you clear the session or remove the extension. Nothing is stored outside your machine, and there is no account to create.</p>
+
+		<h2 id="screenshots">Screenshots</h2>
+		<p>The Scanner captures cropped screenshots of the pages you are testing as report evidence. They are held in the same local extension storage and leave your machine only when you choose to export or hand off an audit.</p>
+
+		<h2 id="question-packs">Auditpad question packs</h2>
+		<p>An Auditpad question pack or Auditpad pack you open in Settings is held in the same local extension storage. It belongs to the browser profile rather than to one audit, so clearing a session leaves it in place; remove it in Settings when you no longer want it. If you choose your organisation's folder in Settings, the Scanner keeps a link to it in the extension's own storage in your browser. It looks in the folder, on your computer, each time the panel opens, until you select Remove this Auditpad pack. Looking in the folder sends nothing anywhere. An AI writing style you import in Settings is kept the same way.</p>
+
+		<h2 id="feedback-on-ai-results">Feedback on AI results</h2>
+		<p>If you use AI assistance and rate a result as Useful or Not right, the Scanner keeps that rating in the same local extension storage, with what was sent to the AI service and the answer it gave. It is kept apart from your audit: it is not part of the session, an export or anything handed to the Workbench, and the Scanner sends it nowhere. In Settings, on the AI page, you can export it to a file, delete it, or turn it off. Clear all results deletes it with the session. A rating of an image reading keeps the words that were sent and never the image.</p>
+
+		<h2 id="what-leaves-your-computer">What leaves your computer</h2>
+		<p>The Scanner has no server. It sends no analytics, no telemetry, no crash reports and no audit data to the developer. Four things involve the network, and each is an action you take:</p>
+
+		<h3>Sample suggestions from a sitemap</h3>
+		<p>If you ask the Scanner to suggest pages for your sample, it requests robots.txt from the site you are auditing and the sitemap files that file points to – or the site's sitemap.xml where it names none – so it can read the list of page addresses. If you type a sitemap address instead, it requests that address and the sitemap files it lists. It sends nothing but the request itself.</p>
+
+		<h3>Signed Auditpad packs</h3>
+		<p>Use Open an Auditpad pack in Settings, on Team or My setup. When you do, the Scanner requests the publisher's key file from the web domain the pack names. The file is at /.well-known/auditpad-keys.json, and the Scanner checks the pack's signature against it. The request sends nothing from your audit, no cookies or sign-in, and no referrer. If that file cannot be fetched, you can choose a key file the publisher gave you instead, and nothing is requested.</p>
+
+		<h3>AI-assisted checks, if you turn them on</h3>
+		<p>AI assistance is off until it has a service address, a model and your own key in Settings – the address and the model may come from your organisation's AI settings, which never hold a key – and each feature is off until you turn it on. Your key is kept for that browser session, or in the local extension storage if you tick Remember my key on this device, and is never part of a session, an export or anything handed to the Workbench. Once you have entered an address and a key, the Scanner asks that service for its list of models, and Test connection and Check this model each send it a short fixed test message; none of these sends anything from your audit.</p>
+		<ul>
+			<li><strong>Page checks.</strong> The features that check a page or give a second opinion are listed under Page checks in Settings. When you then run an AI-assisted check, the Scanner sends that feature's inputs – named on screen before you turn it on, and reducible there – to the service you set, under your own key. Depending on the feature, that can be excerpts of the page you are testing – the markup around the elements being checked, page titles and headings, passages of text and the language the page declares, link wording with the sentence around it, the navigation and help links of your sample pages, form labels and error messages, accessible names, a table's structure and the text of its first rows, image alt text and file names, and the order and position of keyboard tab stops – the automated rule's name and help text, and a check's question, its tip and the kinds of content found on the page. Sample coverage suggestions send the names and page types of your sample pages, with the link text and paths of other pages found on the site. A feature that sends where a link or page leads sends its path without the site's address.</li>
+			<li><strong>Writing help.</strong> A draft of a check's report wording sends the check's question, your answer and the report wording you typed, the names of your sample pages and the markup of the evidence you attached. That draft and a drafted recommendation also send example texts that come with the Scanner or with an AI writing style you import, and any wording preferences that style sets; these are invented examples, not your audit, and you can leave the example texts out. Where your organisation's AI settings, or your own edit in Settings, change a writing feature's instructions, those instructions are sent in place of the Scanner's, with any example texts your organisation's settings carry; your own edits are kept in the local extension storage and are never part of a session or an export. Noticing report wording that belongs to another check sends the check's question, the criteria it maps to and its report wording, with the identifier, question and criteria of each other check in your audit. It reads an AI draft once the draft is in the field, and reads wording you type only if you also tick Also check wording you type, when you leave the field in Settings (off until you tick it or select Turn on all AI features). It never moves the wording itself.</li>
+			<li><strong>Image reading.</strong> No feature sends your evidence screenshots. In the Scanner, only the image reading described next sends an image. One feature reads each image's alt text with the image itself. It also needs its own consent to send images, which is off until you tick it in Settings. It then sends a smaller copy of one image a request, with the words about that image on the page – its alt text, file name, caption, nearby text, the nearest heading above it and the text its description attributes point at – and the page's title and language, and never the image's or the page's web address. The copy is made from the image file, which the Scanner requests from the address the page loads it from, without your cookies or sign-in, or, where the file cannot be read, cut from a capture of your tab to the image's own edges; nothing else in that capture is sent. An audit sends at most 10 images unless you raise that in Settings, to at most 25, and the Scanner keeps the count in its local extension storage. It reads images only when you ask, or, if you also tick Read images automatically after each scan in Settings (off until you tick it), after each Scan this page, within the same allowance.</li>
+			<li><strong>Testing coach.</strong> While the Testing coach and its own switch are on, each guided check has a control that asks the coach about that check, and using it sends one request: the check's question, your answer, the criteria it maps to, your report wording, whether a screenshot is attached, the descriptions of automated findings logged against the check, and reference text that comes with the Scanner – passages of WCAG 2.2 and its Understanding documents, as W3C publishes them, while the coach is set to WCAG sources, or Auditpad's own list of WCAG exceptions for those criteria while it is set to curated exceptions. It sends no page text, page name, web address or image, and its notes never change an answer or become a finding.</li>
+		</ul>
+		<p>Nothing goes to the developer, and no AI result ever becomes a finding on its own.</p>
+
+		<h3>Pages and links you open</h3>
+		<p>When you select Scan all sample pages, or ask the Scanner to suggest pages from a sitemap, it opens each page in a tab of your browser to scan it, as you would yourself. Individual findings can link to the axe-core rule documentation on the engine author's website, coach notes can link to the WCAG text on the W3C website, and Open the Workbench opens the Workbench at the address you saved or, if you saved none, the published one. Following one opens an ordinary browser tab, as any other link would.</p>
+
+		<h2 id="handing-an-audit-to-the-workbench">Handing an audit to the Workbench</h2>
+		<p>Auditpad Workbench is the companion reporting app. When you send an audit to it, the Scanner passes the export to the Workbench tab already open in your own browser, and the Workbench asks you to confirm the import. You can also export the audit as a JSON file saved to your computer. In both cases the data goes where you send it and nowhere else.</p>
+
+		<h2 id="what-the-workbench-stores">What the Workbench stores</h2>
+		<p>The Workbench saves your open audit and its screenshots in your browser. It also keeps the audits listed under All audits until you delete them or select Clear all data.</p>
+		<p>When Undo is available for a file you open, the Workbench temporarily keeps a copy of the audit or settings the file changed. For an action that reloads the page, the copy crosses that reload in this tab's session storage and then moves into memory. It is gone when this tab closes or reloads again. The copy leaves out private pack keys and AI keys.</p>
+		<p>Report setup keeps your unfinished draft in your browser. It includes your answers and the source files you added, such as Word templates and filled-in reports. From an audit recording it keeps still pictures and any transcript you added. The video and sound are left out. Remove the files from the draft or select Clear all data to clear the stored files. When you finish a setup with all its questions answered, Auditpad removes the draft.</p>
+		<p>You can save an audit to a file by exporting it, downloading a copy, turning on auto-save or choosing a folder for copies. Files you saved in that folder stay there when you delete an audit or select Clear all data. Prepare audits for training reads the audits you choose and saves two files where you choose. It stores nothing and sends nothing unless you run its AI check, described below.</p>
+		<p>The Workbench generates Word reports on your computer and requires no account. The postcode you look up and the data you choose to send with AI assistance are described below.</p>
+
+		<h2 id="postcode-lookup-in-auditpad-workbench">Postcode lookup in Auditpad Workbench</h2>
+		<p>When you enter a postcode under a statement contact's postal address and select Find address, the Workbench sends that postcode, and nothing else from your audit, to postcodes.io (api.postcodes.io), a free public postcode service, which returns the area the postcode is in. It runs only when you select Find address, and you can always type the address yourself instead.</p>
+
+		<h2 id="fettle-packs-in-auditpad-workbench">Auditpad packs in Auditpad Workbench</h2>
+		<p>To use a signed Auditpad pack, choose Tools › Open a file or Settings › Team › Open an Auditpad pack. When you do, the Workbench requests the publisher's key file from the web domain the pack names, at /.well-known/auditpad-keys.json. The request sends nothing from your audit, no cookies or sign-in, and not the address of the Workbench page. Signing a pack sends nothing anywhere.</p>
+		<p>If the site has no key file or is unreachable, the Workbench can read the file you received with the pack. It can also use a matching public key it already remembers. Compare the 24-character check code with the publisher's message when asked. The browser keeps the confirmed public key, the publisher and the date of confirmation. It never keeps a copy of your private pack key.</p>
+		<p>The browser keeps who you audit with, the Auditpad pack in use, and a link to its shared folder if you choose one. Looking in that folder sends nothing anywhere. Choose Remove this Auditpad pack to remove it and forget the folder. The browser keeps your choice and the confirmed public key after you remove the pack.</p>
+		<p>The browser stores a pack's Word template, like any template you choose. An audit export leaves out the template. It records the pack's publisher, revision, file digest and signing key ID. It also records when Auditpad used a supplied key file. The pack's question documents can travel with an audit export.</p>
+
+		<h2 id="ai-assistance-in-auditpad-workbench">AI assistance in Auditpad Workbench</h2>
+		<p>The Workbench offers the same optional AI assistance, set up separately on Settings › AI help. It is off until it has a service address, a model and your own key. The address and the model may come from your organisation's AI settings, which never hold a key. Each feature is off until you turn it on. Your key is kept for that browser session, or on your own device if you ask the Workbench to remember it. It is left out of every export, saved audit, backup and auto-save file. Once you have entered an address and a key, the Workbench asks that service for its list of models. Testing the connection or checking a model sends it a short fixed test message. A passing test also asks the service for your spending so far, where it reports it. None of these sends anything from your audit. Before you turn a feature on, the settings name what it would send and let you leave parts of it out. Drafts of the summary, of a finding, of a follow-up action, of accessibility statement wording and of the retest changelog also send example texts. So do rewrites and proofreads of a check's wording, the report proofread and suggested groups of follow-up actions. The example texts come with the Workbench or with your Auditpad pack, and these features also send any wording preferences that pack sets. The example texts are invented, not your audit, and you can leave them out. Your organisation's AI settings, or your own edit on Settings › AI help, can change a writing feature's instructions. Those instructions are then sent in place of the Workbench's, with any example texts your organisation's settings carry. Your own edits are kept in your browser and left out of every export. A draft of statement wording sends one of two things: the report wording and criteria of the finding it is for, or the compliance status, the names of the failing criteria and your follow-up actions. A draft of a planned-fix sentence also sends the date and the controller you typed for that finding. A draft of the summary sends the checks and findings left to cover in your summary. Each is sent with its report wording, success criteria and how widely it was found, and an automated finding with its severity. It also sends the names of your sample pages and the summary written so far. For the opening, it sends the audit's counts, the checks you recorded as not tested and why, and what changed since your last audit. For the opening, it also sends both audit dates, the compliance status recorded for the statement, the standard and the test date. It sends your service's name only if you switch that on. If you switch it on, summary drafting starts on its own when you open the summary editor and there are findings not yet drafted; it is off until you do. A draft of how the website was tested sends the test date, the tools recorded in Project details and how many pages your sample has. A draft of the note about content your website's users add sends the kinds of content Project details says people can add. None of them sends the names or addresses of your sample pages, the statement's contact fields or its fixed sentences. The Testing coach is a separate switch there, off until you turn it on. While it is on, each check has a control that asks the coach about that check. Using it sends one request to the same service. The request holds the check's question, your answer, the criteria it maps to, your report wording and the failure details you recorded. It also holds whether a screenshot is attached, the descriptions of automated findings for the same criteria, and reference text that comes with the Workbench. While the coach is set to WCAG sources, that reference text is passages of WCAG 2.2 and its Understanding documents, as W3C publishes them. While it is set to curated exceptions, it is Auditpad's own list of WCAG exceptions for those criteria. It sends no page name, web address or image, and its notes never change an answer or reach the report.</p>
+
+		<p>The other features send only what their task needs. A rewrite or proofread of a check's wording sends the check's question, your answer and its report wording. A draft of a finding sends the component, what you observed, its impact, what should happen instead and your additional notes, with the check's question, the criteria it maps to, the names of your sample pages, whether a screenshot is attached, the browser and assistive-technology results you recorded on the check and the kinds of content people can add to the platform themselves. A rewrite of a follow-up action sends its wording, the labels of the checks it came from and those kinds of content. Suggested groups of follow-up actions send the wording of every follow-up action. The report proofread sends every piece of report wording in the audit. A suggested outcome for a review item the scan could not settle sends the item's description, the automated rule's name, the page and screenshot state recorded with it, the related check's question and, where one was stored, the element's markup. Cross-checking answers against logged findings sends, for each answer, the check's question, your answer, its report wording and the descriptions of findings mapped to the same criterion. Listing the failures with little recorded evidence, at final review, sends, for each failing criterion, whether report wording, page scope, a screenshot and a recommendation are recorded, and the first words of its report wording. A summary of a reviewer comment sends the comment, the report section it is about and that section's current wording, and never the reviewer's name. Suggested choices for your organisation's Word template send an outline of the template – each paragraph's style and heading level, which fields it holds and, unless you leave them out, the first words of each paragraph and content control placeholder – with the names of its fields and the names of the cover values the report can fill in. They never send the template itself or anything from your audit. Suggested answers when you set up your reports send the headings of the report Auditpad drafted from your files, and each open question with the headings above it and the answers it offers. Unless you leave them out, they also send the start of up to three passages for each question. Names, addresses and contact details found in your files are replaced first, and a heading or passage that still holds one is held back. That check can miss a name, so What is sent shows the request before it goes. The files themselves are never sent. Where any file is a filled-in report, the request goes only to a model you have said may receive it. That is one on your own computer, on your organisation's servers or in a cloud service under contract to your organisation. Auditpad refuses to send it anywhere else. Suggested answers with a recording of an audit are a separate feature with its own switch. They also need the switch that lets features send images. They send the same, with up to 12 still pictures from the video and, unless you leave them out, sentences from its transcript. Names found in those sentences are replaced, and a sentence that still holds one is held back. The pictures are sent as they are, with any names, web addresses, page content or results they show. What is sent shows each picture, and you can remove any of them. A request with a recording goes only to a model you have said may receive filled-in reports. The check for missed names on Prepare audits for training sends the text in the After column, with every name the page found already replaced. It never sends the audit files, your names list or the redaction map. What it sends and finds is not kept as feedback. Every AI request from either product goes only to the service address you set, under your own key. Nothing goes to the developer.</p>
+
+		<h2 id="feedback-on-ai-suggestions-in-auditpad-workbench">Feedback on AI suggestions in Auditpad Workbench</h2>
+		<p>The Workbench keeps feedback on AI suggestions in your own browser, in a store of its own. It keeps your Useful or Not right rating, and whether you accepted, inserted or dismissed a suggestion. It also keeps which of its changes you left out, and whether you edited the wording afterwards. Each is kept with what was sent to the AI service and what it suggested. That store is kept apart from your audit and is left out of every export, saved audit, backup and auto-save file. Nothing sends it anywhere. On Settings › AI help, in the Feedback section, you can export it to a file, delete it, or turn it off. Clear all data removes it with the audit. The file you export holds audit content, so treat it as you would the audit.</p>
+
+		<h2 id="permissions">Permissions</h2>
+		<p>The Scanner asks for access to the websites you visit because an auditor's site could be any site – it cannot be known in advance. That access is used for scanning, screenshots, the manual test tools and the on-page walkthrough, only on tabs where you ask the Scanner to act or while Record and scan pages as I browse is on, and for the requests described under What leaves your computer. Visit as a first-time visitor clears the data the page and its frames can reach for the sites it names, after you confirm them. It never clears an address where the Workbench keeps audits. Cookies set for a whole domain are shared, so other sites under it can be signed out too.</p>
+
+		<h2 id="hosting">Hosting</h2>
+		<p>The Workbench and these pages are published with GitHub Pages. GitHub receives each request for them, as any web host does, and may log visitors' IP addresses for security purposes under GitHub's own privacy statement. The developer adds no analytics, cookies or tracking to these pages.</p>
+
+		<h2 id="data-sharing-and-sale">Data sharing and sale</h2>
+		<p>None. There is nothing to share or sell, because no data reaches the developer.</p>
+
+		<h2 id="changes">Changes</h2>
+		<p>Material changes to this policy will be published on this page with a new date.</p>
+
+		<p><strong>Contact.</strong> To ask about this policy, <a href="https://github.com/dbuik1/auditpad/issues/new/choose">open an issue on GitHub</a>. Issues are public, so leave out anything private.</p>
+
+	</main>
+	<footer>
+		<nav aria-label="Related pages">
+			<ul class="page-links">
+				<li><a href="../index.html">Open Auditpad Workbench</a></li>
+				<li><a href="../support/index.html">Support</a></li>
+				<li><a href="../accessibility/index.html">Auditpad’s accessibility statement</a></li>
+				<li><a href="../whats-new/index.html">Release notes</a></li>
+			</ul>
+		</nav>
+	</footer>
+</body>
+</html>

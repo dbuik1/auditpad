@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<!-- Scripts run only from this folder, plus the storage carry and theme
+	     scripts below by their hashes: any change to either needs its new
+	     hash here, which tests/js/smoke_content_security_policy.js
+	     computes and checks. AI
+	     calls go to whatever http or https address the auditor configures;
+	     screenshots are data and blob URLs; a video added to the
+	     report setup is played from a blob URL; style attributes stay allowed
+	     because the interface's markup carries them. -->
+	<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2pC0Hn5o49i47OcAg7TDCY/UScQHslU+xiaUwhwRCNg=' 'sha256-5U+kKtqcASuCKN3cXKl/XoBEPNSFWZUU8NYUHAONMa0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src 'self'; connect-src 'self' http: https:; object-src 'none'; base-uri 'none'; form-action 'self'" />
+	<title>Auditpad Workbench</title>
+	<script>
+		/* Carry storage across the Workbench's own reloads. Chromium can drop
+		   a localStorage or sessionStorage write made shortly before
+		   location.reload() on a file:// page, and the reloaded document
+		   starts without it; window.name survives that reload. snapshot()
+		   copies both storage areas, as this document sees them, into
+		   window.name just before a deliberate reload, and restore(), run
+		   here before any script reads storage, makes each area match the
+		   copy. window.name is emptied whatever the outcome, because a later
+		   page in this tab can read it. A carry counts only when this
+		   document is a reload, so a page that sets window.name and then
+		   opens the Workbench cannot write into its storage. A carry that
+		   does not parse, or a write the browser refuses, leaves storage as
+		   it was. This is the first script on the page because the next one
+		   reads storage. */
+		(() => {
+			const MARKER = 'fettle-reload-carry:';
+			const AREAS = { local: 'localStorage', session: 'sessionStorage' };
+			// Practice reloads leave the real AI connection in its own storage.
+			const AI_CREDENTIALS = new Set(['a11yAiKey', 'a11yAiKeyOrigin', 'fettleAiConfig']);
+			const carries = (key, practice) => key !== null && (!practice || !AI_CREDENTIALS.has(key));
+			const areaOf = (view, name) => {
+				try { return view[AREAS[name]] || null; } catch (e) { return null; }
+			};
+			const entriesOf = (storage, practice) => {
+				const entries = {};
+				for (let i = 0; i < storage.length; i += 1) {
+					const key = storage.key(i);
+					if (carries(key, practice)) entries[key] = storage.getItem(key);
+				}
+				return entries;
+			};
+			const isReload = view => {
+				try {
+					const entry = view.performance.getEntriesByType('navigation')[0];
+					if (entry) return entry.type === 'reload';
+					return !!view.performance.navigation && view.performance.navigation.type === 1;
+				} catch (e) {
+					return false;
+				}
+			};
+			const isEntries = value => !!value && typeof value === 'object' && !Array.isArray(value)
+				&& Object.keys(value).every(key => typeof value[key] === 'string');
+			const parse = name => {
+				if (typeof name !== 'string' || !name.startsWith(MARKER)) return null;
+				try {
+					const carry = JSON.parse(name.slice(MARKER.length));
+					if (!carry || typeof carry !== 'object') return null;
+					return Object.keys(AREAS).every(area => carry[area] === null || isEntries(carry[area])) ? carry : null;
+				} catch (e) {
+					return null;
+				}
+			};
+			// Removals go first so a set has the space they free; a refused
+			// write puts back every key this area held before.
+			const apply = (storage, wanted, practice) => {
+				const before = entriesOf(storage, practice);
+				try {
+					Object.keys(before).forEach(key => { if (!(key in wanted)) storage.removeItem(key); });
+					Object.keys(wanted).forEach(key => { if (carries(key, practice) && before[key] !== wanted[key]) storage.setItem(key, wanted[key]); });
+				} catch (e) {
+					Object.keys(entriesOf(storage, practice)).forEach(key => { if (!(key in before)) storage.removeItem(key); });
+					Object.keys(before).forEach(key => {
+						try { if (storage.getItem(key) !== before[key]) storage.setItem(key, before[key]); } catch (err) { /* nothing more can be put back */ }
+					});
+				}
+			};
+			const snapshot = (view, practice = false) => {
+				const carry = practice ? { practice: true } : {};
+				Object.keys(AREAS).forEach(area => {
+					const storage = areaOf(view, area);
+					try { carry[area] = storage ? entriesOf(storage, practice) : null; } catch (e) { carry[area] = null; }
+				});
+				try { view.name = MARKER + JSON.stringify(carry); } catch (e) { /* the reload goes ahead without a carry */ }
+			};
+			const restore = view => {
+				let name = '';
+				try { name = view.name; } catch (e) { return; }
+				if (typeof name !== 'string' || !name.startsWith(MARKER)) return;
+				const carry = isReload(view) ? parse(name) : null;
+				view.name = '';
+				if (!carry) return;
+				Object.keys(AREAS).forEach(area => {
+					const storage = areaOf(view, area);
+					if (!storage || !carry[area]) return;
+					try { apply(storage, carry[area], carry.practice === true); } catch (e) { /* storage stays as the browser left it */ }
+				});
+			};
+			window.FettleReloadCarry = Object.freeze({ MARKER, snapshot, restore });
+			restore(window);
+		})();
+	</script>
+	<script>
+		/* Resolve the theme before first paint. The stored preference is
+		   'system', 'light' or 'dark'; System reads the operating system
+		   here, and the app keeps following it while the window is open. */
+		(() => {
+			const systemTheme = () => {
+				try {
+					return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				} catch (e) {
+					return 'light';
+				}
+			};
+			try {
+				const stored = localStorage.getItem('a11yTheme');
+				document.documentElement.dataset.theme = stored === 'dark' || stored === 'light' ? stored : systemTheme();
+			} catch (e) {
+				document.documentElement.dataset.theme = systemTheme();
+			}
+		})();
+	</script>
+	<!-- Before any script that reads storage outside a try: a browser that
+	     blocks site storage throws on every read. -->
+	<script src="storage-fallback.js"></script>
+	<!-- Blocking, and after the storage carry, so the stored reading settings
+	     are on <html> before first paint. -->
+	<script src="reading-settings.js" data-reading-storage-key="a11yReadingSettings"></script>
+	<!-- Fonts are bundled, not fetched: the Workbench is routinely
+	     opened from a file:// path with no network, and a remote font request
+	     would tell a third party each time an auditor opened the tool. -->
+	<!-- The icon is inline: a separate file would be one more request, and a
+	     missing one is a 404 on every served load. -->
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cstyle%3Epath{fill:%233347a0}%40media (prefers-color-scheme:dark){path{fill:%23fff}}%3C/style%3E%3Cpath fill-rule=%27evenodd%27 d=%27M4 4H60V60H4V44H12V52H52V12H12V20H4Z M0 28H16V20L32 32L16 44V36H0Z M36 20H44V44H36Z%27/%3E%3C/svg%3E" />
+	<link rel="preload" href="fonts/atkinson-hyperlegible-next-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+	<link rel="stylesheet" href="fonts/fonts.css" />
+	<link rel="stylesheet" href="style.css" />
+	<link rel="stylesheet" href="info-note.css" />
+	<link rel="stylesheet" href="palettes.css" />
+	<link rel="stylesheet" href="segment-motion.css" />
+</head>
+<body>
+	<a href="#main-content" class="skip-link">Skip to main content</a>
+	<header>
+		<div class="header-left">
+			<span class="header-logo" aria-hidden="true"><svg class="header-mark" focusable="false" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M6 6H46Q58 6 58 18V58H18Q6 58 6 46V42H15V46Q15 49 19 49H49V18Q49 15 45 15H15V22H6Z M2 28H19V19L33 32L19 45V36H2Z M37 20H44V44H37Z"/></svg>Auditpad</span>
+			<h1 id="audit-name" class="header-audit-name">Auditpad Workbench</h1>
+			<!-- The status and its one control sit side by side, so a change of
+			     state is announced without the control's name read again. -->
+			<div class="header-save">
+				<span id="save-status" class="save-status header-save-status" role="status" aria-live="polite"></span>
+				<button type="button" id="backup-now-btn" class="btn btn-secondary header-save-btn" hidden>
+					<svg class="header-save-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download"></svg>
+					<span id="backup-now-label" class="header-backup-label">Back up now</span>
+				</button>
+				<button type="button" id="autosave-btn" class="btn btn-secondary header-save-btn" hidden>
+					<svg class="header-save-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="folder"></svg>
+					<span id="autosave-label" class="header-tool-label">Auto-save to file</span>
+				</button>
+				<div id="save-menu-wrap" class="menu-wrap header-save-menu" hidden>
+					<button type="button" id="save-menu-btn" class="btn btn-secondary header-save-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="save-menu" title="Back up">
+						<span class="header-save-menu-label" id="save-menu-label">Back up</span>
+						<svg class="menu-button-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronDown"></svg>
+					</button>
+					<div id="save-menu" class="menu" role="menu" aria-labelledby="save-menu-btn" hidden>
+						<button type="button" class="menu-item" role="menuitem" tabindex="-1" data-proxy="backup-now-btn">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download"></svg>
+							<span class="menu-item-label">Back up now</span>
+						</button>
+						<button type="button" class="menu-item" role="menuitem" tabindex="-1" data-proxy="autosave-btn">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="folder"></svg>
+							<span class="menu-item-label" data-proxy-label="autosave-label">Auto-save to file</span>
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="header-actions">
+			<button type="button" id="find-btn" class="btn btn-secondary header-find" aria-haspopup="dialog">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="search"></svg>
+				<span class="header-find-label">Find</span>
+				<span class="header-find-key" aria-hidden="true" hidden></span>
+			</button>
+			<button type="button" id="all-audits-btn" class="btn btn-quiet header-all-audits" hidden>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="library"></svg>
+				<span class="header-all-audits-label">All audits</span>
+			</button>
+			<div class="mode-switcher" role="tablist" aria-label="Audit mode">
+				<button type="button" id="tab-linear" class="mode-tab is-active" role="tab" aria-selected="true" aria-controls="linear-panel" data-mode="linear">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="listChecks"></svg>
+					<span class="mode-tab-label">Linear</span>
+				</button>
+				<button type="button" id="tab-guided" class="mode-tab" role="tab" aria-selected="false" aria-controls="guided-panel" tabindex="-1" data-mode="guided">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="footprints"></svg>
+					<span class="mode-tab-label">Guided</span>
+				</button>
+			</div>
+			<button type="button" id="linear-workspace-settings-btn" class="btn btn-quiet icon-only header-workspace-settings linear-mode-only">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings"></svg>
+				<span class="header-workspace-settings-label visually-hidden">Open settings</span>
+			</button>
+			<!-- Each mode has its own Settings button. One shows at a time. -->
+			<button type="button" id="settings-btn" class="btn btn-quiet icon-only header-workspace-settings guided-mode-only" hidden>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings"></svg>
+				<span class="header-workspace-settings-label visually-hidden">Open settings</span>
+			</button>
+			<div class="menu-wrap header-tools">
+				<button type="button" id="tools-btn" class="btn btn-secondary header-tools-button" aria-haspopup="menu" aria-expanded="false" aria-controls="tools-menu">
+					<span class="header-tools-label">Tools<span class="header-tools-menu-word"> menu</span></span>
+					<svg class="menu-button-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronDown"></svg>
+					<svg class="header-tools-more" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="menu"></svg>
+				</button>
+				<!-- In a narrow window the header's own controls give way and the
+				     items marked menu-narrow stand in for them, the save actions
+				     (menu-tablet) first of all; menu-phone items stand in for the
+				     side column's log actions, and for the audit name and save
+				     status, on a phone. -->
+				<div id="tools-menu" class="menu" role="menu" aria-labelledby="tools-btn" hidden>
+					<button type="button" class="menu-item menu-narrow" role="menuitem" tabindex="-1" data-proxy="all-audits-btn">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="library"></svg>
+						<span class="menu-item-label">All audits</span>
+					</button>
+					<div class="menu-narrow menu-modes" role="group" aria-label="Audit mode">
+						<button type="button" class="menu-item" role="menuitemradio" aria-checked="true" tabindex="-1" data-mode="linear">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="listChecks"></svg>
+							<span class="menu-item-label">Linear</span>
+							<svg class="menu-item-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="check"></svg>
+						</button>
+						<button type="button" class="menu-item" role="menuitemradio" aria-checked="false" tabindex="-1" data-mode="guided">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="footprints"></svg>
+							<span class="menu-item-label">Guided</span>
+							<svg class="menu-item-tick" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="check"></svg>
+						</button>
+					</div>
+					<button type="button" class="menu-item menu-narrow menu-settings" role="menuitem" tabindex="-1" data-proxy="settings">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings"></svg>
+						<span class="menu-item-label">Settings</span>
+					</button>
+					<div class="menu-audit" role="group" aria-labelledby="tools-audit-label">
+						<div class="menu-group-label menu-phone" id="tools-audit-label">
+							<div data-proxy-label="audit-name"></div>
+							<div data-proxy-label="save-status"></div>
+						</div>
+						<button type="button" class="menu-item menu-narrow menu-tablet" role="menuitem" tabindex="-1" id="tools-backup-toggle" data-proxy="save-menu-wrap" aria-expanded="false" aria-controls="tools-backup-now tools-autosave">
+							<span class="menu-item-label" data-proxy-label="save-menu-label"></span>
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronDown"></svg>
+						</button>
+						<button type="button" class="menu-item menu-narrow menu-tablet" role="menuitem" tabindex="-1" data-proxy="backup-now-btn" id="tools-backup-now">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="download"></svg>
+							<span class="menu-item-label">Back up now</span>
+						</button>
+						<button type="button" class="menu-item menu-narrow menu-tablet" role="menuitem" tabindex="-1" data-proxy="autosave-btn" id="tools-autosave">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="folder"></svg>
+							<span class="menu-item-label" data-proxy-label="autosave-label">Auto-save to file</span>
+						</button>
+						<div class="menu-group-label menu-phone" data-proxy-label="save-backup-note"></div>
+					</div>
+					<div class="menu-sep" role="separator"></div>
+					<div class="menu-phone linear-mode-only" role="group" aria-labelledby="tools-log-label">
+						<div class="menu-group-label" id="tools-log-label">Log something</div>
+						<button type="button" class="menu-item" role="menuitem" tabindex="-1" data-proxy="add-evidence-btn">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="flag"></svg>
+							<span class="menu-item-label">A problem</span>
+						</button>
+						<button type="button" class="menu-item" role="menuitem" tabindex="-1" data-proxy="log-element-btn">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="element"></svg>
+							<span class="menu-item-label">An element</span>
+						</button>
+						<button type="button" class="menu-item" role="menuitem" tabindex="-1" data-proxy="log-people-content-btn">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="people"></svg>
+							<span class="menu-item-label">Something people can add</span>
+						</button>
+					</div>
+					<div class="menu-sep" role="separator"></div>
+					<button type="button" id="import-json-btn" class="menu-item header-tool-btn" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="fileImport"></svg>
+						<span class="menu-item-label header-tool-label">Open a file</span>
+					</button>
+					<button type="button" id="import-scanner-btn" class="menu-item header-tool-btn" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="fileImport"></svg>
+						<span class="menu-item-label header-tool-label">Import Scanner findings</span>
+					</button>
+					<button type="button" id="import-feedback-btn" class="menu-item header-tool-btn" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="fileImport"></svg>
+						<span class="menu-item-label header-tool-label">Import review feedback</span>
+					</button>
+					<button type="button" id="start-retest-btn" class="menu-item header-tool-btn" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="refresh"></svg>
+						<span class="menu-item-label header-tool-label">Start a retest</span>
+					</button>
+					<div class="menu-sep" role="separator"></div>
+					<button type="button" id="expand-all-btn" class="menu-item linear-mode-only" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="expandAll"></svg>
+						<span class="menu-item-label">Expand all sections</span>
+					</button>
+					<button type="button" id="collapse-all-btn" class="menu-item linear-mode-only" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="collapseAll"></svg>
+						<span class="menu-item-label">Collapse all sections</span>
+					</button>
+					<button type="button" id="live-wording-btn" class="menu-item linear-mode-only" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="clipboardCheck"></svg>
+						<span class="menu-item-label">Edit wording on this page</span>
+					</button>
+					<button type="button" id="setup-wizard-btn" class="menu-item" role="menuitem" tabindex="-1">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="settings"></svg>
+						<span class="menu-item-label">Report setup</span>
+					</button>
+					<div class="menu-sep" role="separator"></div>
+					<a href="whats-new/index.html" id="tools-release-notes" class="menu-item" role="menuitem" tabindex="-1" target="_blank" rel="noopener">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="history"></svg>
+						<span class="menu-item-label">Release <span class="new-tab-end">notes<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="external"></svg></span><span class="visually-hidden"> (opens in a new tab)</span></span>
+						<span class="menu-item-meta header-tools-version"></span>
+					</a>
+					<div class="menu-sep" role="separator"></div>
+					<button type="button" id="clear-all-btn" class="menu-item header-tool-btn" role="menuitem" tabindex="-1" aria-describedby="clear-all-desc">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="trash"></svg>
+						<span class="menu-item-label header-tool-label">Clear all data</span>
+					</button>
+				</div>
+				<!-- What the item does, read with its name rather than shown
+				     beside it. -->
+				<div class="header-tool-descs" hidden>
+					<span id="clear-all-desc" class="header-tool-desc">This will remove all audits, backups and AI data. Folder copies stay.</span>
+				</div>
+			</div>
+		</div>
+	</header>
+	<p id="save-backup-note" role="region" aria-label="Backup" hidden></p>
+	<div id="audit-tab-notice" class="session-message-region" role="status" aria-live="polite"></div>
+	<div id="update-notice" class="session-message-region" role="status" aria-live="polite"></div>
+	<div id="session-message-region" class="session-message-region" role="status" aria-live="polite"></div>
+	<!-- Removing something rebuilds the markup that held the message, so the
+	     announcement is made from a region that stands outside every rebuild. -->
+	<p id="app-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+	<!-- Knock-on changes speak from regions of their own, so they never replace
+	     the message that answers what the auditor just did. -->
+	<p id="criteria-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+	<p id="statement-announcer" class="visually-hidden" role="status" aria-live="polite"></p>
+
+	<!-- AUDITS PAGE: shown in place of the open audit, never beside it. -->
+	<!-- The header's h1 names this page, so the page itself opens on its
+	     controls rather than a second heading. -->
+	<main id="audits-page" class="audits-page" tabindex="-1" aria-labelledby="audit-name" hidden>
+		<div id="audits-page-reason" class="banner is-warning audits-page-reason" hidden><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="warning"></svg><span class="audits-page-reason-text"></span></div>
+		<div class="audits-page-head">
+			<div id="audits-page-search" class="form-group audits-page-search" hidden>
+				<label for="audits-search-input">Search audits</label>
+				<div class="audits-page-search-field">
+					<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="search"></svg>
+					<input type="search" id="audits-search-input" autocomplete="off" spellcheck="false" />
+				</div>
+			</div>
+			<button type="button" id="new-audit-btn" class="btn btn-primary">New audit</button>
+		</div>
+		<p id="audits-page-count" class="field-hint audits-page-count" role="status" aria-live="polite"></p>
+		<ul id="audits-page-list" class="audits-page-list" tabindex="-1"></ul>
+		<div id="audits-page-empty" class="audits-page-empty" hidden>
+			<p class="audits-page-empty-text"></p>
+			<button type="button" id="audits-search-clear" class="btn btn-secondary btn-sm">Clear search</button>
+		</div>
+		<!-- Filled by the page where the browser can keep copies in a folder. -->
+		<div id="audits-page-folder" class="audits-page-folder" hidden>
+			<div class="audits-page-folder-line"></div>
+			<p id="audits-folder-status" class="field-hint audits-page-folder-status" role="status" aria-live="polite"></p>
+		</div>
+		<p id="audits-page-storage" class="field-hint audits-page-storage" hidden></p>
+		<!-- Training and the tutorial are rarely needed, so they wait behind
+		     one disclosure under the folder line. It shows while either does. -->
+		<details id="audits-page-extras" class="audits-page-extras" hidden>
+			<summary id="audits-page-extras-label">Training and tutorial</summary>
+			<!-- Shown where the training module loaded. -->
+			<div id="audits-page-training" class="audits-page-training" hidden>
+				<button type="button" id="prepare-training-btn" class="btn btn-secondary btn-sm" aria-describedby="prepare-training-hint">Prepare audits for training</button>
+				<p id="prepare-training-hint" class="field-hint">Replace names and save a training file</p>
+			</div>
+			<div id="audits-page-tutorial" class="audits-page-tutorial" hidden>
+				<button type="button" class="btn btn-plain btn-sm" data-tutorial-act="start" aria-describedby="audits-page-tutorial-hint">Take the tutorial</button>
+				<p id="audits-page-tutorial-hint" class="field-hint">This opens a practice audit. Yours stays untouched.</p>
+			</div>
+		</details>
+	</main>
+
+	<!-- LINEAR MODE -->
+	<div class="page-wrapper" id="linear-mode-container">
+		<main id="main-content" tabindex="-1">
+			<!-- The landmark is the outer element and the tabpanel sits inside it,
+			     so nothing the tab shows falls outside the page's landmarks. -->
+			<div id="linear-panel" role="tabpanel" aria-labelledby="tab-linear">
+			<section id="post-import-triage" class="post-import-triage" aria-labelledby="post-import-triage-heading" hidden></section>
+			<form id="audit-form" novalidate>
+				<div id="first-visit" class="first-visit" hidden></div>
+				<div class="form-band" data-band="before-testing">
+					<div class="before-testing-head">
+						<h2 class="form-band-heading" id="band-before-testing">Before testing</h2>
+					</div>
+					<fieldset id="fs-details">
+						<legend>Project details</legend>
+						<div class="fieldset-content"></div>
+					</fieldset>
+					<fieldset id="fs-phase1">
+						<legend>Phase 1 – Automated findings</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p1-automated"></div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="form-band" data-band="testing">
+					<h2 class="form-band-heading" id="band-testing">Testing</h2>
+					<fieldset id="fs-phase2">
+						<legend>Phase 2 – Visual review</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p1-visual"></div>
+						</div>
+					</fieldset>
+					<fieldset id="fs-phase3">
+						<legend>Phase 3 – Interactive elements and keyboard</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p2-keyboard"></div>
+						</div>
+					</fieldset>
+					<fieldset id="fs-phase4">
+						<legend>Phase 4 – Adaptability and magnification</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p3-magnification"></div>
+						</div>
+					</fieldset>
+					<fieldset id="fs-phase5">
+						<legend>Phase 5 – Assistive technology (AT)</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p4-at"></div>
+						</div>
+					</fieldset>
+					<fieldset id="fs-phase6">
+						<legend>Phase 6 – Documents, media and compliance</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="p5-media"></div>
+							<hr />
+							<div class="form-section" data-section="p5-compliance"></div>
+						</div>
+					</fieldset>
+				</div>
+				<div class="form-band" data-band="report">
+					<h2 class="form-band-heading" id="band-report">Report</h2>
+					<fieldset id="fs-summary">
+						<legend>Phase 7 – Final report</legend>
+						<div class="fieldset-content is-collapsed">
+							<div class="form-section" data-section="summary"></div>
+						</div>
+					</fieldset>
+					<fieldset id="fs-statement">
+						<legend>Accessibility statement</legend>
+						<div class="fieldset-content is-collapsed">
+							<section class="statement-panel" aria-labelledby="statement-heading"></section>
+						</div>
+					</fieldset>
+				</div>
+			</form>
+			</div>
+		</main>
+		<aside id="tips-sidebar" aria-label="Sidebar tools">
+			<div class="sidebar-actions">
+				<div class="menu-wrap">
+					<button type="button" id="log-something-btn" class="btn btn-secondary btn-block" aria-haspopup="menu" aria-expanded="false" aria-controls="log-menu">
+						<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="flag"></svg>
+						Log something
+						<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronDown"></svg>
+					</button>
+					<div id="log-menu" class="menu" role="menu" aria-labelledby="log-something-btn" hidden>
+						<button type="button" id="add-evidence-btn" class="menu-item" role="menuitem" tabindex="-1" data-find-name="Log a problem">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="flag"></svg>
+							<span class="menu-item-label">A problem</span>
+						</button>
+						<button type="button" id="log-element-btn" class="menu-item" role="menuitem" tabindex="-1" data-find-name="Log an element">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="element"></svg>
+							<span class="menu-item-label">An element</span>
+						</button>
+						<button type="button" id="log-people-content-btn" class="menu-item" role="menuitem" tabindex="-1" data-find-name="Log something people can add">
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="people"></svg>
+							<span class="menu-item-label">Something people can add</span>
+						</button>
+					</div>
+				</div>
+				<button type="button" class="btn btn-secondary btn-block next-unanswered-btn" data-next-unanswered>
+					<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="unanswered"></svg>
+					Next unanswered check
+				</button>
+			</div>
+			<div class="sidebar-card" id="progress-card">
+				<h2 class="progress-heading">
+					<span class="progress-title">Progress</span>
+					<button type="button" class="progress-toggle" aria-expanded="false" aria-controls="progress-body" aria-describedby="task-list-progress">
+						Progress
+						<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronDown"></svg>
+					</button>
+				</h2>
+				<p id="task-list-progress" class="task-list-progress">0 of 0 sections completed</p>
+				<div class="progress-body" id="progress-body">
+					<button type="button" class="btn btn-secondary next-unanswered-btn" data-next-unanswered>
+						<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="unanswered"></svg>
+						Next unanswered check
+					</button>
+					<ol id="task-list" class="task-list"></ol>
+				</div>
+			</div>
+			<section class="sidebar-card coach-card" id="coach-card" tabindex="-1" hidden></section>
+		</aside>
+		<!-- On a phone the column gives way to this bar, so the first check starts under the header. -->
+		<section class="linear-foot-bar" aria-label="Progress">
+			<p class="linear-foot-count" id="linear-foot-count"></p>
+			<button type="button" class="btn btn-secondary next-unanswered-btn" data-next-unanswered>
+				<svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="unanswered"></svg>
+				Next unanswered
+			</button>
+		</section>
+	</div>
+
+	<!-- GUIDED MODE -->
+	<div class="guided-wrapper is-hidden" id="guided-mode-container" tabindex="-1">
+		<main id="guided-main">
+		<div id="guided-panel" role="tabpanel" aria-labelledby="tab-guided">
+		<div class="guided-card-area">
+			<div class="guided-card" id="guided-card" tabindex="-1" role="group" aria-label="Current guided audit step">
+				<!-- Content injected by JS -->
+			</div>
+			<div class="guided-nav-buttons">
+				<button type="button" id="guided-prev" class="btn btn-secondary" disabled><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronLeft"></svg><span class="guided-nav-text"><span class="guided-nav-label">Previous</span></span></button>
+				<span id="guided-step-counter" class="guided-step-counter"></span>
+				<button type="button" id="guided-next" class="btn btn-secondary"><span class="guided-nav-text"><span class="guided-nav-label">Next</span></span><svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon="chevronRight"></svg></button>
+			</div>
+			<details class="guided-stage-jump">
+				<summary class="btn btn-secondary guided-stage-jump-summary">Jump to another stage</summary>
+				<div class="guided-phase-nav" id="guided-phase-nav" role="group" aria-label="Guided stages"></div>
+			</details>
+		</div>
+		</div>
+		</main>
+	</div>
+
+	<footer class="app-footer">
+		<ul class="app-footer-links">
+			<li><a href="accessibility/index.html">Auditpad’s accessibility statement</a></li>
+			<li><a href="privacy/index.html">Privacy policy</a></li>
+			<li><a href="support/index.html">Support</a></li>
+		</ul>
+	</footer>
+
+	<!-- FINDING MODAL -->
+	<div id="finding-modal-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true">
+		<div class="modal sheet">
+			<form id="finding-form" novalidate></form>
+		</div>
+	</div>
+
+	<!-- ELEMENT MODAL -->
+	<div id="element-modal-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true">
+		<div class="modal sheet">
+			<form id="element-form" novalidate></form>
+		</div>
+	</div>
+
+	<!-- PEOPLE CONTENT MODAL -->
+	<div id="people-content-modal-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true">
+		<div class="modal">
+			<form id="people-content-form" novalidate></form>
+		</div>
+	</div>
+
+	<script src="workbench-report-kits.js"></script>
+	<script src="workbench-local-setup.js"></script>
+	<script src="question-bank.js"></script>
+	<script src="workbench-profile.js"></script>
+	<script src="report-prose.js"></script>
+	<script src="workbench-utils.js"></script>
+	<script src="workbench-key-formats.js"></script>
+	<script src="workbench-key-check.js"></script>
+	<script src="workbench-method.js"></script>
+	<script src="workbench-question-pack.js"></script>
+	<!-- Deferred module groups stay inert inside <template> until first use,
+	     while keeping their script tags in load order for packaging and file://.
+	     data-globals names the global each script sets, in script order, and
+	     data-needs the other groups those scripts are built on. -->
+	<template class="deferred-scripts" data-group="pack-editor" data-globals="WorkbenchPackEditor">
+		<script src="workbench-pack-editor.js"></script>
+	</template>
+	<script src="workbench-page-identity.js"></script>
+	<script src="workbench-evidence.js"></script>
+	<script src="workbench-sample-page-list.js"></script>
+	<script src="workbench-environment.js"></script>
+	<script src="report-structure.js"></script>
+	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="FettleKnownWords FettleReportDraft WorkbenchSetupSample WorkbenchReportSetup">
+		<script src="report-known-words.js"></script>
+		<script src="report-draft.js"></script>
+		<script src="workbench-setup-sample.js"></script>
+		<script src="workbench-report-setup.js"></script>
+	</template>
+	<script src="report-content-contract.js"></script>
+	<script src="report-readiness-contract.js"></script>
+	<script src="report-readiness.js"></script>
+	<script src="statement-data.js"></script>
+	<script src="statement-html.js"></script>
+	<script src="report-exports.js"></script>
+	<script src="workbench-exports-method.js"></script>
+	<script src="workbench-audit-schema.js"></script>
+	<script src="workbench-copy.js"></script>
+	<script src="workbench-report-version.js"></script>
+	<script src="keyboard-chords.js"></script>
+	<script src="workbench-keyboard.js"></script>
+	<script src="workbench-find.js"></script>
+	<script src="workbench-tips.js"></script>
+	<script src="workbench-settings-file.js"></script>
+	<script src="workbench-settings.js"></script>
+	<!-- Each module below registers its pages with the one above, so they load
+	     after it and before script.js, which opens the window. -->
+	<script src="workbench-settings-screen.js"></script>
+	<script src="workbench-settings-ai.js"></script>
+	<script src="workbench-pack-trust.js"></script>
+	<script src="workbench-team-ai.js"></script>
+	<script src="workbench-settings-reports.js"></script>
+	<script src="workbench-settings-statement.js"></script>
+	<script src="tutorial-engine.js"></script>
+	<script src="workbench-tutorial-sample.js"></script>
+	<script src="workbench-tutorial.js"></script>
+	<script src="workbench-storage.js"></script>
+	<script src="workbench-library.js"></script>
+	<script src="fettle-ai.js"></script>
+	<script src="ai-model-catalogue.js"></script>
+	<script src="picker-markup.js"></script>
+	<script src="segment-motion.js"></script>
+	<script src="workbench-open-file.js"></script>
+	<template class="deferred-scripts" data-group="ai-style" data-globals="FettleAiExemplars WorkbenchAiStyle">
+		<script src="ai-exemplars.js"></script>
+		<script src="workbench-ai-style.js"></script>
+	</template>
+	<script src="vendor/docx/pizzip.min.js"></script>
+	<script src="vendor/docx/docxtemplater.min.js"></script>
+	<script src="report-docx-writer.js"></script>
+	<script src="report-document.js"></script>
+	<script src="statement-document.js"></script>
+	<script src="report-template-data.js"></script>
+	<script src="report-template-check.js"></script>
+	<script src="workbench-template-store.js"></script>
+	<script src="workbench-template-ai.js"></script>
+	<script src="workbench-generate.js"></script>
+	<script src="workbench-team-bundle.js"></script>
+	<template class="deferred-scripts" data-group="team-pack" data-needs="pack-editor ai-style" data-globals="WorkbenchPackFolder WorkbenchPackExample WorkbenchWordComments WorkbenchFileKind FettlePackImport WorkbenchPackWizard WorkbenchSetupFile">
+		<script src="workbench-pack-folder.js"></script>
+		<script src="workbench-pack-example.js"></script>
+		<script src="workbench-word-comments.js"></script>
+		<script src="workbench-file-kind.js"></script>
+		<script src="workbench-pack-import.js"></script>
+		<script src="workbench-pack-wizard.js"></script>
+		<script src="workbench-setup-file.js"></script>
+	</template>
+	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupChoices">
+		<script src="workbench-setup-choices.js"></script>
+	</template>
+	<template class="deferred-scripts" data-group="team-pack" data-needs="pack-editor ai-style" data-globals="WorkbenchTeamPack">
+		<script src="workbench-team-pack.js"></script>
+	</template>
+	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupRecording WorkbenchReportSetupUi">
+		<script src="workbench-setup-recording.js"></script>
+		<script src="workbench-report-setup-ui.js"></script>
+	</template>
+	<script src="workbench-diff.js"></script>
+	<script src="workbench-redaction.js"></script>
+	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupAi">
+		<script src="workbench-setup-ai.js"></script>
+	</template>
+	<template class="deferred-scripts" data-group="training-prep" data-globals="WorkbenchTrainingPrep">
+		<script src="workbench-training-prep.js"></script>
+	</template>
+	<script src="wcag-exceptions.js"></script>
+	<template class="deferred-scripts" data-group="acr" data-globals="FettleAcr FettleOpenAcr">
+		<script src="report-acr.js"></script>
+		<script src="report-openacr.js"></script>
+	</template>
+	<script src="workbench-wcag-retrieval.js"></script>
+	<script src="workbench-coach.js"></script>
+	<!-- Optional per-organisation configuration, absent by default. To use it,
+	     put an organisation-config.js beside index.html that sets
+	     window.FettleProfileLayerDocuments (docs/PROFILES.md),
+	     window.FettleQuestionPackDocuments (docs/QUESTION_PACKS.md) and
+	     window.FettleAiStyleDocuments (AI writing style documents,
+	     docs/PROFILES.md) and window.FettleAiOrganisation (the
+	     organisation AI settings document, docs/IT_ALLOW_LISTING.md), then
+	     remove the comment markers from the line below. If the line is
+	     uncommented and the file is not there, the browser console logs one
+	     404 for it and the Workbench starts on its neutral defaults.
+	     A report format is not read from this file: the modules that offer
+	     formats read window.FettleReportKitDocuments as they load, above
+	     this line. Set it in a file of its own, loaded by its own script tag
+	     before workbench-report-kits.js (docs/PROFILES.md). -->
+	<!-- <script src="organisation-config.js"></script> -->
+	<!-- Optional local AI configuration for development, absent by default. To
+	     use it, put a local/ai-config.js that sets window.FettleAiConfig to
+	     { baseUrl, apiKey, keyOrigin, model }, then remove the comment markers from the
+	     line below. local/ is ignored by git, and a commented include never
+	     ships in a package or on the site. -->
+	<!-- <script src="local/ai-config.js"></script> -->
+	<script src="script.js"></script>
+</body>
+</html>

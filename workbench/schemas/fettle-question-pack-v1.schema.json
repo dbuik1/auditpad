@@ -1,0 +1,316 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "urn:fettle:schema:question-pack:1",
+	"title": "Auditpad question pack document",
+	"description": "One question-customisation layer composed over the shared question bank. Layers compose organisation, then audit, most specific last, and at most one document per layer. A pack reshapes the question set through whole operations – add, remove, reword – and is validated whole: an invalid document is refused loudly at load, never partially applied. Packs never edit the bank itself, cannot claim normative authority for their own checks, and every coverage gap a removal opens is surfaced by the statement's not-assessed machinery.",
+	"type": "object",
+	"required": [
+		"schema",
+		"schemaVersion",
+		"layer",
+		"id",
+		"version",
+		"operations"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"schema": {
+			"const": "fettle-question-pack"
+		},
+		"schemaVersion": {
+			"const": 1
+		},
+		"layer": {
+			"enum": [
+				"organisation",
+				"audit"
+			]
+		},
+		"id": {
+			"type": "string",
+			"minLength": 1
+		},
+		"version": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"description": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Optional provenance metadata: who authored the pack and which published source its checks come from. No operation reads it."
+		},
+		"operations": {
+			"type": "array",
+			"minItems": 1,
+			"items": {
+				"oneOf": [
+					{
+						"type": "object",
+						"required": [
+							"op",
+							"questionId"
+						],
+						"additionalProperties": false,
+						"properties": {
+							"op": {
+								"const": "remove"
+							},
+							"questionId": {
+								"type": "string",
+								"minLength": 1
+							}
+						}
+					},
+					{
+						"type": "object",
+						"required": [
+							"op",
+							"questionId"
+						],
+						"additionalProperties": false,
+						"anyOf": [
+							{
+								"required": [
+									"text"
+								]
+							},
+							{
+								"required": [
+									"tip"
+								]
+							},
+							{
+								"required": [
+									"heading"
+								]
+							},
+							{
+								"required": [
+									"shortName"
+								]
+							},
+							{
+								"required": [
+									"passText"
+								]
+							}
+						],
+						"properties": {
+							"op": {
+								"const": "reword"
+							},
+							"questionId": {
+								"type": "string",
+								"minLength": 1
+							},
+							"text": {
+								"type": "string",
+								"minLength": 1,
+								"pattern": "^[^<>]*$"
+							},
+							"tip": {
+								"type": "string",
+								"minLength": 1,
+								"pattern": "^[^<>]*$"
+							},
+							"heading": {
+								"type": "string",
+								"minLength": 1,
+								"pattern": "^[^<>]*$"
+							},
+							"shortName": {
+								"type": "string",
+								"minLength": 1,
+								"maxLength": 60,
+								"pattern": "^[^<>\\s]+( [^<>\\s]+){0,7}$",
+								"description": "Optional. A few words naming the check where the full question is too long to read, such as a button that saves to it: at most eight words on one line, separated by single spaces. A check without one takes a name derived from its question."
+							},
+							"passText": {
+								"type": "string",
+								"minLength": 1,
+								"pattern": "^[^<>]*$",
+								"description": "Optional. Example wording inserted when the check passes."
+							}
+						}
+					},
+					{
+						"type": "object",
+						"required": [
+							"op",
+							"section",
+							"question"
+						],
+						"additionalProperties": false,
+						"properties": {
+							"op": {
+								"const": "add"
+							},
+							"section": {
+								"type": "string",
+								"minLength": 1
+							},
+							"after": {
+								"type": "string",
+								"minLength": 1
+							},
+							"question": {
+								"type": "object",
+								"required": [
+									"id",
+									"text",
+									"failOn"
+								],
+								"additionalProperties": false,
+								"properties": {
+									"id": {
+										"type": "string",
+										"oneOf": [
+											{
+												"pattern": "^qx-[a-z0-9]+(-[a-z0-9]+)+$"
+											},
+											{
+												"pattern": "^q-p[1-5]-[a-z0-9]+(-[a-z0-9]+)*$"
+											}
+										],
+										"description": "A pack’s own check is namespaced qx-<organisation>-<name>. A check the shared bank once carried keeps its original q-p<n>-<name> id, so answers already stored against it still bind; composition refuses the addition if the bank still holds the id."
+									},
+									"text": {
+										"type": "string",
+										"minLength": 1,
+										"pattern": "^[^<>]*$"
+									},
+									"tip": {
+										"type": "string",
+										"minLength": 1,
+										"pattern": "^[^<>]*$"
+									},
+									"heading": {
+										"type": "string",
+										"minLength": 1,
+										"pattern": "^[^<>]*$"
+									},
+									"shortName": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 60,
+										"pattern": "^[^<>\\s]+( [^<>\\s]+){0,7}$",
+										"description": "Optional. A few words naming the check where the full question is too long to read, such as a button that saves to it: at most eight words on one line, separated by single spaces. A check without one takes a name derived from its question."
+									},
+									"failOn": {
+										"enum": [
+											"yes",
+											"no"
+										]
+									},
+									"isNaAllowed": {
+										"type": "boolean"
+									},
+									"allowImage": {
+										"type": "boolean"
+									},
+									"screenshotRequired": {
+										"type": "boolean"
+									},
+									"criteria": {
+										"type": "array",
+										"minItems": 1,
+										"items": {
+											"type": "string",
+											"pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+										}
+									},
+									"passText": {
+										"type": "string",
+										"minLength": 1
+									},
+									"category": {
+										"enum": [
+											"organisation-policy",
+											"usability-guidance",
+											"workflow-preference"
+										]
+									},
+									"reportPrompt": {
+										"type": "string",
+										"minLength": 1
+									},
+									"allowBrowserImpact": {
+										"type": "boolean"
+									},
+									"needsBrowserConsistencyCheck": {
+										"type": "boolean"
+									},
+									"relevantElements": {
+										"type": "array",
+										"minItems": 1,
+										"items": {
+											"type": "string",
+											"minLength": 1
+										}
+									},
+									"structuredDetails": {
+										"type": "array",
+										"minItems": 1,
+										"items": {
+											"type": "object",
+											"required": [
+												"id",
+												"text"
+											],
+											"additionalProperties": false,
+											"properties": {
+												"id": {
+													"type": "string",
+													"minLength": 1
+												},
+												"text": {
+													"type": "string",
+													"minLength": 1,
+													"pattern": "^[^<>]*$"
+												}
+											}
+										}
+									},
+									"conditionalInput": {
+										"type": "object",
+										"required": [
+											"id",
+											"label",
+											"type",
+											"options"
+										],
+										"additionalProperties": false,
+										"properties": {
+											"id": {
+												"type": "string",
+												"minLength": 1
+											},
+											"label": {
+												"type": "string",
+												"minLength": 1,
+												"pattern": "^[^<>]*$"
+											},
+											"type": {
+												"enum": [
+													"datalist"
+												]
+											},
+											"options": {
+												"type": "array",
+												"minItems": 1,
+												"items": {
+													"type": "string",
+													"minLength": 1
+												}
+											}
+										}
+									}
+								}
+							}
+						}
+					}
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" width="200" height="300">
+	<rect width="200" height="300" fill="#f5cd5b"/>
+	<circle cx="100" cy="140" r="66" fill="#d4472f"/>
+	<path d="M0 150h200v150H0z" fill="#2f8573"/>
+	<path d="M0 190q50-22 100 0t100 0v110H0z" fill="#14463b"/>
+	<path d="M0 244q50-22 100 0t100 0v56H0z" fill="#24405e"/>
+	<path d="M40 232v-34" stroke="#f7f1df" stroke-width="4"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(40 212) rotate(-40) scale(0.6)"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(40 212) rotate(50) scale(0.6)"/><path d="M100 232v-34" stroke="#f7f1df" stroke-width="4"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(100 212) rotate(-40) scale(0.6)"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(100 212) rotate(50) scale(0.6)"/><path d="M160 232v-34" stroke="#f7f1df" stroke-width="4"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(160 212) rotate(-40) scale(0.6)"/><path d="M0 0c-16-10-20-30-12-46 16 6 22 26 12 46z" fill="#f7f1df" transform="translate(160 212) rotate(50) scale(0.6)"/>
+</svg>

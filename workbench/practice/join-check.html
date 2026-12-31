@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title>Check your details – Join the library – Fennick Libraries</title>
+	<link rel="icon" href="icon.svg" type="image/svg+xml">
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to main content</a>
+	<header>
+		<div class="practice-banner">
+			<p>Practice site for the Auditpad tutorial – it has accessibility errors on purpose. <a href="../index.html">Back to Auditpad</a></p>
+		</div>
+		<div class="masthead">
+			<a class="site-name" href="index.html">
+				<svg class="site-mark" viewBox="0 0 34 36" width="34" height="36" aria-hidden="true" focusable="false">
+					<rect class="mark-a" x="1" y="4" width="8" height="32"/>
+					<rect class="mark-b" x="11" y="0" width="8" height="36"/>
+					<rect class="mark-c" x="21" y="6" width="8" height="30" transform="rotate(-9 29 36)"/>
+				</svg>
+				Fennick Libraries
+			</a>
+			<nav class="site-nav" aria-label="Main">
+				<ul>
+					<li><a href="index.html">Home</a></li>
+					<li><a href="events.html">Events</a></li>
+					<li><a href="search.html">Search the catalogue</a></li>
+					<li><a href="join.html" aria-current="page">Join the library</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main" tabindex="-1">
+		<div class="page-head">
+			<div class="wrap">
+				<p class="step">Step 2 of 3</p>
+				<h1>Check your details</h1>
+			</div>
+		</div>
+
+		<div class="wrap">
+			<dl class="summary-list">
+				<div class="summary-row">
+					<dt>Full name</dt>
+					<dd data-detail="fullName">Not given</dd>
+				</div>
+				<div class="summary-row">
+					<dt>Email address</dt>
+					<dd data-detail="email">Not given</dd>
+				</div>
+				<div class="summary-row">
+					<dt>Year of birth</dt>
+					<dd data-detail="birthYear">Not given</dd>
+				</div>
+				<div class="summary-row">
+					<dt>Postcode</dt>
+					<dd data-detail="postcode">Not given</dd>
+				</div>
+				<div class="summary-row">
+					<dt>Home branch</dt>
+					<dd data-detail="branch">Not given</dd>
+				</div>
+			</dl>
+			<div class="change-link" id="change-details">Change your details</div>
+
+			<form action="join-done.html" method="get">
+				<button class="button" type="submit" aria-label="Submit application">Create library card</button>
+			</form>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap">
+			<p>Fennick Libraries, Central Library, 12 Mill Lane, Fennick</p>
+			<p>Email <a href="mailto:hello@fennick-libraries.example">hello@fennick-libraries.example</a> or call 01632 960 214.</p>
+		</div>
+	</footer>
+	<script src="site.js"></script>
+</body>
+</html>

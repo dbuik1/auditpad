@@ -1,0 +1,67 @@
+/* The selected edge moves independently of the label, radio and focus ring.
+   The fill stays under the text, including the inverted failure colours. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+	html:not([data-reading-motion='reduce']) .is-gliding {
+		position: relative;
+	}
+	html:not([data-reading-motion='reduce']) .is-gliding:where([aria-selected='true'], :has(input:checked))::after {
+		content: '';
+		position: absolute;
+		pointer-events: none;
+		inset: -1px;
+		border: 2px solid var(--text);
+		border-radius: inherit;
+		transform-origin: left;
+		animation: segment-glide var(--dur-3) var(--ease-out);
+	}
+	html:not([data-reading-motion='reduce']) .is-gliding[aria-selected='true']::after {
+		border-color: var(--signature);
+		border-bottom-width: 3px;
+	}
+	html:not([data-reading-motion='reduce']) .view-tab.is-gliding[aria-selected='true']::after {
+		bottom: -3px;
+		border-width: 1px 1px 3px;
+		border-color: var(--border-control) var(--border-control) var(--signature);
+	}
+	html:not([data-reading-motion='reduce']) :is(.mode-tab, .view-tab).is-gliding[aria-selected='true'],
+	html:not([data-reading-motion='reduce']) :is(.answer-option, .palette-option).is-gliding:has(input:checked) {
+		border-color: transparent;
+	}
+	html:not([data-reading-motion='reduce']) .mode-tab.is-gliding[aria-selected='true']:not(:focus-visible),
+	html:not([data-reading-motion='reduce']) :is(.answer-option, .palette-option).is-gliding:has(input:checked) {
+		box-shadow: none;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:not([data-reading-motion='reduce']) :is(details.is-appearing > :not(summary), .is-appearing:not(details)) {
+		animation: touch-appear var(--dur-2) var(--ease-out);
+	}
+	/* A new finding waits for the dialog above it to fade. */
+	html:not([data-reading-motion='reduce']) .is-arriving {
+		animation: touch-arrive var(--dur-3) var(--ease-out) var(--dur-2) backwards;
+	}
+	html:not([data-reading-motion='reduce']) .is-confirming {
+		animation: touch-confirm var(--dur-3) var(--ease-out);
+	}
+	html:not([data-reading-motion='reduce']) .is-filling {
+		transform-origin: left;
+		animation: touch-fill var(--dur-3) var(--ease-out);
+	}
+}
+
+@keyframes touch-appear {
+	from { opacity: 0.25; }
+}
+@keyframes touch-arrive {
+	from { transform: translateX(-4px); opacity: 0.35; }
+}
+@keyframes touch-confirm {
+	from { transform: scale(0.65); opacity: 0.4; }
+}
+@keyframes touch-fill {
+	from { transform: scaleX(var(--fill-from)); }
+}
+@keyframes segment-glide {
+	from { transform: translateX(var(--segment-offset)) scaleX(var(--segment-ratio)); }
+}

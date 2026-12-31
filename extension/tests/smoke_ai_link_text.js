@@ -390,7 +390,7 @@ function normaliseRule(rule) {
 			ScannerAiScanner.providerPreferencesFor({ baseUrl: OPENROUTER, zeroDataRetention: false }) === null);
 		check('a host that merely ends in the same letters is another service',
 			// Assembled at runtime: a literal ending in the real service's name
-			// is a registrable domain the neutral-content scan refuses.
+			// is a domain someone could register.
 			ScannerAiScanner.providerPreferencesFor({ baseUrl: 'https://' + ['not', 'openrouter.ai'].join('') + '/api/v1' }) === null
 			&& ScannerAiScanner.providerPreferencesFor({ baseUrl: 'https://openrouter.ai.example.test/v1' }) === null);
 		check('a subdomain of the service is the service',

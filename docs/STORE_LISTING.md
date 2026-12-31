@@ -312,7 +312,12 @@ because an auditor's site could be any site – it cannot be known in
 advance. That access is used for scanning, screenshots, the manual test
 tools and the on-page walkthrough, only on tabs where you ask the
 Scanner to act or while Record and scan pages as I browse is on, and for
-the requests described under What leaves your computer. Visit as a
+the requests described under What leaves your computer.
+When it starts, the Scanner also removes any highlights an earlier run
+left in open tabs. While its side panel is open, it checks whether a tab
+whose address looks like a PDF really holds one. It keeps and sends no
+page content from either.
+Visit as a
 first-time visitor clears the data the page and its frames can reach for
 the sites it names, after you confirm them. It never clears an address where
 the Workbench keeps audits. Cookies set for a whole domain
@@ -330,6 +335,12 @@ to these pages.
 
 None. There is nothing to share or sell,
 because no data reaches the developer.
+
+**Limited use**
+
+Auditpad Scanner's use of information it receives through Chrome follows
+the Chrome Web Store User Data Policy, including the Limited Use
+requirements.
 
 **Changes**
 
@@ -375,6 +386,12 @@ length limit.
 > checks suggested" with guidance – in the guided walkthrough, under
 > "Manual checks the scan suggested" on the check each belongs to – and
 > your decisions carry over to the next scan.
+>
+> Turn on Record and scan pages as I browse, and the Scanner collects
+> the address and title of each page you visit and scans it, until you
+> stop. You then choose which pages to keep. The list is kept on your
+> computer. If you turn on AI assistance, its features can send page
+> titles and paths to the AI service you set up.
 >
 > A guided walkthrough sits beside the live page for the manual testing
 > automation cannot do – keyboard order, focus visibility, reflow at
@@ -431,8 +448,8 @@ what the permission is used for – reviewers reject vague answers such as
 
 | Field in the dashboard | Justification text |
 | --- | --- |
-| `host_permissions` (`<all_urls>`) | Auditors test whichever site they have been engaged to audit, so the sites cannot be listed in advance. The Scanner needs to read and analyse the page in the tab the auditor is testing, draw highlight overlays on it, and capture screenshots of it. It acts on a tab only when the auditor starts a scan, a capture, a manual-test tool or the guided walkthrough – from the side panel, the on-page walkthrough card or a keyboard shortcut – or while the auditor has turned on Record and scan pages as I browse. The same access lets it hand an audit to the Workbench tab the auditor has open, read the audited site's robots.txt and sitemap, or a sitemap address the auditor types, when the auditor asks for sample suggestions, fetch the publisher's key file when the auditor loads a signed Auditpad pack and, only when the auditor has set up optional AI assistance with their own service and key, send that service the inputs of the features the auditor has turned on and fetch an image file for the image reading the auditor has separately consented to. |
-| `scripting` | The accessibility engine and the Scanner's page logic are injected into the tab under test on demand, rather than being declared as always-on content scripts, so that no code runs on a page until the auditor asks for a scan, a manual-test tool, a screenshot overlay, the on-page walkthrough card or a hand-off to the Workbench tab, or turns on Record and scan pages as I browse, which scans each page as the auditor reaches it. The first-time visitor tool uses it to clear cookies, storage and saved files in the page and its frames, only for the sites it names and the auditor confirms. |
+| `host_permissions` (`<all_urls>`) | Auditors test whichever site they are engaged to audit, so sites can't be listed in advance. The Scanner reads and analyses the page in the tab under test, draws highlights on it and takes screenshots of it. It does this when the auditor starts a scan, capture, manual test tool or walkthrough, or turns on Record and scan pages as I browse. When it starts, it also removes any highlights an earlier run left in open tabs; it reads nothing from them. The same access lets it hand an audit to the auditor's open Workbench tab, read a site's robots.txt and sitemap when asked for sample suggestions, and fetch a publisher's key file for a signed Auditpad pack. If the auditor sets up optional AI assistance with their own service and key, it sends that service what the chosen features need, and fetches an image file for image reading, which has its own consent. |
+| `scripting` | The accessibility engine and the Scanner's page logic are injected into the tab under test on demand, not declared as always-on content scripts. That happens when the auditor asks for a scan, a manual test tool, a screenshot, the on-page walkthrough card or a hand-off to the Workbench tab, or turns on Record and scan pages as I browse. Two small scripts run without that. When the Scanner starts, one removes highlights an earlier run left in open tabs. While the side panel is open, the other checks whether a tab whose address looks like a PDF really holds one, because a PDF can't be scanned. Neither keeps or sends page content. The first-time visitor tool clears cookies, storage and saved files, only for the sites it names and the auditor confirms. |
 | `tabs` | The Scanner reads the active tab's address to record which page each finding belongs to, to match pages against the audit's sample, and to tell the auditor when the current tab cannot be scanned. While the auditor has Record and scan pages as I browse turned on, it reads the address and title of each page they visit to offer it for the sample. It also opens, updates and restores tabs when running a scan across several sample pages or scoring pages suggested from a sitemap, and when testing reflow at a narrow window width, and opens the tutorial's practice page and the Workbench when the auditor asks. |
 | `storage` | Holds the audit session on the auditor's own machine: the sample, findings, screenshots, manual-check answers, notes and panel settings, so an audit survives closing the browser. It also holds an imported question pack, signed Auditpad pack or AI writing style, the optional AI settings, the AI key for the browser session (or on the device, if the auditor asks for it to be remembered), the number of images read in the audit and, unless the auditor turns it off, feedback on AI results. |
 | `unlimitedStorage` | Evidence screenshots are stored with the audit. A full audit's captures exceed the default extension storage quota, and losing evidence mid-audit would mean retesting pages. |
@@ -441,45 +458,28 @@ what the permission is used for – reviewers reject vague answers such as
 
 ### Data-usage disclosures (Privacy practices tab)
 
-Nothing reaches the developer, but optional AI assistance sends page
-content off the machine to the AI service the auditor sets up, so the
-answers are not all "no". The truthful answers are:
+The store asks what the extension handles, and handling data only on the
+user's own computer counts. Nothing reaches the developer. Tick these
+four:
 
-- website content – **tick it**. When the auditor turns AI assistance on
-  and uses a feature, the Scanner sends excerpts of the page under test
-  (markup, text, headings, link wording, form labels, table text, alt
-  text) to the auditor's own AI service, and the image reading, with its
-  own consent, sends a copy of one image a request. Without AI
-  assistance, page content is analysed in the browser and the resulting
-  evidence is stored locally;
-- personally identifiable information – not collected. The Scanner does
-  not seek it out; any that happens to sit in page text the auditor
-  sends with an AI feature is covered by the website-content answer;
-- authentication information – not collected. The auditor's AI key is
-  their own credential for their own service: it is held locally and
-  sent only to that service, as its credential. This is the one answer
-  to revisit if a reviewer reads the key as collected authentication
-  information; ticking it would also be truthful;
-- health, financial, personal communications, location – not collected;
-- web history – not collected. The Scanner records the addresses of
-  pages the auditor adds to their own audit, or visits while Record and
-  scan pages as I browse is on, and holds them locally. AI features send
-  page titles and paths without the site's address, never a list of
-  addresses the auditor visited;
-- user activity – not collected. The tab-stop recorder notes where
-  keyboard focus lands on the page under test, not what the auditor
-  types, and keeps it locally unless the auditor sends flagged stops for
-  an AI second opinion.
+- **website content** – the Scanner reads the page under test and keeps
+  findings and screenshots from it. With AI assistance on, it sends
+  excerpts of the page (markup, text, headings, link wording, form
+  labels, table text, alt text) to the auditor's own AI service. Image
+  reading has its own consent and sends a copy of one image a request;
+- **web history** – Record and scan pages as I browse keeps the address
+  and title of each page visited, and AI features can send page titles
+  and paths;
+- **authentication information** – the auditor's AI key is a credential.
+  The Scanner holds it and sends it only to the service the auditor set;
+- **user activity** – the tab-stop recorder notes where keyboard focus
+  lands on the page under test, and flagged stops can go to the AI
+  service. It doesn't keep what is typed.
 
-Why tick website content when the service is the auditor's own: the
-Chrome Web Store asks what data the item handles and transmits, and its
-policy offers no exception for a destination the user chooses. The
-extension's own code sends page content off the machine, a reviewer
-reading the code sees that, and an undeclared transfer is a policy
-violation, while a declared one costs nothing here because the privacy
-policy already describes it. The answer stays truthful either way:
-nothing is sold, nothing reaches the developer, and nothing is sent
-unless the auditor turns it on.
+Leave the rest unticked: personally identifiable information, health,
+financial and payment information, personal communications and location.
+The Scanner doesn't seek out any of them. If page text sent with an AI
+feature happens to hold some, website content covers it.
 
 Then tick the three certifications: data is not sold, is not used for
 purposes unrelated to the item's single purpose, and is not used to
@@ -489,7 +489,7 @@ determine creditworthiness or for lending.
 
 ## 4. Submission checklist
 
-The store already holds an unlisted item for the Scanner, so each release
+The store already holds an item for the Scanner, so each release
 goes to the store as an update to that item: a new package on the Package tab, any
 changed listing copy and screenshots, and a fresh review. The steps for a
 first publication are kept at the end of this section for the case where
@@ -555,6 +555,7 @@ page.
       A permission the last accepted version did not have needs its own
       justification, and Chrome disables the extension for existing users
       until each accepts the new warning – avoid one in a routine update.
+- [ ] **Distribution** tab: set visibility to **Public**.
 - [ ] Confirm the privacy-policy URL, the Support URL and the Homepage URL
       are unchanged and still reachable without a login.
 - [ ] Submit for review. The version already published stays live, and
@@ -572,10 +573,8 @@ page.
 
 ### First publication (reference)
 
-Publishing as **Unlisted** means the item is reviewed as normal and is
-reachable by direct link, but does not appear in search or browse. It
-still needs the full listing, the privacy policy and the permission
-justifications.
+A new item needs the full listing, the privacy policy and the permission
+justifications before it can be reviewed.
 
 #### In the dashboard
 
@@ -594,7 +593,7 @@ justifications.
 - [ ] Complete the Privacy practices tab: single-purpose statement,
       permission justifications, remote-code answer, data-usage
       disclosures, certifications.
-- [ ] Set visibility to **Unlisted**.
+- [ ] Set visibility to **Public**.
 - [ ] Submit for review, then wait. Review commonly takes a few days and
       can take longer for an extension requesting broad host access.
 

@@ -396,8 +396,7 @@ async function run() {
 	}
 	{
 		// The ends-with trap host is assembled at runtime: any literal ending
-		// in the real service's name is a registrable domain the neutral-content
-		// scan rightly refuses to let into the tree.
+		// in the real service's name is a domain someone could register.
 		const body = await bodyFor({ serviceBaseUrl: 'https://' + ['not', 'openrouter.ai'].join('') + '/api/v1' });
 		check('a host that merely ends in the same letters is another service',
 			body.provider === undefined, JSON.stringify(body.provider));

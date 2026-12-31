@@ -676,15 +676,13 @@ def main():
     assert_ok(any(all(value in item["text"] for value in contact_values[:3]) and "Morgan Bell" not in item["text"] for item in all_items),
               "the contact line names the first contact on its own")
     assert_ok(contact_line_targets == ["mailto:alex.fairweather@example.test"], f"the contact line's email address is a mailto link ({contact_line_targets!r})")
-    for retired in ("please contact", "e.g., large print", "for comparative purposes", "picked up the following", "processed through"):
-        assert_ok(retired not in report_text and retired not in text, f"the report no longer prints the retired wording {retired!r}")
     assert_ok(AUTOMATED_PROSE['intro'].format(target="site", tools=join_words(["WAVE WebAIM Evaluation Tool", "axe DevTools", "Siteimprove"])) in text,
               "automated intro names selected tools in report order")
     assert_ok("https://wave.webaim.org/" in external_targets and "https://chromewebstore.google.com/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd" in external_targets, "automated tool names are external links")
     assert_ok(SCOPE_INTRO['withoutAddress'].format(title="Generator smoke", target="application") in app_text and "evaluation of the Generator smoke website" not in app_text and "at this address:" not in app_text, "application reports without an address name the tested application in a complete sentence")
     assert_ok(SCOPE_INTRO['withAddress'].format(title="Generator smoke", target="application") + " https://example.test" in web_app_text, "web application reports use application wording and append the URL when supplied")
     assert_ok(AUTOMATED_PROSE['intro'].split('{tools}', 1)[0].format(target="application") in app_text, "application reports use application wording in the automated section")
-    assert_ok("Video on Axe DevTools Automated Testing" not in text and "[[AUTOMATED]]" not in text, "template-only automated placeholder text is removed")
+    assert_ok("[[AUTOMATED]]" not in text, "template-only automated placeholder text is removed")
     assert_ok("No automated findings were recorded" not in text, "selected no-error tools do not produce a blanket no-errors sentence")
     assert_ok(tool_lead_at(text, "WAVE WebAIM Evaluation Tool") < tool_lead_at(text, "axe DevTools") < tool_lead_at(text, "Siteimprove"), "automated tools render tool-led in selected-tool order")
     assert_ok(sum("A custom filter did not expose a role or selected state." in item['text'] for item in automated_items if not item['figure_number']) == 1, "multi-page duplicate finding appears once outside its figure captions")

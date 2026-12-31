@@ -18,7 +18,7 @@ report.docx
 /local/
 
 # The classifier bake-off's gold set, response cache and frozen bands
-# (tools/classifier-bakeoff.js) hold real audit content. Covered by /local/
+# (tools/classifier-bakeoff.js) can hold private content. Covered by /local/
 # already; named so the protection survives any narrowing of that rule.
 /local/classifier/
 

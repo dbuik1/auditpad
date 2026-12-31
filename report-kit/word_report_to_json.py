@@ -192,8 +192,7 @@ def extract_project_details(paragraphs, filename_stem):
     }
 
 
-# The alternative-format paragraph as current reports print it ("in another
-# format") and as older reports printed it ("in an alternative format").
+# The wordings of the alternative-format paragraph that are read.
 ALTERNATIVE_FORMAT_KEYS = ("another format", "alternative format")
 
 
@@ -207,7 +206,7 @@ def parse_contacts(line):
     if not line:
         return contacts
     body = re.sub(r"^.*?\bcontact\s+", "", line, flags=re.I)
-    # Contacts are joined with a spaced en dash; older reports used a slash.
+    # Contacts can be joined with a spaced en dash or a spaced slash.
     for chunk in re.split(r"\s+[/–]\s+|;\s*", body):
         chunk = chunk.strip().rstrip(".")
         if not chunk:
@@ -225,14 +224,10 @@ def parse_contacts(line):
     return contacts
 
 
-# The browser sentences a report prints beside its project summary: the
-# current openings first, then the openings older reports used, which
-# existing documents still carry.
+# Openings of the browser sentences a report prints beside its project summary.
 BROWSER_SENTENCE_KEYS = (
     "Testing was carried out in",
     "Each finding records whether it happened in every browser tested",
-    "The site was tested on a PC",
-    "We test on",
 )
 
 

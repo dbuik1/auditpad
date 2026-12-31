@@ -2,19 +2,11 @@
 //
 // Run: node tests/js/smoke_converted_report_import.js   (requires jsdom)
 //
-// This replaces smoke_legacy_fixture_import.js, which drove the same
-// behaviours from a 9.6 MB legacy export. Two things made that fixture
-// worth retiring: it carried a real audit's content into a public repository,
-// and 99% of its bytes were twenty base64 screenshots that proved nothing the
-// twentieth did not already prove.
-//
 // The behaviour under test is that `importAuditData` strips the converter's
 // bulky `sourceReport` payload before anything reaches browser storage, while
 // the app-facing references derived from it survive. Proving that needs a
 // payload genuinely too large for storage - so the fixture on disk stays small
 // and synthetic, and the smoke inflates it to a realistic size at run time.
-// The repository carries no personal data; the assertion still faces a payload
-// larger than the quota it must not exceed.
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 
 const fs = require('fs');

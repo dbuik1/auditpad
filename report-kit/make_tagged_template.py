@@ -228,18 +228,6 @@ def _tag_document(document):
             set_text(paragraph, 'Android ({{ android_device }})')
             changed.append('android_device')
 
-    instruction = next(
-        (
-            paragraph
-            for paragraph in document.paragraphs
-            if paragraph.text.strip().startswith('If the site is an application change website')
-        ),
-        None,
-    )
-    if instruction is not None:
-        instruction._element.getparent().remove(instruction._element)
-        changed.append('removed top instruction')
-
     in_automated_section = False
     automated_placeholders = []
     for paragraph in document.paragraphs:

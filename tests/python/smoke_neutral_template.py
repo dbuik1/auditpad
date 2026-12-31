@@ -77,10 +77,6 @@ def title_bottom_colour(document):
     return ''
 
 
-def document_text(document):
-    return '\n'.join(paragraph.text for paragraph in document.paragraphs).casefold()
-
-
 def relationship_host(target):
     without_scheme = target.split('://', 1)[-1]
     return without_scheme.split('/', 1)[0].split('@')[-1].split(':')[0].casefold()
@@ -160,10 +156,6 @@ def main():
         assert_ok(style_colour(master_document, 'Title') == FETTLE_BLUE, 'neutral master Title style uses Auditpad blue')
         assert_ok(style_colour(master_document, 'Heading 1') == FETTLE_BLUE, 'neutral master Heading 1 style uses Auditpad blue')
         assert_ok(title_bottom_colour(master_document) == FETTLE_YELLOW, 'neutral master title rule uses Auditpad yellow')
-        neutral_text = document_text(master_document)
-        assert_ok('university' not in neutral_text, 'neutral master removes university-specific workflow text')
-        assert_ok('software centre' not in neutral_text, 'neutral master removes managed-desktop workflow text')
-        assert_ok('worldwide usage levels survey' not in neutral_text, 'neutral master replaces the inherited external-survey sentence')
         assert_ok(
             not any(
                 paragraph.text.strip() in {'', ':'}

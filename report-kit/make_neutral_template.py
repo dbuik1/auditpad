@@ -67,9 +67,6 @@ REMOVED_RELATIONSHIP_TYPES = {
 }
 RAW_URL_RE = re.compile(r'(?i)\b(?:https?://|www\.)\S+')
 EMAIL_RE = re.compile(r'(?i)\b[^\s@]+@[^\s@]+\.[^\s@]+\b')
-PROFILE_WORKFLOW_RE = re.compile(
-    r'(?i)\b(?:university|public access pc|software centre)\b'
-)
 
 
 def _set_paragraph_text(paragraph, text, *, colour=None):
@@ -130,34 +127,6 @@ def _remove_external_hyperlinks(document):
             paragraph._element.getparent().remove(paragraph._element)
             removed_paragraphs += 1
     return removed, removed_paragraphs
-
-
-def _neutralise_visible_content(document):
-    changed = 0
-    for paragraph in document.paragraphs:
-        text = paragraph.text.strip()
-        lower_text = text.casefold()
-        replacement = None
-        if lower_text.startswith('the following is a summary of accessibility testing'):
-            replacement = (
-                'This report sets out the accessibility evaluation of the website '
-                'or application at [web address].'
-            )
-        elif lower_text.startswith('a recent worldwide usage levels survey'):
-            replacement = (
-                'Test the browsers and assistive technologies agreed for the audit, '
-                'and record their versions and configurations.'
-            )
-        elif lower_text.startswith('read&write software supports'):
-            replacement = (
-                'Read&Write supports spelling and grammar checking, word prediction, '
-                'text to speech and screen masking. If it is included in the agreed '
-                'test scope, test the configured version on the available device.'
-            )
-        if replacement is not None:
-            _set_paragraph_text(paragraph, replacement)
-            changed += 1
-    return changed
 
 
 def _remove_empty_list_placeholders(document):
@@ -228,7 +197,6 @@ def _remove_comment_markup(document):
 
 def _neutralise_document(document):
     removed_hyperlinks, removed_paragraphs = _remove_external_hyperlinks(document)
-    neutralised_paragraphs = _neutralise_visible_content(document)
     removed_list_placeholders = _remove_empty_list_placeholders(document)
     removed_comment_markup = _remove_comment_markup(document)
     _apply_fettle_identity(document)
@@ -242,7 +210,6 @@ def _neutralise_document(document):
         'external_hyperlinks': removed_hyperlinks,
         'hyperlink_only_paragraphs': removed_paragraphs,
         'comment_markup': removed_comment_markup,
-        'visible_paragraphs': neutralised_paragraphs,
         'list_placeholders': removed_list_placeholders,
     }
 
@@ -370,8 +337,8 @@ def visible_text_fragments(path):
 
 def _assert_no_contact_or_url_text(path):
     for part_name, text in visible_text_fragments(path):
-        if RAW_URL_RE.search(text) or EMAIL_RE.search(text) or PROFILE_WORKFLOW_RE.search(text):
-            raise ValueError(f'Neutral template still contains contact, URL or profile-specific workflow text in {part_name}')
+        if RAW_URL_RE.search(text) or EMAIL_RE.search(text):
+            raise ValueError(f'Neutral template still contains contact or URL text in {part_name}')
 
 
 def generate_neutral_template(input_path, output_path=DEFAULT_OUTPUT):
@@ -424,9 +391,8 @@ def main(argv=None):
     print(
         f'Neutral master written to {Path(output_path).resolve()}; '
         f'removed {changes["external_hyperlinks"]} external hyperlinks and '
-        f'{changes["hyperlink_only_paragraphs"]} hyperlink-only paragraphs; '
-        f'neutralised {changes["visible_paragraphs"]} visible paragraphs and '
-        f'removed {changes["list_placeholders"]} empty list placeholders'
+        f'{changes["hyperlink_only_paragraphs"]} hyperlink-only paragraphs, and '
+        f'{changes["list_placeholders"]} empty list placeholders'
     )
     return 0
 

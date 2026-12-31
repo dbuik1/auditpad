@@ -34,6 +34,3 @@ available for source control.
 | `dist/` | Keep generated packages outside staging. |
 | `local/` | Keep private inputs outside staging and repository scans. |
 | `vendor/pyodide/` | Keep any old downloaded runtime outside staging. This directory holds no audit evidence. |
-
-The [neutral-content smoke](../tests/js/smoke_neutral_content.js)
-checks repository text for identifying contact details and hostnames.

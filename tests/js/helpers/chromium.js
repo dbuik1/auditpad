@@ -52,8 +52,7 @@ function playwrightBrowsersDir() {
 }
 
 // Every Chromium binary Playwright has installed on Linux or Windows,
-// newest build first. A macOS build sits inside an application bundle,
-// which the neutral-content scan reads as a host name, so a Mac names
+// newest build first. macOS builds aren't looked for, so a Mac names
 // its browser with A11Y_SMOKE_BROWSER, as it does for any other.
 function playwrightChromiums() {
 	const dir = playwrightBrowsersDir();

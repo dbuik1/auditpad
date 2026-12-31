@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Focused checks for the composed report master.
 
-The master is composed from scratch by ``report-kit/make_master.py`` rather
-than derived from any organisation's report document. These checks pin the
+``report-kit/make_master.py`` composes the master. These checks pin the
 three things that composition owns: it is deterministic and reproduces the
 tracked file, it leaves none of python-docx's own package residue behind, and
 it carries the anchors the tagger and the template validator match on.
@@ -48,15 +47,6 @@ TAGGED_SENTENCES = (
     'This report sets out the accessibility evaluation of the {{ audit_target_label }} at this address: {{r project_url }}',
     'For questions about this report, contact {{ contact_line }}',
     'Automated testing findings',
-)
-# Fragments of organisation wording the tagged template must not carry,
-# short enough that the organisation leak scan's own list stays the only
-# full copy.
-RETIRED_TAGGED_FRAGMENTS = (
-    'request this document in an alternative format',
-    'summary of accessibility testing',
-    'to ask any questions',
-    'Testing Accessibility Findings',
 )
 REQUIRED_HEADING_2 = (
     'Document control',
@@ -185,26 +175,12 @@ try:
               any(text.startswith(prefix) for text in texts))
     check('the master carries the alternative-format request paragraph',
           any(text.lower().startswith('alternative formats of this report') for text in texts))
-    # The placeholders are written neutrally so the tracked master carries
-    # no adopting organisation's own wording.
-    for retired in ('Your name', 'Your department', 'Month Year'):
-        check(f'the master no longer carries the placeholder: {retired}', retired not in texts)
-    for retired_prefix in ('The following is a summary of accessibility testing',
-                           'The site was tested on a PC',
-                           'To request this document in an alternative format',
-                           'For more information on this report'):
-        check(f'the master no longer carries a paragraph starting: {retired_prefix}',
-              not any(text.startswith(retired_prefix) for text in texts))
 
     # The tagger rewrites the master's placeholders into the sentences every
-    # generated report prints, so the tagged template must carry the neutral
-    # wording too, not reintroduce an organisation's.
+    # generated report prints.
     tagged_texts = [paragraph.text.strip() for paragraph in Document(DEFAULT_OUTPUT.parent / 'report_template_tagged.docx').paragraphs]
     for sentence in TAGGED_SENTENCES:
         check(f'the tagged template carries the sentence: {sentence}', sentence in tagged_texts)
-    for retired_fragment in RETIRED_TAGGED_FRAGMENTS:
-        check(f'the tagged template no longer carries: {retired_fragment}',
-              not any(retired_fragment.casefold() in text.casefold() for text in tagged_texts))
 
     heading_1 = [text for style, text, _ in entries if style == 'Heading 1']
     check('there is exactly one Heading 1', len(heading_1) == 1, str(heading_1))

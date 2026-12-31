@@ -494,10 +494,9 @@ protection is exactly the strength of the passphrase and nothing else.
 The command refuses a passphrase shorter than 20 characters; the one
 `--new-passphrase` prints is 25 random characters, about 125 bits of
 randomness. Never use a word or name a person could guess from the
-organisation. Rotate it when someone leaves. Treat the
-wording inside as confidential-ish, not secret: the gate keeps it out of
-casual view and out of search indexes, and that is the whole of its
-claim.
+organisation. Rotate it when someone leaves. The gate
+keeps the wording inside out of casual view and search indexes. Don't rely
+on it for secrets.
 
 The gate page refuses a blob that states a weaker key derivation than
 the command writes – anything but PBKDF2 with SHA-256, or fewer than

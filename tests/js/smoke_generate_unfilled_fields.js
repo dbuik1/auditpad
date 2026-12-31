@@ -22,7 +22,7 @@ const { engineWindow } = require('./helpers/word-engine');
 const templates = require('./helpers/invented-templates');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const COPY = WorkbenchGenerate.COPY;
 const audit = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'sample-interface-audit.json'), 'utf8'));
 

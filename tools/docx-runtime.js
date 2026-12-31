@@ -46,7 +46,7 @@ function loadLibraries() {
 }
 
 function loadWriter() {
-	return require(path.join(ROOT, 'report-docx-writer.js'));
+	return require(path.join(ROOT, 'app', 'report-docx-writer.js'));
 }
 
 module.exports = { loadLibraries, loadWriter };

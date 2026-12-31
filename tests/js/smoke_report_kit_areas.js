@@ -11,7 +11,7 @@ const path = require('path');
 const { ROOT, bootWorkbench: bootFromIndex } = require('./helpers/boot-workbench.js');
 const { INVENTED_KIT_ID, INVENTED_UNMAPPED_QID, inventedReportKitDocument, supplyInventedReportKit } = require('./helpers/invented-report-kit.js');
 
-const api = require(path.join(ROOT, 'report-content-contract.js'));
+const api = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'report-kit', 'report-kits.json'), 'utf8'));
 const invented = inventedReportKitDocument();
 const kits = { kits: registry.kits.map(kit => ({ id: kit.id })).concat({ id: INVENTED_KIT_ID }) };

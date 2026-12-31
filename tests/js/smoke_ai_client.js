@@ -23,7 +23,7 @@ const { startMockAi } = require('./helpers/openai-mock');
 const { stripJsComments } = require('./helpers/source-text');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 
 const KEY = 'sk-not-a-real-key-0000';
 const MODEL = 'test-model';
@@ -284,7 +284,7 @@ function completion(content, usage) {
 	check('a client with no address, key or model reports no configuration and calls nothing',
 		result.ok === false && result.code === 'no-config' && reached === 0);
 
-	const source = fs.readFileSync(path.join(ROOT, 'fettle-ai.js'), 'utf8');
+	const source = fs.readFileSync(path.join(ROOT, 'app', 'fettle-ai.js'), 'utf8');
 	const withoutComments = stripJsComments(source);
 	check('the module builds in no service address of its own', !/https?:\/\//.test(withoutComments));
 

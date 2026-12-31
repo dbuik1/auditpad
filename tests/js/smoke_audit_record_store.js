@@ -23,7 +23,7 @@ process.on('uncaughtException', error => {
 });
 
 const path = require('path');
-const WorkbenchStorage = require(path.join(__dirname, '..', '..', 'workbench-storage.js'));
+const WorkbenchStorage = require(path.join(__dirname, '..', '..', 'app', 'workbench-storage.js'));
 
 let failures = 0;
 function check(condition, message) {

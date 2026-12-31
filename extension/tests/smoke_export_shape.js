@@ -1047,7 +1047,7 @@ check('a tab-stop edit exports the original stops, removal flags and start witho
 	&& tabRecord.stops[0].order === 1 && tabRecord.stops[0].removed === true
 	&& tabRecord.stops[1].selector === '#search' && tabRecord.stops[1].removed === false
 	&& !('undo' in tabRecord) && !ScannerExport.validateScannerExport(tabExport).length);
-const importedTab = require('../../workbench-evidence.js').mergeScannerRunLedger({}, tabExport, { [tabRecord.pageId]: 'workbench-page-1' });
+const importedTab = require('../../app/workbench-evidence.js').mergeScannerRunLedger({}, tabExport, { [tabRecord.pageId]: 'workbench-page-1' });
 const storedTab = importedTab.run.exports[0].tabStopRecordings[0];
 check('Workbench keeps tab stops and their removal status with the imported Scanner run',
 	importedTab.ok && storedTab.workbenchPageId === 'workbench-page-1'

@@ -60,7 +60,7 @@ const path = require('path');
 const REPO = path.join(__dirname, '..');
 const Lib = require(path.join(__dirname, 'classifier-lib.js'));
 const Images = require(path.join(__dirname, 'alt-vision-images.js'));
-const FettleAi = require(path.join(REPO, 'fettle-ai.js'));
+const FettleAi = require(path.join(REPO, 'app', 'fettle-ai.js'));
 const ScannerAiScanner = require(path.join(REPO, 'extension', 'shared', 'ai-scanner.js'));
 const ScannerAiPageContext = require(path.join(REPO, 'extension', 'shared', 'ai-page-context.js'));
 

@@ -38,7 +38,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const STYLE = path.join(__dirname, '..', 'style.css');
+const STYLE = path.join(__dirname, '..', 'app', 'style.css');
 const BEGIN = '/* BEGIN GENERATED READING COPY: node tools/make_reading_layout.js writes this from the width queries above it; edit those. */';
 const END = '/* END GENERATED READING COPY */';
 const GENERATED = /\n[ \t]*\/\* BEGIN GENERATED READING COPY[\s\S]*?\/\* END GENERATED READING COPY \*\//g;

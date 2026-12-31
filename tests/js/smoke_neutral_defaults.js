@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '../..');
 const trackedFiles = (...pathspecs) => execFileSync('git', ['ls-files', '-z', '--', ...pathspecs],
 	{ cwd: root, encoding: 'utf8' }).split('\0').filter(Boolean);
 const files = trackedFiles(
-	':(top,glob)*.js', 'index.html', 'accessibility/', 'ai/', 'pages/', 'privacy/', 'support/',
+	':(top,glob)*.js', 'app/', 'index.html', 'accessibility/', 'ai/', 'pages/', 'privacy/', 'support/',
 	'whats-new/', 'extension/background/', 'extension/content/', 'extension/shared/',
 	'extension/sidepanel/', 'extension/whats-new/', 'extension/manifest.json', 'schemas/',
 	'report-kit/', 'docs/profiles/', 'docs/question-packs/', 'extension/tutorial/', 'practice/',
@@ -21,8 +21,8 @@ const sector = /\b(?:universit(?:y|ies)|students?|courses?|campus(?:es)?|lecture
 const educationAddress = /\b[a-z0-9-]+\\?\.ac\\?\.[a-z]{2,}\b/i;
 const exceptions = {
 	// These words recognise user input or strip source-template identifiers.
-	'report-draft.js': [/\buniversity college school\b/g],
-	'workbench-redaction.js': [/\bUniversity\|College\|Academy\|School\b/g, /'school', 'college', 'university'/g, /'academy'/g, /'admissions'/g],
+	'app/report-draft.js': [/\buniversity college school\b/g],
+	'app/workbench-redaction.js': [/\bUniversity\|College\|Academy\|School\b/g, /'school', 'college', 'university'/g, /'academy'/g, /'admissions'/g],
 	'extension/shared/input-purpose.js': [/\|student\|/g],
 	'report-kit/make_neutral_template.py': [/\(\?:university\|public access pc\|software centre\)/g],
 };

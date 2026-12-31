@@ -14,8 +14,8 @@ const path = require('path');
 const { VirtualConsole } = require('jsdom');
 const { bootWorkbench, ROOT, section, whenWorkbenchBooted } = require('./helpers/boot-workbench');
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
-const Tutorial = require(path.join(ROOT, 'workbench-tutorial.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const Tutorial = require(path.join(ROOT, 'app', 'workbench-tutorial.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

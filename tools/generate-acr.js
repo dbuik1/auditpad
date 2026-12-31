@@ -18,7 +18,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const runtime = require('./docx-runtime.js');
-const acrModule = require(path.join(ROOT, 'report-acr.js'));
+const acrModule = require(path.join(ROOT, 'app', 'report-acr.js'));
 const { version: REPORT_KIT_VERSION } = require(path.join(ROOT, 'report-kit', 'report-kit-version.json'));
 
 const COPY = acrModule.COPY;

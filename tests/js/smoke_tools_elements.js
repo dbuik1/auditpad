@@ -11,23 +11,23 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const { orderedIn } = require('./helpers/ordering.js');
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const workbenchCopy = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const auditSchema = fs.readFileSync(path.join(ROOT, 'workbench-audit-schema.js'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-method.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-environment.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-exports.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-document.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const workbenchCopy = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const auditSchema = fs.readFileSync(path.join(ROOT, 'app', 'workbench-audit-schema.js'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-method.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-environment.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-exports.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-document.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -178,7 +178,7 @@ formatIds.forEach(id => {
 });
 // The Word report's label is drawn only where the page can write Word files,
 // so read it from the module that owns it.
-const generateSource = fs.readFileSync(path.join(ROOT, 'workbench-generate.js'), 'utf8');
+const generateSource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-generate.js'), 'utf8');
 const generateLabel = generateSource.match(/menuLabel:\s*'([^']*)'/);
 assert(!!generateLabel && wordCount(generateLabel[1]) <= 6, 'the Generate Word report label stays as short as a button label');
 // The auto-save label is swapped at runtime, so the description must not sit

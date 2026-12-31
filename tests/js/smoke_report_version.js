@@ -14,7 +14,7 @@
 process.on('uncaughtException', error => { console.error('UNCAUGHT:', (error && error.stack) || error); process.exit(2); });
 
 const path = require('path');
-const V = require(path.join(__dirname, '..', '..', 'workbench-report-version.js'));
+const V = require(path.join(__dirname, '..', '..', 'app', 'workbench-report-version.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -141,7 +141,7 @@ checkRun('a version typed by hand wins over the parts and Final, and the next co
 
 // A saved audit read back, as a reload, another audit or an audit file does.
 {
-	const Schema = require(path.join(__dirname, '..', '..', 'workbench-audit-schema.js'));
+	const Schema = require(path.join(__dirname, '..', '..', 'app', 'workbench-audit-schema.js'));
 	const reopened = details => Schema.read(JSON.parse(JSON.stringify(Schema.create({ projectDetails: details, checklist: {}, samplePages: [], findings: [] })))).auditData.projectDetails;
 	const FORMATS = [
 		['the date style', V.formatFromStyle('date')], ['the number style', V.formatFromStyle('number')], ['the draft style', V.formatFromStyle('draft')],

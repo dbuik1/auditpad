@@ -6,7 +6,7 @@ const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { REPORT_COPY } = require('../../report-document.js');
+const { REPORT_COPY } = require('../../app/report-document.js');
 const { PizZip, DOMParser } = require('../../tools/docx-runtime.js').loadLibraries();
 
 const root = path.resolve(__dirname, '../..');

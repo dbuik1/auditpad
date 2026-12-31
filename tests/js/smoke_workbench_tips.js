@@ -9,7 +9,7 @@
 // Run: node tests/js/smoke_workbench_tips.js
 'use strict';
 
-const WorkbenchTips = require('../../workbench-tips.js');
+const WorkbenchTips = require('../../app/workbench-tips.js');
 
 let failures = 0;
 function check(cond, msg, detail) {

@@ -50,8 +50,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const runtime = require('./docx-runtime.js');
-const auditSchema = require('../workbench-audit-schema.js');
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
+const auditSchema = require('../app/workbench-audit-schema.js');
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 const kitLoader = require('./report-kit-loader.js');
 const { version: REPORT_KIT_VERSION } = require(path.join(ROOT, 'report-kit', 'report-kit-version.json'));
 
@@ -268,7 +268,7 @@ function main(argv) {
 		throw problem;
 	}
 
-	const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
+	const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
 	const checkTemplate = () => templateCheck.check(templateBytes, {
 		libraries,
 		fettleFieldNames: templateCheck.reportFieldNames(loadedKit.kit.layout),

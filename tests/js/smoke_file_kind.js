@@ -13,11 +13,11 @@ const { ROOT, engineView, libraries, memoryStorage, parts, setupDocument } = req
 const path = require('path');
 const { webcrypto } = require('crypto');
 
-const FileKind = require(path.join(ROOT, 'workbench-file-kind.js'));
-const SetupFile = require(path.join(ROOT, 'workbench-setup-file.js'));
-const SettingsFile = require(path.join(ROOT, 'workbench-settings-file.js'));
-const Keyboard = require(path.join(ROOT, 'workbench-keyboard.js'));
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
+const FileKind = require(path.join(ROOT, 'app', 'workbench-file-kind.js'));
+const SetupFile = require(path.join(ROOT, 'app', 'workbench-setup-file.js'));
+const SettingsFile = require(path.join(ROOT, 'app', 'workbench-settings-file.js'));
+const Keyboard = require(path.join(ROOT, 'app', 'workbench-keyboard.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
 
 let failures = 0;
 function check(label, condition, detail) {

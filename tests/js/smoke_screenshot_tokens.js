@@ -19,7 +19,7 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', (e && e.stack)
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

@@ -46,7 +46,7 @@ inventory to the Workbench for reporting.
   engine version; extensions in different browsers never talk directly.
 - **AI assistance.** Keep finding data structured. AI-drafted content
   carries provenance in the audit data. The shared client is
-  `shared/fettle-ai.js`, a byte-identical mirror of the root `fettle-ai.js`;
+  `shared/fettle-ai.js`, a byte-identical mirror of `app/fettle-ai.js`;
   its `AI_FEATURES` manifest is the ceiling on what any feature may send, and
   the panel's Settings group renders it. The Scanner takes its own
   configuration under the `aiConfig` storage key – the address, the model,
@@ -613,14 +613,14 @@ inventory to the Workbench for reporting.
   table beside the reflow scan's. `extension/tests/smoke_text_resize_browser.js`
   drives apply, measure and restore on `tests/fixtures/text-resize.html`.
 - **Byte-identical mirrors**: the modules listed in `SHARED_MODULES` in
-  `tools/sync-mirrors.js` mirror the root files exactly under `shared/`, as
+  `tools/sync-mirrors.js` mirror the files in `app/` exactly under `shared/`, as
   `vendor/wcag-sources.js` mirrors the root snapshot. Read that list
   rather than any enumerated copy of it; among them are the question bank,
   the question pack composition, the tutorial's chapter walk, the report
   prose, the AI client, its model catalogue and writing style with the
   built-in example texts, the shared picker markup, the Testing coach pass
   with its exceptions list and WCAG sources retrieval, and the signed-pack
-  verifier. `node tools/sync-mirrors.js` copies each root file over its
+  verifier. `node tools/sync-mirrors.js` copies each `app/` file over its
   mirror, and `node tools/sync-mirrors.js --check` names any mirror that
   differs; `extension/tests/smoke_question_bank_sync.js` and the
   cross-product contract smoke read the same list and fail on drift.
@@ -767,7 +767,7 @@ inventory to the Workbench for reporting.
   several pages uses the mirrored Workbench page list reader on demand.
 - **Reading settings in the panel.** `panelSettings.readingSettings` holds
   the font, text size (100% to 400%), spacing and Reduce motion, normalised
-  by `shared/reading-settings.js`, a byte-identical mirror of the root
+  by `shared/reading-settings.js`, a byte-identical mirror of the `app/`
   module. `sidepanel/boot.js` applies them before first paint as
   `data-reading-*` attributes on the root element, with the module loaded as
   the script after it. Media queries measure rem at the browser's own text

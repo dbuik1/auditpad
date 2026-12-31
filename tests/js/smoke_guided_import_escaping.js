@@ -19,7 +19,7 @@ const path = require('path');
 const { bootWorkbench, ROOT } = require('./helpers/boot-workbench');
 const { functionSource } = require('./helpers/source-text.js');
 
-const SCRIPT = path.join(ROOT, 'script.js');
+const SCRIPT = path.join(ROOT, 'app', 'script.js');
 
 let failures = 0;
 function check(condition, message) {

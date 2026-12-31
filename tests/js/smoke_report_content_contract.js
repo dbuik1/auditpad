@@ -4,13 +4,13 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const canonical = JSON.parse(fs.readFileSync(path.join(ROOT, 'report-kit', 'report-content-contract.json'), 'utf8'));
-const api = require(path.join(ROOT, 'report-content-contract.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const api = require(path.join(ROOT, 'app', 'report-content-contract.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const { orderedIn } = require('./helpers/ordering.js');
-const scriptSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const scriptSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 // The report composer builds the Word report, the HTML export and the
 // Workbench previews, so the field orders and report prose are read there.
-const composerSource = fs.readFileSync(path.join(ROOT, 'report-document.js'), 'utf8');
+const composerSource = fs.readFileSync(path.join(ROOT, 'app', 'report-document.js'), 'utf8');
 const indexSource = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 let failures = 0;
@@ -59,7 +59,7 @@ check(indexSource.indexOf('report-content-contract.js') > -1 && orderedIn(indexS
 // helper reads out of index.html, so the load order is proved once, on the
 // list a boot actually evaluates, rather than on each smoke's own text.
 const { workbenchScriptSources } = require('./helpers/boot-workbench.js');
-check(orderedIn(workbenchScriptSources(), 'report-content-contract.js', 'script.js'), 'a Workbench boot loads the report contract before its renderer');
+check(orderedIn(workbenchScriptSources(), 'app/report-content-contract.js', 'app/script.js'), 'a Workbench boot loads the report contract before its renderer');
 
 const mappedIds = canonical.manual.areas.flatMap(area => area.questionIds);
 const knownIds = allQuestionIds();
@@ -105,7 +105,7 @@ check(kitRegistry.kits.every(kit => api.contracts[kit.id].schemaVersion === kit.
 check(api.contractForKit('twelve-area') === api.contract && api.contractForKit('') === api.contract && api.contractForKit('nowhere') === api.contract,
 	'an unknown or missing format id resolves to the default contract');
 check(api.reportKitErrors.length === 0, 'with nothing supplied, no report kit document is refused');
-const contractSource = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8');
+const contractSource = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8');
 check((contractSource.match(/String\.raw`/g) || []).length === 1 && !('classicRawJson' in api) && !('validateReportContentContractV1' in api),
 	'the contract module embeds the shipped contract alone');
 
@@ -113,7 +113,7 @@ check((contractSource.match(/String\.raw`/g) || []).length === 1 && !('classicRa
 // FettleReportKitDocuments global, validated against the shipped contract.
 const { INVENTED_KIT_ID, inventedReportKitDocument } = require('./helpers/invented-report-kit.js');
 function loadWithDocuments(documents) {
-	const modulePath = require.resolve(path.join(ROOT, 'report-content-contract.js'));
+	const modulePath = require.resolve(path.join(ROOT, 'app', 'report-content-contract.js'));
 	const saved = require.cache[modulePath];
 	delete require.cache[modulePath];
 	globalThis.FettleReportKitDocuments = documents;

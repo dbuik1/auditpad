@@ -6,7 +6,7 @@ const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const report = require('../../report-document.js');
+const report = require('../../app/report-document.js');
 const runtime = require('../../tools/docx-runtime.js');
 
 const root = path.resolve(__dirname, '../..');

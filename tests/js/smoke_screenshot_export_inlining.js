@@ -19,7 +19,7 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
 const { workbenchScriptSources } = require('./helpers/boot-workbench');
 const { watchAppModals } = require('./helpers/app-modals.js');
@@ -378,7 +378,7 @@ function autosaveHandle(state) {
 	// The module has to await what those builders return. The statement path
 	// proves it at run time: an unawaited promise carries no statementData, so
 	// the refusal notice would fire instead of the download.
-	const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+	const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 	const { engineWindow } = require('./helpers/word-engine');
 	const notices = [];
 	const engineView = engineWindow();
@@ -393,7 +393,7 @@ function autosaveHandle(state) {
 	// The report's builder is called from the generate dialog – to count the
 	// parts still to complete and to generate – so its call
 	// site is pinned in the source with the statement's.
-	const generateSource = fs.readFileSync(path.join(ROOT, 'workbench-generate.js'), 'utf8');
+	const generateSource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-generate.js'), 'utf8');
 	const builderCalls = [...generateSource.matchAll(/(await\s+)?options\.buildDocument\(\)/g)];
 	check('every builder call in the module is awaited',
 		builderCalls.length === 3 && builderCalls.every(match => !!match[1]),

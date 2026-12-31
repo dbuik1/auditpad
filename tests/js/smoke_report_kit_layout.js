@@ -38,12 +38,12 @@ const vm = require('vm');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const content = require(path.join(ROOT, 'report-content-contract.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
-const writer = require(path.join(ROOT, 'report-docx-writer.js'));
+const content = require(path.join(ROOT, 'app', 'report-content-contract.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const writer = require(path.join(ROOT, 'app', 'report-docx-writer.js'));
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
 const kitLoader = require(path.join(ROOT, 'tools', 'report-kit-loader.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const { engineWindow } = require('./helpers/word-engine');
 const { inventedReportKitDocument } = require('./helpers/invented-report-kit');
 
@@ -300,7 +300,7 @@ check('it is listed between the areas whose headings sit either side of it',
 // reportModel takes a format by id from those supplied when the contract
 // module loads, so both modules load afresh with this format supplied.
 function reportDocumentSupplied(documents) {
-	const modulePaths = ['report-content-contract.js', 'report-document.js'].map(name => require.resolve(path.join(ROOT, name)));
+	const modulePaths = ['report-content-contract.js', 'report-document.js'].map(name => require.resolve(path.join(ROOT, 'app', name)));
 	const saved = modulePaths.map(modulePath => require.cache[modulePath]);
 	modulePaths.forEach(modulePath => { delete require.cache[modulePath]; });
 	globalThis.FettleReportKitDocuments = documents;
@@ -428,7 +428,7 @@ try {
 	// ---- the Workbench ----
 
 	console.log('The Workbench');
-	const SEED = fs.readFileSync(path.join(ROOT, 'workbench-report-kits.js'), 'utf8');
+	const SEED = fs.readFileSync(path.join(ROOT, 'app', 'workbench-report-kits.js'), 'utf8');
 	function seeded(stored, preset) {
 		const sandbox = { sessionStorage: { getItem: key => (key === 'fettleReportKitDocuments' ? stored : null) } };
 		if (preset !== undefined) sandbox.FettleReportKitDocuments = preset;

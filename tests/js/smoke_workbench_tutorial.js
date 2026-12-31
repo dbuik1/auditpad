@@ -15,10 +15,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchTutorial = require(path.join(ROOT, 'workbench-tutorial.js'));
-const TutorialEngine = require(path.join(ROOT, 'tutorial-engine.js'));
+const WorkbenchTutorial = require(path.join(ROOT, 'app', 'workbench-tutorial.js'));
+const TutorialEngine = require(path.join(ROOT, 'app', 'tutorial-engine.js'));
 const ScannerTutorial = require(path.join(ROOT, 'extension', 'shared', 'tutorial.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -46,8 +46,8 @@ check('every action step carries the label of the control it offers',
 
 // ---- Every target is a control some source emits ----
 
-const SOURCES = new Map(['index.html', 'script.js', 'workbench-generate.js']
-	.map(file => [file, fs.readFileSync(path.join(ROOT, file), 'utf8')]));
+const SOURCES = new Map([['index.html', 'index.html'], ['script.js', 'app/script.js'], ['workbench-generate.js', 'app/workbench-generate.js']]
+	.map(([owner, file]) => [owner, fs.readFileSync(path.join(ROOT, file), 'utf8')]));
 
 // A selector's parts: '#fs-phase2 .add-finding-btn' is an id the page carries
 // and a class a renderer emits. Markup is matched on the attribute that
@@ -193,7 +193,7 @@ check('the Word statement step has no stand-in, so it is passed over where the W
 check('the output steps name the buttons by their visible labels',
 	statementStep('statement-page').instruction.includes(WorkbenchCopy.statement.downloadPage)
 	&& statementStep('statement-html').instruction.includes(WorkbenchCopy.statement.copyHtml)
-	&& statementStep('statement-word').instruction.includes(require(path.join(ROOT, 'workbench-generate.js')).COPY.statementActionLabel));
+	&& statementStep('statement-word').instruction.includes(require(path.join(ROOT, 'app', 'workbench-generate.js')).COPY.statementActionLabel));
 check('the answer step names the Could not test answer by its own label',
 	COPY.chapters.answer.steps['answer-meanings'].instruction.includes(WorkbenchCopy.notTested.answerLabel));
 check('no chapter runs past seven steps',
@@ -203,13 +203,13 @@ check('no chapter runs past seven steps',
 // ---- One engine, two products ----
 
 check('the Workbench tutorial is built on the shared engine, not a copy of it',
-	fs.readFileSync(path.join(ROOT, 'workbench-tutorial.js'), 'utf8').includes("require('./tutorial-engine.js')")
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-tutorial.js'), 'utf8').includes("require('./tutorial-engine.js')")
 	&& typeof TutorialEngine.create === 'function');
 check('the Scanner tutorial is built on the same engine',
 	fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'tutorial.js'), 'utf8').includes("require('./tutorial-engine.js')")
 	&& ScannerTutorial.CHAPTERS.length > 0);
 check('the engine mirror the Scanner loads is byte-identical to the root file',
-	fs.readFileSync(path.join(ROOT, 'tutorial-engine.js'), 'utf8')
+	fs.readFileSync(path.join(ROOT, 'app', 'tutorial-engine.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'tutorial-engine.js'), 'utf8'));
 
 const walk = WorkbenchTutorial.walk;
@@ -287,7 +287,7 @@ check('a reload later in the first chapter restarts it too', (() => {
 })());
 check('nothing running means nothing to restart', WorkbenchTutorial.restartedPosition(null) === null);
 
-const scriptSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const scriptSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 check('the application hands the tutorial its page and nothing more',
 	/WorkbenchTutorial\.init\(/.test(scriptSource));
 

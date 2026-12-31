@@ -27,9 +27,9 @@ process.on('uncaughtException', error => {
 
 const path = require('path');
 const { ROOT, bootWorkbench, whenWorkbenchBooted } = require('./helpers/boot-workbench');
-const WorkbenchAuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
-const AI_COPY = require(path.join(ROOT, 'workbench-copy.js')).ai;
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const WorkbenchAuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
+const AI_COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).ai;
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 
 const KEY = 'sk-not-a-real-key-0000';
 const HOST = 'ai.example.test';
@@ -101,7 +101,7 @@ const feedbackRecord = FettleAi.feedbackRecord({
 
 const fs = require('fs');
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages');
-const PAGE = require(path.join(ROOT, 'workbench-settings-ai.js')).COPY;
+const PAGE = require(path.join(ROOT, 'app', 'workbench-settings-ai.js')).COPY;
 [
 	'docs/DESIGN_DECISIONS.md',
 	'docs/OFFLINE_CAPABILITY.md',

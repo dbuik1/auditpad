@@ -19,7 +19,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const TEMPLATE = 'report-kit/report_template_tagged.docx';
-const OUTPUT = path.join(ROOT, 'report-template-data.js');
+const OUTPUT = path.join(ROOT, 'app', 'report-template-data.js');
 const LINE = 100;
 
 function render(bytes) {

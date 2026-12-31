@@ -24,7 +24,7 @@ const fs = require('fs');
 const path = require('path');
 
 const overlay = require('./fettle-overlay.js');
-const content = require(path.join(overlay.ROOT, 'report-content-contract.js'));
+const content = require(path.join(overlay.ROOT, 'app', 'report-content-contract.js'));
 
 const KIT_RECORD_SCHEMA = 'fettle-report-kit';
 const KIT_RECORD_FILE = 'kit.json';

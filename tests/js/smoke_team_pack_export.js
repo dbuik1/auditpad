@@ -43,13 +43,13 @@ const { openSettingsPage } = require('./helpers/settings-pages');
 const { openFile, appDialog } = require('./helpers/open-file');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchAiStyle = require(path.join(ROOT, 'workbench-ai-style.js'));
-const FettleReportContent = require(path.join(ROOT, 'report-content-contract.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchAiStyle = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
+const FettleReportContent = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 
 const subtle = webcrypto.subtle;
 let failures = 0;
@@ -212,7 +212,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 
 	const next = await TeamBundle.signBundle(subtle, bundleBytes({ revision: 6 }), signingKey);
 	const expected = { ...storage.store };
-	const keyStore = require(path.join(ROOT, 'workbench-pack-trust.js')).KEYS_STORE;
+	const keyStore = require(path.join(ROOT, 'app', 'workbench-pack-trust.js')).KEYS_STORE;
 	const history = JSON.parse(expected[keyStore]);
 	history[loaded.provenance.publisher].lastListed = '2026-10-28';
 	expected[keyStore] = JSON.stringify(history);
@@ -367,7 +367,7 @@ const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 	// workbench-report-kits.js copies the kept pack into a new tab before
 	// workbench-team-bundle.js loads, so it keeps its own list of the keys;
 	// a key that list misses is a kind every new tab drops.
-	const keptPackSource = fs.readFileSync(path.join(ROOT, 'workbench-report-kits.js'), 'utf8');
+	const keptPackSource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-report-kits.js'), 'utf8');
 	const runKeptPack = (session, local) => {
 		const sandbox = { sessionStorage: session, localStorage: local, FettleReportKitDocuments: [] };
 		sandbox.globalThis = sandbox;

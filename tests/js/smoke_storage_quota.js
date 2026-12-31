@@ -19,8 +19,8 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 
 let failures = 0;
@@ -50,11 +50,11 @@ check('the storage module keeps no second copy of the notices',
 // the live labels in index.html and the finding editor; if one is renamed, this
 // smoke fails rather than the notice quietly sending people nowhere.
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, ['script', 'js'].join('.')), 'utf8'); // avoids a bare script.js literal above the module list - smoke_report_content_contract.js checks contract-before-renderer order by first occurrence
+const script = fs.readFileSync(path.join(ROOT, 'app', ['script', 'js'].join('.')), 'utf8'); // avoids a bare script.js literal above the module list - smoke_report_content_contract.js checks contract-before-renderer order by first occurrence
 // Each label is read from the control's own markup, so the notices are held to
 // the controls the interface has rather than to a copy of their wording.
 const labelIn = (source, pattern) => ((source.match(pattern) || [])[1] || '').trim();
-const copySource = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
+const copySource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
 // Back up now sits beside the save status in the header, and a storage
 // notice offers it as its action.
 const exportControlLabel = labelIn(html, /id="backup-now-label"[^>]*>([^<]+)</);
@@ -217,7 +217,7 @@ const sources = [
 	'workbench-copy.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 window.eval(sources);
 window.document.dispatchEvent(new window.Event('DOMContentLoaded'));

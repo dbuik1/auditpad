@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const FettleAi = require('../fettle-ai.js');
+const FettleAi = require('../app/fettle-ai.js');
 
 const KEY_VARIABLE = 'FETTLE_AI_KEY';
 

@@ -26,8 +26,8 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const ScannerContent = require(path.join(ROOT, 'extension', 'shared', 'copy.js'));
 
 let failures = 0;
@@ -396,7 +396,7 @@ FettleAi.ERROR_CODES.forEach(code => {
 // ---- 6. Every request site names a registered feature --------------------
 
 const callSites = [];
-['script.js', path.join('extension', 'sidepanel', 'sidepanel.js'), path.join('extension', 'background', 'service-worker.js')].forEach(file => {
+[path.join('app', 'script.js'), path.join('extension', 'sidepanel', 'sidepanel.js'), path.join('extension', 'background', 'service-worker.js')].forEach(file => {
 	const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
 	Array.from(source.matchAll(/\bfeature:\s*'([^']+)'/g)).forEach(match => callSites.push([file, match[1]]));
 });

@@ -36,7 +36,7 @@ const { startMockAi } = require('./helpers/openai-mock');
 const ROOT = path.join(__dirname, '..', '..');
 const TOOL = path.join(ROOT, 'tools', 'eval_ai_gold.js');
 const Eval = require(TOOL);
-const Style = require(path.join(ROOT, 'workbench-ai-style.js'));
+const Style = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
 const STYLE_DOC = path.join(ROOT, 'tests', 'fixtures', 'org-style-invented.json');
 
 let failures = 0;
@@ -250,7 +250,7 @@ async function run() {
 	let httpExit = 0;
 	try { Eval.checkedBaseUrl('http://ai.example.test/v1'); } catch (error) { httpRefused = error.message; httpExit = error.exitCode; }
 	check('plain http to another machine is refused', !!httpRefused && httpExit === 1, httpRefused);
-	const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+	const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 	const sameVerdict = ['http://127.0.0.2:8080/v1', 'http://llm.localhost/v1', 'http://[::1]:9/v1', 'http://ai.example.test/v1', 'ftp://ai.example.test/v1']
 		.map(address => {
 			let accepted = true;

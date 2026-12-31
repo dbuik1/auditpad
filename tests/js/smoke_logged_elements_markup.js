@@ -16,8 +16,8 @@ const path = require('path');
 const { JSDOM } = require('jsdom');
 const { functionSource } = require('./helpers/source-text');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const WorkbenchUtils = require(path.join(ROOT, 'workbench-utils.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const WorkbenchUtils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
 
 let failures = 0;
 function check(condition, label, detail) {

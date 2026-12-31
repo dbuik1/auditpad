@@ -18,7 +18,7 @@ const { VirtualConsole } = require('jsdom');
 const path = require('path');
 const { bootWorkbench, ROOT } = require('./helpers/boot-workbench.js');
 const { openFile } = require('./helpers/open-file.js');
-const StatementCopy = require(path.join(ROOT, 'workbench-copy.js')).statement;
+const StatementCopy = require(path.join(ROOT, 'app', 'workbench-copy.js')).statement;
 
 const BURDEN_PLACEHOLDER = '[State any disproportionate-burden claims and their assessment, or state that none are claimed.]';
 const SCOPE_PLACEHOLDER_START = '[List content that is out of scope';

@@ -3,9 +3,9 @@
 
 const assert = require('node:assert/strict');
 const { bootWorkbench } = require('./helpers/boot-workbench');
-const StatementData = require('../../statement-data');
-const StatementHTML = require('../../statement-html');
-const StatementDocument = require('../../statement-document');
+const StatementData = require('../../app/statement-data');
+const StatementHTML = require('../../app/statement-html');
+const StatementDocument = require('../../app/statement-document');
 const { completeAnswers } = require('./helpers/complete-checklist');
 
 const FULL_SENTENCE = 'is fully compliant with';

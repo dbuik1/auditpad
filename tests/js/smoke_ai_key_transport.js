@@ -4,7 +4,7 @@
 'use strict';
 
 const path = require('path');
-const FettleAi = require(path.join(__dirname, '..', '..', 'fettle-ai.js'));
+const FettleAi = require(path.join(__dirname, '..', '..', 'app', 'fettle-ai.js'));
 
 let failures = 0;
 function check(label, condition, detail) {

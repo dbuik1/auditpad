@@ -14,7 +14,7 @@
 'use strict';
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 
-const WorkbenchFind = require('../../workbench-find.js');
+const WorkbenchFind = require('../../app/workbench-find.js');
 const { bootWorkbench } = require('./helpers/boot-workbench.js');
 
 let failures = 0;

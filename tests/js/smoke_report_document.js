@@ -15,7 +15,7 @@ const { readFullSample } = require('./helpers/sample-audit.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 const { orderedIn, orderingDetail } = require('./helpers/ordering.js');
 const { REPORT_COPY, REPORT_TEXT, format: fill } = reportDocument;
 
@@ -113,7 +113,7 @@ check('the report opens with the project title as its level 1 heading, as plain 
 	&& !blocks[0].runs.some(run => run.href));
 check('the address still prints in the scope introduction',
 	blocks.some(b => b.type === 'paragraph' && textOf(b).includes('https://example.test/accessibility-test-portal')));
-const sectionOrder = [`2:${REPORT_TEXT.headings.methodology}`, `2:${REPORT_TEXT.headings.automated}`, `2:${REPORT_TEXT.headings.detailed}`, `3:${require(path.join(ROOT, 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID).manual.areas[0].label}`, `2:${REPORT_TEXT.headings.followUp}`];
+const sectionOrder = [`2:${REPORT_TEXT.headings.methodology}`, `2:${REPORT_TEXT.headings.automated}`, `2:${REPORT_TEXT.headings.detailed}`, `3:${require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID).manual.areas[0].label}`, `2:${REPORT_TEXT.headings.followUp}`];
 check('the sections follow the template\'s order', orderedIn(headingTexts, ...sectionOrder), orderingDetail(headingTexts, ...sectionOrder));
 check('no template marker or field tag reaches the report',
 	!JSON.stringify(blocks.map(textOf)).match(/\[\[(CONFORMANCE|AUTOMATED|FOLLOWUP)\]\]|\{\{/));
@@ -135,7 +135,7 @@ const scope = linked.filter(block => block.type === 'list').flatMap(block => blo
 check('only the addressed page in a finding scope is linked in Word',
 	scope?.runs.map(run => run.text).join('') === 'Library and Help desk'
 	&& scope.runs.filter(run => run.href).length === 1 && scope.runs.find(run => run.href === address).text === 'Library');
-const reportPage = require('../../report-exports.js').buildReportPage(reportDocument.reportModel(linkedAudit));
+const reportPage = require('../../app/report-exports.js').buildReportPage(reportDocument.reportModel(linkedAudit));
 check('the HTML finding scope links the same page and keeps the same list wording',
 	reportPage.includes(`<a href="${address}">Library</a> and Help desk`));
 const images = blocks.filter(b => b.type === 'image');
@@ -227,8 +227,8 @@ check('a missing image is skipped', reportDocument.imageFromDataUrl('').status =
 
 // ---- what each finding prints ----
 
-const StatementData = require(path.join(ROOT, 'statement-data.js'));
-const QuestionBank = require(path.join(ROOT, 'question-bank.js'));
+const StatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const QuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const covered = { ...audit, criterionCoverage: StatementData.deriveCoverage(audit, QuestionBank) };
 const coveredBody = reportDocument.compose(covered, { skeleton, fieldNames, generationDate: '2026-03-14', templateName: 'tagged' }).model.body;
 const coveredTexts = coveredBody.map(textOf);
@@ -255,7 +255,7 @@ check('a check failing several criteria names each of them',
 		&& (text.match(/\b\d\.\d{1,2}\.\d{1,2}\b/g) || []).length >= 3));
 
 // The same cases as tests/python/smoke_report_browser_provenance.py.
-const notInFirefox = fill(require(path.join(ROOT, 'report-content-contract.js')).contract.browser.prose.provenanceDiffered, { observed: 'Google Chrome', missing: 'Firefox' });
+const notInFirefox = fill(require(path.join(ROOT, 'app', 'report-content-contract.js')).contract.browser.prose.provenanceDiffered, { observed: 'Google Chrome', missing: 'Firefox' });
 require('./helpers/browser-coverage-audits.js').cases().forEach(entry => {
 	// The note is inside a nested list, so the whole model is read.
 	const text = JSON.stringify(reportDocument.compose(entry.audit, { skeleton, fieldNames, generationDate: '2026-03-14', templateName: 'tagged' }).model.body);
@@ -317,7 +317,7 @@ check('the Before label prints only over a before screenshot',
 // An answer whose question the report format does not hold (a pack's own
 // check, or one this Workbench has not composed) is kept with the audit but
 // prints nowhere in the report, while a check the format holds still does.
-const reportContract = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID);
+const reportContract = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID);
 const heldQid = 'qx-invented-kiosk-check';
 const shownQid = reportContract.manual.areas.find(area => area.questionIds.length).questionIds[0];
 check('the invented held check is outside the report format', !reportContract.manual.areas.some(area => area.questionIds.includes(heldQid)));
@@ -338,7 +338,7 @@ check('a held answer\'s recommendation stays out of the areas to follow up',
 check('the severity scale is left out while no finding has a severity',
 	!headingTexts.includes(`2:${REPORT_TEXT.headings.severity}`) && !(audit.findings || []).some(f => f.severity));
 const graded = JSON.parse(JSON.stringify(audit));
-graded.findings[0].severity = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID).severity.levels[0].id;
+graded.findings[0].severity = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID).severity.levels[0].id;
 const gradedHeadings = reportDocument.compose(graded, { skeleton, fieldNames, generationDate: '2026-03-14', templateName: 'tagged' }).model.body
 	.filter(b => b.type === 'heading').map(b => `${b.level}:${textOf(b)}`);
 check('the severity scale prints once a finding has a severity', gradedHeadings.includes(`2:${REPORT_TEXT.headings.severity}`), gradedHeadings.join(' | '));
@@ -386,7 +386,7 @@ observedState.findings.push({ id: 990002, section: 'p1-automated', tool: 'Auditp
 	scannerProvenance: { sourceFindings: [{ source: 'observation' }] } });
 const observedLine = fill(REPORT_COPY.states_tested, { page: observedPage.name,
 	states: fill(REPORT_COPY.state_tested_issue, { state: observedLabel }) });
-const observedHTML = require('../../report-exports.js').buildReportPage(reportDocument.reportModel(observedState, loggedOptions));
+const observedHTML = require('../../app/report-exports.js').buildReportPage(reportDocument.reportModel(observedState, loggedOptions));
 const observedWord = reportDocument.compose(observedState, loggedOptions).model.body.map(textOf);
 check('the Word and HTML reports count a Scanner observation in its page state',
 	observedWord.includes(observedLine) && observedHTML.replace(/<[^>]+>/g, '').includes(observedLine), stateLines(observedState).join(' | '));
@@ -536,7 +536,7 @@ check('the same page links from findings, the picture caption and the follow-up 
 	&& !!linkedHeading && !!contentsLink
 	&& paragraphText(contentsLink) === paragraphText(linkedHeading)
 	&& !elements(contentsLink, 'hyperlink').length);
-const shipped = require(path.join(ROOT, 'report-content-contract.js')).kitForId(reportDocument.KIT_ID);
+const shipped = require(path.join(ROOT, 'app', 'report-content-contract.js')).kitForId(reportDocument.KIT_ID);
 const disabled = reportDocument.compose(covered, { ...composeOptions, kit: { ...shipped, sections: { include: { automated: false, followUp: false } } } });
 const disabledDoc = checkContents(writer.render(frame, disabled.model, { libraries }), 'The report with sections switched off');
 check('switching off sections leaves their headings and entries out of Word',

@@ -8,7 +8,7 @@
 
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const { parseSamplePageList } = require(path.join(ROOT, 'workbench-sample-page-list.js'));
+const { parseSamplePageList } = require(path.join(ROOT, 'app', 'workbench-sample-page-list.js'));
 
 let failures = 0;
 function check(label, condition) {

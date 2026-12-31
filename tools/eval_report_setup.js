@@ -32,12 +32,12 @@
 const path = require('path');
 
 const REPO = path.join(__dirname, '..');
-const FettleAi = require(path.join(REPO, 'fettle-ai.js'));
-const Setup = require(path.join(REPO, 'workbench-report-setup.js'));
-const SetupAi = require(path.join(REPO, 'workbench-setup-ai.js'));
-const SetupUi = require(path.join(REPO, 'workbench-report-setup-ui.js'));
-const { reasons } = require(path.join(REPO, 'workbench-copy.js')).reportSetup;
-const contentContract = require(path.join(REPO, 'report-content-contract.js'));
+const FettleAi = require(path.join(REPO, 'app', 'fettle-ai.js'));
+const Setup = require(path.join(REPO, 'app', 'workbench-report-setup.js'));
+const SetupAi = require(path.join(REPO, 'app', 'workbench-setup-ai.js'));
+const SetupUi = require(path.join(REPO, 'app', 'workbench-report-setup-ui.js'));
+const { reasons } = require(path.join(REPO, 'app', 'workbench-copy.js')).reportSetup;
+const contentContract = require(path.join(REPO, 'app', 'report-content-contract.js'));
 const drafts = require(path.join(REPO, 'tools', 'eval_report_drafts.js'));
 const live = require(path.join(REPO, 'tools', 'live-eval.js'));
 

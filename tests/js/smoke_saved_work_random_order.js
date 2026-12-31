@@ -19,11 +19,11 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack || e); process.exit(2); });
 
 const { VirtualConsole } = require('jsdom');
-const AuditSchema = require('../../workbench-audit-schema.js');
-const ReportDocument = require('../../report-document.js');
+const AuditSchema = require('../../app/workbench-audit-schema.js');
+const ReportDocument = require('../../app/report-document.js');
 const ScannerExport = require('../../extension/shared/export.js');
-const StatementData = require('../../statement-data.js');
-const WorkbenchUtils = require('../../workbench-utils.js');
+const StatementData = require('../../app/statement-data.js');
+const WorkbenchUtils = require('../../app/workbench-utils.js');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const { openFile } = require('./helpers/open-file');
 

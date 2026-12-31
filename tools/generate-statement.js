@@ -19,7 +19,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const runtime = require('./docx-runtime.js');
-const statementDocument = require(path.join(ROOT, 'statement-document.js'));
+const statementDocument = require(path.join(ROOT, 'app', 'statement-document.js'));
 const { version: REPORT_KIT_VERSION } = require(path.join(ROOT, 'report-kit', 'report-kit-version.json'));
 
 const COPY = statementDocument.COPY;

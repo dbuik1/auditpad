@@ -31,7 +31,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 let failures = 0;
 function assert(cond, msg) {

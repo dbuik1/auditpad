@@ -43,10 +43,10 @@ const { orderedIn } = require('./helpers/ordering');
 const ROOT = path.join(__dirname, '..', '..');
 const FIXTURE = path.join(ROOT, 'tests', 'fixtures', 'sample-interface-audit.json');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const COPY = WorkbenchGenerate.COPY;
-const WRITER_COPY = require(path.join(ROOT, 'report-docx-writer.js')).COPY;
-const VERSION_COPY = require(path.join(ROOT, 'workbench-copy.js')).reportVersion;
+const WRITER_COPY = require(path.join(ROOT, 'app', 'report-docx-writer.js')).COPY;
+const VERSION_COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).reportVersion;
 const MENU = WorkbenchGenerate.MENU_BUTTON_ID;
 const DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 

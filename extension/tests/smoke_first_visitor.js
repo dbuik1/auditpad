@@ -178,7 +178,7 @@ async function workbenchChecks() {
 	// The names the check looks for are the ones the Workbench stores under.
 	const { databases, keys } = vm.runInNewContext(`${WORKBENCH_STORES}; WORKBENCH_STORES`, {});
 	const root = path.join(__dirname, '../..');
-	const workbench = fs.readdirSync(root).filter(name => name.endsWith('.js')).map(name => fs.readFileSync(path.join(root, name), 'utf8')).join('\n');
+	const workbench = fs.readdirSync(path.join(root, 'app')).filter(name => name.endsWith('.js')).map(name => fs.readFileSync(path.join(root, 'app', name), 'utf8')).join('\n');
 	const opened = [...workbench.matchAll(/const \w*DB(?:_NAME)? = '([^']+)'/g)].map(match => match[1]);
 	assert.deepEqual([...databases].sort(), opened.sort());
 	for (const key of ['a11yAuditData', 'a11yAuditData_backup', 'a11yAuditStore', 'a11yLastSeenVersion', 'fettle:finding-draft:']) {

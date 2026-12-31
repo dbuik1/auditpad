@@ -28,7 +28,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 
-// The root modules the Scanner carries under extension/shared/, byte for
+// The modules in app/ that the Scanner carries under extension/shared/, byte for
 // byte. A module added here is synced, checked and pinned by every drift
 // smoke; .gitattributes needs its line-ending line too.
 const SHARED_MODULES = [
@@ -84,7 +84,7 @@ const SCANNER_FONTS = path.join('extension', 'fonts');
 // extension/shared/palette.js is left out on purpose: the surfaces the
 // Scanner injects into a page under test keep their own palette and the
 // yellow ring, which must stay visible on any site's colours.
-const TOKEN_SOURCE = 'style.css';
+const TOKEN_SOURCE = path.join('app', 'style.css');
 const TOKEN_COPIES = [
 	PANEL_CSS,
 	path.join('accessibility', 'index.html'),
@@ -208,7 +208,7 @@ function reportTokenDrift(problems) {
 
 function main() {
 	const pairs = [
-		...SHARED_MODULES.map(name => [name, path.join('extension', 'shared', name)]),
+		...SHARED_MODULES.map(name => [path.join('app', name), path.join('extension', 'shared', name)]),
 		...scannerFontNames().map(name => [path.join('fonts', name), path.join(SCANNER_FONTS, name)]),
 		...VENDOR_FILES,
 	];

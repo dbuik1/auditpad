@@ -45,10 +45,10 @@ sys.path.insert(0, os.path.join(ROOT, 'report-kit'))
 import fettle_overlay  # noqa: E402
 
 DEFAULT_DIR = os.path.join(ROOT, 'local', 'exemplars')
-DEFAULT_EXEMPLARS = os.path.join(ROOT, 'ai-exemplars.js')
+DEFAULT_EXEMPLARS = os.path.join(ROOT, 'app', 'ai-exemplars.js')
 DEFAULT_STYLES_DIR = os.path.join(ROOT, 'docs', 'ai-styles')
 STYLES_PATH = ('docs', 'ai-styles')
-DEFAULT_UTILS = os.path.join(ROOT, 'workbench-utils.js')
+DEFAULT_UTILS = os.path.join(ROOT, 'app', 'workbench-utils.js')
 STYLE_SCHEMA = 'fettle-ai-style'
 ORGANISATION_FORMAT = 'fettle-ai-organisation'
 MAX_RUN = 8

@@ -75,7 +75,7 @@ async function run() {
 		check('the first click on Add step adds the step', after.steps === 1, JSON.stringify(after));
 		check('and moves focus to the new step\'s page', after.focused === 'method-step-page-0-0', after.focused);
 		const label = await evaluate(cdp, `document.querySelector('[data-method-act="add-step"]').getAttribute('aria-label')`);
-		check('Add step is named for the process, starting with its visible text', label === require(path.join(ROOT, 'workbench-copy.js')).methodRecord.addStepLabel('Send a message', 1), label);
+		check('Add step is named for the process, starting with its visible text', label === require(path.join(ROOT, 'app', 'workbench-copy.js')).methodRecord.addStepLabel('Send a message', 1), label);
 	} finally {
 		browser.close();
 	}

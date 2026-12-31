@@ -30,7 +30,7 @@ const sources = [
 	'report-exports.js',
 	'report-document.js',
 	'script.js',
-].map(file => fs.readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
+].map(file => fs.readFileSync(path.join(ROOT, 'app', file), 'utf8')).join('\n');
 
 const virtualConsole = new VirtualConsole();
 virtualConsole.on('jsdomError', error => console.error(error && error.stack || error));

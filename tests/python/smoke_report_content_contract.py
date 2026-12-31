@@ -58,7 +58,7 @@ def declared_generator_mappings(contract):
 print('Shared report-content contract (Python)')
 with open(os.path.join(KIT, 'report-content-contract.json'), encoding='utf-8') as source:
     canonical = json.load(source)
-with open(os.path.join(ROOT, 'report-content-contract.js'), encoding='utf-8') as source:
+with open(os.path.join(ROOT, 'app', 'report-content-contract.js'), encoding='utf-8') as source:
     javascript_source = source.read()
 match = re.search(r'FETTLE_REPORT_CONTENT_CONTRACT_JSON\s*=\s*String\.raw`([\s\S]*?)`;', javascript_source)
 javascript_contract = json.loads(match.group(1)) if match else None

@@ -26,10 +26,10 @@ const { VirtualConsole } = require('jsdom');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Trust = require(path.join(ROOT, 'workbench-pack-trust.js'));
-const TeamAi = require(path.join(ROOT, 'workbench-team-ai.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
+const Trust = require(path.join(ROOT, 'app', 'workbench-pack-trust.js'));
+const TeamAi = require(path.join(ROOT, 'app', 'workbench-team-ai.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
 const fixture = require(path.join(ROOT, 'extension', 'tests', 'helpers', 'signed-pack-fixture.js'));
 const { parts: setupParts } = require('./helpers/invented-setup');
 

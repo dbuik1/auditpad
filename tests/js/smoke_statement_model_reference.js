@@ -16,7 +16,7 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const FettleStatementHTML = require(path.join(ROOT, 'statement-html.js'));
+const FettleStatementHTML = require(path.join(ROOT, 'app', 'statement-html.js'));
 const { completeAnswers } = require('./helpers/complete-checklist.js');
 
 let failures = 0;

@@ -44,7 +44,7 @@ const https = require('https');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 // The Scanner's glue owns the provider preferences both products send, so the
 // probe asks with the very object a real request would carry.
 const ScannerAiScanner = require(path.join(ROOT, 'extension', 'shared', 'ai-scanner.js'));

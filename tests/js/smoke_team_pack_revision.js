@@ -18,12 +18,12 @@ const path = require('path');
 const { webcrypto } = require('crypto');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const Trust = require(path.join(ROOT, 'workbench-pack-trust.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const Trust = require(path.join(ROOT, 'app', 'workbench-pack-trust.js'));
 
 const subtle = webcrypto.subtle;
 const encoder = new TextEncoder();

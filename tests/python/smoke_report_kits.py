@@ -209,7 +209,7 @@ def main():
     # The Workbench validates a chosen format against its own mirror of the
     # registry; a mirror that drifts would offer a format the generator
     # cannot build.
-    bank = (ROOT / 'question-bank.js').read_text(encoding='utf-8')
+    bank = (ROOT / 'app' / 'question-bank.js').read_text(encoding='utf-8')
     block = re.search(r'const SHIPPED_REPORT_KITS = Object\.freeze\(\[(.*?)\]\);', bank, re.DOTALL)
     mirrored = re.findall(r"id: '([^']+)', label: '([^']+)'", block.group(1) if block else '')
     check(mirrored == [(record['id'], record['label']) for record in registry['kits']],

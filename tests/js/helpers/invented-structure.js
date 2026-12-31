@@ -7,7 +7,7 @@
 
 const path = require('path');
 const { ROOT } = require('./boot-workbench.js');
-const Structure = require(path.join(ROOT, 'report-structure.js'));
+const Structure = require(path.join(ROOT, 'app', 'report-structure.js'));
 
 const text = value => ({ kind: 'text', text: value });
 const section = (heading, ...parts) => ({ kind: 'section', heading, parts });
@@ -20,7 +20,7 @@ function formatDocument(id, structure, contract) {
 		schemaVersion: 4,
 		id,
 		label: `Invented ${id}`,
-		contract: contract || JSON.parse(require(path.join(ROOT, 'report-content-contract.js')).rawJson),
+		contract: contract || JSON.parse(require(path.join(ROOT, 'app', 'report-content-contract.js')).rawJson),
 		layout: { schema: 'fettle-report-kit-layout', schemaVersion: 1, extends: 'twelve-area' },
 		structure,
 	};

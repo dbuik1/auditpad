@@ -33,7 +33,7 @@ const { VirtualConsole } = require('jsdom');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const COPY = WorkbenchCopy.auditTab;
 const CLEAR_COPY = WorkbenchCopy.clearAll;
 const { watchAppModals } = require('./helpers/app-modals');

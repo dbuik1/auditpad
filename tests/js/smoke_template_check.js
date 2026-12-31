@@ -14,8 +14,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
-const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
 const { orderedIn } = require('./helpers/ordering');
 
 const libraries = runtime.loadLibraries();

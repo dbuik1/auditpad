@@ -21,7 +21,7 @@ const path = require('path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const DIFFERED = require(path.join(ROOT, 'report-content-contract.js')).contract.browser.prose.provenanceDiffered;
+const DIFFERED = require(path.join(ROOT, 'app', 'report-content-contract.js')).contract.browser.prose.provenanceDiffered;
 const differed = (observed, missing) => DIFFERED.replace('{observed}', observed).replace('{missing}', missing);
 const DESCRIPTION = 'Buttons expose no accessible name.';
 
@@ -55,7 +55,7 @@ const sources = [
 	'report-exports.js',
 	'report-document.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 /**
  * Boot the Workbench with one automated finding and return its rendered

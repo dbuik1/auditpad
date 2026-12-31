@@ -37,15 +37,15 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 // The contract loads before the renderer, and the contract-order smoke checks
 // that by first literal occurrence - keep report-content-contract.js named
 // ahead of the script.js read.
-const scriptSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
-const workbenchSource = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-method.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-exports.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-document.js'), 'utf8') + '\n' +
+const scriptSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'app', 'style.css'), 'utf8');
+const workbenchSource = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-method.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-exports.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-document.js'), 'utf8') + '\n' +
 	scriptSource;
 const modules = [
 	'question-bank.js',
@@ -65,7 +65,7 @@ const modules = [
 	'keyboard-chords.js',
 	'workbench-keyboard.js',
 	'workbench-storage.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 // The queue's evidence labels are a frozen object in script.js; reading them
 // from there keeps the lookups below on the product's own labels.
 const scriptConstant = name => {

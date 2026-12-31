@@ -55,7 +55,7 @@ const unreachable = async () => { throw new Error('offline'); };
 	const { subtle } = fixture;
 
 	check('the Scanner carries the Workbench verifier byte for byte (if this fails, run node tools/sync-mirrors.js)',
-		fs.readFileSync(path.join(REPO, 'workbench-team-bundle.js'), 'utf8') === fs.readFileSync(path.join(ROOT, 'shared', 'workbench-team-bundle.js'), 'utf8'));
+		fs.readFileSync(path.join(REPO, 'app', 'workbench-team-bundle.js'), 'utf8') === fs.readFileSync(path.join(ROOT, 'shared', 'workbench-team-bundle.js'), 'utf8'));
 
 	const publisher = await fixture.publisher();
 	const open = (text, extra) => OrganisationPack.openPack(text, Object.assign({ subtle, fetch: fetchServing(publisher.keyFileText), fettleVersion: '0.9.0' }, extra || {}));

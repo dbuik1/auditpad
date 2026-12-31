@@ -14,25 +14,25 @@ const { orderedIn } = require('./helpers/ordering.js');
 const { functionSource } = require('./helpers/source-text.js');
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const workbenchCopy = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const auditSchema = fs.readFileSync(path.join(ROOT, 'workbench-audit-schema.js'), 'utf8');
+const workbenchCopy = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const auditSchema = fs.readFileSync(path.join(ROOT, 'app', 'workbench-audit-schema.js'), 'utf8');
 // The contract-order smoke checks contract-before-renderer by first literal
 // occurrence, so report-content-contract.js is named before the script.js read.
-const contractSource = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8');
-const workbenchSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const contractSource = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8');
+const workbenchSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const script = contractSource + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-method.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-exports.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-document.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-method.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-exports.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-document.js'), 'utf8') + '\n' +
 	workbenchSource;
 
 // jsdom implements no editing commands, so the undo-preserving insertion
@@ -97,13 +97,13 @@ window.localStorage.setItem('a11yAuditData', JSON.stringify({
 window.eval(workbenchCopy);
 // The summary key is the live binding these two modules hold; without them
 // script.js gives the Workbench no keys.
-window.eval(fs.readFileSync(path.join(ROOT, 'keyboard-chords.js'), 'utf8'));
-window.eval(fs.readFileSync(path.join(ROOT, 'workbench-keyboard.js'), 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'app', 'keyboard-chords.js'), 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-keyboard.js'), 'utf8'));
 window.eval(questionBank);
 window.eval(workbenchProfile);
 window.eval(reportProse);
 window.eval(workbenchUtils);
-['workbench-settings.js', 'workbench-settings-screen.js', 'workbench-settings-ai.js'].forEach(name => window.eval(fs.readFileSync(path.join(ROOT, name), 'utf8')));
+['workbench-settings.js', 'workbench-settings-screen.js', 'workbench-settings-ai.js'].forEach(name => window.eval(fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')));
 window.eval(workbenchQuestionPack);
 window.eval(workbenchEvidence);
 
@@ -386,7 +386,7 @@ assert(document.activeElement === linearSummaryOpener, 'closing the summary edit
 click(linearSummaryOpener);
 click(document.querySelector('.summary-editor-overlay [data-act="close"]'));
 assert(!document.querySelector('.summary-editor-overlay') && document.activeElement === linearSummaryOpener, 'the Close action closes the summary editor and returns focus');
-const summaryEditorCSS = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+const summaryEditorCSS = fs.readFileSync(path.join(ROOT, 'app', 'style.css'), 'utf8');
 const sheetBlock = /\.modal\.sheet\s*\{([^}]*)\}/.exec(summaryEditorCSS)?.[1] || '';
 // A long section is written at full page size, so the dialog is a working
 // sheet: the whole viewport apart from the gutter that keeps the scrim

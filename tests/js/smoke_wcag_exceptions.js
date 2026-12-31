@@ -18,7 +18,7 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..', '..');
-const MODULE_PATH = path.join(ROOT, 'wcag-exceptions.js');
+const MODULE_PATH = path.join(ROOT, 'app', 'wcag-exceptions.js');
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -50,8 +50,8 @@ check('as a page script, the module publishes the WcagExceptions global',
 	Boolean(pageContext.WcagExceptions) && Array.isArray(pageContext.WcagExceptions.ENTRIES)
 	&& pageContext.WcagExceptions.ENTRIES.length === WcagExceptions.ENTRIES.length);
 
-const bank = require(path.join(ROOT, 'question-bank.js'));
-const { houseStyleIssues } = require(path.join(ROOT, 'report-prose.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const { houseStyleIssues } = require(path.join(ROOT, 'app', 'report-prose.js'));
 
 const { WCAG, KINDS, CRITERIA, NO_EXCEPTIONS, ENTRIES, byId, forCriteria } = WcagExceptions;
 

@@ -35,7 +35,7 @@ function driveContext({ closeAfter, holdFirst }) {
 	const held = new Promise(resolve => { release = resolve; });
 	const context = vm.createContext({
 		Promise, String, Number, Array, Error, Object,
-		WorkbenchPageIdentity: require('../../workbench-page-identity.js'),
+		WorkbenchPageIdentity: require('../../app/workbench-page-identity.js'),
 		ScannerSessionMerge: require('../shared/session-merge.js'),
 		chrome: {
 			storage: { local: { set: () => Promise.resolve(), get: () => Promise.resolve({}) } },

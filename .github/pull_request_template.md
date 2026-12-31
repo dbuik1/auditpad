@@ -20,7 +20,7 @@ One line if AI wrote a substantial part. Otherwise leave this out.
 **Checklist**
 - [ ] If this fixes a logic bug, or guards against losing work or leaking a key, I added a test.
 - [ ] No existing test was weakened, skipped or deleted.
-- [ ] If I changed a shared file, I edited the root copy and ran `node tools/sync-mirrors.js`.
+- [ ] If I changed a shared file, I edited the copy in `app/` and ran `node tools/sync-mirrors.js`.
 - [ ] I understand every line and can explain it.
 - [ ] If the screen changed, it works with the keyboard alone, at 200% zoom and in light and dark.
 - [ ] Interface and documentation text is in British English.

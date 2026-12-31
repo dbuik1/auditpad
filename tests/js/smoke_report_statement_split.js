@@ -25,7 +25,7 @@ const path = require('path');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Copy = require(path.join(ROOT, 'workbench-copy.js'));
+const Copy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, ok, detail) {
@@ -98,7 +98,7 @@ function closeOverlays(document) {
 
 async function main() {
 	console.log('Final report and statement step');
-	const reportContent = require('../../report-content-contract.js');
+	const reportContent = require('../../app/report-content-contract.js');
 	const noSummary = reportContent.buildModularReportKit({ id: 'without-summary', label: 'Without summary', include: { executiveSummary: false } });
 	const omitted = boot({ ...audit(), preferences: { reportKit: noSummary.id } }, noSummary);
 	check('a report without an executive summary hides the complete editing workspace',

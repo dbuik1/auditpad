@@ -13,8 +13,8 @@ process.on('unhandledRejection', e => { console.error('UNHANDLED:', (e && e.stac
 
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAiModels = require(path.join(ROOT, 'ai-model-catalogue.js'));
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAiModels = require(path.join(ROOT, 'app', 'ai-model-catalogue.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 const ScannerAiScanner = require(path.join(ROOT, 'extension', 'shared', 'ai-scanner.js'));
 
 let failures = 0;

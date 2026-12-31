@@ -70,14 +70,14 @@ const workbenchModules = [
 	'report-readiness-contract.js',
 	'report-readiness.js',
 	'picker-markup.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
-const workbenchScript = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
+const workbenchScript = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 const { INVENTED_KIT_ID, supplyInventedReportKit } = require('./helpers/invented-report-kit.js');
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
 // The gate page loads workbench-team-bundle.js before its own script, and
 // the extracted block reads it as a global.
-globalThis.WorkbenchTeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
+globalThis.WorkbenchTeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
 
 function bootWorkbench(options) {
 	const virtualConsole = new VirtualConsole();
@@ -251,7 +251,7 @@ async function run() {
 	fs.writeFileSync(overlayPath, `${JSON.stringify(overlay, null, '\t')}\n`, 'utf8');
 
 	// eslint-disable-next-line global-require
-	const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
+	const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
 	const asProfile = WorkbenchProfile.validateProfileDocument(overlay);
 	check(!asProfile.ok && asProfile.errors.some(error => /^schema\b/.test(error) && error.includes('"fettle-profile"')),
 		'the profile loader refuses an overlay rather than loading half a document',
@@ -423,7 +423,7 @@ async function run() {
 	gate.seedTeamBundle(bothKinds, staleStyle);
 	check(!('fettleAiStyleDocuments' in staleStyle.store),
 		'unlocking a bundle with no AI writing style clears one left by an earlier unlock');
-	check(/const SEEDED_AI_STYLE_KEY = 'fettleAiStyleDocuments';/.test(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8')),
+	check(/const SEEDED_AI_STYLE_KEY = 'fettleAiStyleDocuments';/.test(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8')),
 		'the Workbench reads the AI writing style from the same session key the gate seeds');
 
 	// ---- report formats ----
@@ -483,8 +483,8 @@ async function run() {
 	gate.seedTeamBundle(bothKinds, staleKit);
 	check(!('fettleReportKitDocuments' in staleKit.store),
 		'unlocking a bundle with no report format clears one left by an earlier unlock');
-	check(/const STORAGE_KEY = 'fettleReportKitDocuments';/.test(fs.readFileSync(path.join(ROOT, 'workbench-report-kits.js'), 'utf8'))
-		&& orderedIn(workbenchMarkup, 'src="workbench-report-kits.js"', 'src="question-bank.js"'),
+	check(/const STORAGE_KEY = 'fettleReportKitDocuments';/.test(fs.readFileSync(path.join(ROOT, 'app', 'workbench-report-kits.js'), 'utf8'))
+		&& orderedIn(workbenchMarkup, 'src="app/workbench-report-kits.js"', 'src="app/question-bank.js"'),
 		'the Workbench reads the report formats from the same session key, before the scripts that read them');
 
 	// ---- the blob published before bundles still opens ----
@@ -749,7 +749,7 @@ async function run() {
 
 	// ---- the script.js seam ----
 
-	const appSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+	const appSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 	check(/const SEEDED_QUESTION_PACK_KEY = 'fettleQuestionPackDocuments';/.test(appSource),
 		'script.js names the seeded question pack storage key');
 	check(/window\.sessionStorage\.getItem\(storageKey\)/.test(appSource),
@@ -804,7 +804,7 @@ async function run() {
 	// The same seam carries profile layer documents, so a gated deployment
 	// can seed its policy alongside its wording.
 	// eslint-disable-next-line global-require
-	const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
+	const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 	const seededProfile = bootWorkbench({
 		session: {
 			fettleProfileLayerDocuments: JSON.stringify([{

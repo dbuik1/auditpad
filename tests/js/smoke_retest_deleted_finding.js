@@ -17,14 +17,14 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const ReportExports = require(path.join(ROOT, 'report-exports.js'));
-const ReportAcr = require(path.join(ROOT, 'report-acr.js'));
-const ReportOpenAcr = require(path.join(ROOT, 'report-openacr.js'));
-const StatementData = require(path.join(ROOT, 'statement-data.js'));
-const Method = require(path.join(ROOT, 'workbench-method.js'));
-const ExportsMethod = require(path.join(ROOT, 'workbench-exports-method.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const ReportExports = require(path.join(ROOT, 'app', 'report-exports.js'));
+const ReportAcr = require(path.join(ROOT, 'app', 'report-acr.js'));
+const ReportOpenAcr = require(path.join(ROOT, 'app', 'report-openacr.js'));
+const StatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const Method = require(path.join(ROOT, 'app', 'workbench-method.js'));
+const ExportsMethod = require(path.join(ROOT, 'app', 'workbench-exports-method.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 const libraries = runtime.loadLibraries();

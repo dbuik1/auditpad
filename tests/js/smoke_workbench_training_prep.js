@@ -17,9 +17,9 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Prep = require(path.join(ROOT, 'workbench-training-prep.js'));
-const Redaction = require(path.join(ROOT, 'workbench-redaction.js'));
-const Schema = require(path.join(ROOT, 'workbench-audit-schema.js'));
+const Prep = require(path.join(ROOT, 'app', 'workbench-training-prep.js'));
+const Redaction = require(path.join(ROOT, 'app', 'workbench-redaction.js'));
+const Schema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -177,7 +177,7 @@ check('the labels are carried as they were', collidingRecords.some(record => rec
 // value at all, and the text still travels redacted.
 const sandbox = { WorkbenchRedaction: Redaction, WorkbenchAuditSchema: Schema };
 vm.createContext(sandbox);
-vm.runInContext(`${fs.readFileSync(path.join(ROOT, 'workbench-training-prep.js'), 'utf8')}\n;globalThis.loaded = WorkbenchTrainingPrep;`, sandbox);
+vm.runInContext(`${fs.readFileSync(path.join(ROOT, 'app', 'workbench-training-prep.js'), 'utf8')}\n;globalThis.loaded = WorkbenchTrainingPrep;`, sandbox);
 const bareRun = sandbox.loaded.prepare({ files: [file('c.json', {
 	projectDetails: { 'project-title': 'Bare' },
 	checklist: { 'q-p2-keyboard-access': { answer: 'no', observed: 'The menu traps focus.' } },
@@ -388,7 +388,7 @@ check('the set holds no date or machine detail', !/\b20\d\d-\d\d-\d\d\b/.test(se
 
 console.log('Role-like contact names');
 {
-	const Schema = require('../../workbench-audit-schema.js');
+	const Schema = require('../../app/workbench-audit-schema.js');
 	const roleAudit = Schema.create({
 		projectDetails: {
 			'project-title': 'Harbour Portal',

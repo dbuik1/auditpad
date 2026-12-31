@@ -31,9 +31,9 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO = path.join(__dirname, '..');
-const TemplateAi = require(path.join(REPO, 'workbench-template-ai.js'));
-const templateCheck = require(path.join(REPO, 'report-template-check.js'));
-const reportDocument = require(path.join(REPO, 'report-document.js'));
+const TemplateAi = require(path.join(REPO, 'app', 'workbench-template-ai.js'));
+const templateCheck = require(path.join(REPO, 'app', 'report-template-check.js'));
+const reportDocument = require(path.join(REPO, 'app', 'report-document.js'));
 const runtime = require(path.join(REPO, 'tools', 'docx-runtime.js'));
 const live = require(path.join(REPO, 'tools', 'live-eval.js'));
 const templates = require(path.join(REPO, 'tests', 'js', 'helpers', 'invented-templates.js'));

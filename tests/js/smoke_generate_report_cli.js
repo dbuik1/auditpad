@@ -21,10 +21,10 @@ const CLI = path.join(ROOT, 'tools', 'generate-report.js');
 const AUDIT = path.join(ROOT, 'tests', 'fixtures', 'sample-interface-audit.json');
 const cli = require(CLI);
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
+const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
 const templates = require('./helpers/invented-templates');
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
-const writer = require(path.join(ROOT, 'report-docx-writer.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const writer = require(path.join(ROOT, 'app', 'report-docx-writer.js'));
 const { orderedIn } = require('./helpers/ordering');
 
 // The command prints from the report copy it shares with generate_report.py,

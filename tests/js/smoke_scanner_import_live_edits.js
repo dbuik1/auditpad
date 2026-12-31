@@ -16,11 +16,11 @@ const { installIndexedDb } = require('./helpers/indexeddb-memory');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const Copy = require(path.join(ROOT, 'workbench-copy.js')).scannerImport;
+const Copy = require(path.join(ROOT, 'app', 'workbench-copy.js')).scannerImport;
 const html = read('index.html');
-const SOURCES = ['question-bank.js', 'workbench-profile.js', 'report-prose.js', 'workbench-utils.js', 'workbench-question-pack.js',
-	'workbench-page-identity.js', 'workbench-evidence.js', 'workbench-storage.js', 'workbench-library.js', 'workbench-copy.js'];
-const APP = ['report-content-contract.js', 'report-readiness-contract.js', 'report-readiness.js', 'picker-markup.js', 'script.js'].map(read).join('\n');
+const SOURCES = ['app/question-bank.js', 'app/workbench-profile.js', 'app/report-prose.js', 'app/workbench-utils.js', 'app/workbench-question-pack.js',
+	'app/workbench-page-identity.js', 'app/workbench-evidence.js', 'app/workbench-storage.js', 'app/workbench-library.js', 'app/workbench-copy.js'];
+const APP = ['app/report-content-contract.js', 'app/report-readiness-contract.js', 'app/report-readiness.js', 'app/picker-markup.js', 'app/script.js'].map(read).join('\n');
 
 let failures = 0;
 function check(condition, label, detail) {

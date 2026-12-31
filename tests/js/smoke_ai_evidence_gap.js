@@ -20,7 +20,7 @@ process.on('unhandledRejection', error => { console.error('UNHANDLED:', (error &
 const path = require('path');
 const { bootAiWorkbench, chatReply, sampleAudit } = require('./helpers/ai-workbench');
 const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

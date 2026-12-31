@@ -45,10 +45,10 @@ const { formatDocument } = require('./helpers/invented-structure.js');
 const { documentBytes } = require('./helpers/invented-reports.js');
 const evaluation = require(path.join(ROOT, 'tools', 'eval_report_drafts.js'));
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const ReportDraft = require(path.join(ROOT, 'report-draft.js'));
-const Setup = require(path.join(ROOT, 'workbench-report-setup.js'));
-const contentContract = require(path.join(ROOT, 'report-content-contract.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const ReportDraft = require(path.join(ROOT, 'app', 'report-draft.js'));
+const Setup = require(path.join(ROOT, 'app', 'workbench-report-setup.js'));
+const contentContract = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 const { JSDOM } = require('jsdom');
 
 const libraries = runtime.loadLibraries();

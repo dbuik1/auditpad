@@ -10,8 +10,8 @@
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Style = require(path.join(ROOT, 'workbench-ai-style.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Style = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -49,7 +49,7 @@ check('the format and version are what the registry names',
 
 const namedService = { ...documentWith().service, name: 'Copper Trails writing service' };
 const namedDocument = documentWith({ service: namedService });
-const TeamAi = require(path.join(ROOT, 'workbench-team-ai.js'));
+const TeamAi = require(path.join(ROOT, 'app', 'workbench-team-ai.js'));
 const namedForm = TeamAi.documentFrom(TeamAi.valuesFrom(namedDocument));
 const namedFiles = Style.organisationFiles(namedForm);
 check('a service name survives the team AI form and policy export',

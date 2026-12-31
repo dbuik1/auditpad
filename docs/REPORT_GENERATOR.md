@@ -512,7 +512,7 @@ file goes to `report-kit/generated-reports/`.
 - **Remarks** list each failing issue once and the pages affected out of
   the pages sampled, or the reason a criterion was not evaluated.
 
-[`report-acr.js`](../report-acr.js) implements these rules.
+[`report-acr.js`](../app/report-acr.js) implements these rules.
 
 ## Import review feedback from a returned draft
 

@@ -29,9 +29,9 @@ const { text, section, block, repeat, formatDocument, customisationFormat, every
 
 const fs = require('fs');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const ReportExports = require(path.join(ROOT, 'report-exports.js'));
-const contentContract = require(path.join(ROOT, 'report-content-contract.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const ReportExports = require(path.join(ROOT, 'app', 'report-exports.js'));
+const contentContract = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 const { JSDOM } = require('jsdom');
 
 const libraries = runtime.loadLibraries();

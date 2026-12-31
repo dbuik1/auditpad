@@ -15,10 +15,10 @@ logs and distributions.
 | `report-kit/report_template_master.docx` | Retain as the report template source. Edit through the template pipeline. |
 | `report-kit/report_template_tagged.docx` | Regenerate through the template pipeline. |
 | `tests/fixtures/converted-report-example.json` | Keep the fixture synthetic. Regenerate it if the converter contract changes. |
-| `question-bank.js` | Use this as the shared checklist source and preserve question identifiers. |
-| `extension/shared/question-bank.js` | Keep this byte-identical to the root source. |
-| `workbench-question-pack.js` | Use this for shared question pack composition. |
-| `extension/shared/workbench-question-pack.js` | Keep this byte-identical to the root source. |
+| `app/question-bank.js` | Use this as the shared checklist source and preserve question identifiers. |
+| `extension/shared/question-bank.js` | Keep this byte-identical to the source in `app/`. |
+| `app/workbench-question-pack.js` | Use this for shared question pack composition. |
+| `extension/shared/workbench-question-pack.js` | Keep this byte-identical to the source in `app/`. |
 | `docs/DESIGN_DECISIONS.md` | Keep the contributor rules current. |
 
 ## Staging protection scope

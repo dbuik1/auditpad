@@ -32,9 +32,9 @@ const { bootWorkbench, section } = require('./helpers/boot-workbench');
 const { orderedIn } = require('./helpers/ordering.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Style = require(path.join(ROOT, 'workbench-ai-style.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Style = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -475,7 +475,7 @@ async function run() {
 			await kit.settle(140);
 			return kit;
 		};
-		const neutralIssue = Style.assemble('statement-issue-description', { context: {}, builtIn: require(path.join(ROOT, 'ai-exemplars.js')), variant: 'description' });
+		const neutralIssue = Style.assemble('statement-issue-description', { context: {}, builtIn: require(path.join(ROOT, 'app', 'ai-exemplars.js')), variant: 'description' });
 
 		const plain = await draftIssue({});
 		const plainSystem = systemOf(plain.sentBody());

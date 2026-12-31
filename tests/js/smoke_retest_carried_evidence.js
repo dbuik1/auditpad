@@ -10,12 +10,12 @@
 'use strict';
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack || e); process.exit(2); });
-const AuditSchema = require('../../workbench-audit-schema.js');
-const StatementData = require('../../statement-data.js');
-const Method = require('../../workbench-method.js');
+const AuditSchema = require('../../app/workbench-audit-schema.js');
+const StatementData = require('../../app/statement-data.js');
+const Method = require('../../app/workbench-method.js');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const { completeAnswers } = require('./helpers/complete-checklist');
-const { joinWords } = require('../../workbench-utils.js');
+const { joinWords } = require('../../app/workbench-utils.js');
 const { openFile } = require('./helpers/open-file');
 
 let failures = 0;
@@ -75,14 +75,14 @@ async function startRetest(base) {
 	assert(Method.deriveConformanceLevel(passRow).outcome === 'undetermined', 'and in the conformance level');
 
 	// No other output counts that pass as this year's result.
-	const Report = require('../../report-document.js');
+	const Report = require('../../app/report-document.js');
 	const outcomes = audit => {
 		const coverage = StatementData.deriveCoverage(audit);
 		const row = Report.createComposer({ ...audit, criterionCoverage: coverage }, { images: 'sources' }).conformanceRows()
 			.find(([name]) => name.includes(PASSED_BY_HAND));
-		const level = require('../../report-acr.js').buildAcr({ ...audit, criterionCoverage: coverage }, { generationDate: '2026-06-01' })
+		const level = require('../../app/report-acr.js').buildAcr({ ...audit, criterionCoverage: coverage }, { generationDate: '2026-06-01' })
 			.tables.flatMap(table => table.rows).find(entry => entry.criterion === PASSED_BY_HAND);
-		const assertion = require('../../workbench-exports-method.js').buildEarl(audit, { coverageRows: coverage.criteria, now: new Date('2026-06-01') })
+		const assertion = require('../../app/workbench-exports-method.js').buildEarl(audit, { coverageRows: coverage.criteria, now: new Date('2026-06-01') })
 			.auditSample.find(entry => JSON.stringify(entry.test).includes('keyboard'));
 		return { word: JSON.stringify(row[1]), acr: [level.conformance, level.remarks], earl: JSON.stringify(assertion.result) };
 	};

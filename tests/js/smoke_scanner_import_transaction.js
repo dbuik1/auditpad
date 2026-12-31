@@ -9,19 +9,19 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const { openFile } = require('./helpers/open-file.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const ScannerImportCopy = require(path.join(ROOT, 'workbench-copy.js')).scannerImport;
+const ScannerImportCopy = require(path.join(ROOT, 'app', 'workbench-copy.js')).scannerImport;
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 let failures = 0;
 function assert(condition, message) {
@@ -91,8 +91,8 @@ window.eval(reportProse);
 window.eval(workbenchUtils);
 window.eval(workbenchQuestionPack);
 window.eval(workbenchEvidence);
-window.eval(fs.readFileSync(path.join(ROOT, 'workbench-storage.js'), 'utf8'));
-window.eval(fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-storage.js'), 'utf8'));
+window.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8'));
 window.eval(script);
 window.document.dispatchEvent(new window.Event('DOMContentLoaded'));
 
@@ -224,9 +224,9 @@ function bootEvidenceWindow(options = {}) {
 	evidenceWindow.eval(workbenchUtils);
 	evidenceWindow.eval(workbenchQuestionPack);
 	evidenceWindow.eval(workbenchEvidence);
-	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'workbench-storage.js'), 'utf8'));
-	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'workbench-library.js'), 'utf8'));
-	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8'));
+	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-storage.js'), 'utf8'));
+	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-library.js'), 'utf8'));
+	evidenceWindow.eval(fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8'));
 	evidenceWindow.eval(script);
 	evidenceWindow.document.dispatchEvent(new evidenceWindow.Event('DOMContentLoaded'));
 	return { window: evidenceWindow, idb, state: evidenceState, dialogs: evidenceModals.state.dialogs };
@@ -320,9 +320,9 @@ function evidenceStoreSection() {
 					committed.window.close();
 
 					// Repeat Scanner import onto an existing same-answer check merges new pages and a missing screenshot.
-					const Bank = require(path.join(ROOT, 'question-bank.js'));
-					const Evidence = require(path.join(ROOT, 'workbench-evidence.js'));
-					const ReportProse = require(path.join(ROOT, 'report-prose.js'));
+					const Bank = require(path.join(ROOT, 'app', 'question-bank.js'));
+					const Evidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
+					const ReportProse = require(path.join(ROOT, 'app', 'report-prose.js'));
 					let seq = 0;
 					const draft = {
 						projectDetails: {},

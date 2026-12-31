@@ -32,9 +32,9 @@ const { VirtualConsole } = require('jsdom');
 const { bootWorkbench, ROOT, whenWorkbenchBooted } = require('./helpers/boot-workbench');
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages');
-const WorkbenchTutorial = require(path.join(ROOT, 'workbench-tutorial.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
+const WorkbenchTutorial = require(path.join(ROOT, 'app', 'workbench-tutorial.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
 const LAST_CHAPTER_STEPS = WorkbenchTutorial.CHAPTERS[WorkbenchTutorial.CHAPTERS.length - 1].steps.length;
 // The line shown on the page once the tutorial has been left.
 const exitLine = doc => (doc.querySelector('#session-message-region .session-message-text')?.textContent || '').trim();
@@ -701,7 +701,7 @@ async function escapeFromDialog(page, label, open) {
 	{
 		const { bootAiWorkbench, chatReply, installExecCommand } = require('./helpers/ai-workbench');
 		const { installIndexedDb } = require('./helpers/indexeddb-memory');
-		const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+		const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 		const QID = 'q-p1-alttext-exists';
 		const kept = FettleAi.feedbackRecord({
 			id: 'fb-real-audit-1',

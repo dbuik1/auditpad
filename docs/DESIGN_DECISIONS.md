@@ -58,9 +58,9 @@ and the records that support them.
   the bundled JavaScript writer. Use the template pipeline to regenerate
   the tagged template.
 
-The [audit schema](../workbench-audit-schema.js) defines saved audit data.
-The [method record](../workbench-method.js) and
-[report model](../report-document.js) define how that data supports report
+The [audit schema](../app/workbench-audit-schema.js) defines saved audit data.
+The [method record](../app/workbench-method.js) and
+[report model](../app/report-document.js) define how that data supports report
 claims. See [the report generator guide](REPORT_GENERATOR.md) and
 [WCAG-EM alignment](WCAG_EM_ALIGNMENT.md) for the output and methodology.
 
@@ -85,7 +85,7 @@ claims. See [the report generator guide](REPORT_GENERATOR.md) and
   other supported layers remain available.
 
 See [question packs](QUESTION_PACKS.md) and [profiles](PROFILES.md).
-The [shared trust module](../workbench-pack-trust.js) implements key
+The [shared trust module](../app/workbench-pack-trust.js) implements key
 review and withdrawal handling.
 
 ## AI assistance and data
@@ -102,7 +102,7 @@ review and withdrawal handling.
 - Keep evidence-only Scanner assistance available where possible in
   AT-safe mode. Apply the same page-access guard to AI and manual tools.
 
-The [shared AI client](../fettle-ai.js) holds the `AI_FEATURES` manifest.
+The [shared AI client](../app/fettle-ai.js) holds the `AI_FEATURES` manifest.
 The [privacy policy](../privacy/index.html) and
 [offline capability guide](OFFLINE_CAPABILITY.md) describe what the
 products send and store.
@@ -115,7 +115,7 @@ products send and store.
   warranted.
 - Keep functional text at least 16 px at the default text size. For new
   buttons, provide a 44 px target. Check both themes and the colour choices
-  defined in [palettes.css](../palettes.css).
+  defined in [palettes.css](../app/palettes.css).
 - Keep copy in the product catalogues. Use one term per concept and
   carry a rename through the interface, documentation and related
   accessible names.
@@ -153,7 +153,7 @@ actions in the confirmation.
 - Keep the Workbench load order in [index.html](../index.html). Load shared
   contracts before `script.js`. Keep the Scanner worker and panel dependency
   order in step with the modules they use.
-- Edit the root copy of a mirrored module and run
+- Edit the `app/` copy of a mirrored module and run
   `node tools/sync-mirrors.js`. Keep the Scanner copy byte-identical.
 - Keep local audits, generated documents and audit evidence out of staging.
   Follow the [artefact retention rules](ARTIFACT_RETENTION.md).

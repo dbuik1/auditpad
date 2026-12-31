@@ -28,13 +28,13 @@ const { createHash } = require('crypto');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Trust = require(path.join(ROOT, 'workbench-pack-trust.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchPackFolder = require(path.join(ROOT, 'workbench-pack-folder.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
+const Trust = require(path.join(ROOT, 'app', 'workbench-pack-trust.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchPackFolder = require(path.join(ROOT, 'app', 'workbench-pack-folder.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
 const fixture = require(path.join(ROOT, 'extension', 'tests', 'helpers', 'signed-pack-fixture.js'));
-require(path.join(ROOT, 'workbench-report-kits.js'));
+require(path.join(ROOT, 'app', 'workbench-report-kits.js'));
 const { restoreKeptPack } = globalThis.FettleKeptPack;
 const checkCode = signer => createHash('sha256').update(Buffer.from(signer.keyFile.keys[0].publicKey, 'base64')).digest('hex').slice(0, 24);
 
@@ -165,7 +165,7 @@ function browser(subtle = fixture.subtle, localStorage = memoryStorage()) {
 	await refusedOutright('the website answers with an error: refused, whatever the folder says', answers(503, ''), 'key-file-unreachable');
 
 	// Only the current file name counts, in the pack's folder and on the publisher's website.
-	const keyFileName = require(path.join(ROOT, 'workbench-team-bundle.js')).KEY_FILE_NAME;
+	const keyFileName = require(path.join(ROOT, 'app', 'workbench-team-bundle.js')).KEY_FILE_NAME;
 	for (const name of ['fettle-keys', 'auditpad-keys', 'other-keys'].map(stem => `${stem}.json`).filter(name => name !== keyFileName)) {
 		const misnamed = { [name]: own.keyFileText, 'pack.signed.json': goodFolder['pack.signed.json'] };
 		const asked = [];

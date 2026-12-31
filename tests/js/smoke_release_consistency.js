@@ -70,8 +70,8 @@ function versionedRows(where, value) {
 	return own.concat(...Object.values(value).map(item => versionedRows(where, item)));
 }
 
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Exemplars = require(path.join(ROOT, 'ai-exemplars.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Exemplars = require(path.join(ROOT, 'app', 'ai-exemplars.js'));
 const ScannerAi = require(path.join(ROOT, 'extension', 'shared', 'ai-scanner.js'));
 
 // The public tree leaves an organisation's own style documents out.
@@ -81,7 +81,7 @@ const prompts = {
 	features: FettleAi.AI_FEATURES,
 	retired: FettleAi.featureRetired,
 	scannerPrompts: Object.keys(ScannerAi.PROMPTS),
-	examples: versionedRows('ai-exemplars.js', Exemplars.EXEMPLARS)
+	examples: versionedRows('app/ai-exemplars.js', Exemplars.EXEMPLARS)
 		.concat(...styleFiles.map(name => versionedRows(`${STYLE_FOLDER}/${name}`, JSON.parse(readFile(`${STYLE_FOLDER}/${name}`))))),
 	suite: JSON.parse(readFile('distribution/versions.json')).suite,
 };
@@ -109,7 +109,7 @@ function loadManifest(source) {
 	new Function('module', 'exports', 'require', source)(module, module.exports, require);
 	return module.exports;
 }
-const manifestSource = readFile('fettle-ai.js');
+const manifestSource = readFile('app/fettle-ai.js');
 const throwsFor = source => { try { loadManifest(source); return false; } catch (error) { return true; } };
 check('the manifest loads as written, and not with a version missing or an id repeated',
 	!throwsFor(manifestSource)
@@ -133,7 +133,7 @@ const VERSION_PLACES = [
 	['distribution/versions.json', 'the Workbench', text => JSON.parse(text).products.workbench],
 	['distribution/versions.json', 'the Report Kit', text => JSON.parse(text).products['report-kit']],
 	['extension/manifest.json', 'the Scanner', text => JSON.parse(text).version],
-	['workbench-utils.js', 'the Workbench', text => firstMatch(text, /\bWORKBENCH_VERSION = '([^']+)'/)],
+	['app/workbench-utils.js', 'the Workbench', text => firstMatch(text, /\bWORKBENCH_VERSION = '([^']+)'/)],
 	['report-kit/report-kit-version.json', 'the Report Kit', text => JSON.parse(text).version],
 	['distribution/releases.json', 'the newest release', text => JSON.parse(text).releases[0].suite],
 	['distribution/releases.json', 'the newest Scanner', text => JSON.parse(text).releases[0].products.scanner.version],

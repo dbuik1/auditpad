@@ -15,27 +15,27 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const ScannerExport = require(path.join(ROOT, 'extension', 'shared', 'export.js'));
 const { watchAppModals } = require('./helpers/app-modals.js');
 const { openFile } = require('./helpers/open-file.js');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const FileCopy = require(path.join(ROOT, 'workbench-file-kind.js')).COPY;
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const FileCopy = require(path.join(ROOT, 'app', 'workbench-file-kind.js')).COPY;
 // The import notice prints its counts in a fixed order: the counts in its
 // lead sentence, and in the whole notice.
 const leadOf = message => String(message).split('. ')[0];
 const numbersIn = text => (String(text).match(/\d+/g) || []).join(',');
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const workbenchCopy = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const workbenchStorage = fs.readFileSync(path.join(ROOT, 'workbench-storage.js'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const workbenchCopy = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const workbenchStorage = fs.readFileSync(path.join(ROOT, 'app', 'workbench-storage.js'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -666,7 +666,7 @@ function runPackHeldAnswersScenario() {
 	closeBootedWindows();
 	console.log('Answers to checks from a pack this Workbench lacks');
 	const ScannerGuided = require(path.join(ROOT, 'extension', 'shared', 'guided.js'));
-	const WorkbenchAuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
+	const WorkbenchAuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
 	const guided = ScannerGuided.defaultGuided();
 	ScannerGuided.applyAnswer(guided, 'q-p2-keyboard-access', { answer: 'yes', note: 'Checked with keyboard only.' });
 	const packSession = {

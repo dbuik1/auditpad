@@ -30,13 +30,13 @@ const { webcrypto } = require('crypto');
 const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit, MODEL } = require('./helpers/ai-workbench');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchUtils = require(path.join(ROOT, 'workbench-utils.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchUtils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages');
-const PAGE = require(path.join(ROOT, 'workbench-settings-ai.js')).COPY;
+const PAGE = require(path.join(ROOT, 'app', 'workbench-settings-ai.js')).COPY;
 
 let failures = 0;
 function check(label, condition, detail = '') {

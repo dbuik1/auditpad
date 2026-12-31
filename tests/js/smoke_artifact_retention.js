@@ -63,7 +63,7 @@ const protectedTracked = [
 	'report-kit/report_template_master.docx',
 	'report-kit/report_template_tagged.docx',
 	'tests/fixtures/converted-report-example.json',
-	'question-bank.js',
+	'app/question-bank.js',
 	'extension/shared/question-bank.js',
 	'docs/DESIGN_DECISIONS.md',
 ];

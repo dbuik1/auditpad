@@ -20,7 +20,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
 const { openSettingsPage } = require('./helpers/settings-pages');
 const sources = [
 	'question-bank.js',
@@ -48,7 +48,7 @@ const sources = [
 	'workbench-pack-trust.js',
 	'workbench-team-pack.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
 
 let failures = 0;
 function check(condition, message) {

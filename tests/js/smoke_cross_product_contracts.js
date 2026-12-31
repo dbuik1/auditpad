@@ -15,9 +15,9 @@ const path = require('path');
 const { orderedIn, orderingDetail } = require('./helpers/ordering.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchEvidence = require(path.join(ROOT, 'workbench-evidence.js'));
+const WorkbenchEvidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
 const ScannerSamplePlan = require(path.join(ROOT, 'extension', 'shared', 'sample-plan.js'));
-const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
+const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const ElementDetect = require(path.join(ROOT, 'extension', 'shared', 'element-detect.js'));
 const AuthoringDetect = require(path.join(ROOT, 'extension', 'shared', 'authoring-detect.js'));
 
@@ -76,7 +76,7 @@ check(JSON.stringify(AuthoringDetect.CAPABILITY_IDS)
 // expression is pinned at source level. The Workbench's half lives in
 // workbench-evidence.js, which holds the merge rules.
 const CRITERIA_KEY_EXPRESSION = /\.map\(c => c\.wcag\)\.sort\(\)\.join\(','\)/;
-const mergeSource = fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
+const mergeSource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
 const exportSource = fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'export.js'), 'utf8');
 check(CRITERIA_KEY_EXPRESSION.test(mergeSource),
 	'the merge-import criteria key uses the shared expression');
@@ -87,7 +87,7 @@ check(CRITERIA_KEY_EXPRESSION.test(exportSource),
 // Every mapped question must exist in the checklist, every criterion must
 // exist in the WCAG catalogue, and the derived question→criteria view must
 // be a faithful inversion of the authored criterion→questions map.
-const WorkbenchUtils = require(path.join(ROOT, 'workbench-utils.js'));
+const WorkbenchUtils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
 const bankQuestionIds = new Set();
 Object.values(AuditQuestionBank.checklistConfig).flat().forEach(question => {
 	bankQuestionIds.add(question.id);
@@ -121,49 +121,49 @@ check(undecided.join() === '1.4.10,1.4.13', 'every A and AA criterion but 1.4.10
 // text and provenance rules must be identical in both products. Like the
 // question-bank mirror, the copies must stay byte-identical until an
 // ownership migration says otherwise.
-check(fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8')
+check(fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'report-prose.js'), 'utf8'),
-	'root report-prose.js and extension/shared/report-prose.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
+	'app/report-prose.js and extension/shared/report-prose.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
 
 // 7. fettle-ai.js is mirrored for the same reason and with a sharper edge:
 // injection hygiene, independent response validation, the rate-limit policy
 // and the provenance stamp all fail silently when the two products disagree.
-check(fs.readFileSync(path.join(ROOT, 'fettle-ai.js'), 'utf8')
+check(fs.readFileSync(path.join(ROOT, 'app', 'fettle-ai.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'fettle-ai.js'), 'utf8'),
-	'root fettle-ai.js and extension/shared/fettle-ai.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
+	'app/fettle-ai.js and extension/shared/fettle-ai.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
 
 // 7a. The model catalogue built on it is mirrored on the same terms, and each
 // product loads it after the client it depends on and before the code that
 // draws its lists. Load order is read from the page source because no run
 // of a single product shows the other's script list.
-check(fs.readFileSync(path.join(ROOT, 'ai-model-catalogue.js'), 'utf8')
+check(fs.readFileSync(path.join(ROOT, 'app', 'ai-model-catalogue.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'ai-model-catalogue.js'), 'utf8'),
-	'root ai-model-catalogue.js and extension/shared/ai-model-catalogue.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
+	'app/ai-model-catalogue.js and extension/shared/ai-model-catalogue.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
 {
 	const scriptOrder = (file, prefix) => Array.from(fs.readFileSync(path.join(ROOT, file), 'utf8')
 		.replace(/<!--[\s\S]*?-->/g, '')
 		.matchAll(/<script src="([^"]+)"/g), match => match[1].replace(prefix, ''));
 	const workbench = scriptOrder('index.html', '');
 	const panel = scriptOrder(path.join('extension', 'sidepanel', 'sidepanel.html'), '../shared/');
-	check(orderedIn(workbench, 'fettle-ai.js', 'ai-model-catalogue.js', 'script.js'),
-		'the Workbench loads ai-model-catalogue.js after fettle-ai.js and before script.js', orderingDetail(workbench, 'fettle-ai.js', 'ai-model-catalogue.js', 'script.js'));
+	check(orderedIn(workbench, 'app/fettle-ai.js', 'app/ai-model-catalogue.js', 'app/script.js'),
+		'the Workbench loads ai-model-catalogue.js after fettle-ai.js and before script.js', orderingDetail(workbench, 'app/fettle-ai.js', 'app/ai-model-catalogue.js', 'app/script.js'));
 	check(orderedIn(panel, 'fettle-ai.js', 'ai-model-catalogue.js', 'sidepanel.js'),
 		'the Scanner panel loads ai-model-catalogue.js after fettle-ai.js and before sidepanel.js', orderingDetail(panel, 'fettle-ai.js', 'ai-model-catalogue.js', 'sidepanel.js'));
 }
 
 // 7b. The picker markup is mirrored on the same terms, and each product loads
 // it before the code that draws its pickers.
-check(fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8')
+check(fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'picker-markup.js'), 'utf8'),
-	'root picker-markup.js and extension/shared/picker-markup.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
+	'app/picker-markup.js and extension/shared/picker-markup.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
 {
 	const scriptOrder = (file, prefix) => Array.from(fs.readFileSync(path.join(ROOT, file), 'utf8')
 		.replace(/<!--[\s\S]*?-->/g, '')
 		.matchAll(/<script src="([^"]+)"/g), match => match[1].replace(prefix, ''));
 	const workbench = scriptOrder('index.html', '');
 	const panel = scriptOrder(path.join('extension', 'sidepanel', 'sidepanel.html'), '../shared/');
-	check(orderedIn(workbench, 'ai-model-catalogue.js', 'picker-markup.js', 'script.js'),
-		'the Workbench loads picker-markup.js before script.js', orderingDetail(workbench, 'ai-model-catalogue.js', 'picker-markup.js', 'script.js'));
+	check(orderedIn(workbench, 'app/ai-model-catalogue.js', 'app/picker-markup.js', 'app/script.js'),
+		'the Workbench loads picker-markup.js before script.js', orderingDetail(workbench, 'app/ai-model-catalogue.js', 'app/picker-markup.js', 'app/script.js'));
 	check(orderedIn(panel, 'ai-model-catalogue.js', 'picker-markup.js', 'sidepanel.js'),
 		'the Scanner panel loads picker-markup.js before sidepanel.js', orderingDetail(panel, 'ai-model-catalogue.js', 'picker-markup.js', 'sidepanel.js'));
 }
@@ -174,17 +174,17 @@ check(fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8')
 // Workbench loads the style module after both of its dependencies and the
 // example texts it chooses from.
 ['workbench-ai-style.js', 'ai-exemplars.js'].forEach(name => {
-	check(fs.readFileSync(path.join(ROOT, name), 'utf8')
+	check(fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')
 		=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', name), 'utf8'),
-		`root ${name} and extension/shared/${name} are byte-identical (if this fails, run node tools/sync-mirrors.js)`);
+		`app/${name} and extension/shared/${name} are byte-identical (if this fails, run node tools/sync-mirrors.js)`);
 });
 // 7d. The Testing coach pass is mirrored on the same terms, so a coach note
 // in either product is asked for and verified by the same rules, against the
 // same exceptions list and the same WCAG sources snapshot.
 ['wcag-exceptions.js', 'workbench-wcag-retrieval.js', 'workbench-coach.js'].forEach(name => {
-	check(fs.readFileSync(path.join(ROOT, name), 'utf8')
+	check(fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')
 		=== fs.readFileSync(path.join(ROOT, 'extension', 'shared', name), 'utf8'),
-		`root ${name} and extension/shared/${name} are byte-identical (if this fails, run node tools/sync-mirrors.js)`);
+		`app/${name} and extension/shared/${name} are byte-identical (if this fails, run node tools/sync-mirrors.js)`);
 });
 check(fs.readFileSync(path.join(ROOT, 'vendor', 'wcag-sources.js')).equals(fs.readFileSync(path.join(ROOT, 'extension', 'vendor', 'wcag-sources.js'))),
 	'root vendor/wcag-sources.js and extension/vendor/wcag-sources.js are byte-identical (if this fails, run node tools/sync-mirrors.js)');
@@ -192,10 +192,10 @@ check(fs.readFileSync(path.join(ROOT, 'vendor', 'wcag-sources.js')).equals(fs.re
 	const workbench = Array.from(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
 		.replace(/<!--[\s\S]*?-->/g, '')
 		.matchAll(/<script src="([^"]+)"/g), match => match[1]);
-	check(orderedIn(workbench, 'report-prose.js', 'workbench-ai-style.js', 'script.js')
-		&& orderedIn(workbench, 'fettle-ai.js', 'ai-exemplars.js', 'workbench-ai-style.js'),
+	check(orderedIn(workbench, 'app/report-prose.js', 'app/workbench-ai-style.js', 'app/script.js')
+		&& orderedIn(workbench, 'app/fettle-ai.js', 'app/ai-exemplars.js', 'app/workbench-ai-style.js'),
 		'the Workbench loads workbench-ai-style.js after report-prose.js, fettle-ai.js and ai-exemplars.js, and before script.js',
-		orderingDetail(workbench, 'report-prose.js', 'workbench-ai-style.js', 'script.js'));
+		orderingDetail(workbench, 'app/report-prose.js', 'app/workbench-ai-style.js', 'app/script.js'));
 }
 
 // 8. The AI key is one concept in two products: the same choice to remember
@@ -203,7 +203,7 @@ check(fs.readFileSync(path.join(ROOT, 'vendor', 'wcag-sources.js')).equals(fs.re
 // sentences. The Workbench owns its copy in workbench-copy.js; the Scanner's
 // static labels live in sidepanel.html and its rendered sentences in
 // shared/copy.js, so both owners are read here.
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const ScannerContent = require(path.join(ROOT, 'extension', 'shared', 'copy.js'));
 const panel = new (require('jsdom').JSDOM)(fs.readFileSync(path.join(ROOT, 'extension', 'sidepanel', 'sidepanel.html'), 'utf8')).window.document;
 const remember = panel.getElementById('ai-remember-key');
@@ -298,7 +298,7 @@ const descriptions = remember.getAttribute('aria-describedby').split(/\s+/).map(
 	check(attribute && messageTypes.length === 4, 'the registry names the bridge attribute and its four message types');
 	const sides = [
 		['the Scanner bridge', collapseWhitespace(stripJsComments(fs.readFileSync(path.join(ROOT, 'extension', 'content', 'bridge.js'), 'utf8')))],
-		['the Workbench', collapseWhitespace(stripJsComments(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8')))],
+		['the Workbench', collapseWhitespace(stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8')))],
 	];
 	sides.forEach(([name, source]) => {
 		const used = [...new Set(Array.from(source.matchAll(/'(a11y-(?:scanner|workbench)-[a-z-]+)'/g), match => match[1]))].sort();
@@ -317,8 +317,8 @@ const descriptions = remember.getAttribute('aria-describedby').split(/\s+/).map(
 // readers take its sample pages and its question packs from it.
 {
 	const { functionSource } = require('./helpers/source-text.js');
-	const WorkbenchAuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
-	const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
+	const WorkbenchAuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
+	const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
 	const ScannerQuestionPack = require(path.join(ROOT, 'extension', 'shared', 'question-pack-summary.js'));
 	const audit = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'sample-full-functionality-audit.json'), 'utf8'));
 	const packDocument = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'question-packs', 'example-organisation.json'), 'utf8'));
@@ -347,7 +347,7 @@ const descriptions = remember.getAttribute('aria-describedby').split(/\s+/).map(
 // the Scanner's import control by its own words, so a publisher's
 // instructions match the page each member of staff opens.
 {
-	const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
+	const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
 	const ScannerContent = require(path.join(ROOT, 'extension', 'shared', 'copy.js'));
 	const panel = fs.readFileSync(path.join(ROOT, 'extension', 'sidepanel', 'sidepanel.html'), 'utf8');
 	const removeButton = panel.match(/<button[^>]*id="question-pack-remove-btn"[^>]*>([^<]*)<\/button>/);
@@ -367,7 +367,7 @@ const descriptions = remember.getAttribute('aria-describedby').split(/\s+/).map(
 // by the report in both.
 {
 	const ScannerGuided = require(path.join(ROOT, 'extension', 'shared', 'guided.js'));
-	const ReportDocument = require(path.join(ROOT, 'report-document.js'));
+	const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 	const contract = JSON.parse(fs.readFileSync(path.join(ROOT, 'report-kit', 'report-content-contract.json'), 'utf8'));
 	const one = AuditQuestionBank.ASSISTIVE_TECHNOLOGIES;
 	const same = list => Array.isArray(one) && JSON.stringify(Array.from(list || [])) === JSON.stringify(one);

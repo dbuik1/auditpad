@@ -25,11 +25,11 @@ function engineParts() {
 		docxtemplater: libraries.Docxtemplater,
 		DOMParser: libraries.DOMParser,
 		XMLSerializer: libraries.XMLSerializer,
-		FettleDocxWriter: require(path.join(ROOT, 'report-docx-writer.js')),
-		FettleReportDocument: require(path.join(ROOT, 'report-document.js')),
-		FettleStatementDocument: require(path.join(ROOT, 'statement-document.js')),
-		FettleReportTemplate: require(path.join(ROOT, 'report-template-data.js')),
-		FettleTemplateCheck: require(path.join(ROOT, 'report-template-check.js')),
+		FettleDocxWriter: require(path.join(ROOT, 'app', 'report-docx-writer.js')),
+		FettleReportDocument: require(path.join(ROOT, 'app', 'report-document.js')),
+		FettleStatementDocument: require(path.join(ROOT, 'app', 'statement-document.js')),
+		FettleReportTemplate: require(path.join(ROOT, 'app', 'report-template-data.js')),
+		FettleTemplateCheck: require(path.join(ROOT, 'app', 'report-template-check.js')),
 	};
 }
 

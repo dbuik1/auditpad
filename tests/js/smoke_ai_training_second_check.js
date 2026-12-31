@@ -17,7 +17,7 @@ const path = require('path');
 const { bootAiWorkbench, chatReply } = require('./helpers/ai-workbench');
 const { createGate } = require('./helpers/openai-mock');
 const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
-const Schema = require(path.join(__dirname, '..', '..', 'workbench-audit-schema.js'));
+const Schema = require(path.join(__dirname, '..', '..', 'app', 'workbench-audit-schema.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

@@ -48,10 +48,10 @@ const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require(
 const { createGate } = require('./helpers/openai-mock');
 const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const WcagExceptions = require(path.join(ROOT, 'wcag-exceptions.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const WorkbenchWcagRetrieval = require(path.join(ROOT, 'workbench-wcag-retrieval.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const WcagExceptions = require(path.join(ROOT, 'app', 'wcag-exceptions.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const WorkbenchWcagRetrieval = require(path.join(ROOT, 'app', 'workbench-wcag-retrieval.js'));
 const SOURCES_FILE = path.join(ROOT, WorkbenchWcagRetrieval.SNAPSHOT_SCRIPT);
 const WcagSources = require(SOURCES_FILE);
 

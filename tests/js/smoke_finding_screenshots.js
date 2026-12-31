@@ -12,21 +12,21 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const { INVENTED_KIT_ID, supplyInventedReportKit } = require('./helpers/invented-report-kit.js');
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const workbenchCopy = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-method.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-exports.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-document.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const workbenchCopy = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-method.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-exports.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-document.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -232,7 +232,7 @@ assert(!('stateLabel' in stored().findings[1]), 'clearing the page state removes
 // Severity: an optional, auditor-set four-level scale. Nothing derives it,
 // an unset severity stores no field and renders nowhere, and only the four
 // declared terms are offered.
-const severityContract = require(path.join(ROOT, 'report-content-contract.js')).contract.severity;
+const severityContract = require(path.join(ROOT, 'app', 'report-content-contract.js')).contract.severity;
 click(document.querySelector(`.finding-item[data-finding-id="${editableFindingId}"] .edit-finding-btn`));
 const severitySelect = document.getElementById('finding-severity');
 assert(!!severitySelect, 'the finding editor offers a severity control');
@@ -347,7 +347,7 @@ assert(!!guidedThumb && (guidedThumb.getAttribute('alt') || '').includes('3.3.2'
 // The report composer (report-document.js) reads a legacy scalar image as
 // the Word report does; the Workbench itself reads screenshots only through
 // findingImageList.
-assert(!/f\.image\b/.test(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8')), 'nothing renders a finding screenshot from a scalar image field');
+assert(!/f\.image\b/.test(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8')), 'nothing renders a finding screenshot from a scalar image field');
 
 // ---------------------------------------------------------------------------
 // An audit stored before the images array: the scalar screenshot is the only

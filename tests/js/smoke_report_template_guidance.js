@@ -34,17 +34,17 @@ const { readFullSample } = require('./helpers/sample-audit.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const statementData = require(path.join(ROOT, 'statement-data.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const statementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 
 const libraries = runtime.loadLibraries();
 const writer = runtime.loadWriter();
 const tagged = fs.readFileSync(path.join(ROOT, 'report-kit', 'report_template_tagged.docx'));
 const G = ReportDocument.TEMPLATE_GUIDANCE;
 const F = ReportDocument.FILLED_TEXT;
-const METHOD_TEXT = require(path.join(ROOT, 'workbench-method.js')).TEXT;
-const testedLead = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID).browser.prose.tested.split('{')[0];
+const METHOD_TEXT = require(path.join(ROOT, 'app', 'workbench-method.js')).TEXT;
+const testedLead = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID).browser.prose.tested.split('{')[0];
 const manualCounts = line => (String(line).match(/\d+/g) || []).map(Number);
 const P = ReportDocument.COMPLETION_PARTS;
 const T = ReportDocument.REPORT_TEXT;

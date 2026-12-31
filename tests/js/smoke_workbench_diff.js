@@ -20,7 +20,7 @@ const path = require('path');
 const { orderedIn } = require('./helpers/ordering.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchDiff = require(path.join(ROOT, 'workbench-diff.js'));
+const WorkbenchDiff = require(path.join(ROOT, 'app', 'workbench-diff.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -169,7 +169,7 @@ check('nothing, null and undefined are no tokens',
 {
 	const markup = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 	check('index.html loads the diff module before script.js',
-		orderedIn(markup, '<script src="workbench-diff.js"></script>', '<script src="script.js"></script>'));
+		orderedIn(markup, '<script src="app/workbench-diff.js"></script>', '<script src="app/script.js"></script>'));
 }
 
 console.log(failures ? `\nFAILED (${failures})` : '\nAll word-level diff checks passed');

@@ -22,7 +22,7 @@ const vm = require('vm');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const MODULE_PATH = path.join(ROOT, 'workbench-wcag-retrieval.js');
+const MODULE_PATH = path.join(ROOT, 'app', 'workbench-wcag-retrieval.js');
 const Retrieval = require(MODULE_PATH);
 
 let failures = 0;
@@ -185,7 +185,7 @@ check('a passage is named by its id, and its document by the family the id opens
 
 // ---- 7. the bundled sources --------------------------------------------------
 const bundled = require(path.join(ROOT, Retrieval.SNAPSHOT_SCRIPT));
-const questionBank = require(path.join(ROOT, 'question-bank.js'));
+const questionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const mappedSets = Object.values(questionBank.questionCriteriaMap || {}).map(list => list.map(String)).filter(list => list.length);
 check('the question bank maps criteria to search with', mappedSets.length > 10, String(mappedSets.length));
 check('for every check in the question bank the passages stay inside the budget and open with each mapped criterion\'s normative text',

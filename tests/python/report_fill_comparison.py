@@ -60,7 +60,7 @@ def report_text():
         "const r = require(process.argv[1]);"
         "process.stdout.write(JSON.stringify({ guidance: r.TEMPLATE_GUIDANCE, text: r.REPORT_TEXT, copy: r.REPORT_COPY }));"
     )
-    run = subprocess.run([node, "-e", script, str(ROOT / "report-document.js")], capture_output=True, text=True, encoding="utf-8", check=True)
+    run = subprocess.run([node, "-e", script, str(ROOT / "app" / "report-document.js")], capture_output=True, text=True, encoding="utf-8", check=True)
     return json.loads(run.stdout)
 
 

@@ -23,9 +23,9 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { ROOT, bootWorkbench } = require('./helpers/boot-workbench');
 
-const Readiness = require(path.join(ROOT, 'report-readiness.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const { REPORT_COPY } = require(path.join(ROOT, 'report-document.js'));
+const Readiness = require(path.join(ROOT, 'app', 'report-readiness.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const { REPORT_COPY } = require(path.join(ROOT, 'app', 'report-document.js'));
 
 // The counts a line prints, in the order it prints them.
 const numbersIn = text => (String(text).match(/\d+/g) || []).join(',');

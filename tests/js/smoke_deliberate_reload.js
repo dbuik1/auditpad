@@ -140,14 +140,14 @@ async function main() {
 	// script.js is the shared helper that sets the flag the guard reads, and
 	// the takeover and the tutorial hook go through that helper.
 	console.log('\nThe shared reload helper');
-	const script = stripJsComments(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8'));
+	const script = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8'));
 	const reloadCalls = script.match(/location\.reload\s*\(/g) || [];
-	const helper = functionBody(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8'), 'reloadDeliberately');
+	const helper = functionBody(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8'), 'reloadDeliberately');
 	check(reloadCalls.length === 1 && /reloadingDeliberately\s*=\s*true[\s\S]*location\.reload\s*\(/.test(helper),
 		'script.js reloads in one place, the helper that marks the reload deliberate first', `${reloadCalls.length} reload call(s)`);
-	check(/reloadDeliberately\s*\(\s*\)/.test(functionBody(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8'), 'takeOverAuditTab')),
+	check(/reloadDeliberately\s*\(\s*\)/.test(functionBody(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8'), 'takeOverAuditTab')),
 		'taking the audit over from another tab reloads through the helper');
-	check(/reload:\s*\(\)\s*=>\s*reloadDeliberately\(true\)/.test(functionBody(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8'), 'setupTutorial')),
+	check(/reload:\s*\(\)\s*=>\s*reloadDeliberately\(true\)/.test(functionBody(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8'), 'setupTutorial')),
 		'the tutorial reloads through the helper, marked as practice');
 
 	if (failures) {

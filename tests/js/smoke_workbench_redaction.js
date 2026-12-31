@@ -19,7 +19,7 @@ const path = require('path');
 const { stripJsComments } = require('./helpers/source-text');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Redaction = require(path.join(ROOT, 'workbench-redaction.js'));
+const Redaction = require(path.join(ROOT, 'app', 'workbench-redaction.js'));
 const corpus = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'redaction-uk-corpus.json'), 'utf8'));
 
 const RECALL_THRESHOLD = 0.85;
@@ -162,7 +162,7 @@ console.log('The mapping stays on this computer');
 // source is read: no network, storage, messaging or download interface is
 // named anywhere in its code. tests/js/smoke_workbench_redaction_page.js
 // runs it in the page and observes that nothing is requested or stored.
-const code = stripJsComments(fs.readFileSync(path.join(ROOT, 'workbench-redaction.js'), 'utf8'));
+const code = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'workbench-redaction.js'), 'utf8'));
 const routes = ['fetch', 'XMLHttpRequest', 'sendBeacon', 'WebSocket', 'EventSource', 'localStorage', 'sessionStorage',
 	'indexedDB', 'caches', 'postMessage', 'BroadcastChannel', 'createObjectURL', 'Blob', 'download', 'chrome', 'document', 'window', 'navigator', 'import('];
 const routesNamed = routes.filter(name => new RegExp(`(?<![\\w$])${escapeRegExp(name)}(?![\\w$])`).test(code));

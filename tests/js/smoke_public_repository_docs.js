@@ -74,7 +74,7 @@ check('the IT guide names every Scanner permission and host permission',
 	unlistedPermissions.length === 0, unlistedPermissions.join(', '));
 check('the IT guide gives the minimum browser version the manifest sets',
 	itGuide.includes('minimum_chrome_version') && itGuide.includes(String(manifest.minimum_chrome_version)));
-const { AI_FEATURES } = require(path.join(ROOT, 'fettle-ai.js'));
+const { AI_FEATURES } = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 const unlistedFeatures = AI_FEATURES.map(feature => feature.id).filter(id => !itGuide.includes(`\`${id}\``));
 check('the IT guide names every AI feature and what it sends',
 	AI_FEATURES.length > 0 && unlistedFeatures.length === 0, unlistedFeatures.join(', '));

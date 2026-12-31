@@ -13,8 +13,8 @@
 // Run: node tests/js/smoke_workbench_keyboard.js
 'use strict';
 
-const Keyboard = require('../../workbench-keyboard.js');
-const SettingsFile = require('../../workbench-settings-file.js');
+const Keyboard = require('../../app/workbench-keyboard.js');
+const SettingsFile = require('../../app/workbench-settings-file.js');
 
 let failures = 0;
 function check(cond, msg, detail) {

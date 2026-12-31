@@ -22,10 +22,10 @@ const { houseTemplate, makeTemplate, para } = require('./helpers/invented-templa
 const { ROOT, engineView, memoryStorage, setupDocument } = require('./helpers/invented-setup');
 
 const use = name => require(path.join(ROOT, name));
-const OpenFile = use('workbench-open-file.js');
-const SetupFile = use('workbench-setup-file.js');
-const TeamBundle = use('workbench-team-bundle.js');
-const TemplateStore = use('workbench-template-store.js');
+const OpenFile = use('app/workbench-open-file.js');
+const SetupFile = use('app/workbench-setup-file.js');
+const TeamBundle = use('app/workbench-team-bundle.js');
+const TemplateStore = use('app/workbench-template-store.js');
 
 let failures = 0;
 function check(label, condition, detail) {
@@ -214,7 +214,7 @@ async function openSecond(changeStorage = () => {}) {
 
 	for (const field of ['identity', 'slot']) await section(async () => {
 		const { page } = await openSecond(local => {
-			if (field === 'slot') local.a11yAuditSlot = use('workbench-library.js').newSlotKey();
+			if (field === 'slot') local.a11yAuditSlot = use('app/workbench-library.js').newSlotKey();
 			else local[AUDIT] = JSON.stringify({ ...audit('Different audit'), auditId: '4b6f6a52-3c1d-4e8a-9f20-5d6c7b8a9e10', revision: 1 });
 		});
 		const before = content(page.window.localStorage.getItem(AUDIT));
@@ -498,7 +498,7 @@ async function openSecond(changeStorage = () => {}) {
 			&& dialog.querySelector('.open-file-found').textContent.includes(SetupFile.COPY.sendsTo(TeamBundle.aiServiceHost(service))));
 		pressFound(dialog, 'pack');
 		const yes = await until(() => dialog.querySelector('[data-trust="yes"]'), 1500);
-		const code = await use('workbench-pack-trust.js').checkCodeFor(webcrypto.subtle, TeamBundle.decodeBase64(signer.keyFile.keys[0].publicKey));
+		const code = await use('app/workbench-pack-trust.js').checkCodeFor(webcrypto.subtle, TeamBundle.decodeBase64(signer.keyFile.keys[0].publicKey));
 		check('the supplied key needs the full check code before the pack is written',
 			yes && dialog.querySelector('code')?.textContent === trust.grouped(code)
 			&& first.window.localStorage.getItem(Pack.PROVENANCE_KEY) === null);
@@ -553,7 +553,7 @@ async function openSecond(changeStorage = () => {}) {
 
 	await section(async () => {
 		const fixture = use('extension/tests/helpers/signed-pack-fixture.js');
-		const { KEYS_STORE } = use('workbench-pack-trust.js');
+		const { KEYS_STORE } = use('app/workbench-pack-trust.js');
 		const publisher = 'publisher.example';
 		const signer = await fixture.publisher(publisher);
 		const signed = await signer.sign({});
@@ -598,9 +598,9 @@ async function openSecond(changeStorage = () => {}) {
 		const view = Object.assign({}, engineView, {
 			WorkbenchSetupFile: SetupFile,
 			WorkbenchTeamBundle: TeamBundle,
-			WorkbenchSettingsFile: use('workbench-settings-file.js'),
-			WorkbenchPackWizard: use('workbench-pack-wizard.js'),
-			FettleAi: use('fettle-ai.js'),
+			WorkbenchSettingsFile: use('app/workbench-settings-file.js'),
+			WorkbenchPackWizard: use('app/workbench-pack-wizard.js'),
+			FettleAi: use('app/fettle-ai.js'),
 		});
 		const idb = createIndexedDb({ name: TemplateStore.DB_NAME });
 		const env = {

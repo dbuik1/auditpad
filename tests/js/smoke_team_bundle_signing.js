@@ -31,11 +31,11 @@ const path = require('path');
 const { webcrypto, createHash } = require('crypto');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 const subtle = webcrypto.subtle;
 let failures = 0;
@@ -291,7 +291,7 @@ const fetchFrom = files => async url => {
 		&& TeamPack.storedProvenance(storage).record.revision === 3);
 
 	const expected = { ...storage.store };
-	const keyStore = require(path.join(ROOT, 'workbench-pack-trust.js')).KEYS_STORE;
+	const keyStore = require(path.join(ROOT, 'app', 'workbench-pack-trust.js')).KEYS_STORE;
 	const history = JSON.parse(expected[keyStore]);
 	history[PUBLISHER].siteSeen = true;
 	history[PUBLISHER].lastListed = '2026-12-03';

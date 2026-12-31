@@ -14,8 +14,8 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const FettleStatementData = require(path.join(ROOT, 'statement-data.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
+const FettleStatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
 
 let failures = 0;
 function check(condition, message) {
@@ -134,8 +134,8 @@ const modules = [
 	'report-readiness-contract.js',
 	'report-readiness.js',
 	'picker-markup.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
-const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
+const script = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 function boot(packDocuments, storedAudit, preset = 'full') {

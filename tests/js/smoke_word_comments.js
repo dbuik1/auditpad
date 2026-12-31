@@ -10,7 +10,7 @@
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Comments = require(path.join(ROOT, 'workbench-word-comments.js'));
+const Comments = require(path.join(ROOT, 'app', 'workbench-word-comments.js'));
 const { loadLibraries } = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
 const { commentedReport } = require('./helpers/invented-comments');
 const { makeTemplate, para, TEMPLATE_CONTENT_TYPE } = require('./helpers/invented-templates');

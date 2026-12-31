@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const utils = require(path.join(ROOT, 'workbench-utils.js'));
+const utils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
 const contract = JSON.parse(fs.readFileSync(path.join(ROOT, 'report-kit', 'report-content-contract.json'), 'utf8'));
 
 let failures = 0;

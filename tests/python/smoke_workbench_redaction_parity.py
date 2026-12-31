@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = ROOT / "tools" / "redact_report.py"
-MODULE = ROOT / "workbench-redaction.js"
+MODULE = ROOT / "app" / "workbench-redaction.js"
 sys.path.insert(0, str(ROOT / "tools"))
 
 import redact_report  # noqa: E402  kit-allow: the tools folder joins sys.path just above, so the import must follow it

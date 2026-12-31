@@ -20,8 +20,8 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
-const FettleStatementHTML = require(path.join(ROOT, 'statement-html.js'));
-const StatementCopy = require(path.join(ROOT, 'workbench-copy.js')).statement;
+const FettleStatementHTML = require(path.join(ROOT, 'app', 'statement-html.js'));
+const StatementCopy = require(path.join(ROOT, 'app', 'workbench-copy.js')).statement;
 
 let failures = 0;
 function assert(cond, msg) {
@@ -143,7 +143,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 function boot(auditData, profileValues) {
 	const vc = new VirtualConsole();

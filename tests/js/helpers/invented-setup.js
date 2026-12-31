@@ -9,8 +9,8 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const use = name => require(path.join(ROOT, name));
-const Example = use('workbench-pack-example.js');
-const TeamBundle = use('workbench-team-bundle.js');
+const Example = use('app/workbench-pack-example.js');
+const TeamBundle = use('app/workbench-team-bundle.js');
 const { houseTemplate } = require('./invented-templates');
 const { inventedReportKitDocument } = require('./invented-report-kit');
 const { loadLibraries, loadWriter } = use('tools/docx-runtime.js');
@@ -22,11 +22,11 @@ const engineView = Object.freeze({
 	DOMParser: libraries.DOMParser,
 	XMLSerializer: libraries.XMLSerializer,
 	FettleDocxWriter: loadWriter(),
-	FettleReportDocument: use('report-document.js'),
-	FettleStatementDocument: use('statement-document.js'),
-	FettleReportTemplate: use('report-template-data.js'),
-	FettleTemplateCheck: use('report-template-check.js'),
-	FettleReportContent: use('report-content-contract.js'),
+	FettleReportDocument: use('app/report-document.js'),
+	FettleStatementDocument: use('app/statement-document.js'),
+	FettleReportTemplate: use('app/report-template-data.js'),
+	FettleTemplateCheck: use('app/report-template-check.js'),
+	FettleReportContent: use('app/report-content-contract.js'),
 });
 
 const copy = value => JSON.parse(JSON.stringify(value));

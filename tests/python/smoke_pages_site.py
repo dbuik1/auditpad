@@ -91,7 +91,7 @@ check("the text of the MIT License travels with the site", "LICENSE" in names)
 check(
     "the site serves the bundled WCAG sources the Testing coach loads on demand, with their W3C notice",
     "vendor/wcag-sources.js" in names
-    and "workbench-wcag-retrieval.js" in names
+    and "app/workbench-wcag-retrieval.js" in names
     and b"includes material" in first.get("vendor/wcag-sources.js", b"")
     and "vendor/wcag-sources.txt" not in names,
 )
@@ -491,7 +491,7 @@ check(
 # The Workbench offers to keep the key on the device, so no hosted page may
 # still promise that the key is not saved there. The passphrase promise is
 # the gate's own and stays.
-workbench_copy = (ROOT / "workbench-copy.js").read_text(encoding="utf-8")
+workbench_copy = (ROOT / "app" / "workbench-copy.js").read_text(encoding="utf-8")
 check(
     "the Workbench still offers to remember the key on this device",
     "rememberKeyLabel:" in workbench_copy,
@@ -548,7 +548,7 @@ check(
     and '"apiKey":' not in workbench_source
     and "'apiKey':" not in workbench_source,
 )
-ai_module = first.get("fettle-ai.js", b"").decode("utf-8")
+ai_module = first.get("app/fettle-ai.js", b"").decode("utf-8")
 check("the site serves the shared AI client", bool(ai_module))
 check(
     "the shared AI client builds in no service address",

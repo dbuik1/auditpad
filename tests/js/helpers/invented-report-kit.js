@@ -22,7 +22,7 @@ const INVENTED_UNMAPPED_QID = 'q-p1-text-contrast';
 function inventedReportKitDocument() {
 	// A fresh require each time: the module reads the global at load, and
 	// callers must get a contract free of any document they supplied.
-	const shipped = JSON.parse(require(path.join(ROOT, 'report-content-contract.js')).rawJson);
+	const shipped = JSON.parse(require(path.join(ROOT, 'app', 'report-content-contract.js')).rawJson);
 	const contract = JSON.parse(JSON.stringify(shipped));
 	contract.manual.areas.forEach(area => {
 		const number = area.anchor.kind === 'area' ? area.anchor.area : null;

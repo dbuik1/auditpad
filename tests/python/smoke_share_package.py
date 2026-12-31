@@ -263,7 +263,7 @@ for name in ("auditpad-workbench", "auditpad-suite"):
         f"{name} carries the bundled WCAG sources at the path the Workbench loads them from",
         make_share_package.app_lazy_script_files() == ["vendor/wcag-sources.js"]
         and "vendor/wcag-sources.js" in definitions[name]["files"]
-        and "workbench-wcag-retrieval.js" in definitions[name]["files"],
+        and "app/workbench-wcag-retrieval.js" in definitions[name]["files"],
     )
     check(
         f"{name} declares the W3C licences the bundled text is used under",
@@ -310,7 +310,7 @@ NODE_CLI = make_share_package.node_cli_files()
 check(
     "the command-line closure starts from both Node generators and carries their runtime",
     {"tools/generate-report.js", "tools/generate-statement.js", "tools/docx-runtime.js",
-     "report-document.js", "statement-document.js", "report-docx-writer.js",
+     "app/report-document.js", "app/statement-document.js", "app/report-docx-writer.js",
      "report-kit/report_template_tagged.docx", "report-kit/report-kit-version.json",
      make_share_package.XML_PARSER_LICENCE_TEXT,
      *make_share_package.WORD_LIBRARY_LICENCE_TEXTS} <= set(NODE_CLI),
@@ -340,7 +340,7 @@ for name, definition in definitions.items():
 # command line that fails on first run.
 _tracked = make_share_package._tracked_files
 try:
-    make_share_package._tracked_files = lambda: _tracked() - {"report-docx-writer.js"}
+    make_share_package._tracked_files = lambda: _tracked() - {"app/report-docx-writer.js"}
     try:
         make_share_package.node_cli_files()
         unresolved_refused = False
@@ -466,7 +466,7 @@ expected_compatibility = make_share_package.registry_compatibility()
 # The Workbench stamps every audit it writes with its current schema
 # version, so the manifest has to honour that version and every older one.
 schema_version = subprocess.run(
-    ["node", "-e", "console.log(require(process.argv[1]).CURRENT_VERSION)", str(ROOT / "workbench-audit-schema.js")],
+    ["node", "-e", "console.log(require(process.argv[1]).CURRENT_VERSION)", str(ROOT / "app" / "workbench-audit-schema.js")],
     capture_output=True, text=True,
 )
 current_audit_version = int(schema_version.stdout.strip()) if schema_version.returncode == 0 else None
@@ -617,7 +617,7 @@ with tempfile.TemporaryDirectory() as tmp:
         # markup scan sees it, so the address is read from the module.
         tutorial_links = subprocess.run(
             ["node", "-e", "process.stdout.write(JSON.stringify([require(process.argv[1]).PRACTICE_SITE]))",
-             str(ROOT / "workbench-tutorial.js")],
+             str(ROOT / "app" / "workbench-tutorial.js")],
             capture_output=True, text=True,
         )
         script_built_links = json.loads(tutorial_links.stdout) if tutorial_links.returncode == 0 else []

@@ -10,7 +10,7 @@
 'use strict';
 
 const path = require('path');
-const FettleReportProse = require(path.join(__dirname, '..', '..', 'report-prose.js'));
+const FettleReportProse = require(path.join(__dirname, '..', '..', 'app', 'report-prose.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

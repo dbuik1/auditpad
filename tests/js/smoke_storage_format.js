@@ -25,7 +25,7 @@ const { openFile } = require('./helpers/open-file');
 const { VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
 const KEY = WorkbenchStorage.STORED_AUDIT_FORMAT_KEY;
 const VERSION = WorkbenchStorage.STORED_AUDIT_FORMAT_VERSION;
 

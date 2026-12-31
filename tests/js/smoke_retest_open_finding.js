@@ -8,7 +8,7 @@
 'use strict';
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 
-const ReportDocument = require('../../report-document.js');
+const ReportDocument = require('../../app/report-document.js');
 const { bootWorkbench } = require('./helpers/boot-workbench.js');
 
 let failures = 0;

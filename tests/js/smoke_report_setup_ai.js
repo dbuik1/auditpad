@@ -40,10 +40,10 @@ const { documentBytes } = require('./helpers/invented-reports.js');
 const { startMockAi } = require('./helpers/openai-mock.js');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Setup = require(path.join(ROOT, 'workbench-report-setup.js'));
-const SetupAi = require(path.join(ROOT, 'workbench-setup-ai.js'));
-const contract = JSON.parse(require(path.join(ROOT, 'report-content-contract.js')).rawJson);
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Setup = require(path.join(ROOT, 'app', 'workbench-report-setup.js'));
+const SetupAi = require(path.join(ROOT, 'app', 'workbench-setup-ai.js'));
+const contract = JSON.parse(require(path.join(ROOT, 'app', 'report-content-contract.js')).rawJson);
 const drafts = require(path.join(ROOT, 'tools', 'eval_report_drafts.js'));
 const evaluation = require(path.join(ROOT, 'tools', 'eval_report_setup.js'));
 
@@ -225,7 +225,7 @@ const sentFor = prepared => words(SetupAi.request(prepared.outline, FIELDS, prep
 		return Object.assign(kit, { find, act: name => find(`[data-act="${name}"]`).click(), left: () => Number((/\d+/.exec((find('.rs-count') || {}).textContent) || [0])[0]) });
 	};
 
-	const COPY = require(path.join(ROOT, 'workbench-copy.js')).reportSetup.ai;
+	const COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).reportSetup.ai;
 	let kit = await open('standard');
 	const line = kit.find('#rs-help-choice').textContent;
 	kit.act('check');

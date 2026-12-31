@@ -38,11 +38,11 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Style = require(path.join(ROOT, 'workbench-ai-style.js'));
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Exemplars = require(path.join(ROOT, 'ai-exemplars.js'));
-const ReportProse = require(path.join(ROOT, 'report-prose.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const Style = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Exemplars = require(path.join(ROOT, 'app', 'ai-exemplars.js'));
+const ReportProse = require(path.join(ROOT, 'app', 'report-prose.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 const { stripJsComments } = require('./helpers/source-text.js');
 
@@ -749,7 +749,7 @@ async function run() {
 		}));
 
 	// ---- 10. the module is pure, and the page loads it in order --------------
-	const source = stripJsComments(fs.readFileSync(path.join(ROOT, 'workbench-ai-style.js'), 'utf8'));
+	const source = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'workbench-ai-style.js'), 'utf8'));
 	// Purity cannot be observed by calling the module, so its source is read
 	// for the globals a page-bound module would reach for. A style document
 	// is held in a variable named `document`, so only the page's own members
@@ -758,9 +758,9 @@ async function run() {
 		!/\b(window|localStorage|sessionStorage|XMLHttpRequest|indexedDB)\b|\bfetch\s*\(|\bdocument\.(querySelector\w*|getElementById|createElement|body|cookie|addEventListener)\b/.test(source));
 	const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 	check('the page loads the client, then the built-in examples and the style module, then the application',
-		orderedIn(indexHtml, '<script src="fettle-ai.js"></script>', '<script src="ai-exemplars.js"></script>')
-		&& orderedIn(indexHtml, '<script src="ai-exemplars.js"></script>', '<script src="workbench-ai-style.js"></script>')
-		&& orderedIn(indexHtml, '<script src="workbench-ai-style.js"></script>', '<script src="script.js"></script>'));
+		orderedIn(indexHtml, '<script src="app/fettle-ai.js"></script>', '<script src="app/ai-exemplars.js"></script>')
+		&& orderedIn(indexHtml, '<script src="app/ai-exemplars.js"></script>', '<script src="app/workbench-ai-style.js"></script>')
+		&& orderedIn(indexHtml, '<script src="app/workbench-ai-style.js"></script>', '<script src="app/script.js"></script>'));
 
 	console.log(failures ? `\nFAILED (${failures})` : '\nAll AI writing style checks passed');
 	process.exit(failures ? 1 : 0);

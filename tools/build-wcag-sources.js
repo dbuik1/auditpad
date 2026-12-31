@@ -457,7 +457,7 @@ async function fetchPage(url, cacheDir, name) {
 
 async function refresh(cacheDir) {
 	const { JSDOM } = require('jsdom');
-	const { CRITERIA } = require(path.join(ROOT, 'wcag-exceptions.js'));
+	const { CRITERIA } = require(path.join(ROOT, 'app', 'wcag-exceptions.js'));
 	if (cacheDir) fs.mkdirSync(cacheDir, { recursive: true });
 	const parse = body => new JSDOM(body.toString('utf8')).window.document;
 	const recommendationBody = await fetchPage(RECOMMENDATION.url, cacheDir, 'recommendation.html');

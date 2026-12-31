@@ -9,8 +9,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..', '..');
-const KeyCheck = require(path.join(ROOT, 'workbench-key-check.js'));
-const Formats = require(path.join(ROOT, 'workbench-key-formats.js'));
+const KeyCheck = require(path.join(ROOT, 'app', 'workbench-key-check.js'));
+const Formats = require(path.join(ROOT, 'app', 'workbench-key-formats.js'));
 const { PizZip } = require(path.join(ROOT, 'tools', 'docx-runtime.js')).loadLibraries();
 
 let failures = 0;
@@ -244,7 +244,7 @@ const some = () => FACTS.map(fact => [crypto.randomInt(1e6), fact()]).sort((a, b
 const entities = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const cells = texts => texts.flatMap(text => text.split('\n')).map(line => { const at = line.indexOf(': '); return at < 0 ? [line, ''] : [line.slice(0, at), line.slice(at + 2)]; });
 const picture = () => `data:image/png;base64,${crypto.randomBytes(3000).toString('base64')}`;
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const questions = JSON.parse(JSON.stringify(Object.values(bank))).filter(Boolean);
 const ORDINARY = {
 	'plain text': () => KeyCheck.inText(some().join('\n\n')),
@@ -329,9 +329,9 @@ const guessing = async () => {
 };
 
 // Every template kept in the browser goes through this one check.
-const Generate = require(path.join(ROOT, 'workbench-generate.js'));
+const Generate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const { engineView, parts: setupParts } = require('./helpers/invented-setup.js');
-const SetupFile = require(path.join(ROOT, 'workbench-setup-file.js'));
+const SetupFile = require(path.join(ROOT, 'app', 'workbench-setup-file.js'));
 const { makeTemplate, para } = require('./helpers/invented-templates.js');
 
 (async () => {
@@ -409,9 +409,9 @@ const { makeTemplate, para } = require('./helpers/invented-templates.js');
 	await guessing();
 
 	// A pack is checked when it is opened, built and signed.
-	const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-	const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-	const view = Object.assign(Object.create(engineView), { WorkbenchQuestionPack: require(path.join(ROOT, 'workbench-question-pack.js')) });
+	const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+	const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+	const view = Object.assign(Object.create(engineView), { WorkbenchQuestionPack: require(path.join(ROOT, 'app', 'workbench-question-pack.js')) });
 	const bundleWith = tip => ({
 		format: TeamBundle.BUNDLE_FORMAT, version: 2, name: 'Example Services', publisher: 'example.com', revision: 1,
 		questionPacks: [{ schema: 'fettle-question-pack', schemaVersion: 1, id: 'example', layer: 'organisation', version: 1,

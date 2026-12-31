@@ -127,10 +127,10 @@
 	</script>
 	<!-- Before any script that reads storage outside a try: a browser that
 	     blocks site storage throws on every read. -->
-	<script src="storage-fallback.js"></script>
+	<script src="app/storage-fallback.js"></script>
 	<!-- Blocking, and after the storage carry, so the stored reading settings
 	     are on <html> before first paint. -->
-	<script src="reading-settings.js" data-reading-storage-key="a11yReadingSettings"></script>
+	<script src="app/reading-settings.js" data-reading-storage-key="a11yReadingSettings"></script>
 	<!-- Fonts are bundled, not fetched: the Workbench is routinely
 	     opened from a file:// path with no network, and a remote font request
 	     would tell a third party each time an auditor opened the tool. -->
@@ -139,10 +139,10 @@
 	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cstyle%3Epath{fill:%233347a0}%40media (prefers-color-scheme:dark){path{fill:%23fff}}%3C/style%3E%3Cpath fill-rule=%27evenodd%27 d=%27M4 4H60V60H4V44H12V52H52V12H12V20H4Z M0 28H16V20L32 32L16 44V36H0Z M36 20H44V44H36Z%27/%3E%3C/svg%3E" />
 	<link rel="preload" href="fonts/atkinson-hyperlegible-next-normal-200-800-latin.woff2" as="font" type="font/woff2" crossorigin />
 	<link rel="stylesheet" href="fonts/fonts.css" />
-	<link rel="stylesheet" href="style.css" />
-	<link rel="stylesheet" href="info-note.css" />
-	<link rel="stylesheet" href="palettes.css" />
-	<link rel="stylesheet" href="segment-motion.css" />
+	<link rel="stylesheet" href="app/style.css" />
+	<link rel="stylesheet" href="app/info-note.css" />
+	<link rel="stylesheet" href="app/palettes.css" />
+	<link rel="stylesheet" href="app/segment-motion.css" />
 </head>
 <body>
 	<a href="#main-content" class="skip-link">Skip to main content</a>
@@ -570,117 +570,117 @@
 		</div>
 	</div>
 
-	<script src="workbench-report-kits.js"></script>
-	<script src="workbench-local-setup.js"></script>
-	<script src="question-bank.js"></script>
-	<script src="workbench-profile.js"></script>
-	<script src="report-prose.js"></script>
-	<script src="workbench-utils.js"></script>
-	<script src="workbench-key-formats.js"></script>
-	<script src="workbench-key-check.js"></script>
-	<script src="workbench-method.js"></script>
-	<script src="workbench-question-pack.js"></script>
+	<script src="app/workbench-report-kits.js"></script>
+	<script src="app/workbench-local-setup.js"></script>
+	<script src="app/question-bank.js"></script>
+	<script src="app/workbench-profile.js"></script>
+	<script src="app/report-prose.js"></script>
+	<script src="app/workbench-utils.js"></script>
+	<script src="app/workbench-key-formats.js"></script>
+	<script src="app/workbench-key-check.js"></script>
+	<script src="app/workbench-method.js"></script>
+	<script src="app/workbench-question-pack.js"></script>
 	<!-- Deferred module groups stay inert inside <template> until first use,
 	     while keeping their script tags in load order for packaging and file://.
 	     data-globals names the global each script sets, in script order, and
 	     data-needs the other groups those scripts are built on. -->
 	<template class="deferred-scripts" data-group="pack-editor" data-globals="WorkbenchPackEditor">
-		<script src="workbench-pack-editor.js"></script>
+		<script src="app/workbench-pack-editor.js"></script>
 	</template>
-	<script src="workbench-page-identity.js"></script>
-	<script src="workbench-evidence.js"></script>
-	<script src="workbench-sample-page-list.js"></script>
-	<script src="workbench-environment.js"></script>
-	<script src="report-structure.js"></script>
+	<script src="app/workbench-page-identity.js"></script>
+	<script src="app/workbench-evidence.js"></script>
+	<script src="app/workbench-sample-page-list.js"></script>
+	<script src="app/workbench-environment.js"></script>
+	<script src="app/report-structure.js"></script>
 	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="FettleKnownWords FettleReportDraft WorkbenchSetupSample WorkbenchReportSetup">
-		<script src="report-known-words.js"></script>
-		<script src="report-draft.js"></script>
-		<script src="workbench-setup-sample.js"></script>
-		<script src="workbench-report-setup.js"></script>
+		<script src="app/report-known-words.js"></script>
+		<script src="app/report-draft.js"></script>
+		<script src="app/workbench-setup-sample.js"></script>
+		<script src="app/workbench-report-setup.js"></script>
 	</template>
-	<script src="report-content-contract.js"></script>
-	<script src="report-readiness-contract.js"></script>
-	<script src="report-readiness.js"></script>
-	<script src="statement-data.js"></script>
-	<script src="statement-html.js"></script>
-	<script src="report-exports.js"></script>
-	<script src="workbench-exports-method.js"></script>
-	<script src="workbench-audit-schema.js"></script>
-	<script src="workbench-copy.js"></script>
-	<script src="workbench-report-version.js"></script>
-	<script src="keyboard-chords.js"></script>
-	<script src="workbench-keyboard.js"></script>
-	<script src="workbench-find.js"></script>
-	<script src="workbench-tips.js"></script>
-	<script src="workbench-settings-file.js"></script>
-	<script src="workbench-settings.js"></script>
+	<script src="app/report-content-contract.js"></script>
+	<script src="app/report-readiness-contract.js"></script>
+	<script src="app/report-readiness.js"></script>
+	<script src="app/statement-data.js"></script>
+	<script src="app/statement-html.js"></script>
+	<script src="app/report-exports.js"></script>
+	<script src="app/workbench-exports-method.js"></script>
+	<script src="app/workbench-audit-schema.js"></script>
+	<script src="app/workbench-copy.js"></script>
+	<script src="app/workbench-report-version.js"></script>
+	<script src="app/keyboard-chords.js"></script>
+	<script src="app/workbench-keyboard.js"></script>
+	<script src="app/workbench-find.js"></script>
+	<script src="app/workbench-tips.js"></script>
+	<script src="app/workbench-settings-file.js"></script>
+	<script src="app/workbench-settings.js"></script>
 	<!-- Each module below registers its pages with the one above, so they load
 	     after it and before script.js, which opens the window. -->
-	<script src="workbench-settings-screen.js"></script>
-	<script src="workbench-settings-ai.js"></script>
-	<script src="workbench-pack-trust.js"></script>
-	<script src="workbench-team-ai.js"></script>
-	<script src="workbench-settings-reports.js"></script>
-	<script src="workbench-settings-statement.js"></script>
-	<script src="tutorial-engine.js"></script>
-	<script src="workbench-tutorial-sample.js"></script>
-	<script src="workbench-tutorial.js"></script>
-	<script src="workbench-storage.js"></script>
-	<script src="workbench-library.js"></script>
-	<script src="fettle-ai.js"></script>
-	<script src="ai-model-catalogue.js"></script>
-	<script src="picker-markup.js"></script>
-	<script src="segment-motion.js"></script>
-	<script src="workbench-open-file.js"></script>
+	<script src="app/workbench-settings-screen.js"></script>
+	<script src="app/workbench-settings-ai.js"></script>
+	<script src="app/workbench-pack-trust.js"></script>
+	<script src="app/workbench-team-ai.js"></script>
+	<script src="app/workbench-settings-reports.js"></script>
+	<script src="app/workbench-settings-statement.js"></script>
+	<script src="app/tutorial-engine.js"></script>
+	<script src="app/workbench-tutorial-sample.js"></script>
+	<script src="app/workbench-tutorial.js"></script>
+	<script src="app/workbench-storage.js"></script>
+	<script src="app/workbench-library.js"></script>
+	<script src="app/fettle-ai.js"></script>
+	<script src="app/ai-model-catalogue.js"></script>
+	<script src="app/picker-markup.js"></script>
+	<script src="app/segment-motion.js"></script>
+	<script src="app/workbench-open-file.js"></script>
 	<template class="deferred-scripts" data-group="ai-style" data-globals="FettleAiExemplars WorkbenchAiStyle">
-		<script src="ai-exemplars.js"></script>
-		<script src="workbench-ai-style.js"></script>
+		<script src="app/ai-exemplars.js"></script>
+		<script src="app/workbench-ai-style.js"></script>
 	</template>
 	<script src="vendor/docx/pizzip.min.js"></script>
 	<script src="vendor/docx/docxtemplater.min.js"></script>
-	<script src="report-docx-writer.js"></script>
-	<script src="report-document.js"></script>
-	<script src="statement-document.js"></script>
-	<script src="report-template-data.js"></script>
-	<script src="report-template-check.js"></script>
-	<script src="workbench-template-store.js"></script>
-	<script src="workbench-template-ai.js"></script>
-	<script src="workbench-generate.js"></script>
-	<script src="workbench-team-bundle.js"></script>
+	<script src="app/report-docx-writer.js"></script>
+	<script src="app/report-document.js"></script>
+	<script src="app/statement-document.js"></script>
+	<script src="app/report-template-data.js"></script>
+	<script src="app/report-template-check.js"></script>
+	<script src="app/workbench-template-store.js"></script>
+	<script src="app/workbench-template-ai.js"></script>
+	<script src="app/workbench-generate.js"></script>
+	<script src="app/workbench-team-bundle.js"></script>
 	<template class="deferred-scripts" data-group="team-pack" data-needs="pack-editor ai-style" data-globals="WorkbenchPackFolder WorkbenchPackExample WorkbenchWordComments WorkbenchFileKind FettlePackImport WorkbenchPackWizard WorkbenchSetupFile">
-		<script src="workbench-pack-folder.js"></script>
-		<script src="workbench-pack-example.js"></script>
-		<script src="workbench-word-comments.js"></script>
-		<script src="workbench-file-kind.js"></script>
-		<script src="workbench-pack-import.js"></script>
-		<script src="workbench-pack-wizard.js"></script>
-		<script src="workbench-setup-file.js"></script>
+		<script src="app/workbench-pack-folder.js"></script>
+		<script src="app/workbench-pack-example.js"></script>
+		<script src="app/workbench-word-comments.js"></script>
+		<script src="app/workbench-file-kind.js"></script>
+		<script src="app/workbench-pack-import.js"></script>
+		<script src="app/workbench-pack-wizard.js"></script>
+		<script src="app/workbench-setup-file.js"></script>
 	</template>
 	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupChoices">
-		<script src="workbench-setup-choices.js"></script>
+		<script src="app/workbench-setup-choices.js"></script>
 	</template>
 	<template class="deferred-scripts" data-group="team-pack" data-needs="pack-editor ai-style" data-globals="WorkbenchTeamPack">
-		<script src="workbench-team-pack.js"></script>
+		<script src="app/workbench-team-pack.js"></script>
 	</template>
 	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupRecording WorkbenchReportSetupUi">
-		<script src="workbench-setup-recording.js"></script>
-		<script src="workbench-report-setup-ui.js"></script>
+		<script src="app/workbench-setup-recording.js"></script>
+		<script src="app/workbench-report-setup-ui.js"></script>
 	</template>
-	<script src="workbench-diff.js"></script>
-	<script src="workbench-redaction.js"></script>
+	<script src="app/workbench-diff.js"></script>
+	<script src="app/workbench-redaction.js"></script>
 	<template class="deferred-scripts" data-group="report-setup" data-needs="team-pack" data-globals="WorkbenchSetupAi">
-		<script src="workbench-setup-ai.js"></script>
+		<script src="app/workbench-setup-ai.js"></script>
 	</template>
 	<template class="deferred-scripts" data-group="training-prep" data-globals="WorkbenchTrainingPrep">
-		<script src="workbench-training-prep.js"></script>
+		<script src="app/workbench-training-prep.js"></script>
 	</template>
-	<script src="wcag-exceptions.js"></script>
+	<script src="app/wcag-exceptions.js"></script>
 	<template class="deferred-scripts" data-group="acr" data-globals="FettleAcr FettleOpenAcr">
-		<script src="report-acr.js"></script>
-		<script src="report-openacr.js"></script>
+		<script src="app/report-acr.js"></script>
+		<script src="app/report-openacr.js"></script>
 	</template>
-	<script src="workbench-wcag-retrieval.js"></script>
-	<script src="workbench-coach.js"></script>
+	<script src="app/workbench-wcag-retrieval.js"></script>
+	<script src="app/workbench-coach.js"></script>
 	<!-- Optional per-organisation configuration, absent by default. To use it,
 	     put an organisation-config.js beside index.html that sets
 	     window.FettleProfileLayerDocuments (docs/PROFILES.md),
@@ -702,6 +702,6 @@
 	     line below. local/ is ignored by git, and a commented include never
 	     ships in a package or on the site. -->
 	<!-- <script src="local/ai-config.js"></script> -->
-	<script src="script.js"></script>
+	<script src="app/script.js"></script>
 </body>
 </html>

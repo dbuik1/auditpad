@@ -10,11 +10,11 @@ const path = require('path');
 const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
-const WorkbenchPageIdentity = require(path.join(REPO, 'workbench-page-identity.js'));
+const WorkbenchPageIdentity = require(path.join(REPO, 'app', 'workbench-page-identity.js'));
 global.WorkbenchPageIdentity = WorkbenchPageIdentity;
 const ScannerSamplePlan = require(path.join(ROOT, 'shared', 'sample-plan.js'));
-const WorkbenchEvidence = require(path.join(REPO, 'workbench-evidence.js'));
-const AuditQuestionBank = require(path.join(REPO, 'question-bank.js'));
+const WorkbenchEvidence = require(path.join(REPO, 'app', 'workbench-evidence.js'));
+const AuditQuestionBank = require(path.join(REPO, 'app', 'question-bank.js'));
 const { functionSource } = require(path.join(REPO, 'tests', 'js', 'helpers', 'source-text.js'));
 
 let failures = 0;
@@ -74,7 +74,7 @@ function merge(draft, data) {
 			checklistConfig: AuditQuestionBank.checklistConfig, elementTypes: AuditQuestionBank.elementTypes,
 			criterionElements: AuditQuestionBank.criterionElements, authoringCapabilities: AuditQuestionBank.authoringCapabilities,
 		},
-		newId: () => `stub-${++minted}`, now: () => 5000, reportProse: require(path.join(REPO, 'report-prose.js')),
+		newId: () => `stub-${++minted}`, now: () => 5000, reportProse: require(path.join(REPO, 'app', 'report-prose.js')),
 	});
 }
 const caseDraft = { projectDetails: {}, samplePages: [], findings: [], checklist: {} };

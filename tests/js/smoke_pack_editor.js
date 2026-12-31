@@ -12,9 +12,9 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchPackEditor = require(path.join(ROOT, 'workbench-pack-editor.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
+const WorkbenchPackEditor = require(path.join(ROOT, 'app', 'workbench-pack-editor.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 // Question wording lives in the bank, so names are checked against the bank entry.
 const bankQuestion = id => Object.values(AuditQuestionBank.checklistConfig).flat()
 	.flatMap(entry => (entry && entry.subQuestion ? [entry, entry.subQuestion] : [entry]))
@@ -224,7 +224,7 @@ check([WorkbenchPackEditor.normaliseDraftVersion('0'), WorkbenchPackEditor.norma
 // The filename is joined rather than written as a bare literal, because
 // smoke_report_content_contract.js checks contract-before-renderer load order
 // by first occurrence and this read sits above the module list below.
-check(fs.readFileSync(path.join(ROOT, ['script', 'js'].join('.')), 'utf8').includes("typeof WorkbenchPackEditor === 'undefined'"),
+check(fs.readFileSync(path.join(ROOT, 'app', ['script', 'js'].join('.')), 'utf8').includes("typeof WorkbenchPackEditor === 'undefined'"),
 	'script.js still treats the pack editor module as optional');
 
 // ---- the modal in the running Workbench ----
@@ -261,8 +261,8 @@ const modules = [
 	'workbench-file-kind.js',
 	'workbench-setup-file.js',
 	'workbench-team-pack.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
-const script = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
+const script = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 const virtualConsole = new VirtualConsole();
 // Applying a pack to the session reloads the page, which jsdom cannot do.
@@ -314,7 +314,7 @@ check(!/Build a question pack file|Type to filter, then choose|Edit the suggeste
 	'the editor carries no operating instructions');
 
 // ---- the editor uses the width it takes ----
-const editorCSS = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+const editorCSS = fs.readFileSync(path.join(ROOT, 'app', 'style.css'), 'utf8');
 // The editor is a working sheet. The sheet rule carries both class names, so
 // it outranks the shell's own 560px rule rather than losing to it on source
 // order; jsdom cannot lay the sheet out, so the rule is read, and

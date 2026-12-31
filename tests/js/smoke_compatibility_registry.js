@@ -31,7 +31,7 @@ check('every compatibility entry has ownership, purpose, tests and a retirement 
 check('compatibility entry ids are unique', new Set(ids).size === ids.length);
 check('every registered regression test exists', entries.every(entry => entry.tests.every(file => fs.existsSync(path.join(ROOT, file)))));
 
-const sourceFiles = ['script.js', 'workbench-evidence.js', 'workbench-tutorial.js', 'workbench-pack-trust.js', 'index.html'];
+const sourceFiles = ['app/script.js', 'app/workbench-evidence.js', 'app/workbench-tutorial.js', 'app/workbench-pack-trust.js', 'index.html'];
 const source = sourceFiles.map(file => fs.readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
 const discoveredStorageKeys = new Set(source.match(/a11y[A-Za-z0-9_]+/g) || []);
 discoveredStorageKeys.delete('a11yWorkbenchBooted');
@@ -199,7 +199,7 @@ check('the registered Scanner managed-policy names are the ones its managed sche
 // the a11y-prefixed namespace the discovery above reads, so each registered
 // one must still be named by the code that reads or writes it.
 const readSources = files => files.map(file => fs.readFileSync(path.join(ROOT, file), 'utf8')).join('\n');
-const sessionStorageSource = readSources(['script.js', 'workbench-report-kits.js', 'workbench-team-pack.js', 'team/index.html', 'ai/index.html']);
+const sessionStorageSource = readSources(['app/script.js', 'app/workbench-report-kits.js', 'app/workbench-team-pack.js', 'team/index.html', 'ai/index.html']);
 const sessionStorageEntries = entries.filter(entry => entry.kind === 'session-storage-key');
 check('every registered session storage key is named by the Workbench or a gate page',
 	sessionStorageEntries.length > 0
@@ -211,11 +211,11 @@ check('every registered session storage key is named by the Workbench or a gate 
 // argument resolves as the storage keys above do, and one this cannot resolve
 // fails the check.
 const indexedDatabaseModules = {
-	'indexeddb-report-template': 'workbench-template-store.js',
+	'indexeddb-report-template': 'app/workbench-template-store.js',
 	'indexeddb-scanner-pack-folder': 'extension/shared/pack-folder-store.js',
 };
-const rootCodeFiles = fs.readdirSync(ROOT).filter(name => name.endsWith('.js'))
-	.map(name => ({ name, text: fs.readFileSync(path.join(ROOT, name), 'utf8') }));
+const rootCodeFiles = fs.readdirSync(path.join(ROOT, 'app')).filter(name => name.endsWith('.js'))
+	.map(name => ({ name: `app/${name}`, text: fs.readFileSync(path.join(ROOT, 'app', name), 'utf8') }));
 const databaseOpenCall = /([A-Za-z_$][\w$.]*)\.open\(/g;
 const openedDatabases = new Map();
 const unresolvedDatabaseOpens = [];
@@ -259,30 +259,30 @@ check('every registered IndexedDB database is opened by the module that owns it'
 // validates documents of that kind, so a rename there cannot leave the
 // registry protecting a name nothing reads.
 const documentIdentifierSources = {
-	'workbench-audit-schema': ['workbench-audit-schema.js'],
-	'report-readiness-contract': ['report-readiness.js'],
-	'profile-schema': ['workbench-profile.js'],
-	'question-pack-schema': ['workbench-question-pack.js'],
-	'ai-style-schema': ['workbench-ai-style.js'],
-	'ai-organisation-format': ['workbench-ai-style.js'],
-	'exemplar-schema': ['workbench-ai-style.js', 'ai-exemplars.js'],
-	'report-kit-document-schema': ['report-content-contract.js'],
-	'report-kit-layout-schema': ['report-content-contract.js'],
-	'team-bundle-format': ['team/index.html', 'tools/encrypt-team-pack.js', 'workbench-team-bundle.js'],
-	'signed-bundle-format': ['workbench-team-bundle.js'],
-	'publisher-keys-format': ['workbench-team-bundle.js'],
-	'signing-key-format': ['workbench-team-bundle.js'],
+	'workbench-audit-schema': ['app/workbench-audit-schema.js'],
+	'report-readiness-contract': ['app/report-readiness.js'],
+	'profile-schema': ['app/workbench-profile.js'],
+	'question-pack-schema': ['app/workbench-question-pack.js'],
+	'ai-style-schema': ['app/workbench-ai-style.js'],
+	'ai-organisation-format': ['app/workbench-ai-style.js'],
+	'exemplar-schema': ['app/workbench-ai-style.js', 'app/ai-exemplars.js'],
+	'report-kit-document-schema': ['app/report-content-contract.js'],
+	'report-kit-layout-schema': ['app/report-content-contract.js'],
+	'team-bundle-format': ['team/index.html', 'tools/encrypt-team-pack.js', 'app/workbench-team-bundle.js'],
+	'signed-bundle-format': ['app/workbench-team-bundle.js'],
+	'publisher-keys-format': ['app/workbench-team-bundle.js'],
+	'signing-key-format': ['app/workbench-team-bundle.js'],
 	'encrypted-pack-format': ['team/index.html', 'ai/index.html', 'tools/encrypt-team-pack.js', 'tools/encrypt-ai-config.js'],
 	'ai-config-format': ['ai/index.html', 'tools/encrypt-ai-config.js'],
 	'profile-overlay-schema': ['tools/encrypt-team-pack.js'],
 	'bundle-inputs-format': ['tools/encrypt-team-pack.js'],
 	'scanner-settings-file-format': ['extension/shared/settings-file.js'],
-	'workbench-settings-file-format': ['workbench-settings-file.js'],
-	'setup-file-format': ['workbench-setup-file.js', 'workbench-file-kind.js'],
-	'redaction-map-format': ['workbench-redaction.js'],
-	'training-set-format': ['workbench-training-prep.js'],
-	'ai-feedback-format': ['fettle-ai.js', 'extension/shared/fettle-ai.js'],
-	'ai-feedback-set-format': ['fettle-ai.js', 'extension/shared/fettle-ai.js'],
+	'workbench-settings-file-format': ['app/workbench-settings-file.js'],
+	'setup-file-format': ['app/workbench-setup-file.js', 'app/workbench-file-kind.js'],
+	'redaction-map-format': ['app/workbench-redaction.js'],
+	'training-set-format': ['app/workbench-training-prep.js'],
+	'ai-feedback-format': ['app/fettle-ai.js', 'extension/shared/fettle-ai.js'],
+	'ai-feedback-set-format': ['app/fettle-ai.js', 'extension/shared/fettle-ai.js'],
 };
 const documentIdentifierEntries = entries.filter(entry => entry.kind === 'document-identifier');
 check('every registered document identifier has a known validating module',
@@ -303,26 +303,26 @@ check('the settings file, team bundle, redaction map and AI feedback versions ma
 	&& /const BUNDLE_VERSION = 1;/.test(readRoot('tools/encrypt-team-pack.js'))
 	&& readRoot('team/index.html').includes('payload.format === \'fettle-team-bundle\' && payload.version === 1')
 	&& registeredVersion('redaction-map-version-1') === 1
-	&& /const MAP_VERSION = 1;/.test(readRoot('workbench-redaction.js'))
+	&& /const MAP_VERSION = 1;/.test(readRoot('app/workbench-redaction.js'))
 	&& /^MAP_FORMAT = "fettle-redaction-map"$/m.test(readRoot('tools/redact_report.py'))
 	&& /^MAP_VERSION = 1$/m.test(readRoot('tools/redact_report.py'))
 	&& registeredVersion('ai-feedback-version-1') === 1
-	&& ['fettle-ai.js', 'extension/shared/fettle-ai.js'].every(file => /const FEEDBACK_VERSION = 1;/.test(readRoot(file))));
+	&& ['app/fettle-ai.js', 'extension/shared/fettle-ai.js'].every(file => /const FEEDBACK_VERSION = 1;/.test(readRoot(file))));
 
 // Feedback on AI results holds audit content and is kept apart from every
 // audit: each product registers where it keeps it, the Workbench's
 // whole-audit strip refuses both names, and the Scanner's export never names
 // its key.
 const feedbackEntries = entries.filter(entry => ['storage-ai-feedback', 'scanner-storage-ai-feedback'].includes(entry.id));
-const WorkbenchAuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
+const WorkbenchAuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
 check('both products register where feedback on AI results is kept, and no audit document may carry either name',
 	feedbackEntries.length === 2
 	&& feedbackEntries.every(entry => WorkbenchAuditSchema.CREDENTIAL_KEYS.includes(String(entry.value)))
 	&& !fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'export.js'), 'utf8').includes('aiFeedback'));
 
 const scannerExport = fs.readFileSync(path.join(ROOT, 'extension', 'shared', 'export.js'), 'utf8');
-const workbench = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
-const auditSchema = fs.readFileSync(path.join(ROOT, 'workbench-audit-schema.js'), 'utf8');
+const workbench = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
+const auditSchema = fs.readFileSync(path.join(ROOT, 'app', 'workbench-audit-schema.js'), 'utf8');
 const auditSchemaDocument = JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas', 'fettle-workbench-audit-v1.schema.json'), 'utf8'));
 const workbenchSchemaEntry = entries.find(entry => entry.id === 'workbench-audit-schema');
 const workbenchVersionEntries = entries.filter(entry => /^workbench-audit-version-\d+$/.test(entry.id));
@@ -346,7 +346,7 @@ check('Scanner export versions 1 and 2 are both registered and implemented',
 	&& /const EXPORT_VERSION_WITH_ANSWERS = 2;/.test(scannerExport)
 	&& /const SCANNER_EXPORT_MAX_VERSION = 2;/.test(workbench));
 
-const storageModule = fs.readFileSync(path.join(ROOT, 'workbench-storage.js'), 'utf8');
+const storageModule = fs.readFileSync(path.join(ROOT, 'app', 'workbench-storage.js'), 'utf8');
 const screenshotRefEntry = entries.find(entry => entry.id === 'storage-screenshot-ref');
 check('the protected screenshot reference prefix matches the storage module',
 	screenshotRefEntry && storageModule.includes(`const SCREENSHOT_REF_PREFIX = '${screenshotRefEntry.value}'`));
@@ -358,7 +358,7 @@ const toolName = entries.find(entry => entry.id === 'scanner-tool-name');
 const sharedDir = path.join(ROOT, 'extension', 'shared');
 const toolNameDefinitions = fs.readdirSync(sharedDir).filter(file => file.endsWith('.js'))
 	.filter(file => /const TOOL_NAME = '[^']+'/.test(fs.readFileSync(path.join(sharedDir, file), 'utf8')));
-const evidenceModule = fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
+const evidenceModule = fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
 check('the Scanner tool name is defined once, in finding.js, and matches the Workbench',
 	toolName && JSON.stringify(toolNameDefinitions) === JSON.stringify(['finding.js'])
 	&& fs.readFileSync(path.join(sharedDir, 'finding.js'), 'utf8').includes(`const TOOL_NAME = '${toolName.value}'`)

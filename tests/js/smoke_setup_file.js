@@ -10,9 +10,9 @@ const { createIndexedDb } = require('./helpers/indexeddb-memory');
 const { houseTemplate, makeTemplate, para } = require('./helpers/invented-templates');
 const { ROOT, engineView, memoryStorage, parts, setupDocument } = require('./helpers/invented-setup');
 
-const SetupFile = require(path.join(ROOT, 'workbench-setup-file.js'));
-const SettingsFile = require(path.join(ROOT, 'workbench-settings-file.js'));
-const TemplateStore = require(path.join(ROOT, 'workbench-template-store.js'));
+const SetupFile = require(path.join(ROOT, 'app', 'workbench-setup-file.js'));
+const SettingsFile = require(path.join(ROOT, 'app', 'workbench-settings-file.js'));
+const TemplateStore = require(path.join(ROOT, 'app', 'workbench-template-store.js'));
 
 let failures = 0;
 function check(label, condition, detail) {

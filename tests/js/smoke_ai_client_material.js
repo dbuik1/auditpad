@@ -26,8 +26,8 @@ const { bootAiWorkbench, sampleAudit, MODEL } = require('./helpers/ai-workbench'
 const { openSettingsPage } = require('./helpers/settings-pages');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Style = require(path.join(ROOT, 'workbench-ai-style.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Style = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

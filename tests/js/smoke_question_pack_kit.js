@@ -12,7 +12,7 @@ const os = require('os');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
 
 let failures = 0;
 function check(condition, message) {
@@ -27,7 +27,7 @@ const TEMPLATE = path.join(ROOT, 'docs', 'question-packs', 'organisation-pack-te
 const EXAMPLE = path.join(ROOT, 'docs', 'question-packs', 'example-organisation.json');
 const READABILITY = path.join(ROOT, 'docs', 'question-packs', 'readability-bda.json');
 const VALIDATOR = path.join(ROOT, 'tools', 'validate-question-pack.js');
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 
 console.log('Question pack onboarding kit');
 

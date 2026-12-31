@@ -31,8 +31,8 @@ const { evaluate, fileUrl, storedAuditScript, findBrowsers, launchBrowser, markD
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP_URL = fileUrl(path.join(ROOT, 'index.html'));
-const WorkbenchTutorial = require(path.join(ROOT, 'workbench-tutorial.js'));
-const COPY = require(path.join(ROOT, 'workbench-copy.js')).tutorial;
+const WorkbenchTutorial = require(path.join(ROOT, 'app', 'workbench-tutorial.js'));
+const COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).tutorial;
 const { openSettingsPageScript } = require('./helpers/settings-pages');
 
 let failures = 0;

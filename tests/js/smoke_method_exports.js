@@ -23,8 +23,8 @@ process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack
 const crypto = require('crypto');
 const path = require('path');
 const { ROOT, bootWorkbench } = require('./helpers/boot-workbench');
-const exportsMethod = require(path.join(ROOT, 'workbench-exports-method.js'));
-const reportExports = require(path.join(ROOT, 'report-exports.js'));
+const exportsMethod = require(path.join(ROOT, 'app', 'workbench-exports-method.js'));
+const reportExports = require(path.join(ROOT, 'app', 'report-exports.js'));
 
 let failures = 0;
 function assert(cond, msg, detail) {
@@ -253,7 +253,7 @@ console.log('EARL results');
 	const byHand = { samplePages: [{ id: 'p-form', name: 'Contact form' }], findings: [{ id: 9, section: 'manual', wcag: '1.4.3', pages: ['p-form'] }] };
 	const logged = exportsMethod.buildEarl(byHand, {
 		coverageRows: [{ criterion: '1.4.3', status: 'failing', findingCount: 1, hasManualFinding: true }],
-		failures: require('../../workbench-method.js').collectFailures(byHand),
+		failures: require('../../app/workbench-method.js').collectFailures(byHand),
 	}).auditSample;
 	assert(logged.length === 2 && logged.every(a => a.mode === 'earl:manual' && a.result.description === exportsMethod.TEXT.earl.loggedFinding('9')),
 		'a finding logged by hand is a manual result and never called automated', JSON.stringify(logged));

@@ -14,7 +14,7 @@ process.on('unhandledRejection', error => { console.error('UNHANDLED:', (error &
 
 const { bootAiWorkbench, installExecCommand, sampleAudit } = require('./helpers/ai-workbench');
 const { openSettingsPage } = require('./helpers/settings-pages');
-const PAGE = require('../../workbench-settings-ai.js').COPY;
+const PAGE = require('../../app/workbench-settings-ai.js').COPY;
 
 let failures = 0;
 function check(label, condition, detail = '') {

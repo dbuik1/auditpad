@@ -12,8 +12,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 
 let failures = 0;
@@ -235,7 +235,7 @@ check('unknown accent keys are rejected, matching the published schema',
 
 // The validator runs against the Workbench's real theme surfaces, parsed
 // from the stylesheet exactly as the browser boot reads them computed.
-const stylesheet = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+const stylesheet = fs.readFileSync(path.join(ROOT, 'app', 'style.css'), 'utf8');
 function themeToken(theme, token) {
 	const block = theme === 'dark'
 		? stylesheet.slice(stylesheet.indexOf(":root[data-theme='dark']"))
@@ -331,7 +331,7 @@ check('the profile identity is registered as a protected identifier',
 
 // ---- delegation seam ----
 
-const scriptSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const scriptSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const indexSource = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 check('script.js guards on the module and composes layered documents',
 	scriptSource.includes('workbench-profile.js must be loaded')

@@ -401,7 +401,7 @@ function stripComments(source) {
 const REPO_ROOT = path.join(__dirname, '..', '..');
 const BROWSER_ONLY_SURFACES = [
 	{
-		file: 'script.js',
+		file: path.join('app', 'script.js'),
 		keep: 'const required = pageScopeIsRequired();',
 		drop: 'pass as a form and "Dragon" as a drag',
 	},

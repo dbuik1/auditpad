@@ -34,9 +34,9 @@ const ROOT = path.join(__dirname, '..', '..');
 const CLI = path.join(ROOT, 'tools', 'generate-report.js');
 const AUDIT = path.join(ROOT, 'tests', 'fixtures', 'sample-interface-audit.json');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
-const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const { engineWindow } = require('./helpers/word-engine');
 const { makeTemplate, houseTemplate, para } = require('./helpers/invented-templates');
 

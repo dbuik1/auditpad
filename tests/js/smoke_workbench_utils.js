@@ -7,8 +7,8 @@
 'use strict';
 
 const path = require('path');
-const WorkbenchUtils = require(path.join(__dirname, '..', '..', 'workbench-utils.js'));
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
+const WorkbenchUtils = require(path.join(__dirname, '..', '..', 'app', 'workbench-utils.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition) {

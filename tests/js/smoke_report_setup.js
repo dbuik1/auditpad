@@ -44,9 +44,9 @@ const { readFullSample } = require('./helpers/sample-audit.js');
 const { orderedIn } = require('./helpers/ordering.js');
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages.js');
 const { parts: setupParts, setupDocument } = require('./helpers/invented-setup.js');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const SetupChoices = require(path.join(ROOT, 'workbench-setup-choices.js'));
-const SETUP_COPY = require(path.join(ROOT, 'workbench-copy.js')).reportSetup;
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const SetupChoices = require(path.join(ROOT, 'app', 'workbench-setup-choices.js'));
+const SETUP_COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).reportSetup;
 const evaluation = require(path.join(ROOT, 'tools', 'eval_report_drafts.js'));
 
 const DRAFT = 'a11yReportSetupDraft';

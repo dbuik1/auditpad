@@ -22,10 +22,10 @@ process.on('uncaughtException', error => {
 const fs = require('fs');
 const path = require('path');
 const { ROOT, bootWorkbench } = require('./helpers/boot-workbench');
-const FettleReportProse = require(path.join(ROOT, 'report-prose.js'));
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const FettleReportReadiness = require(path.join(ROOT, 'report-readiness.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const FettleReportProse = require(path.join(ROOT, 'app', 'report-prose.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const FettleReportReadiness = require(path.join(ROOT, 'app', 'report-readiness.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

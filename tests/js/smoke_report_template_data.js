@@ -13,7 +13,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const data = require(path.join(ROOT, 'report-template-data.js'));
+const data = require(path.join(ROOT, 'app', 'report-template-data.js'));
 
 let failures = 0;
 function check(label, condition, detail) {

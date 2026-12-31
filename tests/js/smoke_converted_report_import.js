@@ -62,14 +62,14 @@ const modules = [
 	'workbench-audit-schema.js',
 	'workbench-copy.js',
 	'workbench-storage.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
 const script = [
 	'report-content-contract.js',
 	'report-readiness-contract.js',
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 const vc = new VirtualConsole();
 vc.on('jsdomError', err => {

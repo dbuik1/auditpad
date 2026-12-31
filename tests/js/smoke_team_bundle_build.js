@@ -31,13 +31,13 @@ const { engineWindow } = require('./helpers/word-engine');
 const { inventedReportKitDocument } = require('./helpers/invented-report-kit');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchAiStyle = require(path.join(ROOT, 'workbench-ai-style.js'));
-const FettleReportContent = require(path.join(ROOT, 'report-content-contract.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchAiStyle = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
+const FettleReportContent = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 
 const subtle = webcrypto.subtle;
 let failures = 0;
@@ -152,7 +152,7 @@ async function signs(builtText) {
 	const signed = await TeamPack.signPackFile(pageView(), subtle, new TextEncoder().encode(builtText), JSON.stringify(created.signingKey));
 	check('the existing sign flow accepts the downloaded pack', signed.ok, signed.ok ? '' : TeamPack.signFailureMessage(signed));
 	if (!signed.ok) return;
-	const opened = await TeamBundle.openSignedPack(new TextEncoder().encode(signed.text), { subtle, keyFile: JSON.stringify(created.keyFile), fettleVersion: require(path.join(ROOT, 'workbench-utils.js')).WORKBENCH_VERSION, source: 'file' });
+	const opened = await TeamBundle.openSignedPack(new TextEncoder().encode(signed.text), { subtle, keyFile: JSON.stringify(created.keyFile), fettleVersion: require(path.join(ROOT, 'app', 'workbench-utils.js')).WORKBENCH_VERSION, source: 'file' });
 	check('the signed pack opens to the bundle that was built',
 		opened.ok && JSON.stringify(opened.bundle) === JSON.stringify(JSON.parse(builtText)), opened.ok ? '' : opened.code);
 }

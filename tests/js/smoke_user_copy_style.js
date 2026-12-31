@@ -32,33 +32,33 @@ const ROOT = path.join(__dirname, '..', '..');
 const MARKUP_FILES = [
 	'index.html',
 	'extension/sidepanel/sidepanel.html',
-	'script.js',
+	'app/script.js',
 	'extension/sidepanel/sidepanel.js',
 	// Builds its own dialogs and status line, so its copy is
 	// interface copy even though it never appears in index.html.
-	'workbench-generate.js',
+	'app/workbench-generate.js',
 ];
 
 // Copy modules, required in Node and walked for every string value.
 const COPY_MODULES = [
 	'extension/shared/copy.js',
-	'workbench-copy.js',
+	'app/workbench-copy.js',
 	// Carries the storage-full remediation banner, which is interface copy even
 	// though it lives beside the thresholds that raise it.
-	'workbench-storage.js',
+	'app/workbench-storage.js',
 	// Carries the linear-workspace component labels and descriptions the
 	// settings dialog renders, and the contact validation messages, so its
 	// sentences are interface copy wherever they sit in the module.
-	'workbench-utils.js',
+	'app/workbench-utils.js',
 	// Carries the template check's problems and warnings and the names of
 	// the values a template's own fields can take, which the generate
 	// dialog shows as written.
-	'report-template-check.js',
+	'app/report-template-check.js',
 	// Carries Settings › Team's labels, hints, refusals and
 	// confirmations, which it writes into the dialog as they are.
-	'workbench-team-pack.js',
+	'app/workbench-team-pack.js',
 	// Carries every word of the window files are opened in.
-	'workbench-open-file.js',
+	'app/workbench-open-file.js',
 ];
 
 // The on-page card builds every string in JavaScript, inside a closed shadow
@@ -77,10 +77,10 @@ const SCRIPT_TEXT_FILES = [
 // the module's other strings are instructions for an AI model, which no
 // auditor reads.
 const ERROR_TEXT_FILES = [
-	'workbench-ai-style.js',
+	'app/workbench-ai-style.js',
 	// The signed pack's field and key file problems, which the Organisation
 	// pack dialog prints inside its refusals.
-	'workbench-team-bundle.js',
+	'app/workbench-team-bundle.js',
 ];
 
 // Hint classes carry the explanatory copy most exposed to this leak; aria-label
@@ -324,10 +324,10 @@ check(
 // the Workbench's own wording of that section is the uncontracted form.
 {
 	// eslint-disable-next-line global-require
-	const prose = require(path.join(ROOT, 'report-prose.js'));
+	const prose = require(path.join(ROOT, 'app', 'report-prose.js'));
 	const houseStyle = [];
 	for (const entry of strings) {
-		if (!entry.source.startsWith('workbench-copy.js:') && !ERROR_TEXT_FILES.some(file => entry.source.startsWith(`${file}:`))) continue;
+		if (!entry.source.startsWith('app/workbench-copy.js:') && !ERROR_TEXT_FILES.some(file => entry.source.startsWith(`${file}:`))) continue;
 		for (const issue of prose.houseStyleIssues(entry.text)) {
 			if (issue.kind === 'contraction' || issue.kind === 'dash') {
 				houseStyle.push(`${entry.source}\n    [${issue.kind}] "${issue.offending_text}" in "${entry.text}"`);
@@ -335,7 +335,7 @@ check(
 		}
 	}
 	check('workbench-copy.js strings and startup validation messages carry no contraction or unspaced em dash', houseStyle.length === 0, houseStyle.join('\n  '));
-	check('the house-style pass read the Workbench copy module', strings.some(entry => entry.source.startsWith('workbench-copy.js:')));
+	check('the house-style pass read the Workbench copy module', strings.some(entry => entry.source.startsWith('app/workbench-copy.js:')));
 }
 
 // The Workbench copy module holds user-facing text and nothing else: a
@@ -344,7 +344,7 @@ check(
 // docs/DESIGN_DECISIONS.md. The one-line file header above the module
 // wrapper is the file's own contract and is allowed.
 {
-	const source = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
+	const source = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
 	const body = source.slice(source.indexOf('(function'));
 	const comments = body.split('\n')
 		.map((line, index) => ({ line, number: index + 1 }))
@@ -420,9 +420,9 @@ function sentenceLiterals(file) {
 }
 
 const LITERAL_BUDGETS = [
-	{ file: 'script.js', budget: 72 },
+	{ file: 'app/script.js', budget: 72 },
 	{ file: 'index.html', budget: 19 },
-	{ file: 'workbench-utils.js', budget: 11 },
+	{ file: 'app/workbench-utils.js', budget: 11 },
 	{ file: 'extension/sidepanel/sidepanel.js', budget: 148 },
 ];
 // The budget is an upper bound, never an equality: an exact ratchet turns a
@@ -448,7 +448,7 @@ const NARRATION_PATTERNS = [
 {
 	const HINT_CLASSES = /class="[^"]*(?:field-hint|page-picker-hint|report-preview-note|hint-text|helper-note|vs-tip|section-hint|rv-help|empty-note)[^"]*"[^>]*>([^<]*)</g;
 	const narrating = [];
-	for (const file of ['script.js', 'index.html', 'extension/sidepanel/sidepanel.html']) {
+	for (const file of ['app/script.js', 'index.html', 'extension/sidepanel/sidepanel.html']) {
 		const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
 		HINT_CLASSES.lastIndex = 0;
 		let match;
@@ -468,7 +468,7 @@ const NARRATION_PATTERNS = [
 // action within 30 words, no sentence over 25, and no criterion number the
 // question already carries in its own criteria field.
 {
-	const bank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
+	const bank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
 	const tips = Array.from(bank.matchAll(/\btip: '((?:[^'\\]|\\.)*)'/g), entry => entry[1].replace(/\\'/g, "'"));
 	check('the question bank exposes tips to check', tips.length > 50, `${tips.length} tips`);
 	const words = text => text.split(/\s+/).filter(Boolean).length;
@@ -491,12 +491,14 @@ const NARRATION_PATTERNS = [
 		const text = normalise(value);
 		if (/(?:^| )packs?(?=$|[ .,’?])/i.test(text) && !/^packs?$/.test(text)) labels.add(text);
 	};
-	for (const file of fs.readdirSync(ROOT).filter(name => /^(?:workbench-.*\.js|script\.js|index\.html)$/.test(name))) {
+	const packLabelFiles = fs.readdirSync(path.join(ROOT, 'app')).filter(name => /^(?:workbench-.*\.js|script\.js)$/.test(name))
+		.map(name => `app/${name}`).concat('index.html');
+	for (const file of packLabelFiles) {
 		const raw = fs.readFileSync(path.join(ROOT, file), 'utf8');
 		const source = file.endsWith('.js') ? stripJsComments(raw) : raw;
 		for (const [, text] of source.matchAll(/<(?:button|h[1-6]|legend|summary)\b[^>]*>([^<]*)</gi)) add(text);
 		// The bundle also contains the note written into exported keys.
-		if (file === 'workbench-team-bundle.js') continue;
+		if (file === 'app/workbench-team-bundle.js') continue;
 		for (const [, , text] of source.matchAll(/(?:\w+\s*:(?!:)|=>|\bconst\s+\w+\s*=)\s*(['"`])((?:\\.|(?!\1)[^\n])*)\1/g)) add(text);
 	}
 	const unnamed = [...labels].filter(text => !/\b(?:Auditpad|[Qq]uestion) packs?\b/.test(text));
@@ -525,7 +527,7 @@ const FORBIDDEN_TERMS = [
 	{ term: 'Linear workspace setting', instead: 'Settings › Audit screen' },
 	// The signed bundle is an Auditpad pack. The question pack editor’s layer
 	// options are layers. The Team page is where the bundle itself is named.
-	{ term: 'Organisation pack', instead: 'Organisation layer', except: 'workbench-team-pack.js' },
+	{ term: 'Organisation pack', instead: 'Organisation layer', except: 'app/workbench-team-pack.js' },
 	{ term: 'Audit pack', instead: 'Audit layer' },
 	// The summary's list holds failed checks and findings, so its entries
 	// are items to cover.
@@ -534,7 +536,7 @@ const FORBIDDEN_TERMS = [
 	{ term: 'drafted findings covered', instead: 'drafted items covered' },
 ];
 {
-	const termFiles = ['script.js', 'index.html', 'workbench-copy.js', 'workbench-team-pack.js', 'question-bank.js', 'extension/shared/copy.js', 'extension/sidepanel/sidepanel.html', 'extension/sidepanel/sidepanel.js', 'extension/content/card.js', 'extension/background/service-worker.js'];
+	const termFiles = ['app/script.js', 'index.html', 'app/workbench-copy.js', 'app/workbench-team-pack.js', 'app/question-bank.js', 'extension/shared/copy.js', 'extension/sidepanel/sidepanel.html', 'extension/sidepanel/sidepanel.js', 'extension/content/card.js', 'extension/background/service-worker.js'];
 	const strayTerms = [];
 	for (const file of termFiles) {
 		const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
@@ -554,7 +556,7 @@ const FORBIDDEN_TERMS = [
 // hyphen standing in for a spaced en dash reads as a range, not a pause.
 {
 	// eslint-disable-next-line global-require
-	const prose = require(path.join(ROOT, 'report-prose.js'));
+	const prose = require(path.join(ROOT, 'app', 'report-prose.js'));
 	const dashes = [];
 	for (const entry of strings) {
 		for (const issue of prose.houseStyleIssues(entry.text)) {

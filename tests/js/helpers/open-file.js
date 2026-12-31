@@ -44,7 +44,7 @@ function prepare(window) {
 	if (!window.TextDecoder) window.TextDecoder = util.TextDecoder;
 	if (!window.TextEncoder) window.TextEncoder = util.TextEncoder;
 	MODULES.filter(([name]) => window.eval(`typeof ${name}`) === 'undefined')
-		.forEach(([, file]) => window.eval(fs.readFileSync(path.join(ROOT, file), 'utf8')));
+		.forEach(([, file]) => window.eval(fs.readFileSync(path.join(ROOT, 'app', file), 'utf8')));
 }
 
 async function until(condition, timeoutMs = 15000) {

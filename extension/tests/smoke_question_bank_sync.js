@@ -1,5 +1,5 @@
 /* Smoke test for the shared question bank mirror.
-   The root question-bank.js is the authored source of truth for guidedStages,
+   app/question-bank.js is the authored source of truth for guidedStages,
    checklistConfig, the guided scan cluster arrays and scanConfigs; the
    extension ships a byte-identical mirror at extension/shared/question-bank.js
    because an extension can only load files inside its own directory. This
@@ -19,62 +19,62 @@ function check(label, cond) {
 	else { console.error(`FAIL: ${label}`); failures++; }
 }
 
-const rootPath = path.join(__dirname, '..', '..', 'question-bank.js');
+const rootPath = path.join(__dirname, '..', '..', 'app', 'question-bank.js');
 const mirrorPath = path.join(__dirname, '..', 'shared', 'question-bank.js');
 
 // ---- Byte-identical mirror ----
 
 const rootSource = fs.readFileSync(rootPath, 'utf8');
 const mirrorSource = fs.readFileSync(mirrorPath, 'utf8');
-check('extension/shared/question-bank.js is byte-identical to the root question-bank.js (if this fails, run node tools/sync-mirrors.js)', rootSource === mirrorSource);
+check('extension/shared/question-bank.js is byte-identical to app/question-bank.js (if this fails, run node tools/sync-mirrors.js)', rootSource === mirrorSource);
 
 // The question pack composition module is mirrored the same way, so both
 // products compose exactly the same effective question set from the same
 // pack documents.
-const rootPackSource = fs.readFileSync(path.join(__dirname, '..', '..', 'workbench-question-pack.js'), 'utf8');
+const rootPackSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'workbench-question-pack.js'), 'utf8');
 const mirrorPackSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'workbench-question-pack.js'), 'utf8');
-check('extension/shared/workbench-question-pack.js is byte-identical to the root workbench-question-pack.js (if this fails, run node tools/sync-mirrors.js)', rootPackSource === mirrorPackSource);
+check('extension/shared/workbench-question-pack.js is byte-identical to app/workbench-question-pack.js (if this fails, run node tools/sync-mirrors.js)', rootPackSource === mirrorPackSource);
 
 // The tutorial's chapter walk is mirrored on the same terms: one position
 // machine, one repair rule, whichever product is running a tutorial.
-const rootEngineSource = fs.readFileSync(path.join(__dirname, '..', '..', 'tutorial-engine.js'), 'utf8');
+const rootEngineSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'tutorial-engine.js'), 'utf8');
 const mirrorEngineSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'tutorial-engine.js'), 'utf8');
-check('extension/shared/tutorial-engine.js is byte-identical to the root tutorial-engine.js (if this fails, run node tools/sync-mirrors.js)', rootEngineSource === mirrorEngineSource);
+check('extension/shared/tutorial-engine.js is byte-identical to app/tutorial-engine.js (if this fails, run node tools/sync-mirrors.js)', rootEngineSource === mirrorEngineSource);
 
 // The AI client is mirrored on the same terms: one feature manifest, one
 // validator, one provenance stamp across both products.
-const rootAiSource = fs.readFileSync(path.join(__dirname, '..', '..', 'fettle-ai.js'), 'utf8');
+const rootAiSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'fettle-ai.js'), 'utf8');
 const mirrorAiSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'fettle-ai.js'), 'utf8');
-check('extension/shared/fettle-ai.js is byte-identical to the root fettle-ai.js (if this fails, run node tools/sync-mirrors.js)', rootAiSource === mirrorAiSource);
+check('extension/shared/fettle-ai.js is byte-identical to app/fettle-ai.js (if this fails, run node tools/sync-mirrors.js)', rootAiSource === mirrorAiSource);
 
 // The model catalogue is mirrored on the same terms: one rule for which list
 // of models is on offer, when it is asked for and what the status line says.
-const rootCatalogueSource = fs.readFileSync(path.join(__dirname, '..', '..', 'ai-model-catalogue.js'), 'utf8');
+const rootCatalogueSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'ai-model-catalogue.js'), 'utf8');
 const mirrorCatalogueSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'ai-model-catalogue.js'), 'utf8');
-check('extension/shared/ai-model-catalogue.js is byte-identical to the root ai-model-catalogue.js (if this fails, run node tools/sync-mirrors.js)', rootCatalogueSource === mirrorCatalogueSource);
+check('extension/shared/ai-model-catalogue.js is byte-identical to app/ai-model-catalogue.js (if this fails, run node tools/sync-mirrors.js)', rootCatalogueSource === mirrorCatalogueSource);
 
 // The picker markup is mirrored on the same terms: one anatomy and one set of
 // class names for every filterable choice in both products.
-const rootPickerSource = fs.readFileSync(path.join(__dirname, '..', '..', 'picker-markup.js'), 'utf8');
+const rootPickerSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'picker-markup.js'), 'utf8');
 const mirrorPickerSource = fs.readFileSync(path.join(__dirname, '..', 'shared', 'picker-markup.js'), 'utf8');
-check('extension/shared/picker-markup.js is byte-identical to the root picker-markup.js (if this fails, run node tools/sync-mirrors.js)', rootPickerSource === mirrorPickerSource);
+check('extension/shared/picker-markup.js is byte-identical to app/picker-markup.js (if this fails, run node tools/sync-mirrors.js)', rootPickerSource === mirrorPickerSource);
 
 // The AI writing style module and the built-in example texts are mirrored on
 // the same terms: one task, one reply check and one set of examples for
 // every writing feature, whichever product asks.
 ['workbench-ai-style.js', 'ai-exemplars.js'].forEach(name => {
-	const rootSource = fs.readFileSync(path.join(__dirname, '..', '..', name), 'utf8');
+	const rootSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', name), 'utf8');
 	const mirrorSource = fs.readFileSync(path.join(__dirname, '..', 'shared', name), 'utf8');
-	check(`extension/shared/${name} is byte-identical to the root ${name} (if this fails, run node tools/sync-mirrors.js)`, rootSource === mirrorSource);
+	check(`extension/shared/${name} is byte-identical to app/${name} (if this fails, run node tools/sync-mirrors.js)`, rootSource === mirrorSource);
 });
 
 // The Testing coach pass is one module in both products: the same reply
 // schema, task text and note verification, the same curated exceptions list
 // and the same WCAG sources retrieval over the same snapshot.
 ['wcag-exceptions.js', 'workbench-wcag-retrieval.js', 'workbench-coach.js'].forEach(name => {
-	const rootSource = fs.readFileSync(path.join(__dirname, '..', '..', name), 'utf8');
+	const rootSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', name), 'utf8');
 	const mirrorSource = fs.readFileSync(path.join(__dirname, '..', 'shared', name), 'utf8');
-	check(`extension/shared/${name} is byte-identical to the root ${name} (if this fails, run node tools/sync-mirrors.js)`, rootSource === mirrorSource);
+	check(`extension/shared/${name} is byte-identical to app/${name} (if this fails, run node tools/sync-mirrors.js)`, rootSource === mirrorSource);
 });
 check('extension/vendor/wcag-sources.js is byte-identical to the root vendor/wcag-sources.js (if this fails, run node tools/sync-mirrors.js)',
 	fs.readFileSync(path.join(__dirname, '..', '..', 'vendor', 'wcag-sources.js')).equals(fs.readFileSync(path.join(__dirname, '..', 'vendor', 'wcag-sources.js'))));
@@ -83,7 +83,7 @@ check('extension/vendor/wcag-sources.js is byte-identical to the root vendor/wca
 // here too without a second list to keep.
 {
 	const { SHARED_MODULES } = require(path.join(__dirname, '..', '..', 'tools', 'sync-mirrors.js'));
-	const drifted = SHARED_MODULES.filter(name => !fs.readFileSync(path.join(__dirname, '..', '..', name))
+	const drifted = SHARED_MODULES.filter(name => !fs.readFileSync(path.join(__dirname, '..', '..', 'app', name))
 		.equals(fs.readFileSync(path.join(__dirname, '..', 'shared', name))));
 	check(`every module in SHARED_MODULES (tools/sync-mirrors.js) matches its extension/shared/ copy byte for byte (if this fails, run node tools/sync-mirrors.js)${drifted.length ? `: ${drifted.join(', ')}` : ''}`,
 		SHARED_MODULES.length > 0 && drifted.length === 0);
@@ -92,7 +92,7 @@ check('extension/vendor/wcag-sources.js is byte-identical to the root vendor/wca
 // The two criterion catalogues must agree, or the mirrored module would
 // validate pack criteria differently per product.
 const ScannerWcag = require(path.join(__dirname, '..', 'shared', 'wcag.js'));
-const WorkbenchUtils = require(path.join(__dirname, '..', '..', 'workbench-utils.js'));
+const WorkbenchUtils = require(path.join(__dirname, '..', '..', 'app', 'workbench-utils.js'));
 check('the Scanner and Workbench WCAG criterion catalogues are identical',
 	JSON.stringify(ScannerWcag.WCAG_CRITERIA) === JSON.stringify(WorkbenchUtils.wcagCriteria.map(entry => ({ value: entry.value, text: entry.text }))));
 

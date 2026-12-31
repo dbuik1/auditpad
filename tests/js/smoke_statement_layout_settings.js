@@ -23,10 +23,10 @@ const { VirtualConsole } = require('jsdom');
 const { ROOT, bootWorkbench, whenWorkbenchBooted } = require('./helpers/boot-workbench.js');
 const { installIndexedDb } = require('./helpers/indexeddb-memory.js');
 const { orderedIn } = require('./helpers/ordering.js');
-const Bank = require(path.join(ROOT, 'question-bank.js'));
-const Choices = require(path.join(ROOT, 'workbench-setup-choices.js'));
-const Wizard = require(path.join(ROOT, 'workbench-pack-wizard.js'));
-const COPY = require(path.join(ROOT, 'workbench-copy.js')).reportSetup.settings;
+const Bank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const Choices = require(path.join(ROOT, 'app', 'workbench-setup-choices.js'));
+const Wizard = require(path.join(ROOT, 'app', 'workbench-pack-wizard.js'));
+const COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).reportSetup.settings;
 
 let failures = 0;
 function check(label, condition, detail) {
@@ -154,7 +154,7 @@ const AUDIT = {
 	check('criteria print in the shorter form', preview.includes('>1.4.3 \u2013 Contrast (Minimum)</a>'));
 
 	const settled = Choices.settle(Wizard.fromBlank(), {
-		origin: 'new', reportContent: require(path.join(ROOT, 'report-content-contract.js')), chosen: [], answers: {},
+		origin: 'new', reportContent: require(path.join(ROOT, 'app', 'report-content-contract.js')), chosen: [], answers: {},
 	});
 	check('the layout choices are never left as open questions',
 		settled.settings.filter(setting => ['criteria', 'peopleContent', 'outline'].includes(setting.id)).map(setting => setting.state).join() === 'known,known,known');

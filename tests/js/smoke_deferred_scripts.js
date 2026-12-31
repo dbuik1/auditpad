@@ -22,7 +22,7 @@ const { VirtualConsole } = require('jsdom');
 const { bootWorkbench, ROOT, section, whenWorkbenchBooted } = require('./helpers/boot-workbench');
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
 const { openSettingsPage } = require('./helpers/settings-pages');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 
 function check(label, condition, detail = '') {
 	if (condition) { console.log(`PASS: ${label}`); return; }
@@ -121,12 +121,12 @@ const LIVE_EDIT = { a11yLiveQuestionPackDraft: JSON.stringify({ reworded: { 'q-p
 // earliest one it needs, which every later file is built on.
 const FEATURES = [
 	{
-		name: 'Report setup', first: 'workbench-pack-editor.js', last: 'workbench-setup-ai.js',
+		name: 'Report setup', first: 'app/workbench-pack-editor.js', last: 'app/workbench-setup-ai.js',
 		open: page => pressOnceDrawn(page, '#setup-wizard-btn'),
 		opened: page => find(page, '.report-setup-overlay'),
 	},
 	{
-		name: 'the question pack editor', first: 'workbench-pack-editor.js', last: 'workbench-pack-editor.js',
+		name: 'the question pack editor', first: 'app/workbench-pack-editor.js', last: 'app/workbench-pack-editor.js',
 		async open(page) {
 			if (!find(page, '#pack-editor-btn')) openSettingsPage(page.document, 'organisation');
 			return pressOnceDrawn(page, '#pack-editor-btn');
@@ -134,32 +134,32 @@ const FEATURES = [
 		opened: page => find(page, '.pack-editor-overlay'),
 	},
 	{
-		name: 'Settings, AI help', first: 'ai-exemplars.js', last: 'workbench-ai-style.js',
+		name: 'Settings, AI help', first: 'app/ai-exemplars.js', last: 'app/workbench-ai-style.js',
 		open: page => openSettingsPage(page.document, 'ai'),
 		opened: page => find(page, '[data-settings-page="ai"]'),
 	},
 	{
-		name: 'Settings, Team', first: 'workbench-pack-editor.js', last: 'workbench-team-pack.js',
+		name: 'Settings, Team', first: 'app/workbench-pack-editor.js', last: 'app/workbench-team-pack.js',
 		open: page => openSettingsPage(page.document, 'organisation'),
 		opened: page => find(page, '[data-settings-page="team"]'),
 	},
 	{
-		name: 'Training preparation', first: 'workbench-training-prep.js', last: 'workbench-training-prep.js',
+		name: 'Training preparation', first: 'app/workbench-training-prep.js', last: 'app/workbench-training-prep.js',
 		open: page => pressOnceDrawn(page, '#prepare-training-btn'),
 		opened: page => find(page, '.training-prep-overlay'),
 	},
 	{
-		name: 'the conformance report', first: 'report-acr.js', last: 'report-openacr.js',
+		name: 'the conformance report', first: 'app/report-acr.js', last: 'app/report-openacr.js',
 		open: page => pressOnceDrawn(page, '#export-acr-btn'),
 		opened: page => page.downloads.length === 1,
 	},
 	{
-		name: 'the OpenACR file', first: 'report-acr.js', last: 'report-openacr.js',
+		name: 'the OpenACR file', first: 'app/report-acr.js', last: 'app/report-openacr.js',
 		open: page => pressOnceDrawn(page, '#export-openacr-btn'),
 		opened: page => page.downloads.length === 1,
 	},
 	{
-		name: 'keeping edited wording', first: 'workbench-pack-editor.js', last: 'workbench-team-pack.js',
+		name: 'keeping edited wording', first: 'app/workbench-pack-editor.js', last: 'app/workbench-team-pack.js',
 		local: LIVE_EDIT,
 		async open(page) {
 			if (!find(page, '#live-wording-bar')) click(page, find(page, '#live-wording-btn'));
@@ -239,11 +239,11 @@ const FEATURES = [
 	const AI_SETTINGS = JSON.stringify({ version: 2, enabled: true, baseUrl: 'http://localhost:11434/v1', model: 'example', localNoKey: true, serviceClass: 'local', styleChoice: 'own', coach: true, features: { 'testing-coach': true } });
 	const coachOffered = page => !!find(page, '#coach-card:not([hidden])');
 	await section(async () => {
-		const page = await boot({ local: { a11yAiSettings: AI_SETTINGS }, faults: { 'workbench-ai-style.js': 'missing' } });
+		const page = await boot({ local: { a11yAiSettings: AI_SETTINGS }, faults: { 'app/workbench-ai-style.js': 'missing' } });
 		check('a page that cannot load AI still opens the audit', find(page, '#project-title')?.value === 'Example Service');
 		check('and says so', await until(() => seen(page).includes(WorkbenchCopy.startup.aiNotLoaded)), seen(page));
 		check('and offers no AI', !coachOffered(page));
-		delete page.faults['workbench-ai-style.js'];
+		delete page.faults['app/workbench-ai-style.js'];
 		openSettingsPage(page.document, 'ai');
 		check('the AI page opens once the script arrives', await until(() => find(page, '[data-settings-page="ai"]')));
 		check('and the AI that was on is offered again, without the message', coachOffered(page) && !seen(page), seen(page));
@@ -290,8 +290,8 @@ const FEATURES = [
 		idb.version = 2;
 		idb.store('kv').set('packFolderHandle', { kind: 'directory' });
 		idb.store('screenshots');
-		const page = await boot({ database: idb, faults: { 'workbench-team-pack.js': 'missing' } });
-		await until(() => page.requestedScripts.includes('workbench-team-pack.js'));
+		const page = await boot({ database: idb, faults: { 'app/workbench-team-pack.js': 'missing' } });
+		await until(() => page.requestedScripts.includes('app/workbench-team-pack.js'));
 		await until(() => notice(page), 200);
 		check('a background check that fails shows no message', !notice(page), seen(page));
 		page.close();

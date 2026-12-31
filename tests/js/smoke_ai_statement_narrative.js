@@ -28,7 +28,7 @@ const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require(
 const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
 const { suggestionFrameProblems } = require('./helpers/ai-suggestion');
 const { orderedIn } = require('./helpers/ordering');
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

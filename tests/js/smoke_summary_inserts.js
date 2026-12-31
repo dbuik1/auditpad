@@ -46,7 +46,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 const SENTENCES = [
 	'In summary, the website does have some non-compliances with the accessibility regulations that would benefit from being fixed.',

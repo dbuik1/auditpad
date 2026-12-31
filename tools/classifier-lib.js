@@ -19,7 +19,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 
 const KEY_VARIABLE = 'FETTLE_AI_KEY';
 const DEFAULT_CLASSIFIER_MODEL = 'typesafe/jev-1.13';

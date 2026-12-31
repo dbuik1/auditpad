@@ -18,11 +18,11 @@ const { completeAnswers } = require('./helpers/complete-checklist.js');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const method = require(path.join(ROOT, 'workbench-method.js'));
-const AuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
+const method = require(path.join(ROOT, 'app', 'workbench-method.js'));
+const AuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
+const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
 const templates = require('./helpers/invented-templates');
 const { orderedIn, orderingDetail } = require('./helpers/ordering.js');
 
@@ -36,8 +36,8 @@ function check(label, condition, detail) {
 }
 
 const FIXTURE = path.join(ROOT, 'tests', 'fixtures', 'sample-full-functionality-audit.json');
-const statementData = require(path.join(ROOT, 'statement-data.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const statementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 // The Workbench exports the criterion coverage with the audit; the report
 // reads the conformance level from it.
 const withCoverage = audit => Object.assign(audit, { criterionCoverage: statementData.deriveCoverage(audit, bank) });
@@ -156,14 +156,14 @@ check('the conformance level is derived from the criteria and fails with a faili
 check('complete processes is derived from the process outcomes',
 	byKey.completeProcesses.derived && byKey.completeProcesses.outcome === 'not-met' && /Request support/.test(byKey.completeProcesses.notes.join(' ')));
 check('a failing process note names the processes and says they fail, in one sentence',
-	byKey.completeProcesses.notes.join(' ') === method.TEXT.processesFailing(require(path.join(ROOT, 'workbench-utils.js')).joinWords(['Request support', 'Watch training']), 2), byKey.completeProcesses.notes.join(' '));
+	byKey.completeProcesses.notes.join(' ') === method.TEXT.processesFailing(require(path.join(ROOT, 'app', 'workbench-utils.js')).joinWords(['Request support', 'Watch training']), 2), byKey.completeProcesses.notes.join(' '));
 check('an open process note says the named process has no outcome yet, agreeing in number',
 	method.TEXT.processesOpen('Request support', 1).startsWith('Request support ')
 	&& method.TEXT.processesOpen('Request support and Pay a fine', 2).startsWith('Request support and Pay a fine ')
 	&& method.TEXT.processesOpen('X', 1) !== method.TEXT.processesOpen('X', 2)
 	&& !/No outcome yet:/.test(method.TEXT.processesOpen('Request support', 1)));
 check('the processes hint is one sentence with no full stop, as every hint is',
-	!/\./.test(require(path.join(ROOT, 'workbench-copy.js')).methodRecord.processesHint));
+	!/\./.test(require(path.join(ROOT, 'app', 'workbench-copy.js')).methodRecord.processesHint));
 check('recorded requirements keep the auditor\'s outcome and note, and unrecorded ones say so',
 	byKey.fullPages.outcome === 'met' && byKey.nonInterference.outcome === 'not-met'
 	&& byKey.nonInterference.notes.join(' ').includes('carousel') && byKey.accessibilitySupported.outcome === 'not-recorded');

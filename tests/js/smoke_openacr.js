@@ -14,8 +14,8 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const acr = require(path.join(ROOT, 'report-acr.js'));
-const openAcr = require(path.join(ROOT, 'report-openacr.js'));
+const acr = require(path.join(ROOT, 'app', 'report-acr.js'));
+const openAcr = require(path.join(ROOT, 'app', 'report-openacr.js'));
 
 let failures = 0;
 function assert(cond, msg, detail) {

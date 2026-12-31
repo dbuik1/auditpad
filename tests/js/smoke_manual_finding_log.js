@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { VirtualConsole } = require('jsdom');
 const { bootWorkbench, ROOT } = require('./helpers/boot-workbench.js');
-const FettleReportExports = require(path.join(ROOT, 'report-exports.js'));
+const FettleReportExports = require(path.join(ROOT, 'app', 'report-exports.js'));
 
 const FIXTURE = fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'sample-full-functionality-audit.json'), 'utf8');
 

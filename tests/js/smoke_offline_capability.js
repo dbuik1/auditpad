@@ -84,7 +84,7 @@ fontCopies.forEach(dir => {
 // --- Declared exceptions must match the code --------------------------------
 
 const matrix = fs.readFileSync(path.join(ROOT, 'docs', 'OFFLINE_CAPABILITY.md'), 'utf8');
-const workbenchSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const workbenchSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 
 // Every non-local host the Workbench actually contacts at runtime has to be
 // named in the matrix, so a new dependency cannot be added silently.
@@ -113,7 +113,7 @@ const APP_SCRIPTS = (() => {
 // script.js hands the AI client one fetch, in aiRequestFetch, which refuses a
 // request made under settings that have since changed. The matrix declares it
 // under "AI assistance".
-const VARIABLE_FETCHES = ['script.js aiRequestFetch'];
+const VARIABLE_FETCHES = ['app/script.js aiRequestFetch'];
 const variableFetches = APP_SCRIPTS.flatMap(file => {
 	const source = stripJsComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 	return [...source.matchAll(/\bfetch\(\s*([^\s,)]+)/g)].filter(match => !/^['"`]/.test(match[1])).map(match => {
@@ -126,13 +126,13 @@ check('only the declared functions build a request address at runtime',
 	variableFetches.join(', '));
 
 // 2. No default endpoint. Nothing configured means nothing callable.
-const aiClientSource = fs.readFileSync(path.join(ROOT, 'fettle-ai.js'), 'utf8');
+const aiClientSource = fs.readFileSync(path.join(ROOT, 'app', 'fettle-ai.js'), 'utf8');
 const aiClientCode = stripJsComments(aiClientSource);
 check('the shared AI client builds in no service address at all',
 	!/https?:\/\//.test(aiClientCode));
 check('the shared AI client reaches for no global fetch of its own',
 	!/\bfetch\(/.test(aiClientCode));
-const generateSource = stripJsComments(fs.readFileSync(path.join(ROOT, 'workbench-generate.js'), 'utf8'));
+const generateSource = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'workbench-generate.js'), 'utf8'));
 check('the in-browser generator names no address and fetches nothing',
 	!/https?:\/\//.test(generateSource) && !/\bfetch\(/.test(generateSource));
 
@@ -148,8 +148,8 @@ check('the matrix declares the AI exception and where the key is held',
 // it from the global object, is one the matrix declares under its own
 // exception heading.
 const INJECTED_FETCH_EXCEPTIONS = {
-	'fettle-ai.js': '### AI assistance',
-	'workbench-team-pack.js': '### Publisher key file',
+	'app/fettle-ai.js': '### AI assistance',
+	'app/workbench-team-pack.js': '### Publisher key file',
 };
 const fetchHandlers = APP_SCRIPTS.filter(file => {
 	const source = stripJsComments(fs.readFileSync(path.join(ROOT, file), 'utf8'));
@@ -166,7 +166,7 @@ check('the matrix has the exception heading for each script that hands on the pa
 
 // The key file's path is a constant the verifier joins to the publisher's
 // domain, so the address never appears as a literal the host check reads.
-const keyFilePath = (/const KEY_FILE_PATH = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'workbench-team-bundle.js'), 'utf8')) || [])[1];
+const keyFilePath = (/const KEY_FILE_PATH = '([^']+)'/.exec(fs.readFileSync(path.join(ROOT, 'app', 'workbench-team-bundle.js'), 'utf8')) || [])[1];
 check('the matrix names the path of the publisher key file the verifier requests',
 	!!keyFilePath && matrix.includes(keyFilePath), keyFilePath || 'KEY_FILE_PATH not found');
 

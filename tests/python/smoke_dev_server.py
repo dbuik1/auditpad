@@ -166,7 +166,7 @@ INLINE_SCRIPT = re.compile(r"<script>")
 def configuration(server, page, host=None):
     """The configuration script the page names immediately before the
     script.js tag, as the server serves it on the page's host, or None."""
-    if not re.search(r'<script src="' + re.escape(dev_server.CONFIG_ROUTE) + r'"></script>\s*<script\s+src="script\.js"', page):
+    if not re.search(r'<script src="' + re.escape(dev_server.CONFIG_ROUTE) + r'"></script>\s*<script\s+src="app/script\.js"', page):
         return None
     status, headers, body = server.get(dev_server.CONFIG_ROUTE, host=host)
     if status != 200 or not headers.get("Content-Type", "").startswith("text/javascript"):

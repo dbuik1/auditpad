@@ -116,7 +116,7 @@ for the chosen scope, tools and conclusions.
 10. Use spaced en dashes for breaks in a sentence.
 
 Add a hint when it tells the auditor something the label cannot. Keep
-copy in [the Workbench catalogue](../workbench-copy.js) or
+copy in [the Workbench catalogue](../app/workbench-copy.js) or
 [the Scanner catalogue](../extension/shared/copy.js). Put design
 constraints in documentation and keep code comments independent of
 planning discussions.

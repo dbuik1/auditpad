@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const Evidence = require(path.join(ROOT, 'workbench-evidence.js'));
+const Evidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 const { functionSource } = require('./helpers/source-text.js');
 
@@ -433,7 +433,7 @@ check('a second pass over a migrated audit changes nothing',
 
 // ---- delegation seam ----
 
-const scriptSource = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const scriptSource = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const indexSource = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 check('script.js guards on the module before aliasing it',
 	scriptSource.indexOf('workbench-evidence.js must be loaded') > -1
@@ -451,8 +451,8 @@ check('index.html loads the module after workbench-utils.js and before script.js
 // injected, so the merge is provable as a pure function over a draft audit.
 // tests/js/smoke_scanner_merge_import.js remains the end-to-end oracle.
 
-const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
-const ReportProse = require(path.join(ROOT, 'report-prose.js'));
+const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const ReportProse = require(path.join(ROOT, 'app', 'report-prose.js'));
 
 const MERGE_BANK = {
 	checklistConfig: AuditQuestionBank.checklistConfig,
@@ -1095,7 +1095,7 @@ check('the Scanner is made visible in the automated tools setup',
 const namedOther = emptyDraft();
 namedOther.projectDetails = { automatedTools: ['axe', 'Other'], automatedToolOther: 'Lighthouse' };
 mergeInto(namedOther, scannerExport({ samplePages: [{ id: 'x1', url: 'https://example.test/home' }], findings: [findingFixture({})] }));
-const namedOtherTools = require(path.join(ROOT, 'workbench-environment.js')).fromLegacy(namedOther.projectDetails).tools.map(tool => tool.name);
+const namedOtherTools = require(path.join(ROOT, 'app', 'workbench-environment.js')).fromLegacy(namedOther.projectDetails).tools.map(tool => tool.name);
 check('the Scanner joins the tools as an entry of its own beside a tool already named under Other',
 	JSON.stringify(Evidence.automatedToolNames(namedOther)) === '["axe","Lighthouse","Auditpad Scanner"]'
 	&& JSON.stringify(namedOtherTools) === '["axe DevTools","Lighthouse","Auditpad Scanner"]');
@@ -1306,7 +1306,7 @@ check('the refusal sentences and the summary stay in the Workbench, under the co
 	&& scriptSource.indexOf('WorkbenchCopy.scannerImport.notScannerExport') > -1
 	&& scriptSource.indexOf('WorkbenchCopy.scannerImport.unsupportedVersion(') > -1);
 check('the module holds no user-facing refusal sentence',
-	fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8').indexOf('newer than this tool understands') === -1);
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8').indexOf('newer than this tool understands') === -1);
 
 // ---- the Scanner-import screenshot compression pass ----
 // Drives the walk with a stub transform so the rewrite rules are provable
@@ -1380,7 +1380,7 @@ function exportWithScreenshots() {
 	// canvas path cannot run under jsdom, so the guard is pinned at
 	// source: the early return must sit between the scale computation
 	// and the first canvas write.
-	const workbenchSource = fs.readFileSync(path.join(__dirname, '..', '..', 'script.js'), 'utf8');
+	const workbenchSource = fs.readFileSync(path.join(__dirname, '..', '..', 'app', 'script.js'), 'utf8');
 	const compressFn = functionSource('compressImageDataUrl');
 	const scaleIdx = compressFn.indexOf('const scale = ');
 	const guardIdx = compressFn.indexOf("scale === 1 && dataUrl.startsWith('data:image/jpeg')");

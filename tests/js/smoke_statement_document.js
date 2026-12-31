@@ -14,8 +14,8 @@ const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const statementDocument = require(path.join(ROOT, 'statement-document.js'));
-const statementHtml = require(path.join(ROOT, 'statement-html.js'));
+const statementDocument = require(path.join(ROOT, 'app', 'statement-document.js'));
+const statementHtml = require(path.join(ROOT, 'app', 'statement-html.js'));
 const { completeAnswers } = require('./helpers/complete-checklist.js');
 
 const libraries = runtime.loadLibraries();
@@ -82,7 +82,7 @@ check('an export with no statementData is told apart',
 // The audit claiming full compliance, stamped as the Workbench stamps it.
 const stampFully = fields => {
 	const audit = Object.assign({}, EXPORT, completeAnswers(), fields, { statement: Object.assign({}, EXPORT.statement, { complianceStatus: 'fully' }) });
-	return Object.assign(audit, { statementData: require(path.join(ROOT, 'statement-data.js')).deriveStatementData(audit) });
+	return Object.assign(audit, { statementData: require(path.join(ROOT, 'app', 'statement-data.js')).deriveStatementData(audit) });
 };
 const fully = statementDocument.compose(stampFully());
 check('a fully compliant statement has no non-accessible content section',
@@ -105,7 +105,7 @@ check('the statement renders on the default template with nothing left unfilled'
 // export stamped from the same audit, so every heading, sentence, list item
 // and placeholder reads the same in both, in the same order.
 {
-	const statementData = require(path.join(ROOT, 'statement-data.js'));
+	const statementData = require(path.join(ROOT, 'app', 'statement-data.js'));
 	const audit = {
 		projectDetails: { 'project-title': 'Customer Portal' },
 		statement: {

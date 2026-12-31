@@ -15,7 +15,7 @@
 process.on('uncaughtException', error => { console.error('UNCAUGHT:', (error && error.stack) || error); process.exit(2); });
 
 const path = require('path');
-const E = require(path.join(__dirname, '..', '..', 'workbench-environment.js'));
+const E = require(path.join(__dirname, '..', '..', 'app', 'workbench-environment.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

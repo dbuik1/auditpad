@@ -17,8 +17,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const FettleStatementData = require(path.join(ROOT, 'statement-data.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const FettleStatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
 
 function fail(message) {
 	console.error(message);

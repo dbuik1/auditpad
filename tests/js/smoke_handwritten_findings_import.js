@@ -7,8 +7,8 @@
 
 const path = require('path');
 const REPO = path.join(__dirname, '..', '..');
-const WorkbenchEvidence = require(path.join(REPO, 'workbench-evidence.js'));
-const AuditQuestionBank = require(path.join(REPO, 'question-bank.js'));
+const WorkbenchEvidence = require(path.join(REPO, 'app', 'workbench-evidence.js'));
+const AuditQuestionBank = require(path.join(REPO, 'app', 'question-bank.js'));
 
 let failures = 0;
 function check(label, condition, detail) {
@@ -59,7 +59,7 @@ function merge(draft, data, options) {
 		},
 		newId: () => `stub-${++minted}`,
 		now: () => 5000,
-		reportProse: require(path.join(REPO, 'report-prose.js')),
+		reportProse: require(path.join(REPO, 'app', 'report-prose.js')),
 	});
 }
 

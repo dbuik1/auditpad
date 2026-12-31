@@ -3,8 +3,8 @@
 
 const assert = require('node:assert/strict');
 const { bootWorkbench } = require('./helpers/boot-workbench');
-const { deriveStatementData, findingsMissingFromStatement } = require('../../statement-data');
-const { wcagCriteria } = require('../../workbench-utils');
+const { deriveStatementData, findingsMissingFromStatement } = require('../../app/statement-data');
+const { wcagCriteria } = require('../../app/workbench-utils');
 const code = '2.1.1';
 const name = wcagCriteria.find(entry => entry.value === code).text;
 const finding = { id: 1, section: 'p2', wcag: code };

@@ -433,8 +433,8 @@ const GOOD = {
 		const exported = built.checklistAnswers.find(item => item.question === QUESTION_ID);
 		check('the export carries the kept wording as the answer\'s note beside the draft',
 			exported.note === TYPED && exported.reportText === GOOD.description);
-		const WorkbenchEvidence = require(path.join(REPO, 'workbench-evidence.js'));
-		const AuditQuestionBank = require(path.join(REPO, 'question-bank.js'));
+		const WorkbenchEvidence = require(path.join(REPO, 'app', 'workbench-evidence.js'));
+		const AuditQuestionBank = require(path.join(REPO, 'app', 'question-bank.js'));
 		const draft = { projectDetails: {}, samplePages: [], findings: [], checklist: {} };
 		let minted = 0;
 		const merged = WorkbenchEvidence.mergeScannerImportIntoDraft(draft, built, {
@@ -448,7 +448,7 @@ const GOOD = {
 			},
 			newId: () => `stub-${++minted}`,
 			now: () => 5000,
-			reportProse: require(path.join(REPO, 'report-prose.js')),
+			reportProse: require(path.join(REPO, 'app', 'report-prose.js')),
 		});
 		const imported = draft.checklist[QUESTION_ID] || {};
 		check('the Workbench imports the kept wording as Additional notes',

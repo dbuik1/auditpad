@@ -21,8 +21,8 @@ process.on('uncaughtException', error => {
 const path = require('path');
 const { ROOT } = require('./helpers/boot-workbench');
 const { bootAiWorkbench } = require('./helpers/ai-workbench');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const PAGE = require(path.join(ROOT, 'workbench-settings-ai.js')).COPY;
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const PAGE = require(path.join(ROOT, 'app', 'workbench-settings-ai.js')).COPY;
 const { openSettingsPage } = require('./helpers/settings-pages');
 
 const writingStatus = kit => kit.document.querySelector('[data-ai-card="writing"] > .settings-card > .settings-card-status').textContent;

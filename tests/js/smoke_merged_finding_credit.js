@@ -18,15 +18,15 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const WorkbenchUtils = require(path.join(ROOT, 'workbench-utils.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const ReportExports = require(path.join(ROOT, 'report-exports.js'));
-const ReportAcr = require(path.join(ROOT, 'report-acr.js'));
-const ReportOpenAcr = require(path.join(ROOT, 'report-openacr.js'));
-const StatementData = require(path.join(ROOT, 'statement-data.js'));
-const Method = require(path.join(ROOT, 'workbench-method.js'));
-const ExportsMethod = require(path.join(ROOT, 'workbench-exports-method.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const WorkbenchUtils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const ReportExports = require(path.join(ROOT, 'app', 'report-exports.js'));
+const ReportAcr = require(path.join(ROOT, 'app', 'report-acr.js'));
+const ReportOpenAcr = require(path.join(ROOT, 'app', 'report-openacr.js'));
+const StatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const Method = require(path.join(ROOT, 'app', 'workbench-method.js'));
+const ExportsMethod = require(path.join(ROOT, 'app', 'workbench-exports-method.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 const libraries = runtime.loadLibraries();
@@ -492,7 +492,7 @@ console.log('Part G: Each picture keeps its own words however many merges it goe
 	check(onlyFirst.screenshotCaption === 'First words' && !WorkbenchUtils.findingPictureWords(onlyFirst, onlyFirst.images[0], true).caption,
 		'the caption of a picture an older version removed does not move to the next one');
 
-	const folded = require(path.join(ROOT, 'workbench-evidence.js')).normaliseFindingImages(
+	const folded = require(path.join(ROOT, 'app', 'workbench-evidence.js')).normaliseFindingImages(
 		Object.assign(scannedFinding(1, SCANNED_TEXT), { image: picture('g'), images: [picture('w')], screenshotView: view }));
 	checkPictureWords('a page view beside a picture it never described', folded, [[], []]);
 }

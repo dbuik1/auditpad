@@ -113,7 +113,7 @@ def app_lazy_script_files():
     loads them the first time a pass quotes them. The path is read from the
     module that loads it, so the package and the loader cannot disagree.
     """
-    source = (ROOT / "workbench-wcag-retrieval.js").read_text(encoding="utf-8")
+    source = (ROOT / "app" / "workbench-wcag-retrieval.js").read_text(encoding="utf-8")
     match = re.search(r"const\s+SNAPSHOT_SCRIPT\s*=\s*'([^']+)'", source)
     if not match:
         raise SystemExit(
@@ -357,7 +357,7 @@ def _scanner_files():
 # Reading the declarations is a build-time check, so matching the literal is
 # enough – no module is imported to ask it.
 VERSION_CONSTANTS = {
-    "workbench": ("workbench-utils.js", re.compile(r"""WORKBENCH_VERSION\s*=\s*['"]([^'"]+)['"]""")),
+    "workbench": ("app/workbench-utils.js", re.compile(r"""WORKBENCH_VERSION\s*=\s*['"]([^'"]+)['"]""")),
     "report-kit": ("report-kit/report-kit-version.json", re.compile(r"""["']version["']\s*:\s*["']([^"']+)["']""")),
 }
 

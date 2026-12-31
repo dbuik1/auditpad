@@ -12,7 +12,7 @@
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const FettleStatementData = require(path.join(ROOT, 'statement-data.js'));
+const FettleStatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
 
 let failures = 0;
 function assert(cond, msg) {

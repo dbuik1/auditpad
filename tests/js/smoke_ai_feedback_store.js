@@ -21,10 +21,10 @@ const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require(
 const { installIndexedDb } = require('./helpers/indexeddb-memory');
 const { ratingProblems } = require('./helpers/ai-suggestion');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages');
-const PAGE = require(path.join(ROOT, 'workbench-settings-ai.js')).COPY;
+const PAGE = require(path.join(ROOT, 'app', 'workbench-settings-ai.js')).COPY;
 
 let failures = 0;
 function check(label, condition, detail = '') {

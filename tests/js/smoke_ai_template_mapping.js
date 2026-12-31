@@ -45,11 +45,11 @@ const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
 const templates = require('./helpers/invented-templates');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const TemplateAi = require(path.join(ROOT, 'workbench-template-ai.js'));
-const templateCheck = require(path.join(ROOT, 'report-template-check.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const TemplateAi = require(path.join(ROOT, 'app', 'workbench-template-ai.js'));
+const templateCheck = require(path.join(ROOT, 'app', 'report-template-check.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const evalTool = require(path.join(ROOT, 'tools', 'eval_template_mapping.js'));
 
 const FEATURE = 'template-mapping-assist';

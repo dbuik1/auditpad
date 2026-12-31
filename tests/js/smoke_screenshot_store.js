@@ -23,8 +23,8 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchStorage = require(path.join(ROOT, 'workbench-storage.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchStorage = require(path.join(ROOT, 'app', 'workbench-storage.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const MISSING_ONE = WorkbenchStorage.missingScreenshotsMessage(1);
 // The save-status pill names its state in full in its accessible name.
 const pillName = el => (el && el.getAttribute('aria-label')) || '';

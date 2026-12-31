@@ -13,9 +13,9 @@
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const StatementData = require(path.join(ROOT, 'statement-data.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const StatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 let failures = 0;
@@ -121,17 +121,17 @@ function lastYear() {
 		'the shared HTML and Word content replaces the copied pass with its retest status');
 	assert(composer.answerState(fail) === 'fail' && !!warning && composer.checkLines(fail).some(line => line.includes(warning)),
 		'the shared report content keeps the historical failure with its retest status');
-	const acr = require('../../report-acr').buildAcr(audit);
+	const acr = require('../../app/report-acr').buildAcr(audit);
 	const rows = acr.tables.flatMap(table => table.rows);
 	const acrPass = rows.find(entry => entry.criterion === '3.3.1');
 	const acrFail = rows.find(entry => entry.criterion === '1.4.3');
 	assert(acrPass.conformance === 'not-evaluated' && acrPass.remarks.includes(warning)
 		&& acrFail.conformance !== 'supports' && acrFail.remarks.toLowerCase().includes(warning.toLowerCase()),
 		'the conformance report explains both historical results');
-	const openAcr = require('../../report-openacr').buildOpenAcr(acr, { email: 'auditor@example.invalid' });
+	const openAcr = require('../../app/report-openacr').buildOpenAcr(acr, { email: 'auditor@example.invalid' });
 	assert(openAcr.includes(warning) && openAcr.includes(warning.toLowerCase()), 'the conformance remarks travel in OpenACR');
-	const method = require('../../workbench-method');
-	const exported = require('../../workbench-exports-method').buildEarl(audit, {
+	const method = require('../../app/workbench-method');
+	const exported = require('../../app/workbench-exports-method').buildEarl(audit, {
 		coverageRows: audit.criterionCoverage.criteria,
 		failures: method.collectFailures(audit, { failOn: id => audit.criteriaSnapshot[id]?.failOn, criteriaFor: bank.failingCriteriaFor }),
 	});

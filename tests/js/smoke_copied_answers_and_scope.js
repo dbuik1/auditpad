@@ -11,7 +11,7 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack || e); process.exit(2); });
 
 const { VirtualConsole } = require('jsdom');
-const acr = require('../../report-acr.js');
+const acr = require('../../app/report-acr.js');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 
 let failures = 0;

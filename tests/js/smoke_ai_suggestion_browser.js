@@ -26,7 +26,7 @@ process.on('unhandledRejection', error => { console.error('UNHANDLED:', (error &
 const path = require('path');
 const { evaluate, fileUrl, launchBrowser, navigateSeeded, waitForReady } = require('./helpers/chromium');
 const { sampleAudit, chatReply, FIXTURE_KEY, MODEL } = require('./helpers/ai-fixtures');
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP_URL = fileUrl(path.join(ROOT, 'index.html'));

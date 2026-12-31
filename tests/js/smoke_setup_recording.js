@@ -23,11 +23,11 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const Setup = require(path.join(ROOT, 'workbench-report-setup.js'));
-const SetupAi = require(path.join(ROOT, 'workbench-setup-ai.js'));
-const Recording = require(path.join(ROOT, 'workbench-setup-recording.js'));
-const contract = JSON.parse(require(path.join(ROOT, 'report-content-contract.js')).rawJson);
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const Setup = require(path.join(ROOT, 'app', 'workbench-report-setup.js'));
+const SetupAi = require(path.join(ROOT, 'app', 'workbench-setup-ai.js'));
+const Recording = require(path.join(ROOT, 'app', 'workbench-setup-recording.js'));
+const contract = JSON.parse(require(path.join(ROOT, 'app', 'report-content-contract.js')).rawJson);
 const drafts = require(path.join(ROOT, 'tools', 'eval_report_drafts.js'));
 
 const OPTIONS = { contract, label: 'Report format' };

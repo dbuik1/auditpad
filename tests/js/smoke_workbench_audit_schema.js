@@ -5,10 +5,10 @@ process.on('uncaughtException', error => { console.error('UNCAUGHT:', error && e
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const AuditSchema = require(path.join(ROOT, 'workbench-audit-schema.js'));
-const Utils = require(path.join(ROOT, 'workbench-utils.js'));
-const ImportCopy = require(path.join(ROOT, 'workbench-copy.js')).auditImport;
-const FileCopy = require(path.join(ROOT, 'workbench-file-kind.js')).COPY;
+const AuditSchema = require(path.join(ROOT, 'app', 'workbench-audit-schema.js'));
+const Utils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
+const ImportCopy = require(path.join(ROOT, 'app', 'workbench-copy.js')).auditImport;
+const FileCopy = require(path.join(ROOT, 'app', 'workbench-file-kind.js')).COPY;
 const { openFile, appDialog } = require('./helpers/open-file.js');
 const declaredVersions = JSON.parse(fs.readFileSync(path.join(ROOT, 'distribution', 'versions.json'), 'utf8'));
 const schemaContract = JSON.parse(fs.readFileSync(path.join(ROOT, 'schemas', 'fettle-workbench-audit-v1.schema.json'), 'utf8'));
@@ -345,19 +345,19 @@ assert(AuditSchema.create({ ...legacy, statement: { organisationName: 'Example O
 });
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
-const auditSchemaSource = fs.readFileSync(path.join(ROOT, 'workbench-audit-schema.js'), 'utf8');
-const copySource = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
+const auditSchemaSource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-audit-schema.js'), 'utf8');
+const copySource = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const virtualConsole = new VirtualConsole();
 virtualConsole.on('jsdomError', error => {
 	if (!/navigation to another Document/i.test(error && error.message || '')) console.error('JSDOM ERROR:', error && error.stack || error);
@@ -491,7 +491,7 @@ function exportedDocument() {
 			// A plain download is not known to have arrived, so the line asks
 			// the auditor to check it rather than calling it a backup.
 			&& status.textContent.includes(downloaded)
-			&& status.textContent.includes(require(path.join(ROOT, 'workbench-copy.js')).saveStatus.downloadSent(downloaded)),
+			&& status.textContent.includes(require(path.join(ROOT, 'app', 'workbench-copy.js')).saveStatus.downloadSent(downloaded)),
 			'the dialog stays open and its status line names the file and the next step', status && status.textContent);
 	}
 	askedOverlay.querySelector('[data-act="cancel"]').click();

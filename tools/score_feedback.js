@@ -23,7 +23,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const FettleAi = require(path.join(__dirname, '..', 'fettle-ai.js'));
+const FettleAi = require(path.join(__dirname, '..', 'app', 'fettle-ai.js'));
 
 // An answer that offered nothing: no output at all, an answer marked
 // uncertain, or one whose lists are all empty and which carries no wording.

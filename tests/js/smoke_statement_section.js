@@ -20,7 +20,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { bootWorkbench } = require('./helpers/boot-workbench');
-const StatementCopy = require(path.join(ROOT, 'workbench-copy.js')).statement;
+const StatementCopy = require(path.join(ROOT, 'app', 'workbench-copy.js')).statement;
 const G = StatementCopy.groupHeadings;
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -42,7 +42,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -153,7 +153,7 @@ assert(note.includes(StatementCopy.notAssessedNote(1)), 'the coverage note count
 // The statement's own contact fields are checked as you type, with the same
 // wording and the same visual and ARIA pattern the contacts manager uses.
 {
-	const Utils = require(path.join(ROOT, 'workbench-utils.js'));
+	const Utils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
 	const email = panel.querySelector('#statement-email');
 	const emailError = panel.querySelector('#statement-email-error');
 	assert(!!email && !!emailError && emailError.getAttribute('role') === 'status'
@@ -336,7 +336,7 @@ assert(stored.statement.organisationName === 'Example Organisation' && stored.st
 // assistance: this page loads no AI module at all. Each issue offers its own
 // wording, the criteria listed beneath it, and an optional planned fix.
 {
-	const Copy = require(path.join(ROOT, 'workbench-copy.js')).statement;
+	const Copy = require(path.join(ROOT, 'app', 'workbench-copy.js')).statement;
 	const issues = boot({
 		projectDetails: { 'project-title': 'Customer Portal', browsers: ['Chrome'], browserVersions: { Chrome: '125' } },
 		samplePages: [],
@@ -460,7 +460,7 @@ assert(stored.statement.organisationName === 'Example Organisation' && stored.st
 // two optional blocks behind their own disclosures. Organisation wording for
 // each is offered as an insert and reaches the audit only on click.
 {
-	const Copy = require(path.join(ROOT, 'workbench-copy.js')).statement;
+	const Copy = require(path.join(ROOT, 'app', 'workbench-copy.js')).statement;
 	const values = {
 		statementOtherContact: 'write to the Digital Team at the main office',
 		statementResponseDays: '10',

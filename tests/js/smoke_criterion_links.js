@@ -2,9 +2,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const bank = require('../../question-bank');
-const { deriveCoverage, deriveStatementData } = require('../../statement-data');
-const { composeQuestionPacks } = require('../../workbench-question-pack');
+const bank = require('../../app/question-bank');
+const { deriveCoverage, deriveStatementData } = require('../../app/statement-data');
+const { composeQuestionPacks } = require('../../app/workbench-question-pack');
 
 const audit = answers => ({ checklist: Object.fromEntries(Object.entries(answers).map(([id, answer]) => [id, { answer }])) });
 const status = (code, answers, set) => deriveCoverage(audit(answers), set).criteria.find(row => row.criterion === code).status;
@@ -59,7 +59,7 @@ assert.deepEqual(structure(heading).decisionChecks, ['q-p4-heading-markup']);
 assert.equal(structure({ ...heading, findings: [{ section: 'p1-automated', wcag: '1.3.1' }] }).status, 'failing');
 const logged = { ...heading, findings: [{ id: 1, section: 'manual', wcag: '1.3.1', pages: ['home'] }] };
 assert.equal(structure(logged).status, 'failing');
-assert.deepEqual(require('../../workbench-method').collectFailures(logged, {})[0]?.criteria, ['1.3.1']);
+assert.deepEqual(require('../../app/workbench-method').collectFailures(logged, {})[0]?.criteria, ['1.3.1']);
 assert.equal(structure(audit({ 'q-p4-heading-markup': 'yes' })).status, 'unanswered');
 const checked = audit(Object.fromEntries(bank.criterionQuestionMap['1.3.1'].map(id => [id, 'na'])));
 assert.equal(structure(checked).status, 'needs-decision');

@@ -61,9 +61,9 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO = path.join(__dirname, '..');
-const FettleAi = require(path.join(REPO, 'fettle-ai.js'));
-const WorkbenchAiStyle = require(path.join(REPO, 'workbench-ai-style.js'));
-const FettleAiExemplars = require(path.join(REPO, 'ai-exemplars.js'));
+const FettleAi = require(path.join(REPO, 'app', 'fettle-ai.js'));
+const WorkbenchAiStyle = require(path.join(REPO, 'app', 'workbench-ai-style.js'));
+const FettleAiExemplars = require(path.join(REPO, 'app', 'ai-exemplars.js'));
 const Overlay = require(path.join(REPO, 'tools', 'fettle-overlay.js'));
 
 const KEY_VARIABLE = 'FETTLE_AI_KEY';

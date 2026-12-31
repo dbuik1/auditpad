@@ -21,11 +21,11 @@ const ROOT = path.join(__dirname, '..', '..');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const { readFullSample } = require('./helpers/sample-audit.js');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
-const methodExports = require(path.join(ROOT, 'workbench-exports-method.js'));
-const acr = require(path.join(ROOT, 'report-acr.js'));
-const statement = require(path.join(ROOT, 'statement-html.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const methodExports = require(path.join(ROOT, 'app', 'workbench-exports-method.js'));
+const acr = require(path.join(ROOT, 'app', 'report-acr.js'));
+const statement = require(path.join(ROOT, 'app', 'statement-html.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 
 let failures = 0;
 function check(label, condition, detail = '') {

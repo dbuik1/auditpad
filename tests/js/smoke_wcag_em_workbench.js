@@ -22,10 +22,10 @@ process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const { completeAnswers } = require('./helpers/complete-checklist');
-const WorkbenchCopy = require('../../workbench-copy.js');
+const WorkbenchCopy = require('../../app/workbench-copy.js');
 const MethodCopy = WorkbenchCopy.methodRecord;
-const ReportText = require('../../workbench-method.js').TEXT;
-const { joinWords } = require('../../workbench-utils.js');
+const ReportText = require('../../app/workbench-method.js').TEXT;
+const { joinWords } = require('../../app/workbench-utils.js');
 
 let failures = 0;
 function assert(cond, msg, detail) {

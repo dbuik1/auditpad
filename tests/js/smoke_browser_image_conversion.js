@@ -28,10 +28,10 @@ const { openFileScript } = require('./helpers/open-file');
 const ROOT = path.join(__dirname, '..', '..');
 const FIXTURE = path.join(ROOT, 'tests', 'fixtures', 'sample-interface-audit.json');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const WorkbenchGenerate = require(path.join(ROOT, 'workbench-generate.js'));
+const WorkbenchGenerate = require(path.join(ROOT, 'app', 'workbench-generate.js'));
 const COPY = WorkbenchGenerate.COPY;
 
-const VERSION_COPY = require(path.join(ROOT, 'workbench-copy.js')).reportVersion;
+const VERSION_COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).reportVersion;
 // The done line may add the version the report issued, and nothing else, for nothing to be left out.
 function saysOnlyDone(status) {
 	if (status === COPY.statusDone) return true;

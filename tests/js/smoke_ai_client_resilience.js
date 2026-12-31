@@ -38,7 +38,7 @@ const path = require('path');
 const { startMockAi } = require('./helpers/openai-mock');
 
 const ROOT = path.join(__dirname, '..', '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 
 const KEY = 'sk-not-a-real-key-0000';
 const MODEL = 'test-model';

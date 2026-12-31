@@ -39,9 +39,9 @@ const { readFullSample } = require('./helpers/sample-audit.js');
 const { bootWorkbench, ROOT } = require('./helpers/boot-workbench.js');
 
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const statementData = require(path.join(ROOT, 'statement-data.js'));
-const bank = require(path.join(ROOT, 'question-bank.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const statementData = require(path.join(ROOT, 'app', 'statement-data.js'));
+const bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 
 const libraries = runtime.loadLibraries();
 const writer = runtime.loadWriter();
@@ -49,7 +49,7 @@ const tagged = fs.readFileSync(path.join(ROOT, 'report-kit', 'report_template_ta
 const skeleton = writer.readSkeleton(tagged, { libraries });
 const fieldNames = writer.templateFieldNames(tagged, { libraries });
 const T = ReportDocument.REPORT_TEXT;
-const METHOD_TEXT = require(path.join(ROOT, 'workbench-method.js')).TEXT;
+const METHOD_TEXT = require(path.join(ROOT, 'app', 'workbench-method.js')).TEXT;
 
 let failures = 0;
 function check(label, condition, detail) {
@@ -339,7 +339,7 @@ check('the automated preview says what the Word report\'s automated section says
 // Each area as the Word report prints it: the lines under its heading, up
 // to the next area's.
 const detailed = wordSection(T.headings.detailed);
-const contract = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID);
+const contract = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID);
 const areas = contract.manual.areas.filter(area => area.anchor.kind === 'area');
 function wordAreaLines(area) {
 	const start = detailed.indexOf(area.label);
@@ -388,7 +388,7 @@ close();
 // own, a numbered heading the format words differently from its label
 // keeps the template's words.
 const { inventedReportKitDocument } = require('./helpers/invented-report-kit.js');
-const contentContract = require(path.join(ROOT, 'report-content-contract.js'));
+const contentContract = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 const PizZip = libraries.PizZip;
 
 function comparePreviewsOnFormat(label, kitDocument) {

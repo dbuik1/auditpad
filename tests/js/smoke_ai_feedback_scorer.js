@@ -17,7 +17,7 @@ const { spawnSync } = require('child_process');
 const ROOT = path.join(__dirname, '..', '..');
 const TOOL = path.join(ROOT, 'tools', 'score_feedback.js');
 const FIXTURE = path.join(__dirname, 'fixtures', 'ai-feedback-invented.json');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 const { isAbstention, scoreFeedback, reportLines, main } = require(TOOL);
 
 let failures = 0;

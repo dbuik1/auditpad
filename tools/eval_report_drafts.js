@@ -22,10 +22,10 @@ const fs = require('fs');
 const path = require('path');
 
 const REPO = path.join(__dirname, '..');
-const writer = require(path.join(REPO, 'report-docx-writer.js'));
-const reportDraft = require(path.join(REPO, 'report-draft.js'));
-const contentContract = require(path.join(REPO, 'report-content-contract.js'));
-const { plain } = require(path.join(REPO, 'report-known-words.js'));
+const writer = require(path.join(REPO, 'app', 'report-docx-writer.js'));
+const reportDraft = require(path.join(REPO, 'app', 'report-draft.js'));
+const contentContract = require(path.join(REPO, 'app', 'report-content-contract.js'));
+const { plain } = require(path.join(REPO, 'app', 'report-known-words.js'));
 const { loadLibraries } = require(path.join(REPO, 'tools', 'docx-runtime.js'));
 const { documentBytes } = require(path.join(REPO, 'tests', 'js', 'helpers', 'invented-reports.js'));
 

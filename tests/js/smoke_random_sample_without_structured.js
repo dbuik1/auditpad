@@ -2,9 +2,9 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const method = require('../../workbench-method.js');
-const report = require('../../report-document.js');
-const statement = require('../../statement-data.js');
+const method = require('../../app/workbench-method.js');
+const report = require('../../app/report-document.js');
+const statement = require('../../app/statement-data.js');
 const { completeAnswers } = require('./helpers/complete-checklist.js');
 
 const audit = {

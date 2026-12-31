@@ -23,9 +23,9 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const { ROOT, bootWorkbench } = require('./helpers/boot-workbench');
 const { orderedIn } = require('./helpers/ordering');
 const { INVENTED_KIT_ID, inventedReportKitDocument } = require('./helpers/invented-report-kit');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
-const shippedContract = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID);
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
+const shippedContract = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(ReportDocument.KIT_ID);
 const { REPORT_COPY, REPORT_TEXT, format: fill } = ReportDocument;
 const H = REPORT_TEXT.headings;
 const areaLabel = id => shippedContract.manual.areas.find(area => area.id === id).label;
@@ -410,7 +410,7 @@ async function main() {
 	// generator module and no network.
 	console.log('No Python, no generator and no network, as in a file:// copy');
 	{
-		const source = fs.readFileSync(path.join(ROOT, 'report-exports.js'), 'utf8');
+		const source = fs.readFileSync(path.join(ROOT, 'app', 'report-exports.js'), 'utf8');
 		assert(!/\bfetch\s*\(|XMLHttpRequest|import\s*\(|loadPyodide|WorkbenchGenerate/.test(source), 'report-exports.js reaches for nothing outside the page');
 		const { window, document, downloads, close } = boot(inventedAudit('twelve-area'));
 		let networkCalls = 0;

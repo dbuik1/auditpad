@@ -22,7 +22,7 @@ const sources = [
 	'workbench-question-pack.js', 'workbench-page-identity.js', 'workbench-evidence.js', 'workbench-audit-schema.js',
 	'report-content-contract.js', 'report-readiness-contract.js', 'report-readiness.js', 'workbench-storage.js',
 	'workbench-library.js', 'picker-markup.js', 'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
 
 let failures = 0;
 function check(condition, message) {
@@ -83,7 +83,7 @@ async function backUp(window, finished) {
 	await until(finished);
 	await wait(80);
 	observer.disconnect();
-	const backedUpWords = require(path.join(ROOT, 'workbench-copy.js')).saveStatus.backedUp('NAME').split('NAME')[0];
+	const backedUpWords = require(path.join(ROOT, 'app', 'workbench-copy.js')).saveStatus.backedUp('NAME').split('NAME')[0];
 	return said.find(text => text.includes(backedUpWords.trim())) || '';
 }
 
@@ -183,8 +183,8 @@ async function backUp(window, finished) {
 		const downloads = [];
 		let action = null;
 		const context = vm.createContext({
-			WorkbenchCopy: require(path.join(ROOT, 'workbench-copy.js')),
-			WorkbenchStorage: require(path.join(ROOT, 'workbench-storage.js')),
+			WorkbenchCopy: require(path.join(ROOT, 'app', 'workbench-copy.js')),
+			WorkbenchStorage: require(path.join(ROOT, 'app', 'workbench-storage.js')),
 			auditTabHeld: true,
 			auditLibraryEntries: [entry],
 			auditLibraryEntry: () => entry,

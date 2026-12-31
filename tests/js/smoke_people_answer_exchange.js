@@ -11,9 +11,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Evidence = require(path.join(ROOT, 'workbench-evidence.js'));
-const Bank = require(path.join(ROOT, 'question-bank.js'));
-const Copy = require(path.join(ROOT, 'workbench-copy.js')).scannerImport;
+const Evidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
+const Bank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const Copy = require(path.join(ROOT, 'app', 'workbench-copy.js')).scannerImport;
 const Guided = require(path.join(ROOT, 'extension', 'shared', 'guided.js'));
 const Export = require(path.join(ROOT, 'extension', 'shared', 'export.js'));
 
@@ -31,7 +31,7 @@ const CHANGED = { ...PHOTOS, pageId: URL_TWO, kinds: ['pictures', 'links'], pict
 
 // The notice's own words, taken from the app so the counts are read as it
 // reads them.
-const source = fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
+const source = fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
 const from = source.indexOf('function scannerImportSummary(');
 const summaryOf = new Function('WorkbenchCopy', `${source.slice(from, source.indexOf('\n}\n', from) + 3)}; return scannerImportSummary;`)({ scannerImport: Copy });
 
@@ -198,7 +198,7 @@ for (const answer of ['', 'no', 'unsure']) {
 }
 {
 	const kindsHere = draft => {
-		const Statement = require(path.join(ROOT, 'statement-data.js'));
+		const Statement = require(path.join(ROOT, 'app', 'statement-data.js'));
 		return Statement.peopleContentCapabilities(draft, Bank).map(item => item.id).sort();
 	};
 	const draft = imported();

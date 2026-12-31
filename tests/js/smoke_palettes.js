@@ -3,16 +3,16 @@
 
 const fs = require('fs');
 const path = require('path');
-const { contrastRatio } = require('../../workbench-profile.js');
-const ReadingSettings = require('../../reading-settings.js');
+const { contrastRatio } = require('../../app/workbench-profile.js');
+const ReadingSettings = require('../../app/reading-settings.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const products = {
-	Workbench: read('style.css'),
+	Workbench: read('app/style.css'),
 	Scanner: read('extension/sidepanel/sidepanel.css'),
 };
-const palettes = read('palettes.css');
+const palettes = read('app/palettes.css');
 
 let failures = 0;
 function check(name, passed, detail = '') {

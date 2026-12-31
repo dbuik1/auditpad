@@ -17,7 +17,7 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const fs = require('fs');
-const FettleStatementHTML = require(path.join(ROOT, 'statement-html.js'));
+const FettleStatementHTML = require(path.join(ROOT, 'app', 'statement-html.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 const { completeAnswers } = require('./helpers/complete-checklist.js');
 
@@ -102,7 +102,7 @@ assert(!body.includes('page 1') && !/\bpage\s+\d/i.test(body),
 // The link convention is the report's, read from the shared contract rather
 // than restated in the statement builder.
 {
-	const wcag = require(path.join(ROOT, 'report-content-contract.js')).contract.automated.wcag;
+	const wcag = require(path.join(ROOT, 'app', 'report-content-contract.js')).contract.automated.wcag;
 	assert(body.includes(`href="${wcag.baseUrl}#non-text-content"`),
 		'criterion links use the contract\'s guidelines base URL');
 	assert(wcag.anchorStripCharacters.includes('(') && body.includes('#contrast-minimum'),
@@ -112,9 +112,9 @@ assert(!body.includes('page 1') && !/\bpage\s+\d/i.test(body),
 // The display text and the anchor are the shared Workbench utilities' own, not
 // a second implementation kept in step by hand.
 {
-	const source = require('fs').readFileSync(path.join(ROOT, 'statement-html.js'), 'utf8');
-	const Utils = require(path.join(ROOT, 'workbench-utils.js'));
-	const wcag = require(path.join(ROOT, 'report-content-contract.js')).contract.automated.wcag;
+	const source = require('fs').readFileSync(path.join(ROOT, 'app', 'statement-html.js'), 'utf8');
+	const Utils = require(path.join(ROOT, 'app', 'workbench-utils.js'));
+	const wcag = require(path.join(ROOT, 'app', 'report-content-contract.js')).contract.automated.wcag;
 	const criterion = { wcag: '1.4.3', wcagText: '1.4.3 Contrast (Minimum)' };
 	assert(/WorkbenchUtils\.wcagDisplayText\(/.test(source) && /WorkbenchUtils\.wcagUrlForCriterion\(/.test(source),
 		'the statement builder calls the shared criterion display and URL helpers');
@@ -286,7 +286,7 @@ const apostropheBody = FettleStatementHTML.buildStatementBody({
 });
 assert(apostropheBody.includes('King&#39;s Market') && !apostropheBody.includes("King's Market"),
 	'an apostrophe in a statement value renders as &#39; through the shared helper');
-const statementSource = fs.readFileSync(path.join(ROOT, 'statement-html.js'), 'utf8');
+const statementSource = fs.readFileSync(path.join(ROOT, 'app', 'statement-html.js'), 'utf8');
 assert(!/function escapeHtml/.test(statementSource) && statementSource.includes('WorkbenchUtils.escapeHtml'),
 	'statement-html.js defines no escapeHtml of its own and delegates to WorkbenchUtils');
 
@@ -308,7 +308,7 @@ assert(!/function escapeHtml/.test(statementSource) && statementSource.includes(
 
 // Active question packs shape which criteria failing answers list.
 {
-	const Bank = require(path.join(ROOT, 'question-bank.js'));
+	const Bank = require(path.join(ROOT, 'app', 'question-bank.js'));
 	const packAudit = {
 		statement: { complianceStatus: 'partially', reasonKind: 'non-compliances' },
 		checklist: { 'q-pack-only': { answer: 'no', reportText: 'Custom pack check failed.' } },

@@ -8,7 +8,7 @@
 'use strict';
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const Evidence = require(path.join(ROOT, 'workbench-evidence.js'));
+const Evidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
 const ScannerExport = require(path.join(ROOT, 'extension', 'shared', 'export.js'));
 
 let failures = 0;
@@ -23,7 +23,7 @@ const file = (extra, exportedAt) => ScannerExport.buildScannerExport({
 	pages: {}, findings: [], guided: {}, samplePlan: [{ url: 'https://example.test/', name: 'Home' }], ...extra,
 }, { exportedAt });
 const merge = (draft, data) => Evidence.mergeScannerImportIntoDraft(draft, JSON.parse(JSON.stringify(data)), {
-	format: ScannerExport.EXPORT_FORMAT, maxVersion: 2, bank: { questions: [] }, newId: () => `id-${Math.random()}`, now: () => 5000, reportProse: require(path.join(ROOT, 'report-prose.js')),
+	format: ScannerExport.EXPORT_FORMAT, maxVersion: 2, bank: { questions: [] }, newId: () => `id-${Math.random()}`, now: () => 5000, reportProse: require(path.join(ROOT, 'app', 'report-prose.js')),
 });
 const emptyDraft = () => ({ projectDetails: {}, samplePages: [], findings: [], checklist: {} });
 

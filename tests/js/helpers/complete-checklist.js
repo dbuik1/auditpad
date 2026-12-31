@@ -4,8 +4,8 @@
 'use strict';
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..');
-const Bank = require(path.join(ROOT, 'question-bank.js'));
-const FettleStatementData = require(path.join(ROOT, 'statement-data.js'));
+const Bank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const FettleStatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
 
 function completeAnswers() {
 	const checklist = Object.fromEntries(Object.values(Bank.checklistConfig).flat()

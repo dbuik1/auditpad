@@ -27,7 +27,7 @@ process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack |
 process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack || e); process.exit(2); });
 
 const { bootWorkbench } = require('./helpers/boot-workbench.js');
-const PhaseCopy = require('../../workbench-copy.js').checklistActions;
+const PhaseCopy = require('../../app/workbench-copy.js').checklistActions;
 // One confirmation line, read from the catalogue for the given counts.
 const phaseItem = fields => {
 	const base = PhaseCopy.deletePhaseItems({ screenshots: -1, findings: -1 });

@@ -17,7 +17,7 @@ function check(condition, message) {
 // load files inside its own directory. Drift would let the two products
 // word the same finding differently while every smoke stayed green.
 check(
-	fs.readFileSync(path.join(ROOT, '..', 'report-prose.js'), 'utf8')
+	fs.readFileSync(path.join(ROOT, '..', 'app', 'report-prose.js'), 'utf8')
 	=== fs.readFileSync(path.join(ROOT, 'shared', 'report-prose.js'), 'utf8'),
 	'the root and extension report-prose copies are byte-identical'
 );

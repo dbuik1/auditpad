@@ -19,8 +19,8 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const Exports = require(path.join(ROOT, 'report-exports.js'));
-const ReportDocument = require(path.join(ROOT, 'report-document.js'));
+const Exports = require(path.join(ROOT, 'app', 'report-exports.js'));
+const ReportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 
 let failures = 0;

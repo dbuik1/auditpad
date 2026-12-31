@@ -12,7 +12,7 @@ const assert = require('assert');
 const path = require('path');
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
 
-const Store = require(path.join(__dirname, '..', '..', 'workbench-template-store.js'));
+const Store = require(path.join(__dirname, '..', '..', 'app', 'workbench-template-store.js'));
 
 async function main() {
 	const idb = createIndexedDb({ name: Store.DB_NAME });

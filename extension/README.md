@@ -501,7 +501,7 @@ pages, with one line under **Scan this page** saying how
 to start. The result sections arrive with the first scan, and export
 once the session holds anything to export. The questions are the
 Workbench's own: both surfaces share one question bank
-(`shared/question-bank.js`, a byte-identical mirror of the repo root's
+(`shared/question-bank.js`, a byte-identical mirror of `app/`'s
 `question-bank.js`, like the pack-composition module beside it),
 sequenced in the real testing order – page scan, keyboard, forms,
 reflow & zoom, mobile, assistive technology, docs & site content. When
@@ -789,7 +789,7 @@ test toolchain: run `npm ci` once at the repository root.
   (`wcag.js`), the normalisation layer (`normalise.js`), the curated
   description library (`descriptions.js`), the shared question-bank and
   pack-composition mirrors (`question-bank.js`,
-  `workbench-question-pack.js` – byte-identical to the repo root's),
+  `workbench-question-pack.js` – byte-identical to the copy in `app/`),
   guided-audit and walkthrough logic (`guided.js`), the versioned
   Workbench export contract (`export.js`), and the validated user-facing
   copy catalogue (`copy.js`). The full, current list is the directory

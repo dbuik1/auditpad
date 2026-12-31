@@ -29,7 +29,7 @@ def main():
     # copy for the browser. The two must describe the same contract - the
     # same shape the content contract keeps.
     canonical = json.loads((KIT / 'report-readiness-contract.json').read_text(encoding='utf-8'))
-    javascript_source = (ROOT / 'report-readiness-contract.js').read_text(encoding='utf-8')
+    javascript_source = (ROOT / 'app' / 'report-readiness-contract.js').read_text(encoding='utf-8')
     embedded = re.search(r'FETTLE_REPORT_READINESS_CONTRACT_JSON\s*=\s*String\.raw`([\s\S]*?)`;', javascript_source)
     check(embedded is not None and json.loads(embedded.group(1)) == canonical, 'the JavaScript copy matches the canonical JSON')
     check(REPORT_READINESS_CONTRACT == canonical, 'the generator representation matches the canonical JSON')

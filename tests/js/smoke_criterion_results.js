@@ -2,13 +2,13 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const schema = require('../../workbench-audit-schema');
-const { deriveCoverage, deriveStatementData, criterionBasis } = require('../../statement-data');
-const { buildEarl, OUTCOMES } = require('../../workbench-exports-method');
+const schema = require('../../app/workbench-audit-schema');
+const { deriveCoverage, deriveStatementData, criterionBasis } = require('../../app/statement-data');
+const { buildEarl, OUTCOMES } = require('../../app/workbench-exports-method');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const code = '2.1.1';
 const id = 'q-p2-keyboard-access';
-const method = require('../../workbench-method');
+const method = require('../../app/workbench-method');
 function processResult(result, pages, criteria = [code]) {
 	const data = {
 		processes: [{ name: 'Search', steps: [{ pageId: 'home' }] }],
@@ -66,9 +66,9 @@ for (const [result, status, outcome] of [['pass', 'passing', 'passed'], ['na', '
 	assert.deepEqual(row().handSet, { result, reason, lookAgain: false });
 	assert.equal(deriveStatementData(audit).failingCriteria.some(item => item.criterion === code), result === 'fail');
 	const stamped = { ...audit, criterionCoverage: { criteria: [row()] } };
-	const report = require('../../report-document').buildReportModel(stamped);
+	const report = require('../../app/report-document').buildReportModel(stamped);
 	assert.ok(report.composer.conformanceRows()[0][1].some(line => line.includes(reason)));
-	const acr = require('../../report-acr').buildAcr(stamped).tables.flatMap(table => table.rows).find(item => item.criterion === code);
+	const acr = require('../../app/report-acr').buildAcr(stamped).tables.flatMap(table => table.rows).find(item => item.criterion === code);
 	assert.ok(acr.remarks.includes(reason));
 	// The auditor's own label for a result set by hand stays on screen.
 	const own = row().manualText.replace(reason, '').trim();
@@ -93,8 +93,8 @@ for (const [result, status, outcome] of [['pass', 'passing', 'passed'], ['na', '
 {
 	const undecided = { criterion: code, name: `${code} Keyboard`, status: 'needs-decision', questionIds: [id], decisionChecks: [id], decisionText: 'Note to the auditor' };
 	const stamped = { ...audit, samplePages: [{ id: 'home', name: 'Home' }], criterionResults: {}, criterionCoverage: { criteria: [undecided] } };
-	const report = require('../../report-document').buildReportModel(stamped);
-	const acr = require('../../report-acr').buildAcr(stamped);
+	const report = require('../../app/report-document').buildReportModel(stamped);
+	const acr = require('../../app/report-acr').buildAcr(stamped);
 	const earl = buildEarl(stamped, { coverageRows: [undecided], failures: [] });
 	for (const printed of [report.composer.conformanceRows(), acr.tables, earl]) assert.ok(!JSON.stringify(printed).includes(undecided.decisionText));
 	assert.ok(report.composer.incomplete().some(item => item.part.includes(undecided.decisionText)));

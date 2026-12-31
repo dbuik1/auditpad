@@ -33,8 +33,8 @@ const path = require('path');
 const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require('./helpers/ai-workbench');
 const { aiTriggerProblems, aiFrameProblems } = require('./helpers/ai-marking');
 const { suggestionFrameProblems } = require('./helpers/ai-suggestion');
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
-const FettleAi = require(path.join(__dirname, '..', '..', 'fettle-ai.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
+const FettleAi = require(path.join(__dirname, '..', '..', 'app', 'fettle-ai.js'));
 // The Scanner's own glue, so the two products' zero-data-retention object is
 // compared rather than described twice.
 const ScannerAiScanner = require(path.join(__dirname, '..', '..', 'extension', 'shared', 'ai-scanner.js'));

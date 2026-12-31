@@ -39,12 +39,12 @@ const { bootWorkbench } = require('./helpers/boot-workbench');
 const { openSettingsPage } = require('./helpers/settings-pages');
 
 const ROOT = path.join(__dirname, '..', '..');
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
-const TeamPack = require(path.join(ROOT, 'workbench-team-pack.js'));
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchAiStyle = require(path.join(ROOT, 'workbench-ai-style.js'));
-const FettleReportContent = require(path.join(ROOT, 'report-content-contract.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
+const TeamPack = require(path.join(ROOT, 'app', 'workbench-team-pack.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchAiStyle = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
+const FettleReportContent = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 
 const subtle = webcrypto.subtle;
 const PUBLISHER = 'example.org';

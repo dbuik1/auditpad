@@ -9,10 +9,10 @@
 // Run: node tests/js/smoke_annual_retest.js   (requires jsdom)
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 process.on('unhandledRejection', e => { console.error('UNHANDLED:', e && e.stack || e); process.exit(2); });
-const AuditSchema = require('../../workbench-audit-schema.js');
-const COPY = require('../../workbench-copy.js');
-const FileCopy = require('../../workbench-file-kind.js').COPY;
-const { changelogEntrySentences } = require('../../statement-html.js');
+const AuditSchema = require('../../app/workbench-audit-schema.js');
+const COPY = require('../../app/workbench-copy.js');
+const FileCopy = require('../../app/workbench-file-kind.js').COPY;
+const { changelogEntrySentences } = require('../../app/statement-html.js');
 const { VirtualConsole } = require('jsdom');
 const { bootWorkbench } = require('./helpers/boot-workbench');
 const { openFile, appDialog } = require('./helpers/open-file.js');
@@ -82,7 +82,7 @@ const baseDocument = AuditSchema.create(baseAudit, { exportedAt: '2025-07-01T09:
 
 (async () => {
 	{
-		const { criterionBasis, deriveCoverage } = require('../../statement-data');
+		const { criterionBasis, deriveCoverage } = require('../../app/statement-data');
 		const window = boot(currentAudit);
 		const results = Object.fromEntries(['pass', 'na', 'fail'].map((result, index) => {
 			const code = ['2.1.1', '1.4.3', '1.4.4'][index];
@@ -230,7 +230,7 @@ const baseDocument = AuditSchema.create(baseAudit, { exportedAt: '2025-07-01T09:
 			...baseAudit,
 			statement: { organisationName: 'Example Organisation', criteriaExclusions: { 'finding:1': ['1.4.11'] } },
 		}, { exportedAt: '2025-07-01T09:00:00.000Z' });
-		assert(JSON.stringify(require('../../statement-data.js').deriveStatementData(untickedBase).failingCriteria.map(entry => entry.criterion)) === JSON.stringify(['1.4.3', '1.4.4']),
+		assert(JSON.stringify(require('../../app/statement-data.js').deriveStatementData(untickedBase).failingCriteria.map(entry => entry.criterion)) === JSON.stringify(['1.4.3', '1.4.4']),
 			'the base audit lists two criteria in its statement once one is unticked');
 		const window = boot(currentAudit);
 		await sendRetestFile(window, JSON.stringify(untickedBase), 'last-year-export.json');

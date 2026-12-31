@@ -29,9 +29,9 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const runtime = require(path.join(ROOT, 'tools', 'docx-runtime.js'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 const { orderedIn } = require('./helpers/ordering.js');
-const reportContract = require(path.join(ROOT, 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID);
+const reportContract = require(path.join(ROOT, 'app', 'report-content-contract.js')).contractForKit(reportDocument.KIT_ID);
 const { REPORT_COPY, REPORT_TEXT, QUESTION_HEADING_LABELS } = reportDocument;
 const lineLead = template => template.split('{')[0];
 

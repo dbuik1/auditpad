@@ -12,7 +12,7 @@ const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const ROOT = path.join(__dirname, '..', '..');
-const SAVE_COPY = require(path.join(ROOT, 'workbench-copy.js')).saveStatus;
+const SAVE_COPY = require(path.join(ROOT, 'app', 'workbench-copy.js')).saveStatus;
 // Auto-save is live while the save pill reports a write to the linked file.
 const autosaveLive = document => [SAVE_COPY.saving('audit-autosave.json'), SAVE_COPY.autoSaving('audit-autosave.json')]
 	.includes(document.getElementById('save-status').getAttribute('aria-label'));
@@ -34,7 +34,7 @@ const sources = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8'));
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8'));
 
 let failures = 0;
 function check(condition, message) {

@@ -9,7 +9,7 @@
 process.on('uncaughtException', e => { console.error('UNCAUGHT:', e && e.stack || e); process.exit(2); });
 
 const path = require('path');
-const WorkbenchGenerate = require(path.join(__dirname, '..', '..', 'workbench-generate.js'));
+const WorkbenchGenerate = require(path.join(__dirname, '..', '..', 'app', 'workbench-generate.js'));
 
 let failures = 0;
 function check(cond, msg, detail) {

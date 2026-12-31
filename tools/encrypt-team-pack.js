@@ -74,10 +74,10 @@ const path = require('path');
 const readline = require('readline');
 
 const ROOT = path.join(__dirname, '..');
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const WorkbenchProfile = require(path.join(ROOT, 'workbench-profile.js'));
-const WorkbenchAiStyle = require(path.join(ROOT, 'workbench-ai-style.js'));
-const ReportContent = require(path.join(ROOT, 'report-content-contract.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const WorkbenchProfile = require(path.join(ROOT, 'app', 'workbench-profile.js'));
+const WorkbenchAiStyle = require(path.join(ROOT, 'app', 'workbench-ai-style.js'));
+const ReportContent = require(path.join(ROOT, 'app', 'report-content-contract.js'));
 const kitLoader = require('./report-kit-loader.js');
 const PassphraseRules = require('./passphrase-rules.js');
 

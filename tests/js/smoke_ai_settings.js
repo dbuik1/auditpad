@@ -28,8 +28,8 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM } = require('jsdom');
 const { ROOT, bootWorkbench } = require('./helpers/boot-workbench');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const { orderedIn } = require('./helpers/ordering.js');
 const { openSettingsPage, closeSettings } = require('./helpers/settings-pages');
 

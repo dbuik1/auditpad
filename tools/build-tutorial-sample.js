@@ -23,7 +23,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const OUTPUT = path.join(ROOT, 'workbench-tutorial-sample.js');
+const OUTPUT = path.join(ROOT, 'app', 'workbench-tutorial-sample.js');
 const ScannerExport = require(path.join(ROOT, 'extension', 'shared', 'export.js'));
 
 const HOME = 'https://www.example.org/';

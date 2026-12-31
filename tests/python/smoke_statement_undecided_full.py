@@ -202,7 +202,7 @@ for label, export, expected in (
     if expected == 2:
         check(f"{label}: both give the same reason", outcomes["Python"][1] == outcomes["Node"][1])
 
-known = re.findall(r"\{ value: '([\d.]+)', text: '", (ROOT / "workbench-utils.js").read_text(encoding="utf-8"))
+known = re.findall(r"\{ value: '([\d.]+)', text: '", (ROOT / "app" / "workbench-utils.js").read_text(encoding="utf-8"))
 check("the criteria match the list in workbench-utils.js", known and set(known) == generate_statement.KNOWN_CRITERIA)
 print("FAIL" if failures else "OK")
 sys.exit(1 if failures else 0)

@@ -24,7 +24,7 @@ const path = require('path');
 const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require('./helpers/ai-workbench');
 
 const ROOT = path.join(__dirname, '..', '..');
-const copy = require(path.join(ROOT, 'workbench-settings-ai.js')).COPY;
+const copy = require(path.join(ROOT, 'app', 'workbench-settings-ai.js')).COPY;
 const { openSettingsPage, closeSettings: closeWindow } = require('./helpers/settings-pages');
 const { chooseFile, pressFound } = require('./helpers/open-file');
 
@@ -87,7 +87,7 @@ async function run() {
 	console.log('Importing an AI writing style');
 
 	// ---- 0. The copy meets the house style it describes ------------------
-	const ReportProse = require(path.join(ROOT, 'report-prose.js'));
+	const ReportProse = require(path.join(ROOT, 'app', 'report-prose.js'));
 	const rendered = Object.entries(copy).filter(([key]) => /^style[A-Z]/.test(key) && key !== 'styleChoices').map(([, value]) => value).map(value => (typeof value === 'function' ? value(['first problem', 'second problem']) : value));
 	const breaches = rendered.map(text => ReportProse.houseStyleIssues(String(text)).filter(issue => issue.kind !== 'length')).filter(list => list.length);
 	check('every writing style message meets the mechanical house style', breaches.length === 0, JSON.stringify(breaches));

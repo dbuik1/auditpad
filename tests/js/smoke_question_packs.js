@@ -12,9 +12,9 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchQuestionPack = require(path.join(ROOT, 'workbench-question-pack.js'));
-const AuditQuestionBank = require(path.join(ROOT, 'question-bank.js'));
-const FettleStatementData = require(path.join(ROOT, 'statement-data.js'));
+const WorkbenchQuestionPack = require(path.join(ROOT, 'app', 'workbench-question-pack.js'));
+const AuditQuestionBank = require(path.join(ROOT, 'app', 'question-bank.js'));
+const FettleStatementData = require(path.join(ROOT, 'app', 'statement-data.js'));
 
 let failures = 0;
 function check(label, condition) {

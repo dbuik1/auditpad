@@ -11,7 +11,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const FettleAi = require('../../fettle-ai.js');
+const FettleAi = require('../../app/fettle-ai.js');
 const { stripJsComments } = require('./helpers/source-text');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -62,7 +62,7 @@ if (section) {
 // ---- the Workbench's own network use ----
 // The lookup runs inside the Workbench's start-up handler and needs the
 // network, so the host it calls is read from the source.
-const script = stripJsComments(fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8'));
+const script = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8'));
 const fetchedHosts = [...script.matchAll(/fetch\(\s*[`'"]https:\/\/([^/`'"]+)/g)].map(match => match[1]);
 check('the Workbench fetches exactly one outside host, the postcode service',
 	fetchedHosts.length === 1 && fetchedHosts[0] === 'api.postcodes.io', fetchedHosts.join(', '));
@@ -71,8 +71,8 @@ check('the policy names the postcode service, what it is sent and the control th
 	&& /Find address/.test(script) && policy.includes('select Find address'));
 // The publisher key file request needs a publisher's live site, so where it
 // goes and what it carries are read from the source.
-const teamBundle = stripJsComments(fs.readFileSync(path.join(ROOT, 'workbench-team-bundle.js'), 'utf8'));
-const teamPack = stripJsComments(fs.readFileSync(path.join(ROOT, 'workbench-team-pack.js'), 'utf8'));
+const teamBundle = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'workbench-team-bundle.js'), 'utf8'));
+const teamPack = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'workbench-team-pack.js'), 'utf8'));
 check('the signed pack check requests only the publisher key file, without credentials or referrer, as the policy says',
 	(teamBundle.match(/\bfetcher\(/g) || []).length === 1
 	&& teamBundle.includes("const KEY_FILE_PATH = '/.well-known/auditpad-keys.json'")
@@ -159,7 +159,7 @@ const imageCapture = stripJsComments(fs.readFileSync(path.join(ROOT, 'extension'
 check('the image reading requests the image file without credentials, as the policy says',
 	/credentials:\s*'omit'/.test(imageCapture)
 	&& policy.includes('which the Scanner requests from the address the page loads it from, without your cookies or sign-in'));
-const client = stripJsComments(fs.readFileSync(path.join(ROOT, 'fettle-ai.js'), 'utf8'));
+const client = stripJsComments(fs.readFileSync(path.join(ROOT, 'app', 'fettle-ai.js'), 'utf8'));
 check('the model list and the connection test are named, as requests that carry no audit data',
 	client.includes('\'/models\'') && /async function testConnection/.test(client) && /async function checkModel/.test(client)
 	&& policy.includes('the Scanner asks that service for its list of models, and Test connection and Check this model each send it a short fixed test message; none of these sends anything from your audit'));

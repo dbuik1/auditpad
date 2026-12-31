@@ -60,7 +60,7 @@ const path = require('path');
 const readline = require('readline');
 
 const ROOT = path.join(__dirname, '..');
-const FettleAi = require(path.join(ROOT, 'fettle-ai.js'));
+const FettleAi = require(path.join(ROOT, 'app', 'fettle-ai.js'));
 const PassphraseRules = require('./passphrase-rules.js');
 
 const FORMAT = 'fettle-encrypted-pack';

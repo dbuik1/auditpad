@@ -111,8 +111,8 @@ or leak a key. Don't weaken or delete an existing test to make a change pass.
 
 ## Before you send it
 
-- **Shared files.** The Scanner carries exact copies of some root files. Edit
-  the root file, then run `node tools/sync-mirrors.js`.
+- **Shared files.** The Scanner carries exact copies of some files in
+  `app/`. Edit the file in `app/`, then run `node tools/sync-mirrors.js`.
   `node tools/sync-mirrors.js --check` confirms that they match.
   `SHARED_MODULES` in that script lists the shared code. It also copies some
   `vendor/` files and the fonts.

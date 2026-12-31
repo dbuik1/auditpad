@@ -17,7 +17,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const { openFile } = require('./helpers/open-file.js');
-const WorkbenchCopy = require(path.join(ROOT, 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(ROOT, 'app', 'workbench-copy.js'));
 const R = WorkbenchCopy.scannerReviews;
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -38,7 +38,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 let failures = 0;
 function assert(cond, msg) {

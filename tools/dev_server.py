@@ -117,7 +117,7 @@ AI_SETTINGS_KEY = "a11yAiSettings"
 
 # The literal tag outside any comment: the commented optional includes
 # above it never name script.js.
-SCRIPT_TAG = re.compile(r'^([ \t]*)<script\s+src="script\.js"\s*>\s*</script>', re.MULTILINE)
+SCRIPT_TAG = re.compile(r'^([ \t]*)<script\s+src="app/script\.js"\s*>\s*</script>', re.MULTILINE)
 
 AI_ROUTE = "/__fettle-ai"
 # The development configuration, served as a script of its own so the page

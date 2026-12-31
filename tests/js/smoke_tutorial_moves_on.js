@@ -13,7 +13,7 @@ const path = require('path');
 const { VirtualConsole } = require('jsdom');
 const { bootWorkbench, ROOT } = require('./helpers/boot-workbench');
 const { createIndexedDb } = require('./helpers/indexeddb-memory');
-const Tutorial = require(path.join(ROOT, 'workbench-tutorial.js'));
+const Tutorial = require(path.join(ROOT, 'app', 'workbench-tutorial.js'));
 
 const idb = createIndexedDb();
 idb.version = 2;

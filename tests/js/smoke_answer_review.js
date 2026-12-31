@@ -6,9 +6,9 @@ const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const utils = require('../../workbench-utils');
-const schema = require('../../workbench-audit-schema');
-const statements = require('../../statement-data');
+const utils = require('../../app/workbench-utils');
+const schema = require('../../app/workbench-audit-schema');
+const statements = require('../../app/statement-data');
 
 const id = 'q-p2-keyboard-access';
 const future = 'qx-example-future';

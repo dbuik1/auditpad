@@ -32,7 +32,7 @@ process.on('unhandledRejection', error => { console.error('UNHANDLED:', (error &
 const path = require('path');
 const { bootAiWorkbench, chatReply, installExecCommand, sampleAudit } = require('./helpers/ai-workbench');
 const { createGate } = require('./helpers/openai-mock');
-const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'workbench-copy.js'));
+const WorkbenchCopy = require(path.join(__dirname, '..', '..', 'app', 'workbench-copy.js'));
 const { openSettingsPage } = require('./helpers/settings-pages');
 
 let failures = 0;

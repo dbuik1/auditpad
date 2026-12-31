@@ -324,8 +324,8 @@ let recorded;
 	check('removing the image removes the record with it', !('imageView' in viewedGuided.answers[CONTRAST]));
 	check('the export carries no record-only field', !JSON.stringify(built).includes('fromQuestionId') && !JSON.stringify(built).includes('lastAction'));
 
-	const WorkbenchEvidence = require(path.join(REPO, 'workbench-evidence.js'));
-	const AuditQuestionBank = require(path.join(REPO, 'question-bank.js'));
+	const WorkbenchEvidence = require(path.join(REPO, 'app', 'workbench-evidence.js'));
+	const AuditQuestionBank = require(path.join(REPO, 'app', 'question-bank.js'));
 	const draft = { projectDetails: {}, samplePages: [], findings: [], checklist: {} };
 	let minted = 0;
 	const merged = WorkbenchEvidence.mergeScannerImportIntoDraft(draft, built, {
@@ -339,7 +339,7 @@ let recorded;
 		},
 		newId: () => `stub-${++minted}`,
 		now: () => 5000,
-		reportProse: require(path.join(REPO, 'report-prose.js')),
+		reportProse: require(path.join(REPO, 'app', 'report-prose.js')),
 	});
 	const imported = draft.checklist[CONTRAST] || {};
 	check('the Workbench imports the export', merged.ok === true, JSON.stringify(merged.errors || merged.error || ''));

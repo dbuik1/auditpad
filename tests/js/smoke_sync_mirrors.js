@@ -27,7 +27,7 @@ const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
 const { SHARED_MODULES, VENDOR_FILES, TOKEN_COPIES } = require(path.join(ROOT, 'tools', 'sync-mirrors.js'));
-const TOKEN_SOURCE = 'style.css';
+const TOKEN_SOURCE = path.join('app', 'style.css');
 
 let failures = 0;
 function check(label, condition, detail = '') {
@@ -58,7 +58,7 @@ function makeReplica() {
 	copy(path.join('tools', 'sync-mirrors.js'));
 	copy(path.join('extension', 'sidepanel', 'sidepanel.css'));
 	SHARED_MODULES.forEach(name => {
-		copy(name);
+		copy(path.join('app', name));
 		copy(path.join('extension', 'shared', name));
 	});
 	copyTree('fonts');
@@ -105,12 +105,12 @@ fs.writeFileSync(staleFont, Buffer.from('not a typeface'));
 const snapshotMirror = path.join(replica, 'extension', 'vendor', 'wcag-sources.js');
 fs.unlinkSync(snapshotMirror);
 
-const rootBefore = SHARED_MODULES.map(name => fs.readFileSync(path.join(replica, name)));
+const rootBefore = SHARED_MODULES.map(name => fs.readFileSync(path.join(replica, 'app', name)));
 
 const repaired = runTool(replica);
 check('a drifted replica exits zero after the copy', repaired.status === 0, repaired.stderr);
 check('the drifted module is restored byte-for-byte from root',
-	sameBytes(replica, 'question-bank.js', path.join('extension', 'shared', 'question-bank.js')));
+	sameBytes(replica, path.join('app', 'question-bank.js'), path.join('extension', 'shared', 'question-bank.js')));
 check('the deleted licence file is recreated', fs.existsSync(deletedFont)
 	&& sameBytes(replica, path.join('fonts', 'OFL-atkinsonhyperlegiblenext.txt'), path.join('extension', 'fonts', 'OFL-atkinsonhyperlegiblenext.txt')));
 check('the overwritten typeface is restored byte-for-byte from root',
@@ -127,7 +127,7 @@ check('the untouched mirrors are reported as already matching',
 // Root is the source of truth, so the tool must only ever write towards the
 // mirror — including the mirror it found newer than root.
 check('no root source is written to',
-	SHARED_MODULES.every((name, index) => fs.readFileSync(path.join(replica, name)).equals(rootBefore[index])));
+	SHARED_MODULES.every((name, index) => fs.readFileSync(path.join(replica, 'app', name)).equals(rootBefore[index])));
 
 // Workbench-only files in fonts/ are not part of the Scanner's mirror.
 ['fonts.css', 'README.md'].forEach(name => {
@@ -145,7 +145,7 @@ check('a second run copies nothing',
 // --- 4. Filesystem errors exit non-zero ------------------------------------
 
 const missingRoot = makeReplica();
-fs.unlinkSync(path.join(missingRoot, 'report-prose.js'));
+fs.unlinkSync(path.join(missingRoot, 'app', 'report-prose.js'));
 const missing = runTool(missingRoot);
 check('a missing root source exits non-zero', missing.status !== 0);
 check('a missing root source names the file and the remedy',
@@ -187,11 +187,11 @@ check('the tool exports its list of vendored mirrors',
 // A mirror outside the list is never synced or checked, so a same-named
 // module on both sides that the list leaves out is drift waiting to happen.
 const unlisted = fs.readdirSync(path.join(ROOT, 'extension', 'shared'))
-	.filter(name => /\.(?:js|css)$/.test(name) && fs.existsSync(path.join(ROOT, name)) && !SHARED_MODULES.includes(name));
+	.filter(name => /\.(?:js|css)$/.test(name) && fs.existsSync(path.join(ROOT, 'app', name)) && !SHARED_MODULES.includes(name));
 check('every module the Scanner shares by name with the root is in SHARED_MODULES', unlisted.length === 0, unlisted.join(', '));
 
 const gitattributes = fs.readFileSync(path.join(ROOT, '.gitattributes'), 'utf8').split(/\r?\n/).map(line => line.trim());
-const withoutRule = SHARED_MODULES.filter(name => !gitattributes.includes(`/${name} text eol=lf`));
+const withoutRule = SHARED_MODULES.filter(name => !gitattributes.includes(`/app/${name} text eol=lf`));
 check('every listed module has a line-ending rule in .gitattributes, so both copies check out with the same bytes',
 	withoutRule.length === 0, withoutRule.join(', '));
 

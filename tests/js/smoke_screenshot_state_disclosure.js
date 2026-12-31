@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
-const S = require(path.join(ROOT, 'workbench-copy.js')).screenshotStates;
+const S = require(path.join(ROOT, 'app', 'workbench-copy.js')).screenshotStates;
 // The missing-screenshot badge text, taken from the badge a disclosed status clears.
 let missingBadge = null;
 
@@ -37,7 +37,7 @@ const script = [
 	'report-readiness.js',
 	'picker-markup.js',
 	'script.js',
-].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 let failures = 0;
 function assert(cond, msg) {
@@ -127,7 +127,7 @@ const stored = () => JSON.parse(window.localStorage.getItem('a11yAuditData'));
 	assert(lost && lost.selectedOptions[0]?.textContent === S.stillNeeded, 'a not-yet screenshot selects the still-needed status, not capture failed');
 	assert(stored().findings[1].screenshotState === 'lost', 'rendering a stored state never rewrites it');
 	// A Scanner review row's screenshot note follows the same mapping.
-	const reviewNotes = require(path.join(ROOT, 'workbench-copy.js')).scannerReviews.screenshotNotes;
+	const reviewNotes = require(path.join(ROOT, 'app', 'workbench-copy.js')).scannerReviews.screenshotNotes;
 	assert(reviewNotes.lost !== reviewNotes.failed && reviewNotes.failed === S.choices.find(choice => choice.value === 'failed').label,
 		'a review row reads a not-yet screenshot as no screenshot yet and keeps capture failed for a genuine failure');
 	const declined = document.querySelector('.finding-item[data-finding-id="103"] .finding-screenshot-state-select');

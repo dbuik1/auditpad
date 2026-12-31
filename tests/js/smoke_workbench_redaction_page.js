@@ -19,7 +19,7 @@ const { evaluate, fileUrl, findBrowsers, launchBrowser, markDocument, waitForNew
 
 const ROOT = path.join(__dirname, '..', '..');
 const APP_URL = fileUrl(path.join(ROOT, 'index.html'));
-const Redaction = require(path.join(ROOT, 'workbench-redaction.js'));
+const Redaction = require(path.join(ROOT, 'app', 'workbench-redaction.js'));
 const corpus = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'redaction-uk-corpus.json'), 'utf8'));
 
 let failures = 0;

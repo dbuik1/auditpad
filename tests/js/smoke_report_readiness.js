@@ -3,12 +3,12 @@ process.on('uncaughtException', error => { console.error('UNCAUGHT:', error && e
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
-const readiness = require(path.join(ROOT, 'report-readiness.js'));
+const readiness = require(path.join(ROOT, 'app', 'report-readiness.js'));
 const cases = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'report-readiness-cases.json'), 'utf8'));
 // The same cases drive report-kit/generate_report.py in
 // tests/python/smoke_report_readiness.py, which holds the two in parity.
 const imageCases = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'image-disclosure-cases.json'), 'utf8'));
-const reportDocument = require(path.join(ROOT, 'report-document.js'));
+const reportDocument = require(path.join(ROOT, 'app', 'report-document.js'));
 
 let failures = 0;
 function assert(condition, message) {

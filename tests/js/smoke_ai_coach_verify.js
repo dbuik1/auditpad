@@ -21,9 +21,9 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const WorkbenchCoach = require(path.join(ROOT, 'workbench-coach.js'));
-const WcagExceptions = require(path.join(ROOT, 'wcag-exceptions.js'));
-const WorkbenchWcagRetrieval = require(path.join(ROOT, 'workbench-wcag-retrieval.js'));
+const WorkbenchCoach = require(path.join(ROOT, 'app', 'workbench-coach.js'));
+const WcagExceptions = require(path.join(ROOT, 'app', 'wcag-exceptions.js'));
+const WorkbenchWcagRetrieval = require(path.join(ROOT, 'app', 'workbench-wcag-retrieval.js'));
 const WcagSources = require(path.join(ROOT, WorkbenchWcagRetrieval.SNAPSHOT_SCRIPT));
 
 let failures = 0;
@@ -127,7 +127,7 @@ check('passages handed in are held to the character budget',
 	&& WorkbenchCoach.passagesFrom('not a list').length === 0);
 check('passages handed in are cleaned of hidden characters like any other text',
 	WorkbenchCoach.passagesFrom([{ id: 'wcag22/1.1.1/x', section: '', kind: 'informative', text: 'Plain​ words⁠ here.' }])[0].text === 'Plain words here.');
-const scannerEntry = require(path.join(ROOT, 'fettle-ai.js')).featureById('scanner-testing-coach');
+const scannerEntry = require(path.join(ROOT, 'app', 'fettle-ai.js')).featureById('scanner-testing-coach');
 const scannerValues = WorkbenchCoach.contextValues(Object.assign({}, check111, { questionText: 'x'.repeat(2000) }), 'curated', { feature: 'scanner-testing-coach', exceptions: WcagExceptions });
 check('a caller naming its own manifest entry gets that entry’s caps',
 	!!scannerEntry && scannerValues.questionText.length === scannerEntry.cap.charsPerItem);
@@ -216,7 +216,7 @@ console.log('Testing coach module – load order');
 // The page loads the module as a global before script.js reads it; the
 // order is a property of index.html markup that no Node require observes.
 const markup = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-const at = name => markup.indexOf(`<script src="${name}"></script>`);
+const at = name => markup.indexOf(`<script src="app/${name}"></script>`);
 check('index.html loads workbench-coach.js after its dependencies and before script.js',
 	at('workbench-coach.js') > at('fettle-ai.js') && at('fettle-ai.js') !== -1
 	&& at('workbench-coach.js') > at('wcag-exceptions.js')

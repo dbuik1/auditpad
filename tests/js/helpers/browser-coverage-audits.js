@@ -8,7 +8,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..', '..');
 const ScannerExport = require(path.join(ROOT, 'extension', 'shared', 'export.js'));
-const WorkbenchEvidence = require(path.join(ROOT, 'workbench-evidence.js'));
+const WorkbenchEvidence = require(path.join(ROOT, 'app', 'workbench-evidence.js'));
 
 const HOME = 'https://example.test/';
 const FORM = 'https://example.test/form';

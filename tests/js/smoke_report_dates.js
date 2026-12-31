@@ -89,7 +89,7 @@ function bootWorkbench(storedAudit) {
 		'workbench-storage.js',
 		'picker-markup.js',
 		'script.js',
-	].map(name => fs.readFileSync(path.join(ROOT, name), 'utf8')).join('\n');
+	].map(name => fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')).join('\n');
 
 	window.eval(sources);
 	window.document.dispatchEvent(new window.Event('DOMContentLoaded'));

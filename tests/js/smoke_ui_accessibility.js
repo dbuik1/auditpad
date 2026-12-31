@@ -8,28 +8,28 @@ const ROOT = path.join(__dirname, '..', '..');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const workbenchCopy = fs.readFileSync(path.join(ROOT, 'workbench-copy.js'), 'utf8');
-const questionBank = fs.readFileSync(path.join(ROOT, 'question-bank.js'), 'utf8');
-const workbenchProfile = fs.readFileSync(path.join(ROOT, 'workbench-profile.js'), 'utf8');
-const reportProse = fs.readFileSync(path.join(ROOT, 'report-prose.js'), 'utf8');
-const workbenchUtils = fs.readFileSync(path.join(ROOT, 'workbench-utils.js'), 'utf8');
-const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'workbench-question-pack.js'), 'utf8');
-const workbenchPackEditor = fs.readFileSync(path.join(ROOT, 'workbench-pack-editor.js'), 'utf8');
-const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'workbench-evidence.js'), 'utf8');
+const workbenchCopy = fs.readFileSync(path.join(ROOT, 'app', 'workbench-copy.js'), 'utf8');
+const questionBank = fs.readFileSync(path.join(ROOT, 'app', 'question-bank.js'), 'utf8');
+const workbenchProfile = fs.readFileSync(path.join(ROOT, 'app', 'workbench-profile.js'), 'utf8');
+const reportProse = fs.readFileSync(path.join(ROOT, 'app', 'report-prose.js'), 'utf8');
+const workbenchUtils = fs.readFileSync(path.join(ROOT, 'app', 'workbench-utils.js'), 'utf8');
+const workbenchQuestionPack = fs.readFileSync(path.join(ROOT, 'app', 'workbench-question-pack.js'), 'utf8');
+const workbenchPackEditor = fs.readFileSync(path.join(ROOT, 'app', 'workbench-pack-editor.js'), 'utf8');
+const workbenchEvidence = fs.readFileSync(path.join(ROOT, 'app', 'workbench-page-identity.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'app', 'workbench-evidence.js'), 'utf8');
 const { watchAppModals } = require('./helpers/app-modals.js');
 const { openSettingsPage } = require('./helpers/settings-pages.js');
 const { chooseFile, pressFound, appDialog } = require('./helpers/open-file');
 const { cssDeclaration, cssRulesFor, stripCssComments, functionSource } = require('./helpers/source-text.js');
-const script = fs.readFileSync(path.join(ROOT, 'report-content-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness-contract.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'report-readiness.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'picker-markup.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-generate.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-team-bundle.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-pack-trust.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'workbench-team-pack.js'), 'utf8') + '\n' +
-	fs.readFileSync(path.join(ROOT, 'script.js'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'style.css'), 'utf8');
+const script = fs.readFileSync(path.join(ROOT, 'app', 'report-content-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness-contract.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'report-readiness.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'picker-markup.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-generate.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-team-bundle.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-pack-trust.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'workbench-team-pack.js'), 'utf8') + '\n' +
+	fs.readFileSync(path.join(ROOT, 'app', 'script.js'), 'utf8');
+const css = fs.readFileSync(path.join(ROOT, 'app', 'style.css'), 'utf8');
 const indexHtml = html;
 
 let failures = 0;
@@ -79,7 +79,7 @@ window.eval(questionBank);
 window.eval(workbenchProfile);
 window.eval(reportProse);
 window.eval(workbenchUtils);
-['workbench-settings.js', 'workbench-settings-screen.js', 'workbench-settings-ai.js'].forEach(name => window.eval(fs.readFileSync(path.join(ROOT, name), 'utf8')));
+['workbench-settings.js', 'workbench-settings-screen.js', 'workbench-settings-ai.js'].forEach(name => window.eval(fs.readFileSync(path.join(ROOT, 'app', name), 'utf8')));
 window.eval(workbenchQuestionPack);
 window.eval(workbenchPackEditor);
 window.eval(workbenchEvidence);

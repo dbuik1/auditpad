@@ -18,8 +18,8 @@ process.on('unhandledRejection', error => { console.error('UNCAUGHT:', (error &&
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
-const PackFolder = require(path.join(ROOT, 'workbench-pack-folder.js'));
-const TeamBundle = require(path.join(ROOT, 'workbench-team-bundle.js'));
+const PackFolder = require(path.join(ROOT, 'app', 'workbench-pack-folder.js'));
+const TeamBundle = require(path.join(ROOT, 'app', 'workbench-team-bundle.js'));
 const fixture = require(path.join(ROOT, 'extension', 'tests', 'helpers', 'signed-pack-fixture.js'));
 
 let failures = 0;

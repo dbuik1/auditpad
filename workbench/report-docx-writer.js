@@ -760,7 +760,6 @@
 	const KEEP_NEXT = '<w:keepNext/>';
 	const KEEP_LINES = '<w:keepLines/>';
 	const UNDERLINE = '<w:u w:val="single"/>';
-	const NO_SHADING = '<w:shd w:val="nil"/>';
 	const GREY_RULE = '778087';
 
 	function readingBorder(side, size, space, color = 'auto', theme = '') {
@@ -810,7 +809,7 @@
 			const level = outline == null ? '' : `<w:outlineLvl w:val="${outline}"/>`;
 			const tabs = id === 'ControlRecord' ? '<w:tabs><w:tab w:val="left" w:pos="2260"/></w:tabs>' : '';
 			const underline = id === 'TOC1' || id === 'TOC2' ? UNDERLINE : '';
-			return `<w:style w:type="paragraph" w:styleId="${id}"${base ? '' : ' w:default="1"'}><w:name w:val="${name}"/>${base}<w:qFormat/><w:pPr>${prefix}${NO_SHADING}${tabs}${spacing(line, before, after, id === 'Picture' ? 'auto' : 'atLeast')}${indent}<w:jc w:val="left"/>${level}</w:pPr><w:rPr>${bold ? BOLD : ''}${UPRIGHT}${AUTO_COLOUR}${size(pt)}${underline}</w:rPr></w:style>`;
+			return `<w:style w:type="paragraph" w:styleId="${id}"${base ? '' : ' w:default="1"'}><w:name w:val="${name}"/>${base}<w:qFormat/><w:pPr>${prefix}${tabs}${spacing(line, before, after, id === 'Picture' ? 'auto' : 'atLeast')}${indent}<w:jc w:val="left"/>${level}</w:pPr><w:rPr>${bold ? BOLD : ''}${UPRIGHT}${AUTO_COLOUR}${size(pt)}${underline}</w:rPr></w:style>`;
 		});
 		const chars = [
 			['DefaultParagraphFont', 'Default Paragraph Font', ''],
@@ -1226,7 +1225,7 @@
 				// The bar is the cell's own edge: a paragraph edge reaches past the
 				// cell, where some word processors cut it off.
 				const bar = reading && !header && content?.outcome === 'fail' ? `<w:tcBorders>${rule('left', 18, 'auto')}</w:tcBorders>` : '';
-				const direct = reading ? bar + NO_SHADING + '<w:vAlign w:val="top"/>' : '';
+				const direct = reading ? bar + '<w:vAlign w:val="top"/>' : '';
 				const paragraphs = (own ? cellBlocks(content.blocks, width) : cellParagraphs(content).map((p, index) => {
 					let extra = '';
 					if (reading && !header) {
@@ -1245,7 +1244,7 @@
 			const caption = block.caption ? `<w:tblCaption w:val="${esc(block.caption)}"/>` : '';
 			const description = block.description ? `<w:tblDescription w:val="${esc(block.description)}"/>` : '';
 			const margin = (side, value) => `<w:${side} w:w="${value}" w:type="dxa"/>`;
-			const layout = reading ? `<w:tblBorders>${rule('top', 6, 'auto')}${rule('bottom', 8, 'auto')}${rule('insideH', 4, GREY_RULE)}</w:tblBorders>${NO_SHADING}<w:tblLayout w:type="fixed"/><w:tblCellMar>${margin('top', criteria ? 100 : 120)}${margin('left', 120)}${margin('bottom', criteria ? 100 : 120)}${margin('right', 120)}</w:tblCellMar>` : '';
+			const layout = reading ? `<w:tblBorders>${rule('top', 6, 'auto')}${rule('bottom', 8, 'auto')}${rule('insideH', 4, GREY_RULE)}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar>${margin('top', criteria ? 100 : 120)}${margin('left', 120)}${margin('bottom', criteria ? 100 : 120)}${margin('right', 120)}</w:tblCellMar>` : '';
 			return `<w:tbl><w:tblPr><w:tblStyle w:val="${esc(style.id)}"/><w:tblW w:w="5000" w:type="pct"/>${layout}${look}${caption}${description}</w:tblPr><w:tblGrid>${widths.map(w => `<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${header}${rows}</w:tbl>`;
 		}
 

@@ -10,173 +10,112 @@
   <link rel="icon" type="image/svg+xml" href="logo-tile.svg">
   <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to main content</a>
-  <header class="wrap">
-    <span class="brand">Auditpad</span>
-    <nav aria-label="On this page">
-      <a href="#guide">How it works</a>
-      <a href="#practice">Practice</a>
-      <a href="#feedback">Feedback</a>
-    </nav>
+  <header>
+    <div class="wrap">
+      <span class="brand"><img src="logo-tile.svg" alt="" width="36" height="36"><span>Auditpad</span></span>
+      <nav aria-label="On this page">
+        <a href="#guide">How it works</a>
+        <a href="#practice">Practice</a>
+        <a href="#feedback">Feedback</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main" tabindex="-1">
     <div class="wrap intro">
-      <div>
+      <div class="start">
         <h1>Website audits for <span>WCAG 2.2 AA</span></h1>
-        <p class="lead">Auditpad is a free, open-source tool for checking website accessibility and writing your report.</p>
+        <p class="lead">Check a website’s accessibility and write the report. Free and open source.</p>
         <div class="actions">
-          <a class="primary" href="workbench/">Open the Workbench
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h18m-7-7 7 7-7 7"/></svg>
-          </a>
-          <a href="https://github.com/dbuik1/auditpad/releases/latest" aria-describedby="scanner">Get the Scanner
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
-          </a>
+          <a class="button primary" href="workbench/">Open the Workbench <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="button" href="https://github.com/dbuik1/auditpad/releases/latest" aria-describedby="scanner">Get the Scanner <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+          <i class="into" aria-hidden="true"></i>
         </div>
-        <p class="install">You can use the Workbench without the Scanner.
-          <span id="scanner">Until the Scanner is in the Chrome Web Store, load this early version by hand in Chrome or Edge.</span>
-        </p>
+        <p class="quiet" id="scanner">For now, you install the Scanner by hand in Chrome or Edge.</p>
       </div>
 
-      <svg class="keyboard" viewBox="0 0 560 436" aria-hidden="true" focusable="false">
-        <defs>
-          <radialGradient id="edge">
-            <stop offset=".53" stop-color="white"/>
-            <stop offset="1" stop-color="white" stop-opacity="0"/>
-          </radialGradient>
-          <mask id="crop"><ellipse cx="280" cy="218" rx="280" ry="218" fill="url(#edge)"/></mask>
-          <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
-            <path d="M-1 1 1-1M0 5 5 0M4 6 6 4" stroke="var(--wire)" stroke-width="1.4"/>
-          </pattern>
-          <g id="key" stroke="currentColor" stroke-width="1.8" fill="var(--paper)">
-            <rect x="-7" y="9" width="144" height="142" rx="21"/>
-            <path d="M1 13 -6 124Q-7 144 12 144H120Q137 144 136 126L129 14Z" fill="var(--shell)"/>
-            <rect width="130" height="123" rx="17"/>
-            <rect x="5" y="5" width="120" height="112" rx="13" stroke-width="1" opacity=".55"/>
-          </g>
-        </defs>
-        <g mask="url(#crop)">
-          <g transform="matrix(.97 -.315 .49 .79 85 209)" fill="currentColor">
-            <path d="M-34-180V335M-85-22H510M-85 151H510M247-240V129" stroke="currentColor" stroke-dasharray="5 6" fill="none"/>
-            <use href="#key" y="-166"/>
-            <use href="#key" x="165" y="-166"/>
-            <use href="#key" x="330" y="-166"/>
-            <use href="#key" x="247"/>
-            <use href="#key" x="412"/>
-            <use href="#key" transform="translate(0 166) scale(2 1)"/>
-            <use href="#key" x="289" y="166"/>
-            <g class="legends" font-size="42" font-weight="550">
-              <path d="M50-103q6-8 13 0t13 0" stroke="currentColor" stroke-width="4" fill="none"/>
-              <text x="214" y="-92">1</text>
-              <text x="295" y="75">Q</text>
-            </g>
-            <rect width="224" height="136" y="15" rx="20" fill="url(#hatch)"/>
-          </g>
-        </g>
-        <g class="tab">
-          <g transform="matrix(.97 -.315 .49 .79 92 161)">
-            <path d="M0 21Q0 0 20 0H192Q212 0 212 20L211 106 191 163Q186 179 169 179H-20Q-39 179-34 163Z" fill="var(--key-side)" stroke="var(--ink)" stroke-width="3"/>
-            <path d="M1 15Q0 23 12 72L18 120 -12 176Q-37 180-34 163Z" fill="url(#hatch)" opacity=".6"/>
-            <path d="M-33 163Q-36 174-19 174H168Q182 174 189 162" stroke="var(--glint)" stroke-width="2" fill="none"/>
-            <rect width="212" height="122" rx="20" fill="#3347a0" stroke="var(--ink)" stroke-width="3"/>
-            <rect x="5" y="5" width="202" height="112" rx="16" fill="none" stroke="#a4b6ff" stroke-width="1.5"/>
-            <text x="23" y="78" font-weight="650" font-size="49" textLength="82" lengthAdjust="spacingAndGlyphs" fill="white">Tab</text>
-            <path d="M126 36H184M167 21 184 36 167 51M193 19V53M193 85H136M151 70 135 85 151 100M126 68V102" transform="translate(27 12) scale(.8)" stroke="white" stroke-width="6" fill="none"/>
-          </g>
-        </g>
-        <path class="marks" d="M34 125h18m-9-9v18M440 335h18m-9-9v18M352 42h12m-6-6v12M106 335h12m-6-6v12" stroke="currentColor" stroke-width="2"/>
-      </svg>
+      <div class="held">
+      <div class="screen" role="img" aria-label="The Workbench during an audit. Visible focus is answered No, with a note of the problem.">
+        <div class="bar"><b class="word">Auditpad</b><b>What’s on</b></div>
+        <div class="between"><b>Keyboard navigation</b><span class="quiet">4 of 8 checks</span></div>
+        <div class="track"><i></i></div>
+        <div class="name"><b>Visible focus</b> <span class="tag">2.4.7</span></div>
+        <p class="ask">Can you always see which element has keyboard focus as you move through the page?</p>
+        <div class="answers"><span>Yes</span><span class="on">No</span><span>Could not test</span></div>
+        <p class="field">The links under each event show no outline when they have keyboard focus.</p>
+      </div>
+      </div>
     </div>
 
-    <section class="guide" id="guide" aria-labelledby="guide-heading">
-      <div class="wrap">
-        <h2 id="guide-heading">How it works</h2>
-        <div class="columns">
+    <section class="slab" id="guide" aria-labelledby="guide-heading">
+      <div class="wrap guide">
+        <div>
+          <h2 id="guide-heading">How it works</h2>
           <ol role="list">
             <li>
               <h3>Choose your sample pages</h3>
-              <p>Include the pages people rely on and each step of a task, such as booking a room.</p>
+              <p>Pick key pages and every step of a task, such as booking a room.</p>
             </li>
             <li>
-              <h3>Test and record what you find</h3>
-              <p>Use the Scanner alongside the page for automated and manual checks. Send your findings to the Workbench, or use its Guided tab to record them by hand.</p>
-              <p>A clean scan doesn’t mean a site is accessible. You decide whether each page meets WCAG.</p>
+              <h3>Test each page</h3>
+              <p>Scan it with the Scanner if you have it, then work through the guided checks. A clean scan can still miss problems.</p>
             </li>
             <li>
               <h3>Write your report</h3>
-              <p>Review your findings in the Workbench. Download a Word or HTML report and draft an accessibility statement. You can also export findings for a spreadsheet.</p>
+              <p>Download it in Word or HTML, and draft an accessibility statement.</p>
+              <a href="example-report.docx" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg> Example report (Word)</a>
             </li>
           </ol>
-          <figure>
-            <figcaption>Example from the Workbench</figcaption>
-            <div class="excerpt">
-              <div class="criterion"><strong>Visible focus</strong> <span>2.4.7</span></div>
-              <p>Can you always see which element has keyboard focus as you move through the page?</p>
-              <dl>
-                <dt>Page</dt>
-                <dd>What’s on</dd>
-                <dt>Issue</dt>
-                <dd>The links under each event show no outline when they have keyboard focus.</dd>
-                <dt>Fix</dt>
-                <dd>Restore a clear focus outline on every link.</dd>
-              </dl>
-            </div>
-            <a href="example-report.docx" download>
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
-              Download example report (Word)
-            </a>
-          </figure>
+        </div>
+
+        <div class="screen panel" role="img" aria-label="The Scanner beside a page, asking whether every image has a text alternative.">
+          <div class="bar"><b class="word">Auditpad Scanner</b></div>
+          <div class="switch"><span>Scanning</span><span class="on">Guided audit</span></div>
+          <div class="name"><b>Text alternatives</b> <span class="tag">1.1.1</span></div>
+          <p class="ask">Does every image have a text alternative that serves the same purpose as the image itself?</p>
+          <div class="answers stack"><span class="on">Yes</span><span>No</span><span>N/A</span><span>Could not test</span></div>
         </div>
       </div>
     </section>
 
-    <div class="wrap">
-      <section class="row" id="practice">
-        <h2>Try a practice audit</h2>
+    <div class="wrap rows">
+      <section id="practice">
+        <h2>Practise first</h2>
         <div>
-          <p>In the Workbench, open <strong>All audits</strong>, then <strong>Training and tutorial</strong>. Choose <strong>Take the tutorial</strong> to work through a practice audit.</p>
-          <p>The practice website has deliberate accessibility problems for you to find.</p>
-          <a href="workbench/practice/">Open the practice website
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h18m-7-7 7 7-7 7"/></svg>
-          </a>
+          <p>Find the problems on a practice website, or follow the tutorial, which opens a practice audit with made-up findings. To start the tutorial, open the Workbench, then <strong>All audits</strong>, <strong>Training and tutorial</strong> and <strong>Take the tutorial</strong>.</p>
+          <a href="workbench/practice/">Open the practice website <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
         </div>
       </section>
-      <section class="row">
-        <h2>Where your work lives</h2>
-        <p>Auditpad saves audits in your browser. You don’t need an account and there’s no Auditpad server. AI stays off unless you connect your own service and turn it on.</p>
+      <section>
+        <h2>Saved in your browser</h2>
+        <p>Your audits are saved in your browser, with no account. AI stays off until you connect a service and turn it on. It then sends that service <a class="inline" href="workbench/privacy/">what each task needs</a>.</p>
+      </section>
+      <section id="feedback">
+        <h2>Feedback</h2>
+        <div>
+          <p>You’ll need a GitHub account. Leave out client data.</p>
+          <div class="links">
+            <a href="https://github.com/dbuik1/auditpad/issues/new/choose">Report a problem or suggest an idea <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+            <a href="https://github.com/dbuik1/auditpad/security/advisories/new"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Report a security problem privately</a>
+          </div>
+        </div>
       </section>
     </div>
-
-    <section id="feedback">
-      <div class="wrap row">
-        <h2>Give feedback</h2>
-        <div>
-          <p>You’ll need a GitHub account. Never include client data.</p>
-          <div class="issues">
-            <a href="https://github.com/dbuik1/auditpad/issues/new/choose">Report a problem</a>
-            <a href="https://github.com/dbuik1/auditpad/issues/new/choose">Suggest an improvement</a>
-          </div>
-          <!-- A feedback route without a GitHub account belongs here when available. -->
-          <a href="https://github.com/dbuik1/auditpad/security/advisories/new">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
-            Report a security problem privately
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="wrap">
-    <nav aria-label="More about Auditpad">
-      <a href="workbench/privacy/">Privacy</a>
-      <a href="workbench/accessibility/">Accessibility statement</a>
-      <a href="workbench/support/">Support</a>
-      <a href="workbench/whats-new/">Release notes</a>
-      <a href="https://github.com/dbuik1/auditpad">Source code</a>
-      <a href="https://github.com/dbuik1/auditpad/blob/main/LICENSE">MIT License</a>
-    </nav>
-    <small>Copyright (c) 2026 David Buik</small>
+  <footer>
+    <div class="wrap">
+      <nav aria-label="More about Auditpad">
+        <a href="workbench/privacy/">Privacy</a>
+        <a href="workbench/accessibility/">Accessibility statement</a>
+        <a href="workbench/support/">Support</a>
+        <a href="workbench/whats-new/">Release notes</a>
+        <a href="https://github.com/dbuik1/auditpad">Source code</a>
+      </nav>
+      <small>Auditpad and this website are released under the <a class="inline" href="https://github.com/dbuik1/auditpad/blob/main/LICENSE">MIT License</a>.</small>
+    </div>
   </footer>
 </body>
 </html>

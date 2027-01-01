@@ -394,6 +394,16 @@ check('image sizes are read from the picture itself',
 	JSON.stringify(writer.imageInfo(png(7, 3))) === JSON.stringify({ w: 7, h: 3, ext: 'png', type: 'image/png' })
 	&& writer.imageInfo(new Uint8Array([0x52, 0x49, 0x46, 0x46, 0, 0, 0, 0, 0x57, 0x45, 0x42, 0x50])) === null);
 
+// ---- 7. no background behind the report's words ----------------------------------
+
+// The report sets no background, so no viewer can paint one behind the words.
+const readingCopy = open(writer.render(wordLike, { layout: 'reading-copy', body: [
+	{ type: 'paragraph', runs: [{ text: 'Shown as text' }] },
+	{ type: 'table', header: ['Check', 'Outcome'], rows: [['Keyboard', 'Fail']] },
+] }, { libraries }).bytes);
+const shaded = ['word/styles.xml', 'word/document.xml'].filter(name => /<w:shd\b/.test(readingCopy.part(name)));
+check('the standard report sets no shading in its styles, text or tables', !shaded.length, shaded.join(', '));
+
 if (failures) {
 	console.error(`\n${failures} Word writer check(s) failed.`);
 	process.exit(1);
